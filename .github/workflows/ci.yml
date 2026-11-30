@@ -63,11 +63,11 @@ jobs:
           # so the pipeline status must not be trusted as the lint result.
           vendor/bin/phpcs --report=checkstyle --report-file=phpcs-report.xml || true
           if [ -s phpcs-report.xml ]; then
-            # The report is ~10 MB because of the legacy backlog; limit the
-            # inline annotations so the PR UI stays usable.
-            head -c 4000000 phpcs-report.xml > phpcs-report-trimmed.xml || true
-            cs2pr phpcs-report-trimmed.xml || true
-            echo "::warning::PHPCS backlog not yet at zero — see the uploaded artefact."
+            # Annotate the diff. The full report is ~10 MB of legacy backlog,
+            # so the annotations are best-effort and never gate the build;
+            # GitHub caps how many it shows per step anyway.
+            cs2pr phpcs-report.xml || echo "cs2pr could not annotate the report."
+            echo "::warning::PHPCS backlog is not at zero yet — see the phpcs-report artefact."
           else
             echo "PHPCS produced no report."
             exit 1
