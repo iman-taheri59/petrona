@@ -1,0 +1,22 @@
+{
+    "name": "iman-taheri59/petrona",
+    "description": "Petrona WordPress theme — development tooling only. The theme itself has no PHP runtime dependencies.",
+    "type": "wordpress-theme",
+    "license": "GPL-2.0-or-later",
+    "require-dev": {
+        "wp-coding-standards/wpcs": "^3.1",
+        "phpcsstandards/phpcsutils": "^1.0"
+    },
+    "config": {
+        "allow-plugins": {
+            "dealerdirect/phpcodesniffer-composer-installer": true,
+            "phpcsstandards/phpcsutils": true
+        },
+        "sort-packages": true
+    },
+    "scripts": {
+        "lint": "find . -name '*.php' -not -path './.git/*' -not -path './vendor/*' -print0 | xargs -0 -n1 -P4 php -l",
+        "phpcs": "phpcs --standard=phpcs.xml.dist",
+        "phpcs:fix": "phpcbf --standard=phpcs.xml.dist"
+    }
+}

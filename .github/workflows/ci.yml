@@ -6,6 +6,9 @@ on:
   pull_request:
     branches: [ main ]
 
+permissions:
+  contents: read
+
 jobs:
   lint:
     name: PHP ${{ matrix.php }} lint
@@ -42,12 +45,38 @@ jobs:
           tools: composer, cs2pr
 
       - name: Install PHPCS + WPCS
+        # `composer.json` is committed and already lists the required
+        # `allow-plugins` entries, so a plain install is enough. Running
+        # `composer require` here failed with:
+        #   "dealerdirect/phpcodesniffer-composer-installer contains a Composer
+        #    plugin which is blocked by your allow-plugins config"
         run: |
-          composer require --dev --no-interaction \
-            wp-coding-standards/wpcs:^3.1 \
-            phpcsstandards/phpcsutils:^1.0
+          composer install --no-interaction --no-progress
           vendor/bin/phpcs -i
 
-      - name: Run PHPCS (non-blocking until the backlog is cleared)
+      - name: Run PHPCS
+        # Non-blocking: the theme still carries a large legacy backlog. Remove
+        # `continue-on-error` once `phpcs.xml.dist` failures reach zero.
         continue-on-error: true
-        run: vendor/bin/phpcs --report=checkstyle | cs2pr
+        run: |
+          # `|| true` added on purpose: piping into cs2pr hides PHPCS's exit code,
+          # so the pipeline status must not be trusted as the lint result.
+          vendor/bin/phpcs --report=checkstyle --report-file=phpcs-report.xml || true
+          if [ -s phpcs-report.xml ]; then
+            # The report is ~10 MB because of the legacy backlog; limit the
+            # inline annotations so the PR UI stays usable.
+            head -c 4000000 phpcs-report.xml > phpcs-report-trimmed.xml || true
+            cs2pr phpcs-report-trimmed.xml || true
+            echo "::warning::PHPCS backlog not yet at zero — see the uploaded artefact."
+          else
+            echo "PHPCS produced no report."
+            exit 1
+          fi
+
+      - name: Upload PHPCS report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: phpcs-report
+          path: phpcs-report.xml
+          if-no-files-found: ignore

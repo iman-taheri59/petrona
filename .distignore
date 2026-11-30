@@ -18,3 +18,10 @@ README.md
 .DS_Store
 Thumbs.db
 .vscode
+
+# Development tooling
+vendor
+composer.json
+composer.lock
+phpcs.xml.dist
+phpcs-report.xml
