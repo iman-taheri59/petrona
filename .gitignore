@@ -4,7 +4,6 @@ Thumbs.db
 
 # Composer (development tooling only)
 /vendor/
-/composer.lock
 /auth.json
 
 # CI artefacts
