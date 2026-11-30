@@ -28,7 +28,7 @@ function techt_comment_form($args) {
 	$args['id_submit'] = "submit";
 	$args['class_submit'] = "btn submit";
 	$args['name_submit'] = "submit";
-	$args['title_reply'] = wp_kses( __( '<span>Leave A Reply</span>', 'petrona' ), Techt_Static::html_allow() );
+	$args['title_reply'] = wp_kses( '<span>' . __( 'Leave A Reply', 'petrona' ) . '</span>', Techt_Static::html_allow() );
 
 	/* translators: %s: Extra words for comment title */
 	$args['title_reply_to'] = wp_kses( __( 'Leave A Reply to %s', 'petrona' ), Techt_Static::html_allow() );

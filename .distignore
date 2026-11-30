@@ -1,0 +1,20 @@
+# Files and folders excluded from the released theme archive.
+.git
+.github
+.gitignore
+.distignore
+.editorconfig
+composer.json
+composer.lock
+vendor
+node_modules
+phpcs.xml.dist
+FIXES.md
+CHANGELOG.md
+README.md
+*.md
+!LICENSE
+*.zip
+.DS_Store
+Thumbs.db
+.vscode

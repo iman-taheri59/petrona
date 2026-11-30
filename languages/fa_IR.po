@@ -1,26 +1,42 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Petrona\n"
-"POT-Creation-Date: 2025-07-15 10:34+0330\n"
-"PO-Revision-Date: 2025-07-15 10:35+0330\n"
+"Project-Id-Version: Petrona 1.0.1\n"
+"Report-Msgid-Bugs-To: https://github.com/iman-taheri59/petrona/issues\n"
+"POT-Creation-Date: 2026-11-30 11:58+0000\n"
+"PO-Revision-Date: 2026-11-30 11:58+0000\n"
 "Last-Translator: \n"
-"Language-Team: \n"
+"Language-Team: Persian (Iran) <fa@li.org>\n"
 "Language: fa_IR\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=2; plural=(n==0 || n==1);\n"
-"X-Generator: Poedit 2.2\n"
-"X-Poedit-Basepath: ..\n"
-"X-Poedit-Flags-xgettext: --add-comments=translators:\n"
-"X-Poedit-WPHeader: style.css\n"
-"X-Poedit-SourceCharset: UTF-8\n"
-"X-Poedit-KeywordsList: __;_e;_n:1,2;_x:1,2c;_ex:1,2c;_nx:4c,1,2;esc_attr__;"
-"esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c;_n_noop:1,2;"
-"_nx_noop:3c,1,2;__ngettext_noop:1,2\n"
-"X-Poedit-SearchPath-0: .\n"
-"X-Poedit-SearchPathExcluded-0: *.js\n"
-"X-Poedit-SearchPathExcluded-1: inc/libs/cs\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: petrona\n"
+
+#. Theme Name of the plugin/theme
+#: inc/modules/public/elementor/class-techt-elementor-dynamic-tag.php:35
+msgid "Petrona"
+msgstr "پترونا"
+
+#. Theme URI of the theme
+#: style.css:3
+msgid "https://github.com/iman-taheri59/petrona"
+msgstr ""
+
+#. Description of the theme
+#: style.css:6
+msgid "Petrona is a multi-purpose WordPress theme for interior design, portfolio and blog websites. It ships with a set of Elementor widgets, a Persian (RTL) typography stack and deep WooCommerce integration."
+msgstr ""
+
+#. Author of the plugin/theme
+msgid "Technotheme Group"
+msgstr "گروه تکنوتم"
+
+#. Author URI of the theme
+#: style.css:5
+msgid "https://technotheme.ir"
+msgstr ""
 
 #: 404.php:17 template-parts/post/content-none.php:15
 msgid "Nothing Found"
@@ -66,6 +82,38 @@ msgstr "دیدگاه‌ها بسته شده‌اند."
 #: header.php:34
 msgid "Skip to the content"
 msgstr "پرش به محتوا"
+
+#: inc/admin/settings.php:52
+msgid "reCAPTCHA v3 Keys"
+msgstr ""
+
+#: inc/admin/settings.php:53
+msgid "Site Key reCAPTCHA v3"
+msgstr ""
+
+#: inc/admin/settings.php:54
+msgid "Secret Key reCAPTCHA v3"
+msgstr ""
+
+#: inc/admin/settings.php:61
+#: inc/admin/settings.php:62
+msgid "Petrona Settings"
+msgstr ""
+
+#: inc/admin/settings.php:70
+#: inc/admin/settings.php:71
+msgid "reCaptcha"
+msgstr ""
+
+#: inc/admin/settings.php:87
+msgid "Save Changes"
+msgstr ""
+
+#. translators: %s: link to the reCAPTCHA documentation.
+#: inc/admin/settings.php:102
+#, php-format
+msgid "Note: %s is a free service by Google that protects your website from spam and abuse."
+msgstr ""
 
 #: inc/classes/backend/backend_master.php:2
 #: inc/classes/backend/partials/action_admin_enqueue_scripts.php:7
@@ -114,47 +162,15 @@ msgctxt "backend"
 msgid "Footer"
 msgstr "پاورقی"
 
-#: inc/classes/backend/partials/action_widgets_init.php:55
+#. translators: %d: number of footer widgets.
+#: inc/classes/backend/partials/action_widgets_init.php:56
 #, php-format
-msgctxt "backend"
-msgid ""
-"Footer area works best with %d widgets. This number can be changed in the "
-"Appearance &rarr; Customize &rarr; Footer Settings &rarr; Widget Settings."
+msgid "Footer area works best with %d widgets. This number can be changed in the Appearance &rarr; Customize &rarr; Footer Settings &rarr; Widget Settings."
 msgstr ""
-"ناحیه پاورقی با %d عدد ابزارک بهترین عملکرد را دارد. این عدد در فهرست نمایش "
-"&farr; سفارشی سازی &farr; تنظیمات پاورقی &farr; تنظیمات ابزارک قابل تغییر است."
-
-#: inc/classes/backend/widgets/class-techt-widget-recent-posts.php:20
-msgid "Your site&#8217;s most recent Posts."
-msgstr "جدیدترین نوشته‌های سایت شما."
-
-#: inc/classes/backend/widgets/class-techt-widget-recent-posts.php:24
-msgid "Petrona Recent Posts"
-msgstr "نوشته‌های جدید پترونا"
 
 #: inc/classes/backend/widgets/class-techt-widget-recent-posts.php:42
 msgid "Recent Posts"
 msgstr "مقالات جدید"
-
-#: inc/classes/backend/widgets/class-techt-widget-recent-posts.php:110
-msgid "(no title)"
-msgstr "بدون عنوان"
-
-#: inc/classes/backend/widgets/class-techt-widget-recent-posts.php:175
-msgid "Title:"
-msgstr "عنوان:"
-
-#: inc/classes/backend/widgets/class-techt-widget-recent-posts.php:180
-msgid "Number of posts to show:"
-msgstr "تعداد نوشته‌ها جهت نمایش:"
-
-#: inc/classes/backend/widgets/class-techt-widget-recent-posts.php:186
-msgid "Display post feature image?"
-msgstr "نمایش تصویر شاخص؟"
-
-#: inc/classes/backend/widgets/class-techt-widget-recent-posts.php:191
-msgid "Display post date?"
-msgstr "نمایش تاریخ نوشته؟"
 
 #. translators: %s: Page Number
 #: inc/classes/frontend/master.php:86
@@ -2028,20 +2044,20 @@ msgid "Pages:"
 msgstr "صفحات:"
 
 #: inc/functions/template-tags.php:138
-msgid "<span>Browsing Category: </span>"
-msgstr "<span>مشاهده‌ی دسته : </span>"
+msgid "Browsing Category: "
+msgstr ""
 
 #: inc/functions/template-tags.php:140
-msgid "<span>Browsing Tag: </span>"
-msgstr "<span>مشاهده‌ی برچسب : </span>"
+msgid "Browsing Tag: "
+msgstr ""
 
 #: inc/functions/template-tags.php:142
-msgid "<span>Browsing Author: </span>"
-msgstr "<span>مشاهده‌ی نویسنده : </span>"
+msgid "Browsing Author: "
+msgstr ""
 
 #: inc/functions/template-tags.php:144
-msgid "<span>Browsing Year: </span>"
-msgstr "<span>مشاهده‌ی سال : </span>"
+msgid "Browsing Year: "
+msgstr ""
 
 #: inc/functions/template-tags.php:144
 msgctxt "yearly archives date format"
@@ -2049,8 +2065,8 @@ msgid "Y"
 msgstr "Y"
 
 #: inc/functions/template-tags.php:146
-msgid "<span>Browsing Month: </span>"
-msgstr "<span>مشاهده‌ی ماه : </span>"
+msgid "Browsing Month: "
+msgstr ""
 
 #: inc/functions/template-tags.php:146
 msgctxt "monthly archives date format"
@@ -2058,21 +2074,25 @@ msgid "F Y"
 msgstr "F Y"
 
 #: inc/functions/template-tags.php:148
-msgid "<span>Browsing Day: </span>"
-msgstr "<span>مشاهده‌ی روز : </span>"
+msgid "Browsing Day: "
+msgstr ""
 
 #: inc/functions/template-tags.php:148
 msgctxt "daily archives date format"
 msgid "F j, Y"
 msgstr "F j, Y"
 
-#: inc/functions/template-tags.php:151 inc/functions/template-tags.php:153
-#: inc/functions/template-tags.php:155 inc/functions/template-tags.php:157
-#: inc/functions/template-tags.php:159 inc/functions/template-tags.php:161
-#: inc/functions/template-tags.php:163 inc/functions/template-tags.php:165
+#: inc/functions/template-tags.php:151
+#: inc/functions/template-tags.php:153
+#: inc/functions/template-tags.php:155
+#: inc/functions/template-tags.php:157
+#: inc/functions/template-tags.php:159
+#: inc/functions/template-tags.php:161
+#: inc/functions/template-tags.php:163
+#: inc/functions/template-tags.php:165
 #: inc/functions/template-tags.php:167
-msgid "<span>Browsing Post Format: </span>"
-msgstr "<span>مشاهده‌ی فرمت نوشته : </span>"
+msgid "Browsing Post Format: "
+msgstr ""
 
 #: inc/functions/template-tags.php:151
 msgctxt "post format archive title"
@@ -2119,9 +2139,9 @@ msgctxt "post format archive title"
 msgid "Chat"
 msgstr "گفتگو"
 
-#: inc/functions/template-tags.php:170
-msgid "<span>Browsing Archives:</span>"
-msgstr "<span>مشاهده‌ی بایگانی‌‌:</span>"
+#: inc/functions/template-tags.php:176
+msgid "Browsing Archives:"
+msgstr "مشاهده‌ی آرشیو"
 
 #. translators: 1: Taxonomy singular name, 2: Current taxonomy term
 #: inc/functions/template-tags.php:174
@@ -2129,13 +2149,9 @@ msgstr "<span>مشاهده‌ی بایگانی‌‌:</span>"
 msgid "%1$s: %2$s"
 msgstr "%1$s: %2$s"
 
-#: inc/functions/template-tags.php:176
-msgid "Browsing Archives:"
-msgstr "مشاهده‌ی آرشیو"
-
 #: inc/functions/wp-comment-section-override.php:31
-msgid "<span>Leave A Reply</span>"
-msgstr "<span>دیدگاه خود را بنویسید</span>"
+msgid "Leave A Reply"
+msgstr ""
 
 #. translators: %s: Extra words for comment title
 #: inc/functions/wp-comment-section-override.php:34
@@ -2202,478 +2218,6 @@ msgstr "%1$s در%2$s"
 #: inc/functions/wp-comment-section-override.php:108
 msgid "(Edit)"
 msgstr "(ویرایش)"
-
-#: inc/libs/tgm-plugin-activation/class-tgm-plugin-activation.php:339
-msgid "Install Required Plugins"
-msgstr "افزونه‌های مورد نیاز را نصب کن"
-
-#: inc/libs/tgm-plugin-activation/class-tgm-plugin-activation.php:340
-msgid "Install Plugins"
-msgstr "نصب افزونه‌ها"
-
-#. translators: %s: plugin name.
-#: inc/libs/tgm-plugin-activation/class-tgm-plugin-activation.php:342
-#, php-format
-msgid "Installing Plugin: %s"
-msgstr "درحال نصب افرونه %s"
-
-#. translators: %s: plugin name.
-#: inc/libs/tgm-plugin-activation/class-tgm-plugin-activation.php:344
-#, php-format
-msgid "Updating Plugin: %s"
-msgstr "در حال به روزرسانی افزونه %s"
-
-#: inc/libs/tgm-plugin-activation/class-tgm-plugin-activation.php:345
-msgid "Something went wrong with the plugin API."
-msgstr "مشکلی به وجود آمده است."
-
-#: inc/libs/tgm-plugin-activation/class-tgm-plugin-activation.php:348
-#, php-format
-msgid "This theme requires the following plugin: %1$s."
-msgid_plural "This theme requires the following plugins: %1$s."
-msgstr[0] "این افزونه‌ها جهت کارکرد صحیح این پوسته مورد نیاز می‌باشند: %1$s."
-msgstr[1] "این افزونه‌ جهت کارکرد صحیح این پوسته مورد نیاز می‌باشد: %1$s."
-
-#: inc/libs/tgm-plugin-activation/class-tgm-plugin-activation.php:354
-#, php-format
-msgid "This theme recommends the following plugin: %1$s."
-msgid_plural "This theme recommends the following plugins: %1$s."
-msgstr[0] "نصب این افزونه‌ها برای کارکرد بهتر این پوسته پیشنهاد می‌شود: %1$s."
-msgstr[1] "نصب این افزونه برای کارکرد بهتر این پوسته پیشنهاد می‌شود: %1$s."
-
-#: inc/libs/tgm-plugin-activation/class-tgm-plugin-activation.php:360
-#, php-format
-msgid ""
-"The following plugin needs to be updated to its latest version to ensure "
-"maximum compatibility with this theme: %1$s."
-msgid_plural ""
-"The following plugins need to be updated to their latest version to ensure "
-"maximum compatibility with this theme: %1$s."
-msgstr[0] ""
-"افزونه‌هایی که جهت تضمین کارایی پوسته نیازمند به روز رسانی می‌باشد: %1$s."
-msgstr[1] "این افزونه‌ جهت تضمین کارایی پوسته نیازمند به روز رسانی می‌باشد: %1$s."
-
-#: inc/libs/tgm-plugin-activation/class-tgm-plugin-activation.php:366
-#, php-format
-msgid "There is an update available for: %1$s."
-msgid_plural "There are updates available for the following plugins: %1$s."
-msgstr[0] "به روز رسانی برای این افزونه‌ها موجود می‌باشد: %1$s."
-msgstr[1] "به روز رسانی برای این افزونه موجود می‌باشد: %1$s."
-
-#: inc/libs/tgm-plugin-activation/class-tgm-plugin-activation.php:372
-#, php-format
-msgid "The following required plugin is currently inactive: %1$s."
-msgid_plural "The following required plugins are currently inactive: %1$s."
-msgstr[0] "افزونه‌های مورد نیاز که در حال حاضر فعال نمی‌باشند: %1$s."
-msgstr[1] "این افزونه مورد نیاز در حال حاضر فعال نمی‌باشد: %1$s."
-
-#: inc/libs/tgm-plugin-activation/class-tgm-plugin-activation.php:378
-#, php-format
-msgid "The following recommended plugin is currently inactive: %1$s."
-msgid_plural "The following recommended plugins are currently inactive: %1$s."
-msgstr[0] "افزونه‌های پیشنهادی که در حال حاظر فعال نمی‌باشند: ‌%1$s."
-msgstr[1] "این افزونه پیشنهادی در حال حاظر فعال نمی‌باشد: ‌%1$s."
-
-#: inc/libs/tgm-plugin-activation/class-tgm-plugin-activation.php:383
-msgid "Begin installing plugin"
-msgid_plural "Begin installing plugins"
-msgstr[0] "آغاز نصب افزونه‌ها"
-msgstr[1] "آغاز نصب افزونه"
-
-#: inc/libs/tgm-plugin-activation/class-tgm-plugin-activation.php:388
-msgid "Begin updating plugin"
-msgid_plural "Begin updating plugins"
-msgstr[0] "آغاز به روز رسانی افزونه‌ها"
-msgstr[1] "آغاز به روز رسانی افزونه"
-
-#: inc/libs/tgm-plugin-activation/class-tgm-plugin-activation.php:393
-msgid "Begin activating plugin"
-msgid_plural "Begin activating plugins"
-msgstr[0] "آغاز فعال سازی افزونه‌ها"
-msgstr[1] "آغاز فعال سازی افزونه"
-
-#: inc/libs/tgm-plugin-activation/class-tgm-plugin-activation.php:397
-msgid "Return to Required Plugins Installer"
-msgstr "بازگشت به نصب کننده افزونه‌های مورد نیاز"
-
-#: inc/libs/tgm-plugin-activation/class-tgm-plugin-activation.php:398
-msgid "Return to the Dashboard"
-msgstr "بازگشت به پیشخوان"
-
-#: inc/libs/tgm-plugin-activation/class-tgm-plugin-activation.php:399
-#: inc/libs/tgm-plugin-activation/class-tgm-plugin-activation.php:3304
-msgid "Plugin activated successfully."
-msgstr "افزونه با موفقیت فعال شد."
-
-#: inc/libs/tgm-plugin-activation/class-tgm-plugin-activation.php:400
-#: inc/libs/tgm-plugin-activation/class-tgm-plugin-activation.php:3097
-msgid "The following plugin was activated successfully:"
-msgid_plural "The following plugins were activated successfully:"
-msgstr[0] "ابن افزونه‌ها با موفقیت فعال شدند:"
-msgstr[1] "ابن افزونه با موفقیت فعال شد:"
-
-#. translators: 1: plugin name.
-#: inc/libs/tgm-plugin-activation/class-tgm-plugin-activation.php:402
-#, php-format
-msgid "No action taken. Plugin %1$s was already active."
-msgstr "عملی انجام نشد. افزونه %1$s از پیش فعال بود."
-
-#. translators: 1: plugin name.
-#: inc/libs/tgm-plugin-activation/class-tgm-plugin-activation.php:404
-#, php-format
-msgid ""
-"Plugin not activated. A higher version of %s is needed for this theme. Please "
-"update the plugin."
-msgstr ""
-"افزونه فعال نیست. نسخه بالاتری از %s برای این پوسته مورد نیاز می‌باشد. لطفاً "
-"افزونه را به روز نمایید."
-
-#. translators: 1: dashboard link.
-#: inc/libs/tgm-plugin-activation/class-tgm-plugin-activation.php:406
-#, php-format
-msgid "All plugins installed and activated successfully. %1$s"
-msgstr "تمامی افزونه‌ها با موفقیت نصب و فعال شدند. %1$s"
-
-#: inc/libs/tgm-plugin-activation/class-tgm-plugin-activation.php:407
-msgid "Dismiss this notice"
-msgstr "این پیغام را نادیده بگیر"
-
-#: inc/libs/tgm-plugin-activation/class-tgm-plugin-activation.php:408
-msgid ""
-"There are one or more required or recommended plugins to install, update or "
-"activate."
-msgstr "یک یا چند افزونه پیشنهادی جهت نصب، به روز رسانی و یا فعال کردن وجود دارد."
-
-#: inc/libs/tgm-plugin-activation/class-tgm-plugin-activation.php:409
-msgid "Please contact the administrator of this site for help."
-msgstr "لطفاً با مدیر این سایت جهت کمک تماس بگیرید."
-
-#: inc/libs/tgm-plugin-activation/class-tgm-plugin-activation.php:615
-msgid "This plugin needs to be updated to be compatible with your theme."
-msgstr "این افزونه جهت کارکرد صحیح با پوسته شما،  نیاز به بروز رسانی دارد."
-
-#: inc/libs/tgm-plugin-activation/class-tgm-plugin-activation.php:616
-msgid "Update Required"
-msgstr "به روز رسانی مورد نیاز است"
-
-#: inc/libs/tgm-plugin-activation/class-tgm-plugin-activation.php:731
-msgid "Set the parent_slug config variable instead."
-msgstr "متغیر parent_slug را به جای آن مقدار دهی نمایید."
-
-#: inc/libs/tgm-plugin-activation/class-tgm-plugin-activation.php:1038
-msgid ""
-"The remote plugin package does not contain a folder with the desired slug and "
-"renaming did not work."
-msgstr ""
-"در افزونه مورد نظر پوشه ای با نام آدرس مورد نظر یافت نشد و تغییر نام عمل نمی‌کند."
-
-#: inc/libs/tgm-plugin-activation/class-tgm-plugin-activation.php:1038
-#: inc/libs/tgm-plugin-activation/class-tgm-plugin-activation.php:1048
-msgid ""
-"Please contact the plugin provider and ask them to package their plugin "
-"according to the WordPress guidelines."
-msgstr ""
-"لطفا با صاحب افزونه جهت تصحیح افزونه خود با قوانین وردپرس تماس حاصل فرمایید."
-
-#: inc/libs/tgm-plugin-activation/class-tgm-plugin-activation.php:1048
-msgid ""
-"The remote plugin package consists of more than one file, but the files are not "
-"packaged in a folder."
-msgstr ""
-"افزونه مورد نظر دارای بیش از یک فایل می‌باشد و فایل‌ها درون پوشه قرار ندارند."
-
-#: inc/libs/tgm-plugin-activation/class-tgm-plugin-activation.php:1237
-#: inc/libs/tgm-plugin-activation/class-tgm-plugin-activation.php:3093
-msgctxt "plugin A *and* plugin B"
-msgid "and"
-msgstr "و"
-
-#. translators: %s: version number
-#: inc/libs/tgm-plugin-activation/class-tgm-plugin-activation.php:2106
-#, php-format
-msgid "TGMPA v%s"
-msgstr "TGMPA نسخه %s"
-
-#: inc/libs/tgm-plugin-activation/class-tgm-plugin-activation.php:2415
-msgid "Required"
-msgstr "مورد نیاز"
-
-#: inc/libs/tgm-plugin-activation/class-tgm-plugin-activation.php:2418
-msgid "Recommended"
-msgstr "پیشنهادی"
-
-#: inc/libs/tgm-plugin-activation/class-tgm-plugin-activation.php:2434
-msgid "WordPress Repository"
-msgstr "مخزن افزونه‌های وردپرس"
-
-#: inc/libs/tgm-plugin-activation/class-tgm-plugin-activation.php:2437
-msgid "External Source"
-msgstr "منبع خارجی"
-
-#: inc/libs/tgm-plugin-activation/class-tgm-plugin-activation.php:2440
-msgid "Pre-Packaged"
-msgstr "پکیج از پیش تعریف شده"
-
-#: inc/libs/tgm-plugin-activation/class-tgm-plugin-activation.php:2457
-msgid "Not Installed"
-msgstr "نصب نشده است"
-
-#: inc/libs/tgm-plugin-activation/class-tgm-plugin-activation.php:2461
-msgid "Installed But Not Activated"
-msgstr "نصب شده ولی فعال نیست"
-
-#: inc/libs/tgm-plugin-activation/class-tgm-plugin-activation.php:2463
-#: inc/modules/public/elementor/widgets/accordion.php:304
-#: inc/modules/public/elementor/widgets/accordion.php:461
-#: inc/modules/public/elementor/widgets/login_register.php:4578
-#: inc/modules/public/elementor/widgets/nav-menu.php:540
-#: inc/modules/public/elementor/widgets/nav-menu.php:1159
-#: inc/modules/public/elementor/widgets/portfolio.php:854
-#: inc/modules/public/elementor/widgets/slider.php:3353
-#: inc/modules/public/elementor/widgets/slider.php:3485
-#: inc/modules/public/elementor/widgets/woo-products.php:3721
-#: inc/modules/public/elementor/widgets/woo-products.php:4273
-msgid "Active"
-msgstr "فعال"
-
-#: inc/libs/tgm-plugin-activation/class-tgm-plugin-activation.php:2469
-msgid "Required Update not Available"
-msgstr "بروز رسانی مورد نظر یافت نشد"
-
-#: inc/libs/tgm-plugin-activation/class-tgm-plugin-activation.php:2472
-msgid "Requires Update"
-msgstr "نیاز به بروز رسانی دارد"
-
-#: inc/libs/tgm-plugin-activation/class-tgm-plugin-activation.php:2475
-msgid "Update recommended"
-msgstr "پیشنهاد می‌شود ارتقا یابد"
-
-#. translators: 1: install status, 2: update status
-#: inc/libs/tgm-plugin-activation/class-tgm-plugin-activation.php:2484
-#, php-format
-msgctxt "Install/Update Status"
-msgid "%1$s, %2$s"
-msgstr "وضعیت نصب/بروز رسانی %1$s، %2$s"
-
-#. translators: 1: number of plugins.
-#: inc/libs/tgm-plugin-activation/class-tgm-plugin-activation.php:2530
-#, php-format
-msgctxt "plugins"
-msgid "All <span class=\"count\">(%s)</span>"
-msgid_plural "All <span class=\"count\">(%s)</span>"
-msgstr[0] "همه <span class=\"count\">(%s)</span>"
-msgstr[1] "همه <span class=\"count\">(%s)</span>"
-
-#. translators: 1: number of plugins.
-#: inc/libs/tgm-plugin-activation/class-tgm-plugin-activation.php:2534
-#, php-format
-msgid "To Install <span class=\"count\">(%s)</span>"
-msgid_plural "To Install <span class=\"count\">(%s)</span>"
-msgstr[0] "برای نصب <span class=\"count\">(%s)</span>"
-msgstr[1] "برای نصب <span class=\"count\">(%s)</span>"
-
-#. translators: 1: number of plugins.
-#: inc/libs/tgm-plugin-activation/class-tgm-plugin-activation.php:2538
-#, php-format
-msgid "Update Available <span class=\"count\">(%s)</span>"
-msgid_plural "Update Available <span class=\"count\">(%s)</span>"
-msgstr[0] "بروز رسانی‌های موجود <span class=\"count\">(%s)</span>"
-msgstr[1] "بروز رسانی موجود <span class=\"count\">(%s)</span>"
-
-#. translators: 1: number of plugins.
-#: inc/libs/tgm-plugin-activation/class-tgm-plugin-activation.php:2542
-#, php-format
-msgid "To Activate <span class=\"count\">(%s)</span>"
-msgid_plural "To Activate <span class=\"count\">(%s)</span>"
-msgstr[0] "جهت فعال سازی <span class=\"count\">(%s)</span>"
-msgstr[1] "جهت فعال سازی <span class=\"count\">(%s)</span>"
-
-#: inc/libs/tgm-plugin-activation/class-tgm-plugin-activation.php:2624
-msgctxt "as in: \"version nr unknown\""
-msgid "unknown"
-msgstr "نامشخص"
-
-#: inc/libs/tgm-plugin-activation/class-tgm-plugin-activation.php:2632
-msgid "Installed version:"
-msgstr "نسخه نصب شده:"
-
-#: inc/libs/tgm-plugin-activation/class-tgm-plugin-activation.php:2640
-msgid "Minimum required version:"
-msgstr "قدیمی‌ترین نسخه مورد نیاز:"
-
-#: inc/libs/tgm-plugin-activation/class-tgm-plugin-activation.php:2652
-msgid "Available version:"
-msgstr "نسخه موجود:"
-
-#: inc/libs/tgm-plugin-activation/class-tgm-plugin-activation.php:2675
-msgid "No plugins to install, update or activate."
-msgstr "افزونه‌ای نصب، بروز رسانی و یا فعال نشد."
-
-#: inc/libs/tgm-plugin-activation/class-tgm-plugin-activation.php:2689
-msgid "Plugin"
-msgstr "افزونه"
-
-#: inc/libs/tgm-plugin-activation/class-tgm-plugin-activation.php:2690
-#: inc/modules/public/elementor/widgets/woo-products.php:365
-msgid "Source"
-msgstr "منبع"
-
-#: inc/libs/tgm-plugin-activation/class-tgm-plugin-activation.php:2691
-#: inc/modules/public/elementor/widgets/login_register.php:52
-#: inc/modules/public/elementor/widgets/woo-products.php:1631
-msgid "Type"
-msgstr "نوع"
-
-#: inc/libs/tgm-plugin-activation/class-tgm-plugin-activation.php:2695
-msgid "Version"
-msgstr "نسخه"
-
-#: inc/libs/tgm-plugin-activation/class-tgm-plugin-activation.php:2696
-#: inc/modules/public/templates/single-portfolio.php:83
-msgid "Status"
-msgstr "وضیعت"
-
-#. translators: %2$s: plugin name in screen reader markup
-#: inc/libs/tgm-plugin-activation/class-tgm-plugin-activation.php:2745
-#, php-format
-msgid "Install %2$s"
-msgstr "نصب %2$s"
-
-#. translators: %2$s: plugin name in screen reader markup
-#: inc/libs/tgm-plugin-activation/class-tgm-plugin-activation.php:2750
-#, php-format
-msgid "Update %2$s"
-msgstr "به روز رسانی %2$s"
-
-#. translators: %2$s: plugin name in screen reader markup
-#: inc/libs/tgm-plugin-activation/class-tgm-plugin-activation.php:2756
-#, php-format
-msgid "Activate %2$s"
-msgstr "فعال سازی %2$s"
-
-#: inc/libs/tgm-plugin-activation/class-tgm-plugin-activation.php:2828
-msgid "Upgrade message from the plugin author:"
-msgstr "پیام بروز رسانی از طرف نویسنده افزونه:"
-
-#: inc/libs/tgm-plugin-activation/class-tgm-plugin-activation.php:2861
-msgid "Install"
-msgstr "نصب"
-
-#: inc/libs/tgm-plugin-activation/class-tgm-plugin-activation.php:2867
-msgid "Update"
-msgstr "به روز رسانی"
-
-#: inc/libs/tgm-plugin-activation/class-tgm-plugin-activation.php:2870
-msgid "Activate"
-msgstr "فعال سازی"
-
-#: inc/libs/tgm-plugin-activation/class-tgm-plugin-activation.php:2901
-msgid "No plugins were selected to be installed. No action taken."
-msgstr "افزونه‌ای جهت نصب انتخاب نشده است. عملی انجام نشد."
-
-#: inc/libs/tgm-plugin-activation/class-tgm-plugin-activation.php:2903
-msgid "No plugins were selected to be updated. No action taken."
-msgstr "افزونه‌ای جهت بروز رسانی  انتخاب نشده است. عملی انجام نشد."
-
-#: inc/libs/tgm-plugin-activation/class-tgm-plugin-activation.php:2944
-msgid "No plugins are available to be installed at this time."
-msgstr "درحال حاظر افزونه‌ای جهت نصب موجود نیست."
-
-#: inc/libs/tgm-plugin-activation/class-tgm-plugin-activation.php:2946
-msgid "No plugins are available to be updated at this time."
-msgstr "درحال حاظر افزونه‌ای جهت بروز رسانی موجود نیست."
-
-#: inc/libs/tgm-plugin-activation/class-tgm-plugin-activation.php:3053
-msgid "No plugins were selected to be activated. No action taken."
-msgstr "افزونه‌ای جهت فعال سازی  انتخاب نشده است. عملی انجام نشد."
-
-#: inc/libs/tgm-plugin-activation/class-tgm-plugin-activation.php:3079
-msgid "No plugins are available to be activated at this time."
-msgstr "درحال حاظر افزونه‌ای جهت فعال سازی موجود نیست."
-
-#: inc/libs/tgm-plugin-activation/class-tgm-plugin-activation.php:3303
-msgid "Plugin activation failed."
-msgstr "خطا در فعال سازی افزونه."
-
-#. translators: 1: plugin name, 2: action number 3: total number of actions.
-#: inc/libs/tgm-plugin-activation/class-tgm-plugin-activation.php:3647
-#, php-format
-msgid "Updating Plugin %1$s (%2$d/%3$d)"
-msgstr "در حال به روز رسانی %1$s (%2$d/%3$d)"
-
-#. translators: 1: plugin name, 2: error message.
-#: inc/libs/tgm-plugin-activation/class-tgm-plugin-activation.php:3650
-#, php-format
-msgid "An error occurred while installing %1$s: <strong>%2$s</strong>."
-msgstr "خطا در هنگام نصب %1$s: <strong>%2$s</strong>."
-
-#. translators: 1: plugin name.
-#: inc/libs/tgm-plugin-activation/class-tgm-plugin-activation.php:3652
-#, php-format
-msgid "The installation of %1$s failed."
-msgstr "خطا در هنگام نصب %1$s."
-
-#: inc/libs/tgm-plugin-activation/class-tgm-plugin-activation.php:3656
-msgid ""
-"The installation and activation process is starting. This process may take a "
-"while on some hosts, so please be patient."
-msgstr ""
-"عمل نصب و فعال سازی آغاز گردید. این عمل ممکن است کمی طولانی شود لطفاً صبور باشید."
-
-#. translators: 1: plugin name.
-#: inc/libs/tgm-plugin-activation/class-tgm-plugin-activation.php:3658
-#, php-format
-msgid "%1$s installed and activated successfully."
-msgstr "نصب و فعال سازی %1$s موفقیت آمیز بود."
-
-#: inc/libs/tgm-plugin-activation/class-tgm-plugin-activation.php:3659
-msgid "All installations and activations have been completed."
-msgstr "عملیات نصب و فعال سازی به اتمام رسید."
-
-#. translators: 1: plugin name, 2: action number 3: total number of actions.
-#: inc/libs/tgm-plugin-activation/class-tgm-plugin-activation.php:3661
-#, php-format
-msgid "Installing and Activating Plugin %1$s (%2$d/%3$d)"
-msgstr "نصب و فعال سازی افزونه %1$s (%2$d/%3$d)"
-
-#: inc/libs/tgm-plugin-activation/class-tgm-plugin-activation.php:3664
-msgid ""
-"The installation process is starting. This process may take a while on some "
-"hosts, so please be patient."
-msgstr "عملیات نصب آغاز گردید. این عمل ممکن است کمی طولانی شود لطفاً صبور باشید."
-
-#. translators: 1: plugin name.
-#: inc/libs/tgm-plugin-activation/class-tgm-plugin-activation.php:3666
-#, php-format
-msgid "%1$s installed successfully."
-msgstr "نصب %1$s با موفقیت به اتمام رسید."
-
-#: inc/libs/tgm-plugin-activation/class-tgm-plugin-activation.php:3667
-msgid "All installations have been completed."
-msgstr "عملیات نصب به صورت کامل به اتمام رسید."
-
-#. translators: 1: plugin name, 2: action number 3: total number of actions.
-#: inc/libs/tgm-plugin-activation/class-tgm-plugin-activation.php:3669
-#, php-format
-msgid "Installing Plugin %1$s (%2$d/%3$d)"
-msgstr "در حال نصب افزونه %1$s (%2$d/%3$d)"
-
-#: inc/libs/tgm-plugin-activation/class-tgm-plugin-activation.php:3674
-msgid "Show Details"
-msgstr "نمایش جزییات"
-
-#: inc/libs/tgm-plugin-activation/class-tgm-plugin-activation.php:3674
-msgid "Hide Details"
-msgstr "مخفی کردن جزییات"
-
-#: inc/libs/tgm-plugin-activation/tgm-admin-config.php:52
-msgid "Elementor"
-msgstr "المنتور"
-
-#: inc/libs/tgm-plugin-activation/tgm-admin-config.php:57
-#: inc/modules/public/elementor/widgets/contact-form.php:23
-msgid "Contact Form 7"
-msgstr "فرم تماس ۷"
 
 #: inc/modules/admin/metaboxes/metaboxes.php:27
 msgid "Post Options"
@@ -3908,10 +3452,11 @@ msgstr "خانه"
 msgid "Category %s"
 msgstr "دسته بندی %s"
 
-#: inc/modules/includes/class-techt-core-utility.php:209
+#. translators: %s: search query.
+#: inc/modules/includes/class-techt-core-utility.php:211
 #, php-format
-msgid "Search Results for \"%s\" "
-msgstr "نتیجه‌ی جستجو برای \"%s\" "
+msgid "Search Results for \"%s\""
+msgstr ""
 
 #: inc/modules/includes/class-techt-core-utility.php:210
 #, php-format
@@ -4091,32 +3636,28 @@ msgstr "شناسه"
 msgid "All"
 msgstr "همه"
 
-#: inc/modules/includes/ion-checker.php:15
-#, php-format
-msgid ""
-"We detect you do not have ionCube loader, please call to your host service to "
-"install ionCube loader version to upper than %s"
+#: inc/modules/includes/class-techt-download-handler.php:115
+msgid "The download link has expired. Please reload the page and try again."
 msgstr ""
-"سرور میزبان سایت شما فاقد ماژول ionCube loader می‌باشد، لطفاً جهت نصب این ماژول "
-"(نسخه بالاتر از %s) با میزبان سایت خود تماس بگیرید"
 
-#: inc/modules/includes/ion-checker.php:17
-#, php-format
-msgid ""
-"We detect your ionCube loader is too old, please call to your host service to "
-"update ionCube loader version to upper than %s"
+#: inc/modules/includes/class-techt-download-handler.php:116
+msgid "Invalid download link"
 msgstr ""
-"نسخه ماژول ionCube loader نصب شده بر روی سرور میزبان سایت شما قدیمی می‌باشد، "
-"لطفاً جهت نصب این ماژول (با نسخه بالاتر از %s) با میزبان سایت خود تماس بگیرید"
 
-#: inc/modules/includes/ion-checker.php:21
-msgid ""
-"We detect your server php version is too old, Petrona theme need php version "
-"7.4 to up.  please call to your host service to update php"
+#: inc/modules/includes/class-techt-download-handler.php:139
+#: inc/modules/includes/class-techt-download-handler.php:155
+msgid "You are not allowed to download this file."
 msgstr ""
-"نسخه php نصب شده بر روی سرور میزبان سایت شما قدیمی می‌باشد، پوسته پترونا به php "
-"با نسخه بالاتر از 7.4 نیاز دارد. لطفاً جهت بروز رسانی php با میزبان سایت خود "
-"تماس بگیرید"
+
+#: inc/modules/includes/class-techt-download-handler.php:140
+#: inc/modules/includes/class-techt-download-handler.php:148
+#: inc/modules/includes/class-techt-download-handler.php:156
+msgid "Forbidden"
+msgstr ""
+
+#: inc/modules/includes/class-techt-download-handler.php:147
+msgid "This file belongs to a protected post."
+msgstr ""
 
 #: inc/modules/includes/login-register.php:7
 #: inc/modules/includes/login-register.php:177
@@ -4157,10 +3698,6 @@ msgstr "مجوز نامعتبر"
 #: inc/modules/includes/login-register.php:202
 msgid "Facebook email validation failed"
 msgstr "اعتبار سنجی ایمیل فیسبوک ناموفق بود"
-
-#: inc/modules/includes/login-register.php:228
-msgid "Unauthorized access"
-msgstr "دسترسی غیرمجاز"
 
 #: inc/modules/includes/login-register.php:263
 #: inc/modules/includes/login-register.php:273
@@ -4299,10 +3836,6 @@ msgstr "انتخاب الگوی مگا منو"
 msgid "Select"
 msgstr "انتخاب کنید"
 
-#: inc/modules/includes/nav_menu_fields.php:99
-msgid "Create / Edit Mega Menu"
-msgstr "افزودن / ویرایش مگا منو"
-
 #: inc/modules/includes/nav_menu_fields.php:104
 msgid "Select Width"
 msgstr "انتخاب عرض"
@@ -4355,26 +3888,6 @@ msgstr "اشتراک گذاری در لینکدین"
 #: inc/modules/includes/techt-common.php:38
 msgid "Share on Pinterest"
 msgstr "اشتراک گذاری در پینترست"
-
-#: inc/modules/includes/techt-common.php:193
-msgid "Clear"
-msgstr "شفاف"
-
-#: inc/modules/includes/techt-common.php:194
-msgid "Clear color"
-msgstr "رنگ شفاف"
-
-#: inc/modules/includes/techt-common.php:196
-msgid "Select default color"
-msgstr "رنگ پیش فرض را انتخاب کنید"
-
-#: inc/modules/includes/techt-common.php:197
-msgid "Select Color"
-msgstr "رنگ را انتخاب کنید"
-
-#: inc/modules/includes/techt-common.php:198
-msgid "Color value"
-msgstr "مقدار رنگ"
 
 #: inc/modules/public/elementor/class-techt-element-base.php:459
 #: inc/modules/public/elementor/widgets/hamburger-panel.php:820
@@ -4518,14 +4031,16 @@ msgstr "بالای متن"
 msgid "Text Bottom"
 msgstr "پایین متن"
 
-#. Theme Name of the plugin/theme
-#: inc/modules/public/elementor/class-techt-elementor-dynamic-tag.php:35
-msgid "Petrona"
-msgstr "پترونا"
-
 #: inc/modules/public/elementor/class-techt-elementor.php:315
 msgid "Petrona Theme"
 msgstr "قالب پترونا"
+
+#: inc/modules/public/elementor/class-techt-elementor.php:405
+#: inc/modules/public/elementor/class-techt-elementor.php:451
+#: inc/modules/public/elementor/class-techt-elementor.php:630
+#: inc/modules/public/elementor/class-techt-elementor.php:644
+msgid "You are not allowed to do this."
+msgstr ""
 
 #: inc/modules/public/elementor/class-techt-elementor.php:561
 msgid "Saved"
@@ -5825,6 +5340,20 @@ msgstr "چیدمان"
 #: inc/modules/public/elementor/widgets/accordion.php:191
 msgid "Item Spacing"
 msgstr "فاصله گذاری آیتم"
+
+#: inc/libs/tgm-plugin-activation/class-tgm-plugin-activation.php:2463
+#: inc/modules/public/elementor/widgets/accordion.php:304
+#: inc/modules/public/elementor/widgets/accordion.php:461
+#: inc/modules/public/elementor/widgets/login_register.php:4578
+#: inc/modules/public/elementor/widgets/nav-menu.php:540
+#: inc/modules/public/elementor/widgets/nav-menu.php:1159
+#: inc/modules/public/elementor/widgets/portfolio.php:854
+#: inc/modules/public/elementor/widgets/slider.php:3353
+#: inc/modules/public/elementor/widgets/slider.php:3485
+#: inc/modules/public/elementor/widgets/woo-products.php:3721
+#: inc/modules/public/elementor/widgets/woo-products.php:4273
+msgid "Active"
+msgstr "فعال"
 
 #: inc/modules/public/elementor/widgets/accordion.php:393
 #: inc/modules/public/elementor/widgets/accordion.php:397
@@ -7862,6 +7391,11 @@ msgstr "استایل اعداد"
 msgid "Text Style"
 msgstr "استایل متن"
 
+#: inc/libs/tgm-plugin-activation/tgm-admin-config.php:57
+#: inc/modules/public/elementor/widgets/contact-form.php:23
+msgid "Contact Form 7"
+msgstr "فرم تماس ۷"
+
 #: inc/modules/public/elementor/widgets/contact-form.php:38
 #: inc/modules/public/elementor/widgets/search-box.php:215
 msgid "Form"
@@ -8247,6 +7781,12 @@ msgstr "ورود و عضویت"
 #: inc/modules/public/elementor/widgets/login_register.php:46
 msgid "Forms Layout"
 msgstr "طرح بندی فرم‌ها"
+
+#: inc/libs/tgm-plugin-activation/class-tgm-plugin-activation.php:2691
+#: inc/modules/public/elementor/widgets/login_register.php:52
+#: inc/modules/public/elementor/widgets/woo-products.php:1631
+msgid "Type"
+msgstr "نوع"
 
 #: inc/modules/public/elementor/widgets/login_register.php:56
 #: inc/modules/public/elementor/widgets/login_register.php:248
@@ -9265,6 +8805,572 @@ msgstr "بیشترین ارتفاع"
 msgid "You are already signed in."
 msgstr "شما هم اکنون وارد شده‌اید."
 
+#: inc/modules/public/elementor/widgets/map-agencies-1.php:19
+msgid "Iran Provinces Map (Leaflet)"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-1.php:59
+#: inc/modules/public/elementor/widgets/map-agencies.php:85
+msgid "Active Province (Initial)"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-1.php:71
+#: inc/modules/public/elementor/widgets/map-agencies-3.php:186
+#: inc/modules/public/elementor/widgets/map-agencies-3.php:743
+#: inc/modules/public/elementor/widgets/map-agencies.php:97
+msgid "Agency Name"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-1.php:73
+#: inc/modules/public/elementor/widgets/map-agencies.php:99
+msgid "Agency name"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-1.php:81
+#: inc/modules/public/elementor/widgets/map-agencies.php:107
+msgid "Address"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-1.php:92
+#: inc/modules/public/elementor/widgets/map-agencies.php:118
+msgid "Select Province"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-1.php:103
+#: inc/modules/public/elementor/widgets/map-agencies-3.php:149
+#: inc/modules/public/elementor/widgets/map-agencies-3.php:158
+#: inc/modules/public/elementor/widgets/map-agencies.php:129
+msgid "Agencies"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-1.php:114
+#: inc/modules/public/elementor/widgets/map-agencies.php:140
+msgid "Provinces with Agencies"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-2.php:20
+msgid "Map & Agencies 2"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-2.php:40
+msgid "تنظیمات عمومی"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-2.php:47
+msgid "عنوان نقشه"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-2.php:49
+msgid "نقشه ایران"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-2.php:56
+msgid "ارتفاع نقشه (px)"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-2.php:80
+msgid "عرض نقشه (%)"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-2.php:104
+msgid "استان فعال پیش‌فرض"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-2.php:117
+msgid "تنظیمات رنگ"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-2.php:125
+msgid "رنگ پیش‌فرض استان‌ها"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-2.php:134
+msgid "رنگ هاور"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-2.php:143
+msgid "رنگ استان انتخاب شده"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-2.php:152
+msgid "رنگ حاشیه استان‌ها"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-2.php:161
+msgid "ضخامت حاشیه (px)"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-2.php:184
+msgid "تنظیمات متن"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-2.php:192
+msgid "رنگ نام استان‌ها"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-2.php:201
+msgid "اندازه فونت نام استان‌ها (px)"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-2.php:221
+msgid "رنگ عنوان نمایندگی‌ها"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-2.php:233
+msgid "رنگ متن نمایندگی‌ها"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-2.php:246
+msgid "تایپوگرافی متن نمایندگی‌ها"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-2.php:257
+#: inc/modules/public/elementor/widgets/map-agencies-2.php:294
+msgid "نمایندگی‌ها"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-2.php:266
+msgid "استان"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-2.php:276
+msgid "نام نمایندگی"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-2.php:285
+msgid "آدرس"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-2.php:307
+msgid "تنظیمات پیشرفته"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-2.php:315
+msgid "رنگ پس‌زمینه لیست نمایندگی‌ها"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-2.php:327
+msgid "حاشیه داخلی لیست نمایندگی‌ها"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-2.php:346
+msgid "شعاع حاشیه نقشه"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-2.php:368
+msgid "سایه نقشه"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-2.php:378
+msgid "هیچکدام"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-2.php:379
+msgid "آذربایجان شرقی"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-2.php:380
+msgid "آذربایجان غربی"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-2.php:381
+msgid "اردبیل"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-2.php:382
+msgid "اصفهان"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-2.php:383
+msgid "البرز"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-2.php:384
+msgid "ایلام"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-2.php:385
+msgid "بوشهر"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-2.php:386
+msgid "تهران"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-2.php:387
+msgid "چهارمحال و بختیاری"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-2.php:388
+msgid "خراسان جنوبی"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-2.php:389
+msgid "خراسان رضوی"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-2.php:390
+msgid "خراسان شمالی"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-2.php:391
+msgid "خوزستان"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-2.php:392
+msgid "زنجان"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-2.php:393
+msgid "سمنان"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-2.php:394
+msgid "سیستان و بلوچستان"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-2.php:395
+msgid "فارس"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-2.php:396
+msgid "قزوین"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-2.php:397
+msgid "قم"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-2.php:398
+msgid "کردستان"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-2.php:399
+msgid "کرمان"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-2.php:400
+msgid "کرمانشاه"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-2.php:401
+msgid "کهگیلویه و بویراحمد"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-2.php:402
+msgid "گلستان"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-2.php:403
+msgid "گیلان"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-2.php:404
+msgid "لرستان"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-2.php:405
+msgid "مازندران"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-2.php:406
+msgid "مرکزی"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-2.php:407
+msgid "هرمزگان"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-2.php:408
+msgid "همدان"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-2.php:409
+msgid "یزد"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-3.php:22
+msgid "Map & Agencies 3"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-3.php:42
+msgid "Map Settings"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-3.php:49
+msgid "Map Title"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-3.php:51
+msgid "Iran Provinces Map"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-3.php:58
+msgid "Map Height (px)"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-3.php:88
+msgid "Default Zoom Level"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-3.php:106
+msgid "Active Province"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-3.php:156
+msgid "Agencies Section Title"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-3.php:165
+msgid "No Agencies Text"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-3.php:167
+msgid "Select a province to see agencies"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-3.php:176
+msgid "Province"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-3.php:195
+msgid "Agency Address"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-3.php:204
+msgid "Phone Number"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-3.php:222
+msgid "Agencies List"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-3.php:234
+msgid "Markers"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-3.php:241
+msgid "Show Markers"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-3.php:253
+msgid "Marker Color"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-3.php:265
+msgid "Marker Size"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-3.php:291
+msgid "Map Style"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-3.php:301
+msgid "Map Border"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-3.php:333
+msgid "Map Background"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-3.php:343
+msgid "Text & Labels"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-3.php:366
+msgid "Label Typography"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-3.php:375
+msgid "Province Colors"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-3.php:384
+msgid "Default Color"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-3.php:396
+msgid "Has Agency Color"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/social-share.php:188
+#: inc/modules/public/elementor/widgets/step-flow.php:580
+#: inc/modules/public/elementor/widgets/team-member.php:1574
+#: inc/modules/public/elementor/widgets/woo-products.php:1032
+#: inc/modules/public/elementor/widgets/woo-products.php:2888
+msgid "Hover Color"
+msgstr "رنگ هاور"
+
+#: inc/modules/public/elementor/widgets/map-agencies-3.php:433
+msgid "Province Border Color"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-3.php:445
+msgid "Province Border Width"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-3.php:468
+msgid "Agencies Box Style"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-3.php:544
+msgid "Title Style"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-3.php:594
+msgid "Agency Items Style"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/mini-cart.php:998
+#: inc/modules/public/elementor/widgets/team-member.php:1256
+msgid "Items Spacing"
+msgstr "فاصله گذاری بین آیتم‌ها"
+
+#: inc/modules/public/elementor/widgets/map-agencies-3.php:675
+msgid "Hover Style"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-3.php:715
+msgid "Transition Duration"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-3.php:801
+#: inc/modules/public/elementor/widgets/map-agencies-3.php:842
+msgid "Contact Info"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-3.php:885
+msgid "East Azerbaijan"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-3.php:886
+msgid "West Azerbaijan"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-3.php:887
+msgid "Ardabil"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-3.php:888
+msgid "Isfahan"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-3.php:889
+msgid "Alborz"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-3.php:890
+msgid "Ilam"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-3.php:891
+msgid "Bushehr"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-3.php:892
+msgid "Tehran"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-3.php:893
+msgid "Chaharmahal and Bakhtiari"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-3.php:894
+msgid "South Khorasan"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-3.php:895
+msgid "Razavi Khorasan"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-3.php:896
+msgid "North Khorasan"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-3.php:897
+msgid "Khuzestan"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-3.php:898
+msgid "Zanjan"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-3.php:899
+msgid "Semnan"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-3.php:900
+msgid "Sistan and Baluchestan"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-3.php:901
+msgid "Fars"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-3.php:902
+msgid "Qazvin"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-3.php:903
+msgid "Qom"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-3.php:904
+msgid "Kurdistan"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-3.php:905
+msgid "Kerman"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-3.php:906
+msgid "Kermanshah"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-3.php:907
+msgid "Kohgiluyeh and Boyer-Ahmad"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-3.php:908
+msgid "Golestan"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-3.php:909
+msgid "Gilan"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-3.php:910
+msgid "Lorestan"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-3.php:911
+msgid "Mazandaran"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-3.php:912
+msgid "Markazi"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-3.php:913
+msgid "Hormozgan"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-3.php:914
+msgid "Hamadan"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-3.php:915
+msgid "Yazd"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies-3.php:925
+msgid "No agencies available for this province"
+msgstr ""
+
+#: inc/modules/public/elementor/widgets/map-agencies.php:20
+msgid "Map & Agencies"
+msgstr ""
+
 #: inc/modules/public/elementor/widgets/marque-slider.php:44
 msgid "Marque Slider"
 msgstr "متن متحرک"
@@ -9404,11 +9510,6 @@ msgstr "رنگ جداکننده"
 #: inc/modules/public/elementor/widgets/mini-cart.php:974
 msgid "Separator Size"
 msgstr "اندازه جداکننده"
-
-#: inc/modules/public/elementor/widgets/mini-cart.php:998
-#: inc/modules/public/elementor/widgets/team-member.php:1256
-msgid "Items Spacing"
-msgstr "فاصله گذاری بین آیتم‌ها"
 
 #: inc/modules/public/elementor/widgets/mini-cart.php:1038
 msgid "Even Row"
@@ -10505,10 +10606,6 @@ msgstr "تصویر را انتخاب کنید"
 msgid "Service Icon"
 msgstr "آیکون سرویس"
 
-#: inc/modules/public/elementor/widgets/service.php:143
-msgid "Add Your Heading Text Here"
-msgstr "افزودن متن عنوان شما اینجا"
-
 #: inc/modules/public/elementor/widgets/service.php:170
 msgid "Default description"
 msgstr "توضیحات پیش‌فرض"
@@ -11099,14 +11196,6 @@ msgstr "آیکون‌ شبکه‌های اجتماعی"
 msgid "Normal Color"
 msgstr "رنگ عادی"
 
-#: inc/modules/public/elementor/widgets/social-share.php:188
-#: inc/modules/public/elementor/widgets/step-flow.php:580
-#: inc/modules/public/elementor/widgets/team-member.php:1574
-#: inc/modules/public/elementor/widgets/woo-products.php:1032
-#: inc/modules/public/elementor/widgets/woo-products.php:2888
-msgid "Hover Color"
-msgstr "رنگ هاور"
-
 #: inc/modules/public/elementor/widgets/social-share.php:265
 msgid "Normal Background Color"
 msgstr "رنگ پس زمینه‌ی عادی"
@@ -11642,6 +11731,11 @@ msgstr "مربوط به جستجوی محصول"
 #| msgid "Custom Scrollbar:"
 msgid "Products to Scroll"
 msgstr "اسکرول بار سفارشی:"
+
+#: inc/libs/tgm-plugin-activation/class-tgm-plugin-activation.php:2690
+#: inc/modules/public/elementor/widgets/woo-products.php:365
+msgid "Source"
+msgstr "منبع"
 
 #: inc/modules/public/elementor/widgets/woo-products.php:369
 #, fuzzy
@@ -12192,6 +12286,11 @@ msgstr "پروژه‌ها"
 msgid "Project Details: "
 msgstr "مشخصات پروژه: "
 
+#: inc/libs/tgm-plugin-activation/class-tgm-plugin-activation.php:2696
+#: inc/modules/public/templates/single-portfolio.php:83
+msgid "Status"
+msgstr "وضیعت"
+
 #: inc/modules/public/templates/single-portfolio.php:101
 msgid "Activation Year"
 msgstr "سال فعالیت"
@@ -12253,48 +12352,9 @@ msgstr "مقاله‌ی قبلی"
 msgid "Newer Post"
 msgstr "مقاله‌ی بعدی"
 
-#: woocommerce/content-widget-price-filter.php:27
-#: woocommerce/content-widget-price-filter.php:28
-msgid "Min price"
-msgstr ""
-
-#: woocommerce/content-widget-price-filter.php:29
-#: woocommerce/content-widget-price-filter.php:30
-msgid "Max price"
-msgstr ""
-
-#: woocommerce/content-widget-price-filter.php:32
-#, fuzzy
-#| msgid "Price"
-msgid "Price:"
-msgstr "قیمت"
-
-#. translators: Filter: verb "to filter"
-#: woocommerce/content-widget-price-filter.php:37
-#, fuzzy
-#| msgid "Show Filter"
-msgid "Filter"
-msgstr "نمایش فیلتر"
-
-#: woocommerce/loop/orderby.php:30
-msgid "Sort by"
-msgstr ""
-
 #: woocommerce/loop/orderby.php:32
 msgid "Sorting:"
 msgstr "مرتب سازی:"
-
-#: woocommerce/loop/result-count.php:28
-msgid "Showing the single result"
-msgstr ""
-
-#. translators: 1: total results 2: sorted by
-#: woocommerce/loop/result-count.php:32
-#, php-format
-msgid "Showing all %1$d result"
-msgid_plural "Showing all %1$d results"
-msgstr[0] ""
-msgstr[1] ""
 
 #. translators: 1: first result 2: last result 3: total results 4: sorted by
 #: woocommerce/loop/result-count.php:38
@@ -12313,1261 +12373,6 @@ msgstr "جستجو برای:"
 msgid "Search products&hellip;"
 msgstr "جستجوی محصولات&hellip;"
 
-#: woocommerce/woo-functions.php:69
-#, fuzzy
-#| msgid "View Cart Button"
-msgid "View Cart &rarr;"
-msgstr "دکمه‌ مشاهده سبد خرید"
-
-#: woocommerce/woo-functions.php:69
-msgid "Product successfully added to your cart."
-msgstr ""
-
-#: woocommerce/woo-functions.php:71
-msgid "Continue Shopping &rarr;"
-msgstr ""
-
-#: woocommerce/woo-functions.php:71
-msgid "Product successfully <h5>added</h5>to your cart."
-msgstr ""
-
 #: woocommerce/woo-functions.php:127
 msgid "Discount"
 msgstr ""
-
-#: woocommerce/woo-functions.php:200
-msgid "Alert message: \"add to cart avoided\""
-msgstr ""
-
-#. Description of the plugin/theme
-msgid "Petrona Wordpress theme, Design by Technotheme team."
-msgstr "پوسته وردپرس پترونا، طراحی شده توسط تیم تکنوتم."
-
-#. Author of the plugin/theme
-msgid "Technotheme Group"
-msgstr "گروه تکنوتم"
-
-#~ msgid "Portfolio Settings"
-#~ msgstr "تنظیمات پروژه (نمونه کار)"
-
-#~ msgid "Single Portfolio"
-#~ msgstr "صفحه تکی پروژه"
-
-#~ msgid "Portfolio Content Margin (px)"
-#~ msgstr "فاصله‌ی محتوای پروژه (px)"
-
-#~ msgid "portfolios"
-#~ msgstr "پروژه‌ها"
-
-#~ msgid "portfolio-category"
-#~ msgstr "دسته‌بندی پروژه"
-
-#, fuzzy
-#~| msgid "Social Share"
-#~ msgid "Social Area"
-#~ msgstr "اشتراک گذاری شبکه‌های اجتماعی"
-
-#~ msgid "Vertical Space"
-#~ msgstr "فاصله پایین"
-
-#, fuzzy
-#~| msgid "Icon Font Size"
-#~ msgid "Link Icon Around Size"
-#~ msgstr "سایز فونت آیکون"
-
-#~ msgid "reCAPTCHA v3 Keys"
-#~ msgstr "کلیدهای reCAPTCHA v3"
-
-#~ msgid "Site Key reCAPTCHA v3"
-#~ msgstr "Site Key reCAPTCHA v3"
-
-#~ msgid "Secret Key reCAPTCHA v3"
-#~ msgstr "Secret Key reCAPTCHA v3"
-
-#~ msgid "Petrona Settings"
-#~ msgstr "تنظیمات پترونا"
-
-#~ msgid "reCaptcha"
-#~ msgstr "ریکپچا"
-
-#~ msgid "Save Changes"
-#~ msgstr "ذخیره تغییرات"
-
-#~ msgid ""
-#~ "Note: <a href=\"https://www.google.com/recaptcha/intro/v3.html\" target="
-#~ "\"_blank\">reCAPTCHA v3</a> is a free service by Google that protects your "
-#~ "website from spam and abuse."
-#~ msgstr ""
-#~ "توجه: <a href=\"https://www.google.com/recaptcha/intro/v3.html\" target="
-#~ "\"_blank\">reCAPTCHA v3</a> یک سرویس رایگان گوگل برای حفاظت سایت شما از "
-#~ "اسپم‌ها و بدافزارها می‌باشد."
-
-#~ msgid "Blog Content"
-#~ msgstr "محتوای بلاگ"
-
-#~ msgid "Content Color"
-#~ msgstr "رنگ محتوا"
-
-#~ msgid "Post Thumb Overlay"
-#~ msgstr "کاور تصویر نوشته"
-
-#~ msgid "dots horizontal position"
-#~ msgstr "موقعیت افقی نقاط"
-
-#~ msgid "dots vertical position"
-#~ msgstr "موقعیت عمودی نقاط"
-
-#~ msgid "Offset Top"
-#~ msgstr "انحراف عمودی"
-
-#~ msgid "Offset Left"
-#~ msgstr "انحراف افقی"
-
-#~ msgid "Install License"
-#~ msgstr "نصب کد فعال سازی"
-
-#~ msgid ""
-#~ "You already register your License Key. to re validate it, you can use this "
-#~ "form."
-#~ msgstr ""
-#~ "در حال حاضر کد فعال سازی را ثبت کرده‌اید. جهت اعتبار سنجی مجدد آن می‌توانید از "
-#~ "این فرم استفاده نمایید."
-
-#~ msgid "Revalidate"
-#~ msgstr "اعتارسنجی مجدد"
-
-#~ msgid "Delete and submit another license"
-#~ msgstr "حذف و ثبت کد فعال سازی دیگر"
-
-#~ msgid "New License Key"
-#~ msgstr "کد فعال سازی جدید"
-
-#~ msgid "Please Waiting..."
-#~ msgstr "لطفا صبر کنید..."
-
-#~ msgid "for activate all theme capabilities; please enter License Key."
-#~ msgstr "جهت فعال سازی کلیه امکانات پوسته، لطفاً کد فعال سازی را وارد نمایید."
-
-#~ msgid ""
-#~ "Note: the license key is the code that provided to you from your dashboard "
-#~ "panel on the Zhaket site"
-#~ msgstr ""
-#~ "توجه: کد فعال سازی کدی است که در پنل داشبورد شما (در بخش دانلودها) در سایت "
-#~ "ژاکت ارائه شده است"
-
-#~ msgid "License Key"
-#~ msgstr "کد فعال سازی"
-
-#~ msgid "install"
-#~ msgstr "نصب"
-
-#~ msgid "Something goes wrong please try again."
-#~ msgstr "مشکلی پیش آمده است. لطفا دوباره سعی کنید."
-
-#~ msgid "Please enter License Key"
-#~ msgstr "لطفاً کد فعال سازی را وارد نمایید"
-
-#~ msgid "License Key is valid."
-#~ msgstr "کد فعال سازی معتبر است."
-
-#~ msgid "Thanks! Your license install successfully."
-#~ msgstr "با تشکر! کد فعال سازی شما با موفقیت نصب شد."
-
-#~ msgid ""
-#~ "Please get the license key from your dashboard panel on the Zhaket site and "
-#~ "enter it or purchase %s theme from <a href=\"https://www.zhaket.com/web/"
-#~ "petrona-wordpress-theme\">here</a>"
-#~ msgstr ""
-#~ "لطفاً در صورتی که پوسته را خریداری نموده‌اید، کد فعال سازی را از پنل داشبورد "
-#~ "خود در سایت ژاکت تهیه و آن را وارد نمایید در غیر این صورت پوسته %s را از  <a "
-#~ "href=\"https://www.zhaket.com/web/technotheme-wordpress-theme\">اینجا</a> "
-#~ "خریداری نمایید"
-
-#~ msgid "There is something wrong with your %s license key. please check it."
-#~ msgstr "خطایی در کد فعال سازی %s شما رخ وجود دارد. لطفاً آن را بررسی نمایید."
-
-#~ msgid "Ken Burns Effect"
-#~ msgstr "افکت کن برنس"
-
-#~ msgid "Zoom Direction"
-#~ msgstr "مسیر بزرگنمایی"
-
-#~ msgid "In"
-#~ msgstr "داخل"
-
-#~ msgid "Out"
-#~ msgstr "خارج"
-
-#~ msgid "View Mode"
-#~ msgstr "حالت مشاهده"
-
-#~ msgid "Slide Show"
-#~ msgstr "نمایش اسلاید"
-
-#~ msgid "Tags: "
-#~ msgstr "برچسب‌ها: "
-
-#~ msgid "Ratio"
-#~ msgstr "نسبت"
-
-#~ msgid "Slider Container Width(%)"
-#~ msgstr "عرض دربرگیرنده‌ی اسلایدر (%)"
-
-#~ msgid "Activation"
-#~ msgstr "فعال سازی"
-
-#, fuzzy
-#~| msgid "Section"
-#~ msgid "Section Title"
-#~ msgstr "بخش"
-
-#, fuzzy
-#~| msgid "Line"
-#~ msgid "Tag Line"
-#~ msgstr "خط"
-
-#, fuzzy
-#~| msgid "Add Your Heading Text Here"
-#~ msgid "Type Before Heading Text"
-#~ msgstr "افزودن متن عنوان شما اینجا"
-
-#, fuzzy
-#~| msgid "Heading Type"
-#~ msgid "Type Heading Text"
-#~ msgstr "نوع عنوان"
-
-#, fuzzy
-#~| msgid "Google"
-#~ msgid "CEO @ Google"
-#~ msgstr "گوگل"
-
-#~ msgid ""
-#~ "Histudy education, vulputate at sapien sit amet,\n"
-#~ "                            auctor iaculis lorem. In vel hend rerit nisi. "
-#~ "Vestibulum eget risus velit."
-#~ msgstr ""
-#~ "لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با استفاده از "
-#~ "طراحان گرافیک است."
-
-#~ msgid ""
-#~ "Our educational, vulputate at sapien sit amet,\n"
-#~ "                            auctor iaculis lorem. In vel hend rerit nisi. "
-#~ "Vestibulum eget risus velit."
-#~ msgstr ""
-#~ "لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با استفاده از "
-#~ "طراحان گرافیک است."
-
-#~ msgid ""
-#~ "People says about, vulputate at sapien sit amet,\n"
-#~ "                            auctor iaculis lorem. In vel hend rerit nisi. "
-#~ "Vestibulum eget risus velit."
-#~ msgstr ""
-#~ "لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با استفاده از "
-#~ "طراحان گرافیک است."
-
-#~ msgid ""
-#~ "Like this histudy, vulputate at sapien sit amet,\n"
-#~ "                            auctor iaculis lorem. In vel hend rerit nisi. "
-#~ "Vestibulum eget risus velit."
-#~ msgstr ""
-#~ "لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با استفاده از "
-#~ "طراحان گرافیک است."
-
-#~ msgid ""
-#~ "Educational template, vulputate at sapien sit amet,\n"
-#~ "                            auctor iaculis lorem. In vel hend rerit nisi. "
-#~ "Vestibulum eget risus velit."
-#~ msgstr ""
-#~ "لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با استفاده از "
-#~ "طراحان گرافیک است."
-
-#~ msgid ""
-#~ "Online leaning, vulputate at sapien sit amet,\n"
-#~ "                            auctor iaculis lorem. In vel hend rerit nisi. "
-#~ "Vestibulum eget risus velit."
-#~ msgstr ""
-#~ "لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با استفاده از "
-#~ "طراحان گرافیک است."
-
-#~ msgid ""
-#~ "Remote learning, vulputate at sapien sit amet,\n"
-#~ "                            auctor iaculis lorem. In vel hend rerit nisi. "
-#~ "Vestibulum eget risus velit."
-#~ msgstr ""
-#~ "لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با استفاده از "
-#~ "طراحان گرافیک است."
-
-#~ msgid "Martha Maldonado"
-#~ msgstr "سارا ضیایی"
-
-#~ msgid ""
-#~ "University managemnet, vulputate at sapien sit amet,\n"
-#~ "                            auctor iaculis lorem. In vel hend rerit nisi. "
-#~ "Vestibulum eget risus velit."
-#~ msgstr ""
-#~ "لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با استفاده از "
-#~ "طراحان گرافیک است."
-
-#, fuzzy
-#~| msgctxt "Background Control"
-#~| msgid "Second Color"
-#~ msgid "Section BG Color"
-#~ msgstr "رنگ دوم"
-
-#, fuzzy
-#~| msgid "Custom Email"
-#~ msgid "Custom Image"
-#~ msgstr "ایمیل سفارشی"
-
-#, fuzzy
-#~| msgid "Icon"
-#~ msgid "Icons"
-#~ msgstr "آیکون"
-
-#~ msgid "Michael D., CEO"
-#~ msgstr "آرمین علیپور"
-
-#~ msgid "Valerie J., CEO"
-#~ msgstr "مینا سجادی"
-
-#~ msgid "Hannah R., CEO"
-#~ msgstr "هدا باقری"
-
-#~ msgid "Pearl B. Hill, <span>Marketing</span>"
-#~ msgstr "سعید احمدی, <span>بازاریابی</span>"
-
-#~ msgid "Mandy F. Wood, <span>SR Designer</span>"
-#~ msgstr "رامین زمانی"
-
-#~ msgid "Mildred W. Diaz, <span>Executive</span>"
-#~ msgstr "صادق افضلی"
-
-#~ msgid "Christopher, CEO"
-#~ msgstr "امین سهرابی"
-
-#~ msgid "Fatima, <span>Child</span>"
-#~ msgstr "فاطمه ساروی"
-
-#~ msgid ""
-#~ "After the launch, vulputate at sapien sit amet, auctor iaculis lorem. In vel "
-#~ "hend rerit nisi. Vestibulum eget risus velit."
-#~ msgstr ""
-#~ "لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با استفاده از "
-#~ "طراحان گرافیک است."
-
-#, fuzzy
-#~| msgid "Description"
-#~ msgid "Designation"
-#~ msgstr "توضیحات"
-
-#~ msgid ""
-#~ "After the launch, vulputate at sapien sit amet,\n"
-#~ "                    auctor iaculis lorem. In vel hend rerit nisi. Vestibulum "
-#~ "eget risus\n"
-#~ "                    velit. Lorem Ipsum is simply dummy text of the printing "
-#~ "and typesetting\n"
-#~ "                    industry. Lorem Ipsum has been the industry's standard "
-#~ "dummy text ever\n"
-#~ "                    since the"
-#~ msgstr ""
-#~ "لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با استفاده از "
-#~ "طراحان گرافیک است."
-
-#, fuzzy
-#~| msgid "Testimonial"
-#~ msgid "Testimonial List"
-#~ msgstr "دیدگاه کارفرما"
-
-#~ msgid ""
-#~ "After the launch, vulputate at sapien sit amet,\n"
-#~ "                            auctor iaculis lorem. In vel hend rerit nisi. "
-#~ "Vestibulum eget risus\n"
-#~ "                            velit. Lorem Ipsum is simply dummy text of the "
-#~ "printing and typesetting\n"
-#~ "                            industry. Lorem Ipsum has been the industry's "
-#~ "standard dummy text ever\n"
-#~ "                            since the"
-#~ msgstr ""
-#~ "لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با استفاده از "
-#~ "طراحان گرافیک است."
-
-#, fuzzy
-#~| msgid "Download Link Text"
-#~ msgid "Project Link Text"
-#~ msgstr "متن لینک دانلود"
-
-#, fuzzy
-#~| msgid "Edit Project Category"
-#~ msgid "Read Project Case Study"
-#~ msgstr "ویرایش دسته‌ پروژه"
-
-#, fuzzy
-#~| msgid "Project"
-#~ msgid "Project Link"
-#~ msgstr "پروژه"
-
-#, fuzzy
-#~| msgid "Content"
-#~ msgid "Tab Content Title"
-#~ msgstr "محتوا"
-
-#, fuzzy
-#~| msgid "Title & Description"
-#~ msgid "Tab Content Description"
-#~ msgstr "عنوان و توضیحات"
-
-#~ msgid "Your current license:"
-#~ msgstr "کد فعال سازی فعلی شما:"
-
-#~ msgid "Interior,Decoration,Renovation,Architecture"
-#~ msgstr "طراحی, دکوراسیون, نوسازی, معماری"
-
-#~ msgid "none"
-#~ msgstr "هیچ"
-
-#~ msgid "Culomn Slicer"
-#~ msgstr "اسلایسر ستونی"
-
-#~ msgid "Row Slicer"
-#~ msgstr "اسلایسر ردیفی"
-
-#~ msgid "Autoplay delay(ms)"
-#~ msgstr "تاخیر نمایش خودکار (ms)"
-
-#~ msgid "Pause"
-#~ msgstr "مکث"
-
-#~ msgid "Stop"
-#~ msgstr "توقف"
-
-#~ msgid "Indicates if the slides will be looped"
-#~ msgstr "فعال سازی حلقه بی‌نهایت"
-
-#~ msgid "Use fade effect?"
-#~ msgstr "فعال سازی افکت Fade؟"
-
-#~ msgid "Between Slides Distance"
-#~ msgstr "فاصله‌ی بین اسلایدها"
-
-#~ msgid "Polylang"
-#~ msgstr "چند زبانه"
-
-#~ msgid "Polylang Connect for Elementor"
-#~ msgstr "اتصال چندزبانه برای المنتور"
-
-#, fuzzy
-#~| msgid "Add nofollow"
-#~ msgid "nofollow"
-#~ msgstr "اضافه کردن Nofollow"
-
-#~ msgid "Tag"
-#~ msgstr "برچسب"
-
-#~ msgid "Status: "
-#~ msgstr "وضیعت: "
-
-#~ msgid "Location: "
-#~ msgstr "موقعیت: "
-
-#, fuzzy
-#~| msgid "Status"
-#~ msgid "%s Status: "
-#~ msgstr "وضیعت"
-
-#~| msgid "Year"
-#~ msgid "%s Year: "
-#~ msgstr "%s Year: "
-
-#~ msgid "Parallax Effect"
-#~ msgstr "افکت پارالاکس"
-
-#~ msgid "Parallax Speed(%)"
-#~ msgstr "سرعت پارالاکس (٪)"
-
-#~ msgid "Parallax Type"
-#~ msgstr "نوع پارالاکس"
-
-#~ msgid "Horizontal Scroll"
-#~ msgstr "اسکرول افقی"
-
-#~ msgid "Mouse Move"
-#~ msgstr "حرکت ماوس"
-
-#~ msgid "Scrolling Rotate"
-#~ msgstr "چرخش با اسکرول"
-
-#~ msgid "Scrolling Blur"
-#~ msgstr "تاری با اسکرول"
-
-#~ msgid "Scrolling Transparency"
-#~ msgstr "شفافیت با اسکرول"
-
-#~ msgid "To Right"
-#~ msgstr "به راست"
-
-#~ msgid "To Left"
-#~ msgstr "به چپ"
-
-#~ msgid "Fade In"
-#~ msgstr "افزایشی"
-
-#~ msgid "Fade Out"
-#~ msgstr "کاهشی"
-
-#~ msgid "Background X Position(%)"
-#~ msgstr "موقعیت افقی پس زمینه (٪)"
-
-#~ msgid "Background Y Position(%)"
-#~ msgstr "موقعیت عمودی پس زمینه (٪)"
-
-#~ msgid "Background Size"
-#~ msgstr "سایز پس زمینه"
-
-#~ msgid "Auto"
-#~ msgstr "خودکار"
-
-#~ msgid "Contain"
-#~ msgstr "شامل"
-
-#~ msgid "Animation Property"
-#~ msgstr "ویژگی انیمیشن"
-
-#~ msgid "Background Position"
-#~ msgstr "موقعیت پس زمینه"
-
-#~ msgid "Transform"
-#~ msgstr "تبدیل"
-
-#~ msgid "Transform 3D"
-#~ msgstr "تبدیل سه بعدی"
-
-#~ msgid "Enable On Device"
-#~ msgstr "فعال کردن روی دستگاه"
-
-#~ msgid "Desktop"
-#~ msgstr "دسکتاپ"
-
-#~ msgid "Tablet"
-#~ msgstr "تبلت"
-
-#~ msgid "Layouts"
-#~ msgstr "طرح‌های صفحه"
-
-#~ msgid "Piping,Pipeline,Storage Tanks"
-#~ msgstr "پایپینگ,خطوط لوله,مخازن ذخیره"
-
-#~ msgid "Show Footer"
-#~ msgstr "نمایش پاورقی"
-
-#~ msgid "%size%"
-#~ msgstr "%سایز%"
-
-#~ msgctxt "Background Control"
-#~ msgid "Size"
-#~ msgstr "سایز"
-
-#~ msgctxt "Background Control"
-#~ msgid "Cover"
-#~ msgstr "کاور"
-
-#~ msgctxt "Background Control"
-#~ msgid "Contain"
-#~ msgstr "شامل"
-
-#~ msgctxt "Background Control"
-#~ msgid "Auto"
-#~ msgstr "خودکار"
-
-#~ msgid "Blend Mode"
-#~ msgstr "حالت ترکیبی"
-
-#, fuzzy
-#~| msgid "Items"
-#~ msgid "Tabs Items"
-#~ msgstr "آیتم‌ها"
-
-#, fuzzy
-#~| msgid "Navigation"
-#~ msgid "Navigation Width"
-#~ msgstr "راهبری"
-
-#~ msgid "Our Skill"
-#~ msgstr "تخصص"
-
-#, fuzzy
-#~| msgid "Log In"
-#~ msgid "Log In Account"
-#~ msgstr "ورود"
-
-#, fuzzy
-#~| msgid "H1"
-#~ msgid "1"
-#~ msgstr "H1"
-
-#, fuzzy
-#~| msgid "Menu Settings"
-#~ msgid "Open Settings"
-#~ msgstr "تنظیمات فهرست"
-
-#, fuzzy
-#~| msgid "H2"
-#~ msgid "2"
-#~ msgstr "H2"
-
-#, fuzzy
-#~| msgctxt "Background Control"
-#~| msgid "Center Center"
-#~ msgid "enter number."
-#~ msgstr "مرکز وسط"
-
-#, fuzzy
-#~| msgid "After Content"
-#~ msgid "enter tab content."
-#~ msgstr "بعد از محتوا"
-
-#, fuzzy
-#~| msgid "Button Style"
-#~ msgid "Tabs Button Styling"
-#~ msgstr "استایل دکمه"
-
-#, fuzzy
-#~| msgid "Button Background"
-#~ msgid "Button Background "
-#~ msgstr "پس زمینه‌ی دکمه"
-
-#, fuzzy
-#~| msgid "Button Click"
-#~ msgid "Button Color"
-#~ msgstr "دکمه با اثر کلیک"
-
-#, fuzzy
-#~| msgid "Header Border Color"
-#~ msgid "Number Border Color"
-#~ msgstr "رنگ کادر سربرگ"
-
-#, fuzzy
-#~| msgid "Dropdown Styling"
-#~ msgid "Tabs Description Styling"
-#~ msgstr "استایل زیرفهرست"
-
-#~ msgid "Linear"
-#~ msgstr "خطی"
-
-#, fuzzy
-#~| msgid "Mouse Effects"
-#~ msgid "Touch Swipe Effect"
-#~ msgstr "افکت ماوس"
-
-#~ msgid "Mouse Enter"
-#~ msgstr "هاور"
-
-#~ msgid "Perspective"
-#~ msgstr "پرسپکتیو"
-
-#~ msgid "projects"
-#~ msgstr "projects"
-
-#~ msgid "project-category"
-#~ msgstr "project-category"
-
-#~ msgid "Link on whole slide"
-#~ msgstr "لینک روی تمام اسلاید"
-
-#~ msgid "Slide Link"
-#~ msgstr "لینک اسلاید"
-
-#~ msgid "Display fullScreen button?"
-#~ msgstr "نمایش دکمه تمام صفحه؟"
-
-#~ msgid "FullScreen Icon"
-#~ msgstr "آیکون تمام صفحه"
-
-#~ msgid "Fullscreen"
-#~ msgstr "تمام صفحه"
-
-#, fuzzy
-#~| msgid "Image Style"
-#~ msgid "Image Scale Mode"
-#~ msgstr "استایل تصویر"
-
-#~ msgid "Tect"
-#~ msgstr "اوکسین"
-
-#~ msgid "I am Tect Heading"
-#~ msgstr "عنوان"
-
-#, fuzzy
-#~ msgid "Flip"
-#~ msgstr "جعبه‌ی چرخش"
-
-#, fuzzy
-#~| msgid "Fade In"
-#~ msgid "Fade In Down"
-#~ msgstr "افزایشی"
-
-#, fuzzy
-#~| msgid "Fade In"
-#~ msgid "Fade In Left"
-#~ msgstr "افزایشی"
-
-#, fuzzy
-#~| msgid "Fade In"
-#~ msgid "Fade In Right"
-#~ msgstr "افزایشی"
-
-#, fuzzy
-#~| msgid "Fade In"
-#~ msgid "Fade In Up"
-#~ msgstr "افزایشی"
-
-#, fuzzy
-#~| msgid "Fade Out"
-#~ msgid "Fade Out Down"
-#~ msgstr "کاهشی"
-
-#, fuzzy
-#~| msgid "Fade Out"
-#~ msgid "Fade Out Down Big"
-#~ msgstr "کاهشی"
-
-#, fuzzy
-#~| msgid "Fade Out"
-#~ msgid "Fade Out Left"
-#~ msgstr "کاهشی"
-
-#, fuzzy
-#~| msgid "Fade Out"
-#~ msgid "Fade Out Left Big"
-#~ msgstr "کاهشی"
-
-#, fuzzy
-#~| msgid "Fade Out"
-#~ msgid "Fade Out Right"
-#~ msgstr "کاهشی"
-
-#, fuzzy
-#~| msgid "Fade Out"
-#~ msgid "Fade Out Right Big"
-#~ msgstr "کاهشی"
-
-#, fuzzy
-#~| msgid "Fade Out"
-#~ msgid "Fade Out Up"
-#~ msgstr "کاهشی"
-
-#, fuzzy
-#~| msgid "Fade Out"
-#~ msgid "Fade Out Up Big"
-#~ msgstr "کاهشی"
-
-#~ msgid "\"%1$s\" requires \"%2$s\" to be install or activated."
-#~ msgstr "\"%1$s\" موارد موردنیاز \"%2$s\" که باید نصب یا فعال شوند."
-
-#, fuzzy
-#~| msgid "Settings"
-#~ msgid "Settings Saved"
-#~ msgstr "تنظیمات"
-
-#~ msgid "Background Codes"
-#~ msgstr "کدهای پس زمینه"
-
-#~ msgid "Enable Background Code"
-#~ msgstr "فعال کردن کد پس‌زمینه‌"
-
-#~ msgid "The following plugin activated successfully."
-#~ msgstr "افزونه‌های مقابل با موفقیت فعال شدند:"
-
-#~ msgid "The following plugin was activated successfully."
-#~ msgid_plural "The following plugins were activated successfully."
-#~ msgstr[0] "ابن افزونه‌ها با موفقیت فعال شدند:"
-#~ msgstr[1] "ابن افزونه با موفقیت فعال شد:"
-
-#~ msgid "Footer Background Color: "
-#~ msgstr "رنگ پس زمینه‌ی پاورقی:"
-
-#~ msgid "Footer Text Color: "
-#~ msgstr "رنگ متن پاورقی:"
-
-#~ msgid "Footer Widget Title Color: "
-#~ msgstr "رنگ عنوان ابزارک پاورقی:"
-
-#~ msgid "Footer Link Color: "
-#~ msgstr "رنگ لینک پاورقی:"
-
-#~ msgid "Footer Spacing (px)"
-#~ msgstr "فاصله گذاری (px)"
-
-#~ msgid "Custom Preloader Content"
-#~ msgstr "محتوای پیش بارگذار سفارشی"
-
-#~ msgid "_blank"
-#~ msgstr "_خالی"
-
-#~ msgid "_self"
-#~ msgstr "_خود"
-
-#~ msgid "header"
-#~ msgstr "سربرگ"
-
-#~ msgid "footer"
-#~ msgstr "پاورقی"
-
-#~ msgid "preloader"
-#~ msgstr "پیش بارگذار"
-
-#~ msgid "Sidebar Blog"
-#~ msgstr "سایدبار بلاگ"
-
-#~ msgid "Sidebar Single"
-#~ msgstr "سایدبار صفحه تکی"
-
-#~ msgid "Sidebar Page"
-#~ msgstr "برگه سایدبار"
-
-#~ msgid "Tect Core"
-#~ msgstr "هسته‌ی اوکسین"
-
-#~ msgid "Singular Portfolio Name:"
-#~ msgstr "عنوان نمونه کار:"
-
-#~ msgid "Singular Portfolio Category Name:"
-#~ msgstr "عنوان دسته بندی نمونه کار:"
-
-#~ msgid "Post Content"
-#~ msgstr "محتوای نوشته"
-
-#~ msgid "%1$s Category"
-#~ msgstr "دسته %1s"
-
-#~ msgid "%1$s Categories"
-#~ msgstr "دسته‌های %1s"
-
-#~ msgctxt "Portfolio post type name"
-#~ msgid "%1$ss"
-#~ msgstr "%1$s‌ها"
-
-#~ msgid "%1$s"
-#~ msgstr "%1$s"
-
-#~ msgid "%1$ss"
-#~ msgstr "%1$s‌ها"
-
-#~ msgctxt "Portfolio post type parent item colon"
-#~ msgid "Parent %1$s:"
-#~ msgstr "%1$s مادر:"
-
-#~ msgctxt "Portfolio post type all items"
-#~ msgid "All %1$ss"
-#~ msgstr "همه  %1$s‌ها"
-
-#~ msgctxt "Portfolio post type view item"
-#~ msgid "View %1$s"
-#~ msgstr "View %1$s"
-
-#~ msgctxt "Portfolio post type add new item"
-#~ msgid "Add New %1$s"
-#~ msgstr "اضافه کردن %1$s جدید"
-
-#~ msgctxt "Portfolio post type add new"
-#~ msgid "New %1$s"
-#~ msgstr "%1$s جدید"
-
-#~ msgctxt "Portfolio post type edit item"
-#~ msgid "Edit %1$s"
-#~ msgstr "ویرایش %1$s"
-
-#~ msgctxt "Portfolio post type update item"
-#~ msgid "Update %1$s"
-#~ msgstr "بروز رسانی %1$s"
-
-#~ msgctxt "Portfolio post type search items"
-#~ msgid "Search %1$ss"
-#~ msgstr "جستجوی %1$s‌ها"
-
-#~ msgctxt "Portfolio post type not found"
-#~ msgid "No %1$ss found"
-#~ msgstr " %1$s پیدا نشد"
-
-#~ msgctxt "Portfolio post type label"
-#~ msgid "%1$ss"
-#~ msgstr "%1$s‌ها"
-
-#~ msgctxt "Portfolio post description"
-#~ msgid "Holds our %1$ss specific data"
-#~ msgstr "اطلاعات خاص %1$s‌های ما را ذخیره می‌کند"
-
-#~ msgid "Search %1$s"
-#~ msgstr "جستجوی  %1$s"
-
-#~ msgid "Parent %1$s"
-#~ msgstr " %1$s مادر"
-
-#~ msgid "Parent %1$s:"
-#~ msgstr " %1$s مادر:"
-
-#~ msgid "Edit %1$s"
-#~ msgstr "ویرایش  %1$s"
-
-#~ msgid "Add New %1$s"
-#~ msgstr "اضافه کردن %1$s جدید"
-
-#~ msgid "New %1$s"
-#~ msgstr "%1$s افزودن"
-
-#~ msgid "Leave it empty for default."
-#~ msgstr "برای داشتن تنظیمات پیش فرض، این قسمت را خالی بگذارید."
-
-#~| msgid "Created With By <a href=\"#\">Technotheme</a>"
-#~ msgid "Created With By %1$s Technotheme %2$s"
-#~ msgstr "ساخته شده توسط  %1$s اوکسینوم %2$s"
-
-#~ msgid ""
-#~ "Theme text color option used mainly in button, widget title background, post "
-#~ "category text colors etc."
-#~ msgstr ""
-#~ "گزینه‌ی رنگ پوسته عمدتا در دکمه، پس‌زمینه‌ی عنوان ابزارک، رنگ‌های متن دسته بندی "
-#~ "پست و ... استفاده می‌شود."
-
-#~ msgid "Footer Widget Heading Color: "
-#~ msgstr "رنگ هدینگ ابزارک فوتر:"
-
-#~ msgid "My Account menu"
-#~ msgstr "منوی حساب کاربری من"
-
-#~ msgid "Edit Pofile"
-#~ msgstr "ویرایش پروفایل"
-
-#~ msgid "Title Icon"
-#~ msgstr "آیکون عنوان"
-
-#~ msgid "Icon display in header"
-#~ msgstr "نمایش آیکون در سربرگ"
-
-#~ msgid "Title display in header"
-#~ msgstr "نمایش عنوان در سربرگ"
-
-#~ msgid "Description display in header"
-#~ msgstr "نمایش توضیحات در سربرگ"
-
-#~ msgid "Button display in header"
-#~ msgstr "نمایش دکمه در سربرگ"
-
-#~ msgid "Title Order"
-#~ msgstr "ترتیب جایگاه عنوان"
-
-#~ msgid "Value Stroke Type"
-#~ msgstr "نوع لبه‌ی دایره"
-
-#~ msgid "Social Login/Register"
-#~ msgstr "ورود / عضویت شبکه‌های اجتماعی"
-
-#~ msgid ""
-#~ "Note : You need to add App id(Facebook) and Client Id(Google) from Tect "
-#~ "Settings - Extra Options to make social login/register working."
-#~ msgstr ""
-#~ "توجه: برای اینکه ورود/عضویت شبکه‌های اجتماعی کار کند، لازم است App id "
-#~ "(فیسبوک) و Client Id (گوگل) را در تنظیمات اوکسین وارد کنید."
-
-#~ msgid "Theme"
-#~ msgstr "پوسته"
-
-#~ msgid "Long Title"
-#~ msgstr "عنوان طولانی"
-
-#~ msgid "Redirect URL"
-#~ msgstr "تغییر مسیر URL"
-
-#~ msgid "Hide Form"
-#~ msgstr "مخفی کردن فرم"
-
-#~ msgid "Extra Option"
-#~ msgstr "گزینه‌ی اضافه"
-
-#~ msgid "Before Login"
-#~ msgstr "قبل از ورود"
-
-#~ msgid "After Login"
-#~ msgstr "بعد از ورود"
-
-#~ msgid "https://demo.technotheme.ir/petrona"
-#~ msgstr "https://demo.technotheme.ir/petrona"
-
-#~ msgid "https:technotheme.ir"
-#~ msgstr "https:technotheme.ir"
-
-#~ msgid "Animated,Morphing,Awesome"
-#~ msgstr "پایپینگ,خطوط لوله,مخازن ذخیره"
-
-#~ msgid "Essential Grids"
-#~ msgstr "ستون‌های اصلی"
-
-#~ msgid "Select a grid"
-#~ msgstr "یک ستون را انتخاب کنید"
-
-#~ msgid "Justified Grid"
-#~ msgstr "ستون تنظیم شده"
-
-#~ msgid "Gallery Content"
-#~ msgstr "محتوای گالری"
-
-#~ msgid "Filter Name"
-#~ msgstr "نام فیلتر"
-
-#~ msgid "Type gallery filter name"
-#~ msgstr "نام فیلتر گالری را بنویسید"
-
-#~ msgid "Filter name will be used in filter menu."
-#~ msgstr "نام فیلتر در منوی فیلتر استفاده خواهد شد."
-
-#~ msgid "Filter Group: %1$s"
-#~ msgstr "گروه فیلتر: %1$s"
-
-#~ msgid "Gallery Headings"
-#~ msgstr "عنوان‌های گالری"
-
-#~ msgid "Show Filter Menu?"
-#~ msgstr "منوی فیلتر نمایش داده شود؟"
-
-#~ msgid "Enable to display filter menu."
-#~ msgstr "جهت نمایش منوی فیلتر فعال نمایید."
-
-#~ msgid "Show \"All\" Filter?"
-#~ msgstr "نمایش فیلتر \"همه\"؟"
-
-#~ msgid "Enable to display \"All\" filter in filter menu."
-#~ msgstr "جهت نمایش فیلتر \"همه\" در منوی فیلتر فعال نمایید."
-
-#~ msgid "Filter Label"
-#~ msgstr "عنوان فیلتر"
-
-#~ msgid "Make sure to add image caption."
-#~ msgstr "مطمئن شوید که زیرنویس تصویر را وارد کرده‌اید."
-
-#~ msgid "Margins"
-#~ msgstr "حاشیه‌ها"
-
-#~ msgid "Last Row"
-#~ msgstr "آخرین سطر"
-
-#~ msgid "No Justify"
-#~ msgstr "نامنظم"
-
-#~ msgid "Hover Animation"
-#~ msgstr "انیمیشن هاور"
-
-#~ msgid "Caption"
-#~ msgstr "زیرنویس"
-
-#~ msgid "Filter Menu"
-#~ msgstr "منوی فیلتر"
-
-#~ msgctxt "Portfolio Category menu name"
-#~ msgid "%1$s"
-#~ msgstr "%1$s"
-
-#~ msgctxt "Portfolio Category name"
-#~ msgid "%1$ss"
-#~ msgstr "%1$s‌ها"
-
-#~ msgctxt "Portfolio Singular Category name"
-#~ msgid "%1$s"
-#~ msgstr "%1$s"
-
-#~ msgid "Search %1$ss"
-#~ msgstr "جستجوی %1$s‌ها"
-
-#~ msgid "All %1$ss"
-#~ msgstr "همه  %1$s‌ها"
-
-#, fuzzy
-#~| msgid "%1$ss"
-#~ msgctxt "Portfolio Category menu name"
-#~ msgid "%1$ss"
-#~ msgstr "%1$s‌ها"
-
-#~ msgid "Plural Portfolio Name:"
-#~ msgstr "عنوان جمع برای نمونه کار:"
-
-#~ msgid "Plural Portfolio Category Name:"
-#~ msgstr "عنوان جمع برای دسته بندی نمونه کار:"
-
-#~ msgid "Latest Articles."
-#~ msgstr "آخرین مقالات."
-
-#~ msgctxt "Post Type General Name"
-#~ msgid "Portfolios"
-#~ msgstr "نمونه کارها"
-
-#~ msgctxt "Post Type Singular Name"
-#~ msgid "Portfolio"
-#~ msgstr "نمونه کار"
-
-#~ msgid "All Portfolios"
-#~ msgstr "همه نمونه کارها"
-
-#~ msgid "New Portfolio"
-#~ msgstr "نمونه کار جدید"
-
-#~ msgid "Parent Category:"
-#~ msgstr "دسته‌ی مادر:"
-
-#~ msgid "Edit Portfolio Category"
-#~ msgstr "ویرایش دسته بندی نمونه کار"
-
-#~ msgid "Add New Portfolio Category"
-#~ msgstr "اضافه کردن دسته بندی جدید نمونه کار"
-
-#~ msgid "Hover Delay"
-#~ msgstr "تاخیر هاور"
-
-#~ msgid "Doe"
-#~ msgstr "Doe"
-
-#~ msgid "doe"
-#~ msgstr "doe"
-
-#~ msgid "Label Display"
-#~ msgstr "نمایش برچسب"
-
-#~ msgid "Field Style"
-#~ msgstr "استایل فیلد"
-
-#~ msgid "Fields Width"
-#~ msgstr "عرض فیلدها"
-
-#~ msgid "Background-color"
-#~ msgstr "رنگ پس زمینه"
-
-#~ msgid "Button Border Hover"
-#~ msgstr "هاور کادر دکمه"
-
-#, fuzzy
-#~| msgid "Header Background Color"
-#~ msgid "Enable Background Smooth Colors"
-#~ msgstr "رنگ پس‌زمینه‌ی سربرگ"
-
-#~ msgid "All font size is REM based. So please use slider to increase font size"
-#~ msgstr ""
-#~ "سایز همه‌ی فونت‌ها براساس REM است. پس لطفا برای افزایش سایز فونت از اسلایدر "
-#~ "استفاده کنید."
-
-#~ msgid "All font size is em based. So please use slider to increase font size"
-#~ msgstr ""
-#~ "سایز همه‌ی فونت‌ها براساس em است. پس لطفا برای افزایش سایز فونت از اسلایدر "
-#~ "استفاده کنید."
-
-#~ msgid "All font size is PX based. So please use slider to increase font size"
-#~ msgstr ""
-#~ "سایز همه‌ی فونت‌ها براساس PX است. پس لطفا برای افزایش سایز فونت از اسلایدر "
-#~ "استفاده کنید."
-
-#~ msgid "Importing customizer settings"
-#~ msgstr "وارد کردن تنظیمات سفارشی ساز"
-
-#~ msgid "Customizer settings import finished!"
-#~ msgstr "وارد کردن تنظیمات سفارشی ساز به پایان رسید!"
-
-#~ msgid "Error: The customizer import file is missing! File path: %s"
-#~ msgstr "خطا:فایل ورودی سفارشی ساز گم شده است! مسیر فایل: %s"
-
-#~ msgid ""
-#~ "Error: The customizer import file is not in a correct format. Please make "
-#~ "sure to use the correct customizer import file."
-#~ msgstr ""
-#~ "خطا: قالب فایل ورودی سفارشی ساز صحیح نیست. لطفا مطمئن شوید که از فایل ورودی "
-#~ "سفارشی ساز درستی استفاده می‌کنید."
-
-#~ msgid ""
-#~ "Error: The customizer import file is not suitable for current theme. You can "
-#~ "only import customizer settings for the same theme or a child theme."
-#~ msgstr ""
-#~ "خطا: فایل ورودی سفارشی ساز برای پوسته‌ی فعلی مناسب نیست. شما می‌توانید تنظیمات "
-#~ "سفارشی ساز را فقط برای پوسته‌ی مشابه یا پوسته‌ی فرزند وارد کنید."
-
-#~ msgid "Missing URL for downloading a file!"
-#~ msgstr "URL برای دانلود فایل گم شده است!"
-
-#~ msgid ""
-#~ "An error occurred while fetching file from: %1$s%2$s%3$s!%4$sReason: %5$s - "
-#~ "%6$s."
-#~ msgstr ""
-#~ "هنگام بازیابی فایل از این آدرس خطایی رخ داده است: %1$s%2$s%3$s!%4$sدلیل: "
-#~ "%5$s - %6$s."
-
-#~ msgid ""
-#~ "An error occurred while writing file to your server! Tried to write a file "
-#~ "to: %s%s."
-#~ msgstr ""
-#~ "هنگام نوشتن فایل بر روی سرور شما خطایی رخ داده است! سعی بر نوشتن فایل در این "
-#~ "آدرس بود: %s%s."
-
-#~ msgid ""
-#~ "An error occurred while reading a file from your server! Tried reading file "
-#~ "from path: %s%s."
-#~ msgstr ""
-#~ "هنگام خواندن فایل از روی سرور شما خطایی رخ داده است! سعی بر خواندن فایل از "
-#~ "این آدرس بود: %s%s."
-
-#~ msgid ""
-#~ "This WordPress page does not have %sdirect%s write file access. This plugin "
-#~ "needs it in order to save the demo import xml file to the upload directory "
-#~ "of your site. You can change this setting with these instructions: %s."
-#~ msgstr ""
-#~ "این صفحه‌ی وردپرس دسترسی %sمستقیم%sبرای نوشتن فایل ندارد. این پلاگین برای "
-#~ "ذخیره‌ی فایل xml ورودی دمو در مسیر آپلود سایت شما به آن نیاز دارد. شما "
-#~ "می‌توانید این تنظیمات را از طریق این دستورالعمل‌ها تغییر دهید: %s."
-
-#~ msgid "Import Demo Data"
-#~ msgstr "وارد کردن داده‌ی دمو"
-
-#~ msgid ""
-#~ "An error occurred while retrieving reading/writing permissions to your "
-#~ "server (could not retrieve WP filesystem credentials)!"
-#~ msgstr ""
-#~ "در هنگام بازیابی اجازه‌ی خواندن/نوشتن بر روی سایت شما خطایی رخ داده است (قادر "
-#~ "به بازیابی مدارک فایل سیستمی WP نمی‌باشد)!"
-
-#~ msgid "1 Grid"
-#~ msgstr "1 Grid"
-
-#~ msgid "2 Grid"
-#~ msgstr "2 Grid"
-
-#~ msgid "3 Grid"
-#~ msgstr "3 Grid"
-
-#~ msgid "4 Grid"
-#~ msgstr "4 Grid"
-
-#~ msgid "5 Grid"
-#~ msgstr "5 Grid"
-
-#~ msgid "6 Grid"
-#~ msgstr "6 Grid"
-
-#~ msgid "7 Grid"
-#~ msgstr "7 Grid"
-
-#~ msgid "8 Grid"
-#~ msgstr "8 Grid"
-
-#~ msgid "9 Grid"
-#~ msgstr "9 Grid"
-
-#~ msgid "10 Grid"
-#~ msgstr "10 Grid"
-
-#~ msgid "11 Grid"
-#~ msgstr "11 Grid"
-
-#~ msgid "12 Grid"
-#~ msgstr "12 Grid"
-
-#~ msgid "Five"
-#~ msgstr "پنج"
-
-#~ msgid "Six"
-#~ msgstr "شش"
-
-#~ msgid "Seven"
-#~ msgstr "هفت"

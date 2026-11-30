@@ -52,7 +52,8 @@ if ( $footer_widgets_num > 0 ) {
         array(
             'name'          => esc_html_x( 'Footer', 'backend', 'petrona' ),
             'id'            => 'footer-widgets',
-            'description'   => sprintf( esc_html_x( 'Footer area works best with %d widgets. This number can be changed in the Appearance &rarr; Customize &rarr; Footer Settings &rarr; Widget Settings.', 'backend', 'petrona' ), $footer_widgets_num ),
+            /* translators: %d: number of footer widgets. */
+            'description'   => sprintf( esc_html__( 'Footer area works best with %d widgets. This number can be changed in the Appearance &rarr; Customize &rarr; Footer Settings &rarr; Widget Settings.', 'petrona' ), $footer_widgets_num ),
             'before_widget' => '<div class="col-sm-12 col-lg-%%d"><div id="%1$s" class="widget clearfix %2$s">', // %%d is replaced dynamically in filter 'dynamic_sidebar_params'
             'after_widget'  => '</div></div>',
             'before_title'  => '<h3 class="widget-title">',

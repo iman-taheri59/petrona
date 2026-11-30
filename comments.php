@@ -41,7 +41,7 @@ if ( post_password_required() ) {
 		    </div><!--/.col-md-12-->
 		</div><!--/.row-->
 
-		<?php if ( get_comment_pages_count() > 1 && get_option( 'page_comments' ) ) : // are there comments to navigate through ?>
+		<?php if ( get_comment_pages_count() > 1 && get_option( 'page_comments' ) ) : // `page_comments` is deprecated since WP 5.1 but still the documented check for comment paging. ?>
 			<nav id="comment-nav-below" class="navigation comment-navigation">
 				<h2 class="screen-reader-text"><?php esc_html_e( 'Comment navigation', 'petrona' ); ?></h2>
 				<div class="nav-links">

@@ -205,13 +205,19 @@ class Techt_Core_Utility {
 	public static function techt_breadcrumbs() {
 		/* === OPTIONS === */
 		$text['home']     = esc_html__( 'Home', 'petrona' ); // text for the 'Home' link
-		$text['category'] = esc_html__('Category %s', 'petrona'); // text for a category page
-		$text['search']   = esc_html__('Search Results for "%s" ', 'petrona'); // text for a search results page
-		$text['tag']      = esc_html__('Posts Tagged "%s"', 'petrona'); // text for a tag page
-		$text['author']   = esc_html__('Articles Posted by %s', 'petrona'); // text for an author page
-		$text['404']      = esc_html__('Error 404', 'petrona'); // text for the 404 page
-		$text['page']     = esc_html__('Page %s', 'petrona'); // text 'Page N'
-		$text['cpage']    = esc_html__('Comment Page %s', 'petrona'); // text 'Comment Page N'
+		/* translators: %s: category name. */
+		$text['category'] = esc_html__( 'Category %s', 'petrona' );
+		/* translators: %s: search query. */
+		$text['search']   = esc_html__( 'Search Results for "%s"', 'petrona' );
+		/* translators: %s: tag name. */
+		$text['tag']      = esc_html__( 'Posts Tagged "%s"', 'petrona' );
+		/* translators: %s: author display name. */
+		$text['author']   = esc_html__( 'Articles Posted by %s', 'petrona' );
+		$text['404']      = esc_html__( 'Error 404', 'petrona' );
+		/* translators: %s: page number. */
+		$text['page']     = esc_html__( 'Page %s', 'petrona' );
+		/* translators: %s: comment page number. */
+		$text['cpage']    = esc_html__( 'Comment Page %s', 'petrona' );
 		$wrap_before    = '<div class="techt-breadcrumbs" itemscope itemtype="http://schema.org/BreadcrumbList">'; // the opening wrapper tag
 		$wrap_after     = '</div><!-- .techt-breadcrumbs -->'; // the closing wrapper tag
 		// $sep_icon = is_rtl() ? '<i class="separator-icon fa fa-angle-left"></i>' : '<i class="separator-icon fa fa-angle-right"></i>';
@@ -264,12 +270,12 @@ class Techt_Core_Utility {
 				} else {
 					if ( $show_current ) {
 						if ( $position >= 1 ) echo $sep;
-						echo $before . sprintf( $text['category'], single_cat_title( '', false ) ) . $after;
+						echo $before . sprintf( $text['category'], esc_html( single_cat_title( '', false ) ) ) . $after;
 					} elseif ( $show_last_sep ) echo $sep;
 				}
 			} elseif ( is_search() ) {
 				if ( $show_home_link && $show_current || ! $show_current && $show_last_sep ) echo $sep;
-				if ( $show_current ) echo $before . sprintf( $text['search'], get_search_query() ) . $after;
+				if ( $show_current ) echo $before . sprintf( $text['search'], esc_html( get_search_query() ) ) . $after;
 			} elseif ( is_year() ) {
 				if ( $show_home_link && $show_current ) echo $sep;
 				if ( $show_current ) echo $before . get_the_time('Y') . $after;
@@ -394,18 +400,18 @@ class Techt_Core_Utility {
 					echo $sep . $before . sprintf( $text['page'], get_query_var( 'paged' ) ) . $after;
 				} else {
 					if ( $show_home_link && $show_current ) echo $sep;
-					if ( $show_current ) echo $before . sprintf( $text['tag'], single_tag_title( '', false ) ) . $after;
+					if ( $show_current ) echo $before . sprintf( $text['tag'], esc_html( single_tag_title( '', false ) ) ) . $after;
 					elseif ( $show_home_link && $show_last_sep ) echo $sep;
 				}
 			} elseif ( is_author() ) {
 				$author = get_userdata( get_query_var( 'author' ) );
 				if ( get_query_var( 'paged' ) ) {
 					$position += 1;
-					echo $sep . sprintf( $link, get_author_posts_url( $author->ID ), sprintf( $text['author'], $author->display_name ), $position );
+					echo $sep . sprintf( $link, esc_url( get_author_posts_url( $author->ID ) ), sprintf( $text['author'], esc_html( $author->display_name ) ), $position );
 					echo $sep . $before . sprintf( $text['page'], get_query_var( 'paged' ) ) . $after;
 				} else {
 					if ( $show_home_link && $show_current ) echo $sep;
-					if ( $show_current ) echo $before . sprintf( $text['author'], $author->display_name ) . $after;
+					if ( $show_current ) echo $before . sprintf( $text['author'], esc_html( $author->display_name ) ) . $after;
 					elseif ( $show_home_link && $show_last_sep ) echo $sep;
 				}
 			} elseif ( is_404() ) {

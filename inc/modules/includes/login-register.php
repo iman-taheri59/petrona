@@ -208,20 +208,69 @@ add_action( 'wp_ajax_nopriv_techt_ajax_facebook_login', 'techt_ajax_facebook_log
 /*Wp facebook social login ajax*/
 
 /*Google Login Start*/
-/*verify google */
-function techt_verify_google_data_user( $token, $client_id ){
-	// require_once TECHT_INCLUDES_URL . 'vendor/autoload.php';
+/**
+ * Verify a Google ID token.
+ *
+ * The previous implementation called `new \Google_Client()` while the Google API
+ * PHP client was never bundled or autoloaded (the require line was commented
+ * out), so any Google sign-in produced a fatal "Class not found" error. The
+ * library is still not bundled — shipping a whole vendor tree inside a theme is
+ * not acceptable — so verification is done against Google's public token-info
+ * endpoint with the WP HTTP API.
+ *
+ * @param string $token     The ID token sent by Google Sign-In.
+ * @param string $client_id The configured OAuth client id (used as audience).
+ * @return array|false Verified token payload, or false on failure.
+ */
+function techt_verify_google_data_user( $token, $client_id ) {
 
-	$client_data = new \Google_Client( array( 'client_id' => $client_id ) );  //PHPCS:ignore:PHPCompatibility.PHP.ShortArray.Found
-
-	$verified = $client_data->verifyIdToken( $token );
-
-	if ( $verified ) {
-		return $verified;
-	} else {
-		echo wp_json_encode( ['loggedin' => false, 'message'=> esc_html__('Unauthorized access', 'petrona' )] );
-		die();
+	if ( empty( $token ) || empty( $client_id ) ) {
+		return false;
 	}
+
+	/*
+	 * A developer may still drop the official library into the theme; if it is
+	 * available we prefer it because it validates the signature offline.
+	 */
+	if ( class_exists( '\Google_Client' ) ) {
+		try {
+			$client   = new \Google_Client( array( 'client_id' => $client_id ) );
+			$verified = $client->verifyIdToken( $token );
+
+			if ( $verified ) {
+				return $verified;
+			}
+		} catch ( \Exception $e ) {
+			// Fall through to the HTTP verification below.
+		}
+	}
+
+	$response = wp_remote_get(
+		add_query_arg( 'id_token', rawurlencode( $token ), 'https://oauth2.googleapis.com/tokeninfo' ),
+		array( 'timeout' => 10 )
+	);
+
+	if ( is_wp_error( $response ) || 200 !== (int) wp_remote_retrieve_response_code( $response ) ) {
+		return false;
+	}
+
+	$payload = json_decode( wp_remote_retrieve_body( $response ), true );
+
+	if ( ! is_array( $payload ) || empty( $payload['aud'] ) || empty( $payload['email'] ) ) {
+		return false;
+	}
+
+	// The token must have been issued for *our* client id.
+	if ( ! hash_equals( (string) $client_id, (string) $payload['aud'] ) ) {
+		return false;
+	}
+
+	// Reject tokens whose email Google has not verified.
+	if ( isset( $payload['email_verified'] ) && ! filter_var( $payload['email_verified'], FILTER_VALIDATE_BOOLEAN ) ) {
+		return false;
+	}
+
+	return $payload;
 }
 /*verify google */
 add_action( 'wp_ajax_nopriv_techt_google_ajax_register', 'techt_google_ajax_register' );
@@ -251,7 +300,7 @@ function techt_google_ajax_register() {
 		// FILTER_SANITIZE_STRING was deprecated in PHP 8.1 and removed in PHP 8.2.
 		$id_token = isset( $_POST['id_token'] ) ? sanitize_text_field( wp_unslash( $_POST['id_token'] ) ) : '';
 		$google_data= get_option( 'techt_api_connection_data' );
-		$client_id = (!empty($google_data['techt_google_client_id'])) ? $google_data['techt_google_client_id'] : '';
+		$client_id = ( ! empty( $google_data['techt_google_client_id'] ) ) ? sanitize_text_field( $google_data['techt_google_client_id'] ) : '';
 		$verified = techt_verify_google_data_user( $id_token, $client_id );
 
 		if ( empty( $verified ) ) {
@@ -262,9 +311,16 @@ function techt_google_ajax_register() {
 		$v_client_id = isset( $verified['aud'] ) ? $verified['aud'] : '';
 		$v_name      = isset( $verified['name'] ) ? $verified['name'] : '';
 		$v_email     = isset( $verified['email'] ) ? $verified['email'] : '';
-		
 
-		if ( ( $client_id !== $v_client_id ) || ( $email !== $v_email ) || ( $name !== $v_name ) ) {
+		/*
+		 * The client id and the email are security relevant and must match exactly.
+		 * The display name is cosmetic: Google may return a different spelling (or
+		 * an empty value when the scope is limited), which used to make every
+		 * sign-in fail. Compare it only when Google actually returned one.
+		 */
+		$name_mismatch = ( '' !== $v_name && $name !== $v_name );
+
+		if ( ( $client_id !== $v_client_id ) || ( $email !== $v_email ) || $name_mismatch ) {
 			echo wp_json_encode( ['loggedin'=>false, 'message'=> esc_html__( 'User not verified by Google', 'petrona' )] );
 			exit;
 		}
@@ -348,8 +404,10 @@ function techt_ajax_forgot_password_ajax() {
 	}else{ 
 		$message = esc_html__( 'Someone has requested a password reset for the following account:', 'petrona' ) . "\r\n\r\n";
 
+		/* translators: %s: site name. */
 		$message .= sprintf( esc_html__( 'Site Name: %s', 'petrona' ), $site_name ) . "\r\n\r\n";
 
+		/* translators: %s: user login. */
 		$message .= sprintf( esc_html__( 'Username: %s', 'petrona' ), $user_login ) . "\r\n\r\n";
 		$message .= esc_html__( 'If this was a mistake, just ignore this email and nothing will happen.', 'petrona' ) . "\r\n\r\n";
 		$message .= esc_html__( 'To reset your password, visit the following address:', 'petrona' ) . "\r\n\r\n";
@@ -364,6 +422,7 @@ function techt_ajax_forgot_password_ajax() {
 	}
 	
 
+	/* translators: %s: site name. */
 	$title = sprintf( esc_html__( '[%s] Password Reset', 'petrona' ), $site_name );
 
 	$title = apply_filters( 'retrieve_password_title', $title, $user_login, $user_data );
@@ -695,29 +754,41 @@ function techt_ajax_register() {
 			$resscore='';
 			$check_captcha = false;
 			if( !empty($dis_cap) && $dis_cap=='yes' && !empty($options['secret_key_recaptcha']) && !empty($captcha) ){
+
 				$secretKey = $options['secret_key_recaptcha'];
-				$ip = $_SERVER['REMOTE_ADDR'];
-				
-				$url = 'https://www.google.com/recaptcha/api/siteverify';
-				$data = array('secret' => $secretKey, 'response' => $captcha);
-				
-				$options = array(
-					'http' => array(
-					  'header'  => "Content-type: application/x-www-form-urlencoded\r\n",
-					  'method'  => 'POST',
-					  'content' => http_build_query($data)
+
+				/*
+				 * Use the HTTP API instead of file_get_contents(): the latter relies on
+				 * allow_url_fopen, which is disabled on many managed hosts, and it has
+				 * no timeout, no error handling and bypasses the WP HTTP filters.
+				 */
+				$verify = wp_remote_post(
+					'https://www.google.com/recaptcha/api/siteverify',
+					array(
+						'timeout' => 10,
+						'body'    => array(
+							'secret'   => $secretKey,
+							'response' => $captcha,
+							'remoteip' => isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '',
+						),
 					)
-				  );
-				  
-				  
-				$context  = stream_context_create($options);
-				$response = file_get_contents($url, false, $context);
-				$responseKeys = json_decode($response,true);
-				$resscore=$responseKeys["score"];
+				);
+
+				$responseKeys = array( 'success' => false );
+
+				if ( ! is_wp_error( $verify ) ) {
+					$decoded = json_decode( wp_remote_retrieve_body( $verify ), true );
+					if ( is_array( $decoded ) ) {
+						$responseKeys = $decoded;
+					}
+				}
+
+				$resscore      = isset( $responseKeys['score'] ) ? (float) $responseKeys['score'] : '';
 				$check_captcha = true;
-				if(!$responseKeys['success']){
-					$message = sprintf(__( 'Please check the reCaptcha form.', 'petrona' ), get_bloginfo( 'name' ) );
-					echo wp_json_encode( ['registered' => false, 'message'=> $message, 'recaptcha' => false ] );
+
+				if ( empty( $responseKeys['success'] ) ) {
+					$message = sprintf( __( 'Please check the reCaptcha form.', 'petrona' ), get_bloginfo( 'name' ) );
+					echo wp_json_encode( array( 'registered' => false, 'message' => $message, 'recaptcha' => false ) );
 					exit;
 				}
 			}
@@ -743,7 +814,8 @@ function techt_ajax_register() {
 					 
 					wp_mail( $email, $esub, $cmessage, $headers );
 				}				
-				$message = sprintf(__( 'You have successfully registered to %s. We have emailed your password to the email address you entered.', 'petrona' ), get_bloginfo( 'name' ) );
+				/* translators: %s: site name. */
+				$message = sprintf( __( 'You have successfully registered to %s. We have emailed your password to the email address you entered.', 'petrona' ), get_bloginfo( 'name' ) );
 				$response = ['registered' => true, 'message'=> $message, 'recaptcha' => $check_captcha, 'recaptcha_score' => $resscore ];
 				
 				if((!empty($auto_loggedin) && $auto_loggedin==true)){

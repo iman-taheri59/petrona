@@ -36,7 +36,7 @@ function techt_theme_ocdi_import_files() {
             'import_file_url'            =>     esc_url('https://demo.technotheme.ir/petrona/interior/demo-contents/petrona-content.xml'),
             'import_widget_file_url'     =>     esc_url('https://demo.technotheme.ir/petrona/interior/demo-contents/petrona-widgets.wie'),
             'import_customizer_file_url' =>     esc_url('https://demo.technotheme.ir/petrona/interior/demo-contents/petrona-options.xml'),
-            'import_preview_image_url'   =>     esc_url( get_theme_file_uri('screenshot.jpg') ),
+            'import_preview_image_url'   =>     esc_url( get_theme_file_uri('screenshot.png') ),
             'import_notice'              =>     esc_html__( 'Before importing demo data you must have to install required plugins, Also ensure you are enable elementor svg upload Options form ( Elementor > Settings > Advance Tab ) Then Enable Unfiltered File Uploads.', 'petrona' ),
             'preview_url'                =>     esc_url('https://demo.technotheme.ir/petrona/interior'), 
         ), 

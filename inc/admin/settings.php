@@ -60,7 +60,7 @@ function petrona_add_setting_page() {
 	add_menu_page(
         esc_html__('Petrona Settings', 'petrona'),
         esc_html__('Petrona Settings', 'petrona'),
-        'administrator',
+        'manage_options',
         'petrona-settings',
         'petrona_recaptcha_page'
     );
@@ -69,7 +69,7 @@ function petrona_add_setting_page() {
         'petrona-settings',
         esc_html__('reCaptcha', 'petrona'),
         esc_html__('reCaptcha', 'petrona'),
-        'administrator',
+        'manage_options',
         'petrona_recaptcha',
         'petrona_recaptcha_page'
     );
@@ -84,7 +84,7 @@ function petrona_recaptcha_page() {
             <?php settings_fields('petrona_settings_options'); ?>
             <?php do_settings_sections('petrona_recaptcha'); ?>
             <p class="submit">
-                <input name="Submit" type="submit" class="button-primary" value="<?php esc_attr_e('Save Changes'); ?>" />
+                <input name="Submit" type="submit" class="button-primary" value="<?php esc_attr_e( 'Save Changes', 'petrona' ); ?>" />
             </p>
             </form>
 
@@ -94,24 +94,52 @@ function petrona_recaptcha_page() {
 }
 
 function recap_section_text_fn() {
-	echo '<p>' . __('Note: <a href="https://www.google.com/recaptcha/intro/v3.html" target="_blank" rel="noopener noreferrer">reCAPTCHA v3</a> is a free service by Google that protects your website from spam and abuse.', 'petrona') . '</p>';
+	printf(
+		'<p>%s</p>',
+		wp_kses(
+			sprintf(
+				/* translators: %s: link to the reCAPTCHA documentation. */
+				__( 'Note: %s is a free service by Google that protects your website from spam and abuse.', 'petrona' ),
+				'<a href="https://www.google.com/recaptcha/intro/v3.html" target="_blank" rel="noopener noreferrer">reCAPTCHA v3</a>'
+			),
+			array(
+				'a' => array(
+					'href'   => array(),
+					'target' => array(),
+					'rel'    => array(),
+				),
+			)
+		)
+	);
 }
 
 function site_key_recaptcha_string_fn() {
-	$options = get_option('petrona_options');
-    $value = $options['site_key_recaptcha'] ?? "";
-    echo "<input id='petrona_site_key_recaptcha' name='petrona_options[site_key_recaptcha]' size='40' type='text' value='{$value}'/>";;
+	$options = get_option( 'petrona_options' );
+	$value   = isset( $options['site_key_recaptcha'] ) ? $options['site_key_recaptcha'] : '';
+
+	printf(
+		'<input id="petrona_site_key_recaptcha" name="petrona_options[site_key_recaptcha]" size="40" type="text" value="%s" />',
+		esc_attr( $value )
+	);
 }
 
 function secret_key_recaptcha_string_fn() {
-	$options = get_option('petrona_options');
-    $value = $options['secret_key_recaptcha'] ?? "";
-    echo "<input id='petrona_secret_key_recaptcha' name='petrona_options[secret_key_recaptcha]' size='40' type='text' value='{$value}'/>";;
+	$options = get_option( 'petrona_options' );
+	$value   = isset( $options['secret_key_recaptcha'] ) ? $options['secret_key_recaptcha'] : '';
+
+	printf(
+		'<input id="petrona_secret_key_recaptcha" name="petrona_options[secret_key_recaptcha]" size="40" type="password" autocomplete="off" value="%s" />',
+		esc_attr( $value )
+	);
 }
 
-function petrona_recap_validate($input) {
-	// Check our textbox option field contains no HTML tags - if so strip them out
-	$input['site_key_recaptcha'] =  wp_filter_nohtml_kses($input['site_key_recaptcha']);
-    $input['secret_key_recaptcha'] =  wp_filter_nohtml_kses($input['secret_key_recaptcha']);
-	return $input; // return validated input
+function petrona_recap_validate( $input ) {
+	if ( ! is_array( $input ) ) {
+		return $input;
+	}
+
+	$input['site_key_recaptcha']   = isset( $input['site_key_recaptcha'] ) ? sanitize_text_field( $input['site_key_recaptcha'] ) : '';
+	$input['secret_key_recaptcha'] = isset( $input['secret_key_recaptcha'] ) ? sanitize_text_field( $input['secret_key_recaptcha'] ) : '';
+
+	return $input;
 }

@@ -135,39 +135,39 @@ function techt_archive_title( $before = '', $after = '' ) {
         'span' => array()
     );
     if ( is_category() ) {
-        $title = sprintf( wp_kses( __( '<span>Browsing Category: </span>', 'petrona' ), $allowed_html ) . '%s', single_cat_title( '', false ) );
+        $title = sprintf( wp_kses( '<span>' . __( 'Browsing Category: ', 'petrona' ) . '</span>', $allowed_html ) . '%s', single_cat_title( '', false ) );
     } elseif ( is_tag() ) {
-        $title = sprintf( wp_kses( __( '<span>Browsing Tag: </span>', 'petrona' ), $allowed_html ) . '%s', single_tag_title( '', false ) );
+        $title = sprintf( wp_kses( '<span>' . __( 'Browsing Tag: ', 'petrona' ) . '</span>', $allowed_html ) . '%s', single_tag_title( '', false ) );
     } elseif ( is_author() ) {
-        $title = sprintf( wp_kses( __( '<span>Browsing Author: </span>', 'petrona' ), $allowed_html ) . '%s', get_the_author() );
+        $title = sprintf( wp_kses( '<span>' . __( 'Browsing Author: ', 'petrona' ) . '</span>', $allowed_html ) . '%s', esc_html( get_the_author() ) );
     } elseif ( is_year() ) {
-        $title = sprintf( wp_kses( __( '<span>Browsing Year: </span>', 'petrona' ), $allowed_html ) . '%s', get_the_date( esc_html_x( 'Y', 'yearly archives date format', 'petrona' ) ) );
+        $title = sprintf( wp_kses( '<span>' . __( 'Browsing Year: ', 'petrona' ) . '</span>', $allowed_html ) . '%s', get_the_date( esc_html_x( 'Y', 'yearly archives date format', 'petrona' ) ) );
     } elseif ( is_month() ) {
-        $title = sprintf( wp_kses( __( '<span>Browsing Month: </span>', 'petrona' ), $allowed_html ) . '%s', get_the_date( esc_html_x( 'F Y', 'monthly archives date format', 'petrona' ) ) );
+        $title = sprintf( wp_kses( '<span>' . __( 'Browsing Month: ', 'petrona' ) . '</span>', $allowed_html ) . '%s', get_the_date( esc_html_x( 'F Y', 'monthly archives date format', 'petrona' ) ) );
     } elseif ( is_day() ) {
-        $title = sprintf( wp_kses( __( '<span>Browsing Day: </span>', 'petrona' ), $allowed_html ) . '%s', get_the_date( esc_html_x( 'F j, Y', 'daily archives date format', 'petrona' ) ) );
+        $title = sprintf( wp_kses( '<span>' . __( 'Browsing Day: ', 'petrona' ) . '</span>', $allowed_html ) . '%s', get_the_date( esc_html_x( 'F j, Y', 'daily archives date format', 'petrona' ) ) );
     } elseif ( is_tax( 'post_format' ) ) {
         if ( is_tax( 'post_format', 'post-format-aside' ) ) {
-            $title = wp_kses( __( '<span>Browsing Post Format: </span>', 'petrona' ), $allowed_html ).esc_html_x( 'Aside', 'post format archive title', 'petrona' );
+            $title = wp_kses( '<span>' . __( 'Browsing Post Format: ', 'petrona' ) . '</span>', $allowed_html ).esc_html_x( 'Aside', 'post format archive title', 'petrona' );
         } elseif ( is_tax( 'post_format', 'post-format-gallery' ) ) {
-            $title = wp_kses( __( '<span>Browsing Post Format: </span>', 'petrona' ), $allowed_html ).esc_html_x( 'Gallery', 'post format archive title', 'petrona' );
+            $title = wp_kses( '<span>' . __( 'Browsing Post Format: ', 'petrona' ) . '</span>', $allowed_html ).esc_html_x( 'Gallery', 'post format archive title', 'petrona' );
         } elseif ( is_tax( 'post_format', 'post-format-image' ) ) {
-            $title = wp_kses( __( '<span>Browsing Post Format: </span>', 'petrona' ), $allowed_html ).esc_html_x( 'Image', 'post format archive title', 'petrona' );
+            $title = wp_kses( '<span>' . __( 'Browsing Post Format: ', 'petrona' ) . '</span>', $allowed_html ).esc_html_x( 'Image', 'post format archive title', 'petrona' );
         } elseif ( is_tax( 'post_format', 'post-format-video' ) ) {
-            $title = wp_kses( __( '<span>Browsing Post Format: </span>', 'petrona' ), $allowed_html ).esc_html_x( 'Video', 'post format archive title', 'petrona' );
+            $title = wp_kses( '<span>' . __( 'Browsing Post Format: ', 'petrona' ) . '</span>', $allowed_html ).esc_html_x( 'Video', 'post format archive title', 'petrona' );
         } elseif ( is_tax( 'post_format', 'post-format-quote' ) ) {
-            $title = wp_kses( __( '<span>Browsing Post Format: </span>', 'petrona' ), $allowed_html ).esc_html_x( 'Quote', 'post format archive title', 'petrona' );
+            $title = wp_kses( '<span>' . __( 'Browsing Post Format: ', 'petrona' ) . '</span>', $allowed_html ).esc_html_x( 'Quote', 'post format archive title', 'petrona' );
         } elseif ( is_tax( 'post_format', 'post-format-link' ) ) {
-            $title = wp_kses( __( '<span>Browsing Post Format: </span>', 'petrona' ), $allowed_html ).esc_html_x( 'Link', 'post format archive title', 'petrona' );
+            $title = wp_kses( '<span>' . __( 'Browsing Post Format: ', 'petrona' ) . '</span>', $allowed_html ).esc_html_x( 'Link', 'post format archive title', 'petrona' );
         } elseif ( is_tax( 'post_format', 'post-format-status' ) ) {
-            $title = wp_kses( __( '<span>Browsing Post Format: </span>', 'petrona' ), $allowed_html ).esc_html_x( 'Status', 'post format archive title', 'petrona' );
+            $title = wp_kses( '<span>' . __( 'Browsing Post Format: ', 'petrona' ) . '</span>', $allowed_html ).esc_html_x( 'Status', 'post format archive title', 'petrona' );
         } elseif ( is_tax( 'post_format', 'post-format-audio' ) ) {
-            $title = wp_kses( __( '<span>Browsing Post Format: </span>', 'petrona' ), $allowed_html ).esc_html_x( 'Audio', 'post format archive title', 'petrona' );
+            $title = wp_kses( '<span>' . __( 'Browsing Post Format: ', 'petrona' ) . '</span>', $allowed_html ).esc_html_x( 'Audio', 'post format archive title', 'petrona' );
         } elseif ( is_tax( 'post_format', 'post-format-chat' ) ) {
-            $title = wp_kses( __( '<span>Browsing Post Format: </span>', 'petrona' ), $allowed_html ).esc_html_x( 'Chat', 'post format archive title', 'petrona' );
+            $title = wp_kses( '<span>' . __( 'Browsing Post Format: ', 'petrona' ) . '</span>', $allowed_html ).esc_html_x( 'Chat', 'post format archive title', 'petrona' );
         }
     } elseif ( is_post_type_archive() ) {
-        $title = sprintf( __( '<span>Browsing Archives:</span>', 'petrona' ) . '%s', post_type_archive_title( '', false ) );
+        $title = sprintf( '<span>' . esc_html__( 'Browsing Archives:', 'petrona' ) . '</span>%s', esc_html( post_type_archive_title( '', false ) ) );
     } elseif ( is_tax() ) {
         $tax = get_taxonomy( get_queried_object()->taxonomy );
         /* translators: 1: Taxonomy singular name, 2: Current taxonomy term */
