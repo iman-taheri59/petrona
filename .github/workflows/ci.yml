@@ -1,8 +1,10 @@
 name: CI
 
 on:
+  # Run on every branch: an allow-list here silently skipped CI on
+  # `chore/*` and `feature/*` branches, which is how the phpcbf branch
+  # was pushed without a single check running.
   push:
-    branches: [ main, 'fix/**' ]
   pull_request:
     branches: [ main ]
 
