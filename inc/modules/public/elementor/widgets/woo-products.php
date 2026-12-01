@@ -40,7 +40,7 @@ class Woo_Products extends Techt_Base {
 	 */
 	protected $_has_template_content = false;
 
-    /**
+	/**
 	 * Holds add to cart button text for simple products.
 	 *
 	 * @since 2.9.7
@@ -102,7 +102,7 @@ class Woo_Products extends Techt_Base {
 	}
 
 	public function get_categories() {
-		return [ 'techt-category' ];
+		return array( 'techt-category' );
 	}
 
 	/**
@@ -114,16 +114,16 @@ class Woo_Products extends Techt_Base {
 	 */
 	public function get_script_depends() {
 		if ( \Elementor\Plugin::$instance->editor->is_edit_mode() || \Elementor\Plugin::$instance->preview->is_preview_mode() ) {
-			return [
+			return array(
 				'imagesloaded',
 				'swiper',
 				'pp-woo-product',
-				'flexslider'
-			];
+				'flexslider',
+			);
 		}
 
 		$settings = $this->get_settings_for_display();
-		$scripts  = [];
+		$scripts  = array();
 
 		if ( 'yes' === $settings['quick_view_type'] ) {
 			array_push( $scripts, 'imagesloaded', 'flexslider', 'pp-woo-product' );
@@ -147,11 +147,11 @@ class Woo_Products extends Techt_Base {
 	 */
 	public function get_style_depends() {
 		if ( \Elementor\Plugin::$instance->editor->is_edit_mode() || \Elementor\Plugin::$instance->preview->is_preview_mode() ) {
-			return [ 'e-swiper', 'pp-swiper', 'pp-elementor-grid', 'pp-woocommerce' ];
+			return array( 'e-swiper', 'pp-swiper', 'pp-elementor-grid', 'pp-woocommerce' );
 		}
 
 		$settings = $this->get_settings_for_display();
-		$styles   = [ 'pp-woocommerce' ];
+		$styles   = array( 'pp-woocommerce' );
 
 		if ( Icons_Manager::is_migration_allowed() ) {
 			array_push( $styles, 'elementor-icons-fa-solid', 'elementor-icons-fa-brands' );
@@ -237,25 +237,25 @@ class Woo_Products extends Techt_Base {
 					'slider' => esc_html__( 'Carousel', 'petrona' ),
 				),
 				'condition' => array(
-					'products_template_type' => array('default', 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
+					'products_template_type' => array( 'default', 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
 				),
 			)
 		);
 
-        $this->add_control(
+		$this->add_control(
 			'products_template_type',
 			array(
-				'label'     => esc_html__( 'Template', 'petrona' ),
-				'type'      => Controls_Manager::SELECT,
-				'default'   => 'default',
-				'options'   => array(
-                    'default' => esc_html__( 'Default', 'petrona' ),
-					'skin-1' => esc_html__( 'Skin 1', 'petrona' ),
-					'skin-2' => esc_html__( 'Skin 2', 'petrona' ),
-                    'skin-3' => esc_html__( 'Skin 3', 'petrona' ),
-                    'skin-4' => esc_html__( 'Skin 4', 'petrona' ),
-                    'skin-5' => esc_html__( 'Skin 5', 'petrona' ),
-                ),
+				'label'   => esc_html__( 'Template', 'petrona' ),
+				'type'    => Controls_Manager::SELECT,
+				'default' => 'default',
+				'options' => array(
+					'default' => esc_html__( 'Default', 'petrona' ),
+					'skin-1'  => esc_html__( 'Skin 1', 'petrona' ),
+					'skin-2'  => esc_html__( 'Skin 2', 'petrona' ),
+					'skin-3'  => esc_html__( 'Skin 3', 'petrona' ),
+					'skin-4'  => esc_html__( 'Skin 4', 'petrona' ),
+					'skin-5'  => esc_html__( 'Skin 5', 'petrona' ),
+				),
 			)
 		);
 
@@ -275,11 +275,11 @@ class Woo_Products extends Techt_Base {
 					'5' => '5',
 					'6' => '6',
 				),
-				'prefix_class'   => 'elementor-grid%s-',
+				'prefix_class'       => 'elementor-grid%s-',
 				'frontend_available' => true,
 				'condition'          => array(
-					'products_template_type'    => array('default', 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
-					'products_layout_type'      => 'grid',
+					'products_template_type' => array( 'default', 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
+					'products_layout_type'   => 'grid',
 				),
 			)
 		);
@@ -291,9 +291,9 @@ class Woo_Products extends Techt_Base {
 				'type'      => Controls_Manager::NUMBER,
 				'default'   => '8',
 				'condition' => array(
-					'products_template_type'    => array( 'default', 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
-					'products_layout_type'      => 'grid',
-					'source!'                   => 'main',
+					'products_template_type' => array( 'default', 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
+					'products_layout_type'   => 'grid',
+					'source!'                => 'main',
 				),
 			)
 		);
@@ -305,8 +305,8 @@ class Woo_Products extends Techt_Base {
 				'type'      => Controls_Manager::NUMBER,
 				'default'   => '8',
 				'condition' => array(
-					'products_template_type'  => array('default', 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
-					'products_layout_type'    => 'slider',
+					'products_template_type' => array( 'default', 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
+					'products_layout_type'   => 'slider',
 				),
 			)
 		);
@@ -320,8 +320,8 @@ class Woo_Products extends Techt_Base {
 				'tablet_default' => 3,
 				'mobile_default' => 1,
 				'condition'      => array(
-					'products_template_type'    => array('default', 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
-					'products_layout_type'      => 'slider',
+					'products_template_type' => array( 'default', 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
+					'products_layout_type'   => 'slider',
 				),
 			)
 		);
@@ -335,8 +335,8 @@ class Woo_Products extends Techt_Base {
 				'tablet_default' => 1,
 				'mobile_default' => 1,
 				'condition'      => array(
-					'products_template_type'    => array('default', 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
-					'products_layout_type'      => 'slider',
+					'products_template_type' => array( 'default', 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
+					'products_layout_type'   => 'slider',
 				),
 			)
 		);
@@ -419,16 +419,16 @@ class Woo_Products extends Techt_Base {
 		$this->add_control(
 			'category_filter',
 			array(
-				'label'       => esc_html__( 'Select Categories', 'petrona' ),
-				'type'          => 'techt-query',
-				'post_type'     => '',
-				'options'       => [],
-				'label_block'   => true,
-				'multiple'      => true,
-				'query_type'    => 'terms-slug',
-				'object_type'   => 'product_cat',
-				'include_type'  => true,
-				'condition'   => array(
+				'label'        => esc_html__( 'Select Categories', 'petrona' ),
+				'type'         => 'techt-query',
+				'post_type'    => '',
+				'options'      => array(),
+				'label_block'  => true,
+				'multiple'     => true,
+				'query_type'   => 'terms-slug',
+				'object_type'  => 'product_cat',
+				'include_type' => true,
+				'condition'    => array(
 					'source' => 'custom',
 				),
 			)
@@ -451,16 +451,16 @@ class Woo_Products extends Techt_Base {
 		$this->add_control(
 			'tag_filter',
 			array(
-				'label'       => esc_html__( 'Select Tags', 'petrona' ),
-				'type'          => 'techt-query',
-				'post_type'     => '',
-				'options'       => [],
-				'label_block'   => true,
-				'multiple'      => true,
-				'query_type'    => 'terms-slug',
-				'object_type'   => 'product_tag',
-				'include_type'  => true,
-				'condition'   => array(
+				'label'        => esc_html__( 'Select Tags', 'petrona' ),
+				'type'         => 'techt-query',
+				'post_type'    => '',
+				'options'      => array(),
+				'label_block'  => true,
+				'multiple'     => true,
+				'query_type'   => 'terms-slug',
+				'object_type'  => 'product_tag',
+				'include_type' => true,
+				'condition'    => array(
 					'source' => 'custom',
 				),
 			)
@@ -606,9 +606,9 @@ class Woo_Products extends Techt_Base {
 				'type'        => Controls_Manager::TEXT,
 				'default'     => '',
 				'separator'   => 'before',
-				'ai'          => [
+				'ai'          => array(
 					'active' => false,
-				],
+				),
 			)
 		);
 
@@ -677,10 +677,10 @@ class Woo_Products extends Techt_Base {
 		$this->add_control(
 			'title_html_tag',
 			array(
-				'label'   => esc_html__( 'Title HTML Tag', 'petrona' ),
-				'type'    => Controls_Manager::SELECT,
-				'default' => 'h2',
-				'options' => array(
+				'label'     => esc_html__( 'Title HTML Tag', 'petrona' ),
+				'type'      => Controls_Manager::SELECT,
+				'default'   => 'h2',
+				'options'   => array(
 					'h1'   => esc_html__( 'H1', 'petrona' ),
 					'h2'   => esc_html__( 'H2', 'petrona' ),
 					'h3'   => esc_html__( 'H3', 'petrona' ),
@@ -691,9 +691,9 @@ class Woo_Products extends Techt_Base {
 					'span' => esc_html__( 'span', 'petrona' ),
 					'p'    => esc_html__( 'p', 'petrona' ),
 				),
-				'condition' => [
+				'condition' => array(
 					'show_title' => 'yes',
-				],
+				),
 			)
 		);
 
@@ -802,7 +802,7 @@ class Woo_Products extends Techt_Base {
 				'default'     => '',
 				'description' => '',
 				'condition'   => array(
-					'show_add_cart' => 'yes',
+					'show_add_cart'           => 'yes',
 					'change_add_to_cart_text' => 'yes',
 				),
 			)
@@ -819,7 +819,7 @@ class Woo_Products extends Techt_Base {
 				'default'     => '',
 				'description' => '',
 				'condition'   => array(
-					'show_add_cart' => 'yes',
+					'show_add_cart'           => 'yes',
 					'change_add_to_cart_text' => 'yes',
 				),
 			)
@@ -836,7 +836,7 @@ class Woo_Products extends Techt_Base {
 				'default'     => '',
 				'description' => '',
 				'condition'   => array(
-					'show_add_cart' => 'yes',
+					'show_add_cart'           => 'yes',
 					'change_add_to_cart_text' => 'yes',
 				),
 			)
@@ -853,7 +853,7 @@ class Woo_Products extends Techt_Base {
 				'default'     => '',
 				'description' => '',
 				'condition'   => array(
-					'show_add_cart' => 'yes',
+					'show_add_cart'           => 'yes',
 					'change_add_to_cart_text' => 'yes',
 				),
 			)
@@ -890,9 +890,9 @@ class Woo_Products extends Techt_Base {
 		$this->add_responsive_control(
 			'alignment',
 			array(
-				'label'        => esc_html__( 'Alignment', 'petrona' ),
-				'type'         => Controls_Manager::CHOOSE,
-				'options'      => array(
+				'label'   => esc_html__( 'Alignment', 'petrona' ),
+				'type'    => Controls_Manager::CHOOSE,
+				'options' => array(
 					'left'    => array(
 						'title' => esc_html__( 'Left', 'petrona' ),
 						'icon'  => 'eicon-text-align-left',
@@ -910,7 +910,7 @@ class Woo_Products extends Techt_Base {
 						'icon'  => 'eicon-text-align-justify',
 					),
 				),
-				'default'      => 'right',
+				'default' => 'right',
 				// 'prefix_class' => 'pp-woo%s--align-',
 			)
 		);
@@ -970,9 +970,9 @@ class Woo_Products extends Techt_Base {
 			Group_Control_Typography::get_type(),
 			array(
 				'name'      => 'product_category_typography',
-				'global'                => [
+				'global'    => array(
 					'default' => Global_Typography::TYPOGRAPHY_TEXT,
-				],
+				),
 				'selector'  => '{{WRAPPER}} .pp-woocommerce .pp-woo-product-category',
 				'condition' => array(
 					'show_category' => 'yes',
@@ -1044,9 +1044,9 @@ class Woo_Products extends Techt_Base {
 			Group_Control_Typography::get_type(),
 			array(
 				'name'      => 'product_title_typography',
-				'global'                => [
+				'global'    => array(
 					'default' => Global_Typography::TYPOGRAPHY_PRIMARY,
-				],
+				),
 				'selector'  => '{{WRAPPER}} .pp-woocommerce .pp-loop-product__link, {{WRAPPER}} .pp-woocommerce .woocommerce-loop-product__title, .pp-quick-view-{{ID}} .woocommerce div.product .product_title',
 				'condition' => array(
 					'show_title' => 'yes',
@@ -1150,9 +1150,9 @@ class Woo_Products extends Techt_Base {
 			Group_Control_Typography::get_type(),
 			array(
 				'name'      => 'product_price_typography',
-				'global'                => [
+				'global'    => array(
 					'default' => Global_Typography::TYPOGRAPHY_TEXT,
-				],
+				),
 				'selector'  => '{{WRAPPER}} .pp-woocommerce li.product .price, .pp-quick-view-{{ID}} #pp-quick-view-modal .pp-lightbox-content .price',
 				'condition' => array(
 					'show_price' => 'yes',
@@ -1210,9 +1210,9 @@ class Woo_Products extends Techt_Base {
 			Group_Control_Typography::get_type(),
 			array(
 				'name'      => 'product_short_desc_typography',
-				'global'                => [
+				'global'    => array(
 					'default' => Global_Typography::TYPOGRAPHY_TEXT,
-				],
+				),
 				'selector'  => '{{WRAPPER}} .pp-woocommerce .pp-woo-products-description',
 				'condition' => array(
 					'show_short_desc' => 'yes',
@@ -1247,7 +1247,7 @@ class Woo_Products extends Techt_Base {
 				'type'      => Controls_Manager::HEADING,
 				'separator' => 'before',
 				'condition' => array(
-					'show_add_cart' => 'yes',
+					'show_add_cart'          => 'yes',
 					'products_template_type' => array( 'skin-1' ),
 				),
 			)
@@ -1260,8 +1260,8 @@ class Woo_Products extends Techt_Base {
 				'type'      => Controls_Manager::HEADING,
 				'separator' => 'before',
 				'condition' => array(
-					'show_add_cart'            => 'yes',
-					'products_template_type'   => array( 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
+					'show_add_cart'          => 'yes',
+					'products_template_type' => array( 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
 				),
 			)
 		);
@@ -1292,8 +1292,8 @@ class Woo_Products extends Techt_Base {
 					.pp-quick-view-{{ID}} #pp-quick-view-modal .pp-lightbox-content .button' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
 				'condition'  => array(
-					'show_add_cart' => 'yes',
-					'products_template_type' => array('default', 'skin-1', 'skin-3', 'skin-4' ),
+					'show_add_cart'          => 'yes',
+					'products_template_type' => array( 'default', 'skin-1', 'skin-3', 'skin-4' ),
 				),
 			)
 		);
@@ -1356,8 +1356,8 @@ class Woo_Products extends Techt_Base {
                 {{WRAPPER}} .pp-woocommerce .pp-product-actions .pp-action-item-wrap,
                 .pp-quick-view-{{ID}} #pp-quick-view-modal .pp-lightbox-content .button',
 				'condition' => array(
-					'show_add_cart' => 'yes',
-					'products_template_type'  => array('default', 'skin-1', 'skin-3', 'skin-4' ),
+					'show_add_cart'          => 'yes',
+					'products_template_type' => array( 'default', 'skin-1', 'skin-3', 'skin-4' ),
 				),
 			)
 		);
@@ -1371,8 +1371,8 @@ class Woo_Products extends Techt_Base {
                 {{WRAPPER}} .pp-woocommerce .pp-product-actions .pp-action-item-wrap,
                 .pp-quick-view-{{ID}} #pp-quick-view-modal .pp-lightbox-content .button',
 				'condition' => array(
-					'show_add_cart' => 'yes',
-					'products_template_type' => array('default', 'skin-1', 'skin-3', 'skin-4' ),
+					'show_add_cart'          => 'yes',
+					'products_template_type' => array( 'default', 'skin-1', 'skin-3', 'skin-4' ),
 				),
 			)
 		);
@@ -1388,9 +1388,9 @@ class Woo_Products extends Techt_Base {
                 {{WRAPPER}} .pp-woocommerce .pp-product-actions .pp-action-item-wrap,
                 .pp-quick-view-{{ID}} #pp-quick-view-modal .pp-lightbox-content .button' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
-				'condition' => array(
-					'show_add_cart' => 'yes',
-					'products_template_type'  => array('default', 'skin-1', 'skin-3', 'skin-4' ),
+				'condition'  => array(
+					'show_add_cart'          => 'yes',
+					'products_template_type' => array( 'default', 'skin-1', 'skin-3', 'skin-4' ),
 				),
 			)
 		);
@@ -1405,7 +1405,7 @@ class Woo_Products extends Techt_Base {
                     .pp-quick-view-{{ID}} #pp-quick-view-modal .pp-lightbox-content .button' => 'background-color: {{VALUE}};',
 				),
 				'condition' => array(
-					'show_add_cart' => 'yes',
+					'show_add_cart'          => 'yes',
 					'products_template_type' => array( 'skin-2', 'skin-5' ),
 				),
 			)
@@ -1416,12 +1416,12 @@ class Woo_Products extends Techt_Base {
 			array(
 				'name'      => 'product_add_cart_typography',
 				'selector'  => '{{WRAPPER}} .pp-woocommerce .pp-woo-products-summary-wrap .button, {{WRAPPER}} .pp-woocommerce .pp-product-actions .pp-action-item-wrap',
-				'global'                => [
+				'global'    => array(
 					'default' => Global_Typography::TYPOGRAPHY_ACCENT,
-				],
+				),
 				'condition' => array(
-					'show_add_cart' => 'yes',
-					'products_template_type' => array('default', 'skin-1', 'skin-3', 'skin-4' ),
+					'show_add_cart'          => 'yes',
+					'products_template_type' => array( 'default', 'skin-1', 'skin-3', 'skin-4' ),
 				),
 			)
 		);
@@ -1441,8 +1441,8 @@ class Woo_Products extends Techt_Base {
 					'{{WRAPPER}} .pp-woocommerce .pp-woo-products-summary-wrap .button' => 'margin-bottom: {{SIZE}}{{UNIT}};',
 				),
 				'condition'  => array(
-					'show_add_cart' => 'yes',
-					'products_template_type' => array('default', 'skin-1'),
+					'show_add_cart'          => 'yes',
+					'products_template_type' => array( 'default', 'skin-1' ),
 				),
 			)
 		);
@@ -1500,8 +1500,8 @@ class Woo_Products extends Techt_Base {
                 {{WRAPPER}} .pp-woocommerce .pp-product-actions .pp-action-item-wrap:hover,
                 .pp-quick-view-{{ID}} #pp-quick-view-modal .pp-lightbox-content .button:hover',
 				'condition' => array(
-					'show_add_cart' => 'yes',
-					'products_template_type'         => array('default', 'skin-1', 'skin-3', 'skin-4' ),
+					'show_add_cart'          => 'yes',
+					'products_template_type' => array( 'default', 'skin-1', 'skin-3', 'skin-4' ),
 				),
 			)
 		);
@@ -1517,8 +1517,8 @@ class Woo_Products extends Techt_Base {
                 .pp-quick-view-{{ID}} #pp-quick-view-modal .pp-lightbox-content .button:hover' => 'border-color: {{VALUE}};',
 				),
 				'condition' => array(
-					'show_add_cart' => 'yes',
-					'products_template_type' => array('default', 'skin-1', 'skin-3', 'skin-4' ),
+					'show_add_cart'          => 'yes',
+					'products_template_type' => array( 'default', 'skin-1', 'skin-3', 'skin-4' ),
 				),
 			)
 		);
@@ -1533,7 +1533,7 @@ class Woo_Products extends Techt_Base {
                     .pp-quick-view-{{ID}} #pp-quick-view-modal .pp-lightbox-content .button:hover' => 'background-color: {{VALUE}};',
 				),
 				'condition' => array(
-					'show_add_cart' => 'yes',
+					'show_add_cart'          => 'yes',
 					'products_template_type' => array( 'skin-2', 'skin-5' ),
 				),
 			)
@@ -1578,9 +1578,9 @@ class Woo_Products extends Techt_Base {
 			Group_Control_Typography::get_type(),
 			array(
 				'name'     => 'out_of_stock_text_typography',
-				'global'                => [
+				'global'   => array(
 					'default' => Global_Typography::TYPOGRAPHY_TEXT,
-				],
+				),
 				'selector' => '{{WRAPPER}} .pp-woocommerce .pp-out-of-stock',
 			)
 		);
@@ -1619,8 +1619,8 @@ class Woo_Products extends Techt_Base {
 				'label'     => esc_html__( 'Pagination', 'petrona' ),
 				'tab'       => Controls_Manager::TAB_CONTENT,
 				'condition' => array(
-					'products_template_type' => array('default', 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
-					'products_layout_type' => 'grid',
+					'products_template_type' => array( 'default', 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
+					'products_layout_type'   => 'grid',
 				),
 			)
 		);
@@ -1637,8 +1637,8 @@ class Woo_Products extends Techt_Base {
 					'numbers_arrow' => esc_html__( 'Numbers + Pre/Next Arrow', 'petrona' ),
 				),
 				'condition' => array(
-					'products_template_type' => array('default', 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
-					'products_layout_type' => 'grid',
+					'products_template_type' => array( 'default', 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
+					'products_layout_type'   => 'grid',
 				),
 			)
 		);
@@ -1647,11 +1647,11 @@ class Woo_Products extends Techt_Base {
 			'pagination_prev_label',
 			array(
 				'label'     => esc_html__( 'Previous Label', 'petrona' ),
-				'default'   => esc_html__('←', 'petrona' ),
+				'default'   => esc_html__( '←', 'petrona' ),
 				'condition' => array(
-					'products_template_type'  => array( 'default', 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
-					'products_layout_type' => 'grid',
-					'pagination_type'      => 'numbers_arrow',
+					'products_template_type' => array( 'default', 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
+					'products_layout_type'   => 'grid',
+					'pagination_type'        => 'numbers_arrow',
 				),
 			)
 		);
@@ -1662,9 +1662,9 @@ class Woo_Products extends Techt_Base {
 				'label'     => esc_html__( 'Next Label', 'petrona' ),
 				'default'   => esc_html__( '→', 'petrona' ),
 				'condition' => array(
-					'products_template_type'                => array( 'default','skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
-					'products_layout_type' => 'grid',
-					'pagination_type'      => 'numbers_arrow',
+					'products_template_type' => array( 'default', 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
+					'products_layout_type'   => 'grid',
+					'pagination_type'        => 'numbers_arrow',
 				),
 			)
 		);
@@ -1716,9 +1716,9 @@ class Woo_Products extends Techt_Base {
 				'type'        => Controls_Manager::TEXT,
 				'default'     => '',
 				'description' => esc_html__( 'Show Sale % Value ( [value] Autocalculated offer value will replace this ).', 'petrona' ),
-				'ai'          => [
+				'ai'          => array(
 					'active' => false,
-				],
+				),
 				'condition'   => array(
 					'sale_badge_position!' => '',
 				),
@@ -1802,9 +1802,9 @@ class Woo_Products extends Techt_Base {
 				'type'        => Controls_Manager::TEXT,
 				'default'     => '4',
 				'description' => esc_html__( 'Show badge according to count of total rating greater than rating.', 'petrona' ),
-				'ai'          => [
+				'ai'          => array(
 					'active' => false,
-				],
+				),
 				'condition'   => array(
 					'top_rating_badge_position!' => '',
 				),
@@ -1853,9 +1853,9 @@ class Woo_Products extends Techt_Base {
 				'type'        => Controls_Manager::TEXT,
 				'default'     => '1',
 				'description' => esc_html__( 'Minimum number of sales.', 'petrona' ),
-				'ai'          => [
+				'ai'          => array(
 					'active' => false,
-				],
+				),
 				'condition'   => array(
 					'best_selling_badge_position!' => '',
 				),
@@ -1962,9 +1962,9 @@ class Woo_Products extends Techt_Base {
 			Group_Control_Typography::get_type(),
 			array(
 				'name'      => 'sale_badge_typography',
-				'global'                => [
+				'global'    => array(
 					'default' => Global_Typography::TYPOGRAPHY_TEXT,
-				],
+				),
 				'selector'  => '{{WRAPPER}} .pp-woocommerce .pp-sale-badge',
 				'condition' => array(
 					'sale_badge_position!' => '',
@@ -2114,9 +2114,9 @@ class Woo_Products extends Techt_Base {
 			Group_Control_Typography::get_type(),
 			array(
 				'name'      => 'featured_badge_typography',
-				'global'                => [
+				'global'    => array(
 					'default' => Global_Typography::TYPOGRAPHY_TEXT,
-				],
+				),
 				'selector'  => '{{WRAPPER}} .pp-woocommerce .pp-featured-badge',
 				'condition' => array(
 					'featured_badge_position!' => '',
@@ -2266,9 +2266,9 @@ class Woo_Products extends Techt_Base {
 			Group_Control_Typography::get_type(),
 			array(
 				'name'      => 'top_rating_badge_typography',
-				'global'                => [
+				'global'    => array(
 					'default' => Global_Typography::TYPOGRAPHY_TEXT,
-				],
+				),
 				'selector'  => '{{WRAPPER}} .pp-woocommerce .pp-top-rated-badge',
 				'condition' => array(
 					'top_rating_badge_position!' => '',
@@ -2418,9 +2418,9 @@ class Woo_Products extends Techt_Base {
 			Group_Control_Typography::get_type(),
 			array(
 				'name'      => 'best_selling_badge_typography',
-				'global'                => [
+				'global'    => array(
 					'default' => Global_Typography::TYPOGRAPHY_TEXT,
-				],
+				),
 				'selector'  => '{{WRAPPER}} .pp-woocommerce .pp-best-selling-badge',
 				'condition' => array(
 					'best_selling_badge_position!' => '',
@@ -2655,8 +2655,8 @@ class Woo_Products extends Techt_Base {
 						'text' => esc_html__( 'Text', 'petrona' ),
 					),
 					'condition' => array(
-						'products_template_type'                => array('default', 'skin-1', 'skin-4' ),
-						'show_add_to_wishlist' => 'yes',
+						'products_template_type' => array( 'default', 'skin-1', 'skin-4' ),
+						'show_add_to_wishlist'   => 'yes',
 					),
 				)
 			);
@@ -2693,8 +2693,8 @@ class Woo_Products extends Techt_Base {
 					'{{WRAPPER}} .pp-woocommerce .pp-quick-view-btn svg' => 'fill: {{VALUE}};',
 				),
 				'condition' => array(
-					'quick_view_type' => 'yes',
-					'products_template_type'           => array( 'skin-1', 'skin-2', 'skin-5' ),
+					'quick_view_type'        => 'yes',
+					'products_template_type' => array( 'skin-1', 'skin-2', 'skin-5' ),
 				),
 			)
 		);
@@ -2708,8 +2708,8 @@ class Woo_Products extends Techt_Base {
 					'{{WRAPPER}} .pp-woocommerce .pp-quick-view-btn, {{WRAPPER}} .pp-woocommerce .pp-product-actions .pp-quick-view-btn' => 'background-color: {{VALUE}};',
 				),
 				'condition' => array(
-					'quick_view_type' => 'yes',
-					'products_template_type'           => array( 'skin-1', 'skin-2', 'skin-5' ),
+					'quick_view_type'        => 'yes',
+					'products_template_type' => array( 'skin-1', 'skin-2', 'skin-5' ),
 				),
 			)
 		);
@@ -2724,8 +2724,8 @@ class Woo_Products extends Techt_Base {
 					'{{WRAPPER}} .pp-woocommerce .pp-product-actions .pp-quick-view-btn .pp-action-item-wrap, {{WRAPPER}} .pp-woocommerce .pp-product-actions .pp-quick-view-btn' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
 				'condition'  => array(
-					'quick_view_type' => 'yes',
-					'products_template_type'           => array( 'skin-3' ),
+					'quick_view_type'        => 'yes',
+					'products_template_type' => array( 'skin-3' ),
 				),
 			)
 		);
@@ -2737,8 +2737,8 @@ class Woo_Products extends Techt_Base {
 			array(
 				'label'     => esc_html__( 'Normal', 'petrona' ),
 				'condition' => array(
-					'quick_view_type' => 'yes',
-					'products_template_type'           => array( 'skin-3', 'skin-4' ),
+					'quick_view_type'        => 'yes',
+					'products_template_type' => array( 'skin-3', 'skin-4' ),
 				),
 			)
 		);
@@ -2756,8 +2756,8 @@ class Woo_Products extends Techt_Base {
 					'{{WRAPPER}} .pp-woocommerce .pp-product-actions .pp-quick-view-btn svg' => 'fill: {{VALUE}};',
 				),
 				'condition' => array(
-					'quick_view_type' => 'yes',
-					'products_template_type'           => array( 'skin-3', 'skin-4' ),
+					'quick_view_type'        => 'yes',
+					'products_template_type' => array( 'skin-3', 'skin-4' ),
 				),
 			)
 		);
@@ -2770,8 +2770,8 @@ class Woo_Products extends Techt_Base {
 				'types'     => array( 'classic', 'gradient' ),
 				'selector'  => '{{WRAPPER}} .pp-woocommerce .pp-product-actions .pp-quick-view-btn .pp-action-item-wrap, {{WRAPPER}} .pp-woocommerce .pp-product-actions .pp-quick-view-btn',
 				'condition' => array(
-					'quick_view_type' => 'yes',
-					'products_template_type'           => array( 'skin-3', 'skin-4' ),
+					'quick_view_type'        => 'yes',
+					'products_template_type' => array( 'skin-3', 'skin-4' ),
 				),
 			)
 		);
@@ -2783,8 +2783,8 @@ class Woo_Products extends Techt_Base {
 			array(
 				'label'     => esc_html__( 'Hover', 'petrona' ),
 				'condition' => array(
-					'quick_view_type' => 'yes',
-					'products_template_type'           => array( 'skin-3', 'skin-4' ),
+					'quick_view_type'        => 'yes',
+					'products_template_type' => array( 'skin-3', 'skin-4' ),
 				),
 			)
 		);
@@ -2800,8 +2800,8 @@ class Woo_Products extends Techt_Base {
                     {{WRAPPER}} .pp-woocommerce .pp-product-actions .pp-quick-view-btn:hover' => 'color: {{VALUE}};',
 				),
 				'condition' => array(
-					'quick_view_type' => 'yes',
-					'products_template_type'           => array( 'skin-3', 'skin-4' ),
+					'quick_view_type'        => 'yes',
+					'products_template_type' => array( 'skin-3', 'skin-4' ),
 				),
 			)
 		);
@@ -2814,8 +2814,8 @@ class Woo_Products extends Techt_Base {
 				'types'     => array( 'classic', 'gradient' ),
 				'selector'  => '{{WRAPPER}} .pp-woocommerce .pp-product-actions .pp-quick-view-btn .pp-action-item-wrap:hover, {{WRAPPER}} .pp-woocommerce .pp-product-actions .pp-quick-view-btn:hover',
 				'condition' => array(
-					'quick_view_type' => 'yes',
-					'products_template_type'           => array( 'skin-3', 'skin-4' ),
+					'quick_view_type'        => 'yes',
+					'products_template_type' => array( 'skin-3', 'skin-4' ),
 				),
 			)
 		);
@@ -2828,13 +2828,13 @@ class Woo_Products extends Techt_Base {
 			Group_Control_Typography::get_type(),
 			array(
 				'name'      => 'quick_view_typography',
-				'global'                => [
+				'global'    => array(
 					'default' => Global_Typography::TYPOGRAPHY_TEXT,
-				],
+				),
 				'selector'  => '{{WRAPPER}} .pp-woocommerce .pp-quick-view-btn, {{WRAPPER}} .pp-woocommerce .pp-product-actions .pp-quick-view-btn .pp-action-item-wrap',
 				'condition' => array(
-					'quick_view_type' => 'yes',
-					'products_template_type'           => array( 'skin-1', 'skin-3', 'skin-4' ),
+					'quick_view_type'        => 'yes',
+					'products_template_type' => array( 'skin-1', 'skin-3', 'skin-4' ),
 				),
 			)
 		);
@@ -2861,7 +2861,7 @@ class Woo_Products extends Techt_Base {
 				'type'      => Controls_Manager::HEADING,
 				'separator' => 'before',
 				'condition' => array(
-					'quick_view_type' => 'yes',
+					'quick_view_type'             => 'yes',
 					'quick_view_advanced_styling' => 'yes',
 				),
 			)
@@ -2876,7 +2876,7 @@ class Woo_Products extends Techt_Base {
 					'.pp-quick-view-{{ID}} #pp-quick-view-modal .pp-lightbox-content .product_title' => 'color: {{VALUE}};',
 				),
 				'condition' => array(
-					'quick_view_type' => 'yes',
+					'quick_view_type'             => 'yes',
 					'quick_view_advanced_styling' => 'yes',
 				),
 			)
@@ -2891,7 +2891,7 @@ class Woo_Products extends Techt_Base {
 					'.pp-quick-view-{{ID}} #pp-quick-view-modal .pp-lightbox-content .product_title:hover' => 'color: {{VALUE}};',
 				),
 				'condition' => array(
-					'quick_view_type' => 'yes',
+					'quick_view_type'             => 'yes',
 					'quick_view_advanced_styling' => 'yes',
 				),
 			)
@@ -2903,7 +2903,7 @@ class Woo_Products extends Techt_Base {
 				'name'      => 'quick_view_product_title_typography',
 				'selector'  => '.pp-quick-view-{{ID}} .woocommerce div.product .product_title',
 				'condition' => array(
-					'quick_view_type' => 'yes',
+					'quick_view_type'             => 'yes',
 					'quick_view_advanced_styling' => 'yes',
 				),
 			)
@@ -2916,7 +2916,7 @@ class Woo_Products extends Techt_Base {
 				'type'      => Controls_Manager::HEADING,
 				'separator' => 'before',
 				'condition' => array(
-					'quick_view_type' => 'yes',
+					'quick_view_type'             => 'yes',
 					'quick_view_advanced_styling' => 'yes',
 				),
 			)
@@ -2931,7 +2931,7 @@ class Woo_Products extends Techt_Base {
 					'.pp-quick-view-{{ID}} #pp-quick-view-modal .pp-lightbox-content .star-rating, .pp-quick-view-{{ID}} #pp-quick-view-modal .pp-lightbox-content .star-rating:before' => 'color: {{VALUE}};',
 				),
 				'condition' => array(
-					'quick_view_type' => 'yes',
+					'quick_view_type'             => 'yes',
 					'quick_view_advanced_styling' => 'yes',
 				),
 			)
@@ -2944,7 +2944,7 @@ class Woo_Products extends Techt_Base {
 				'type'      => Controls_Manager::HEADING,
 				'separator' => 'before',
 				'condition' => array(
-					'quick_view_type' => 'yes',
+					'quick_view_type'             => 'yes',
 					'quick_view_advanced_styling' => 'yes',
 				),
 			)
@@ -2959,7 +2959,7 @@ class Woo_Products extends Techt_Base {
 					'.pp-quick-view-{{ID}} #pp-quick-view-modal .pp-lightbox-content .price' => 'color: {{VALUE}};',
 				),
 				'condition' => array(
-					'quick_view_type' => 'yes',
+					'quick_view_type'             => 'yes',
 					'quick_view_advanced_styling' => 'yes',
 				),
 			)
@@ -2971,7 +2971,7 @@ class Woo_Products extends Techt_Base {
 				'name'      => 'quick_view_product_price_typography',
 				'selector'  => '.pp-quick-view-{{ID}} #pp-quick-view-modal .pp-lightbox-content .price',
 				'condition' => array(
-					'quick_view_type' => 'yes',
+					'quick_view_type'             => 'yes',
 					'quick_view_advanced_styling' => 'yes',
 				),
 			)
@@ -2984,7 +2984,7 @@ class Woo_Products extends Techt_Base {
 				'type'      => Controls_Manager::HEADING,
 				'separator' => 'before',
 				'condition' => array(
-					'quick_view_type' => 'yes',
+					'quick_view_type'             => 'yes',
 					'quick_view_advanced_styling' => 'yes',
 				),
 			)
@@ -2999,7 +2999,7 @@ class Woo_Products extends Techt_Base {
 					'.pp-quick-view-{{ID}} #pp-quick-view-modal .pp-lightbox-content .woocommerce-product-details__short-description' => 'color: {{VALUE}};',
 				),
 				'condition' => array(
-					'quick_view_type' => 'yes',
+					'quick_view_type'             => 'yes',
 					'quick_view_advanced_styling' => 'yes',
 				),
 			)
@@ -3009,12 +3009,12 @@ class Woo_Products extends Techt_Base {
 			Group_Control_Typography::get_type(),
 			array(
 				'name'      => 'quick_view_product_short_desc_typography',
-				'global'                => [
+				'global'    => array(
 					'default' => Global_Typography::TYPOGRAPHY_TEXT,
-				],
+				),
 				'selector'  => '.pp-quick-view-{{ID}} #pp-quick-view-modal .pp-lightbox-content .woocommerce-product-details__short-description',
 				'condition' => array(
-					'quick_view_type' => 'yes',
+					'quick_view_type'             => 'yes',
 					'quick_view_advanced_styling' => 'yes',
 				),
 			)
@@ -3035,8 +3035,8 @@ class Woo_Products extends Techt_Base {
 				'label'     => esc_html__( 'Carousel Settings', 'petrona' ),
 				'type'      => Controls_Manager::SECTION,
 				'condition' => array(
-					'products_template_type'                => array('default', 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
-					'products_layout_type' => 'slider',
+					'products_template_type' => array( 'default', 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
+					'products_layout_type'   => 'slider',
 				),
 			)
 		);
@@ -3049,8 +3049,8 @@ class Woo_Products extends Techt_Base {
 				'type'        => Controls_Manager::NUMBER,
 				'default'     => 400,
 				'condition'   => array(
-					'products_template_type'                => array('default', 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
-					'products_layout_type' => 'slider',
+					'products_template_type' => array( 'default', 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
+					'products_layout_type'   => 'slider',
 				),
 			)
 		);
@@ -3067,8 +3067,8 @@ class Woo_Products extends Techt_Base {
 				'separator'          => 'before',
 				'frontend_available' => true,
 				'condition'          => array(
-					'products_template_type'                => array('default', 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
-					'products_layout_type' => 'slider',
+					'products_template_type' => array( 'default', 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
+					'products_layout_type'   => 'slider',
 				),
 			)
 		);
@@ -3084,9 +3084,9 @@ class Woo_Products extends Techt_Base {
 				'step'               => 1,
 				'frontend_available' => true,
 				'condition'          => array(
-					'products_template_type'                => array('default', 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
-					'products_layout_type' => 'slider',
-					'autoplay'             => 'yes',
+					'products_template_type' => array( 'default', 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
+					'products_layout_type'   => 'slider',
+					'autoplay'               => 'yes',
 				),
 			)
 		);
@@ -3104,25 +3104,25 @@ class Woo_Products extends Techt_Base {
 				'separator'          => 'before',
 				'frontend_available' => true,
 				'condition'          => array(
-					'products_template_type'                => array('default', 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
-					'products_layout_type' => 'slider',
+					'products_template_type' => array( 'default', 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
+					'products_layout_type'   => 'slider',
 				),
 			)
 		);
 		$this->add_control(
 			'pause_on_hover',
 			array(
-				'label'        => esc_html__( 'Pause on Hover', 'petrona' ),
-				'type'         => Controls_Manager::SWITCHER,
-				'label_on'     => esc_html__( 'Yes', 'petrona' ),
-				'label_off'    => esc_html__( 'No', 'petrona' ),
-				'return_value' => 'yes',
-				'default'      => 'yes',
-				'frontend_available'    => true,
-				'condition'    => array(
-					'products_template_type'                => array('default', 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
-					'products_layout_type' => 'slider',
-					'autoplay'             => 'yes',
+				'label'              => esc_html__( 'Pause on Hover', 'petrona' ),
+				'type'               => Controls_Manager::SWITCHER,
+				'label_on'           => esc_html__( 'Yes', 'petrona' ),
+				'label_off'          => esc_html__( 'No', 'petrona' ),
+				'return_value'       => 'yes',
+				'default'            => 'yes',
+				'frontend_available' => true,
+				'condition'          => array(
+					'products_template_type' => array( 'default', 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
+					'products_layout_type'   => 'slider',
+					'autoplay'               => 'yes',
 				),
 			)
 		);
@@ -3135,8 +3135,8 @@ class Woo_Products extends Techt_Base {
 				'return_value' => 'yes',
 				'default'      => 'yes',
 				'condition'    => array(
-					'products_template_type'                => array('default', 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
-					'products_layout_type' => 'slider',
+					'products_template_type' => array( 'default', 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
+					'products_layout_type'   => 'slider',
 				),
 			)
 		);
@@ -3148,8 +3148,8 @@ class Woo_Products extends Techt_Base {
 				'type'      => Controls_Manager::HEADING,
 				'separator' => 'before',
 				'condition' => array(
-					'products_template_type'                => array('default', 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
-					'products_layout_type' => 'slider',
+					'products_template_type' => array( 'default', 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
+					'products_layout_type'   => 'slider',
 				),
 			)
 		);
@@ -3165,8 +3165,8 @@ class Woo_Products extends Techt_Base {
 				'return_value'       => 'yes',
 				'frontend_available' => true,
 				'condition'          => array(
-					'products_template_type'                => array('default', 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
-					'products_layout_type' => 'slider',
+					'products_template_type' => array( 'default', 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
+					'products_layout_type'   => 'slider',
 				),
 			)
 		);
@@ -3182,8 +3182,8 @@ class Woo_Products extends Techt_Base {
 				'return_value'       => 'yes',
 				'frontend_available' => true,
 				'condition'          => array(
-					'products_template_type'                => array('default', 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
-					'products_layout_type' => 'slider',
+					'products_template_type' => array( 'default', 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
+					'products_layout_type'   => 'slider',
 				),
 			)
 		);
@@ -3249,8 +3249,8 @@ class Woo_Products extends Techt_Base {
 					'{{WRAPPER}}' => '--grid-row-gap: {{SIZE}}{{UNIT}}',
 				),
 				'condition'  => array(
-					'products_template_type'                => array('default', 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
-					'products_layout_type' => 'grid',
+					'products_template_type' => array( 'default', 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
+					'products_layout_type'   => 'grid',
 				),
 			)
 		);
@@ -3268,9 +3268,9 @@ class Woo_Products extends Techt_Base {
 		$this->add_group_control(
 			Group_Control_Border::get_type(),
 			array(
-				'name'      => 'product_border',
-				'label'     => esc_html__( 'Border', 'petrona' ),
-				'selector'  => '{{WRAPPER}} .pp-woo-product-wrapper',
+				'name'     => 'product_border',
+				'label'    => esc_html__( 'Border', 'petrona' ),
+				'selector' => '{{WRAPPER}} .pp-woo-product-wrapper',
 			)
 		);
 
@@ -3303,7 +3303,7 @@ class Woo_Products extends Techt_Base {
 		$this->start_controls_tab(
 			'box_normal',
 			array(
-				'label'     => esc_html__( 'Normal', 'petrona' ),
+				'label' => esc_html__( 'Normal', 'petrona' ),
 			)
 		);
 
@@ -3332,7 +3332,7 @@ class Woo_Products extends Techt_Base {
 		$this->start_controls_tab(
 			'box_hover',
 			array(
-				'label'     => esc_html__( 'Hover', 'petrona' ),
+				'label' => esc_html__( 'Hover', 'petrona' ),
 			)
 		);
 
@@ -3512,9 +3512,9 @@ class Woo_Products extends Techt_Base {
 				'label'     => esc_html__( 'Pagination', 'petrona' ),
 				'tab'       => Controls_Manager::TAB_STYLE,
 				'condition' => array(
-					'products_template_type'                => array( 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
-					'products_layout_type' => 'grid',
-					'pagination_type!'     => '',
+					'products_template_type' => array( 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
+					'products_layout_type'   => 'grid',
+					'pagination_type!'       => '',
 				),
 			)
 		);
@@ -3541,9 +3541,9 @@ class Woo_Products extends Techt_Base {
 				'default'      => 'center',
 				'prefix_class' => 'pp-woo-pagination%s-align-',
 				'condition'    => array(
-					'products_template_type'                => array( 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
-					'products_layout_type' => 'grid',
-					'pagination_type!'     => '',
+					'products_template_type' => array( 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
+					'products_layout_type'   => 'grid',
+					'pagination_type!'       => '',
 				),
 			)
 		);
@@ -3553,13 +3553,13 @@ class Woo_Products extends Techt_Base {
 			array(
 				'name'      => 'pagination_typography',
 				'selector'  => '{{WRAPPER}} nav.woocommerce-pagination ul li > .page-numbers',
-				'global'                => [
+				'global'    => array(
 					'default' => Global_Typography::TYPOGRAPHY_ACCENT,
-				],
+				),
 				'condition' => array(
-					'products_template_type'                => array( 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
-					'products_layout_type' => 'grid',
-					'pagination_type!'     => '',
+					'products_template_type' => array( 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
+					'products_layout_type'   => 'grid',
+					'pagination_type!'       => '',
 				),
 
 			)
@@ -3572,9 +3572,9 @@ class Woo_Products extends Techt_Base {
 			array(
 				'label'     => esc_html__( 'Normal', 'petrona' ),
 				'condition' => array(
-					'products_template_type'                => array( 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
-					'products_layout_type' => 'grid',
-					'pagination_type!'     => '',
+					'products_template_type' => array( 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
+					'products_layout_type'   => 'grid',
+					'pagination_type!'       => '',
 				),
 			)
 		);
@@ -3588,9 +3588,9 @@ class Woo_Products extends Techt_Base {
 					'{{WRAPPER}} nav.woocommerce-pagination ul li > .page-numbers' => 'color: {{VALUE}};',
 				),
 				'condition' => array(
-					'products_template_type'                => array( 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
-					'products_layout_type' => 'grid',
-					'pagination_type!'     => '',
+					'products_template_type' => array( 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
+					'products_layout_type'   => 'grid',
+					'pagination_type!'       => '',
 				),
 			)
 		);
@@ -3604,9 +3604,9 @@ class Woo_Products extends Techt_Base {
 					'{{WRAPPER}} nav.woocommerce-pagination ul li > .page-numbers' => 'background-color: {{VALUE}};',
 				),
 				'condition' => array(
-					'products_template_type'                => array( 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
-					'products_layout_type' => 'grid',
-					'pagination_type!'     => '',
+					'products_template_type' => array( 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
+					'products_layout_type'   => 'grid',
+					'pagination_type!'       => '',
 				),
 			)
 		);
@@ -3620,9 +3620,9 @@ class Woo_Products extends Techt_Base {
 					'{{WRAPPER}} nav.woocommerce-pagination ul li .page-numbers, {{WRAPPER}} nav.woocommerce-pagination ul li span.current' => 'border-color: {{VALUE}};',
 				),
 				'condition' => array(
-					'products_template_type'                => array( 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
-					'products_layout_type' => 'grid',
-					'pagination_type!'     => '',
+					'products_template_type' => array( 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
+					'products_layout_type'   => 'grid',
+					'pagination_type!'       => '',
 				),
 			)
 		);
@@ -3643,9 +3643,9 @@ class Woo_Products extends Techt_Base {
 					'{{WRAPPER}} nav.woocommerce-pagination ul li .page-numbers' => 'border-width: {{SIZE}}{{UNIT}};',
 				),
 				'condition'  => array(
-					'products_template_type'                => array( 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
-					'products_layout_type' => 'grid',
-					'pagination_type!'     => '',
+					'products_template_type' => array( 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
+					'products_layout_type'   => 'grid',
+					'pagination_type!'       => '',
 				),
 			)
 		);
@@ -3657,9 +3657,9 @@ class Woo_Products extends Techt_Base {
 			array(
 				'label'     => esc_html__( 'Hover', 'petrona' ),
 				'condition' => array(
-					'products_template_type'                => array( 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
-					'products_layout_type' => 'grid',
-					'pagination_type!'     => '',
+					'products_template_type' => array( 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
+					'products_layout_type'   => 'grid',
+					'pagination_type!'       => '',
 				),
 			)
 		);
@@ -3674,9 +3674,9 @@ class Woo_Products extends Techt_Base {
 					'{{WRAPPER}} nav.woocommerce-pagination ul li .page-numbers:focus, {{WRAPPER}} nav.woocommerce-pagination ul li .page-numbers:hover' => 'color: {{VALUE}};',
 				),
 				'condition' => array(
-					'products_template_type'                => array( 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
-					'products_layout_type' => 'grid',
-					'pagination_type!'     => '',
+					'products_template_type' => array( 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
+					'products_layout_type'   => 'grid',
+					'pagination_type!'       => '',
 				),
 			)
 		);
@@ -3690,9 +3690,9 @@ class Woo_Products extends Techt_Base {
 					'{{WRAPPER}} nav.woocommerce-pagination ul li .page-numbers:focus, {{WRAPPER}} nav.woocommerce-pagination ul li .page-numbers:hover' => 'background-color: {{VALUE}};',
 				),
 				'condition' => array(
-					'products_template_type'                => array( 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
-					'products_layout_type' => 'grid',
-					'pagination_type!'     => '',
+					'products_template_type' => array( 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
+					'products_layout_type'   => 'grid',
+					'pagination_type!'       => '',
 				),
 			)
 		);
@@ -3706,9 +3706,9 @@ class Woo_Products extends Techt_Base {
 					'{{WRAPPER}} nav.woocommerce-pagination ul li .page-numbers:focus, {{WRAPPER}} nav.woocommerce-pagination ul li .page-numbers:hover' => 'border-color: {{VALUE}};',
 				),
 				'condition' => array(
-					'products_template_type'                => array( 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
-					'products_layout_type' => 'grid',
-					'pagination_type!'     => '',
+					'products_template_type' => array( 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
+					'products_layout_type'   => 'grid',
+					'pagination_type!'       => '',
 				),
 			)
 		);
@@ -3720,9 +3720,9 @@ class Woo_Products extends Techt_Base {
 			array(
 				'label'     => esc_html__( 'Active', 'petrona' ),
 				'condition' => array(
-					'products_template_type'                => array( 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
-					'products_layout_type' => 'grid',
-					'pagination_type!'     => '',
+					'products_template_type' => array( 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
+					'products_layout_type'   => 'grid',
+					'pagination_type!'       => '',
 				),
 			)
 		);
@@ -3737,9 +3737,9 @@ class Woo_Products extends Techt_Base {
 					'{{WRAPPER}} nav.woocommerce-pagination ul li span.current' => 'color: {{VALUE}};',
 				),
 				'condition' => array(
-					'products_template_type'                => array( 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
-					'products_layout_type' => 'grid',
-					'pagination_type!'     => '',
+					'products_template_type' => array( 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
+					'products_layout_type'   => 'grid',
+					'pagination_type!'       => '',
 				),
 			)
 		);
@@ -3753,9 +3753,9 @@ class Woo_Products extends Techt_Base {
 					'{{WRAPPER}} nav.woocommerce-pagination ul li span.current' => 'background-color: {{VALUE}};',
 				),
 				'condition' => array(
-					'products_template_type'                => array( 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
-					'products_layout_type' => 'grid',
-					'pagination_type!'     => '',
+					'products_template_type' => array( 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
+					'products_layout_type'   => 'grid',
+					'pagination_type!'       => '',
 				),
 			)
 		);
@@ -3769,9 +3769,9 @@ class Woo_Products extends Techt_Base {
 					'{{WRAPPER}} nav.woocommerce-pagination ul li span.current' => 'border-color: {{VALUE}};',
 				),
 				'condition' => array(
-					'products_template_type'                => array( 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
-					'products_layout_type' => 'grid',
-					'pagination_type!'     => '',
+					'products_template_type' => array( 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
+					'products_layout_type'   => 'grid',
+					'pagination_type!'       => '',
 				),
 			)
 		);
@@ -3795,9 +3795,9 @@ class Woo_Products extends Techt_Base {
 				'label'     => esc_html__( 'Arrows', 'petrona' ),
 				'tab'       => Controls_Manager::TAB_STYLE,
 				'condition' => array(
-					'products_template_type'                => array( 'default', 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
-					'products_layout_type' => 'slider',
-					'arrows'               => 'yes',
+					'products_template_type' => array( 'default', 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
+					'products_layout_type'   => 'slider',
+					'arrows'                 => 'yes',
 				),
 			)
 		);
@@ -3836,10 +3836,10 @@ class Woo_Products extends Techt_Base {
 						'hand-point-right',
 					),
 				),
-				'condition'          => array(
-					'products_template_type'                => array( 'default', 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
-					'products_layout_type' => 'slider',
-					'arrows'               => 'yes',
+				'condition'              => array(
+					'products_template_type' => array( 'default', 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
+					'products_layout_type'   => 'slider',
+					'arrows'                 => 'yes',
 				),
 			)
 		);
@@ -3856,9 +3856,9 @@ class Woo_Products extends Techt_Base {
 				),
 				'prefix_class' => 'pp-woo-slider-arrow-',
 				'condition'    => array(
-					'products_template_type'                => array( 'default', 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
-					'products_layout_type' => 'slider',
-					'arrows'               => 'yes',
+					'products_template_type' => array( 'default', 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
+					'products_layout_type'   => 'slider',
+					'arrows'                 => 'yes',
 				),
 			)
 		);
@@ -3881,9 +3881,9 @@ class Woo_Products extends Techt_Base {
 					'{{WRAPPER}} .pp-slider-arrow' => 'font-size: {{SIZE}}{{UNIT}}; line-height: {{SIZE}}{{UNIT}};',
 				),
 				'condition'  => array(
-					'products_template_type'                => array( 'default', 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
-					'products_layout_type' => 'slider',
-					'arrows'               => 'yes',
+					'products_template_type' => array( 'default', 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
+					'products_layout_type'   => 'slider',
+					'arrows'                 => 'yes',
 				),
 			)
 		);
@@ -3906,9 +3906,9 @@ class Woo_Products extends Techt_Base {
 					'{{WRAPPER}} .pp-woo-products-slider .elementor-swiper-button-prev' => 'left: {{SIZE}}{{UNIT}};',
 				),
 				'condition'  => array(
-					'products_template_type'                => array( 'default', 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
-					'products_layout_type' => 'slider',
-					'arrows'               => 'yes',
+					'products_template_type' => array( 'default', 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
+					'products_layout_type'   => 'slider',
+					'arrows'                 => 'yes',
 				),
 			)
 		);
@@ -3920,9 +3920,9 @@ class Woo_Products extends Techt_Base {
 			array(
 				'label'     => esc_html__( 'Normal', 'petrona' ),
 				'condition' => array(
-					'products_template_type'                => array( 'default', 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
-					'products_layout_type' => 'slider',
-					'arrows'               => 'yes',
+					'products_template_type' => array( 'default', 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
+					'products_layout_type'   => 'slider',
+					'arrows'                 => 'yes',
 				),
 			)
 		);
@@ -3937,9 +3937,9 @@ class Woo_Products extends Techt_Base {
 					'{{WRAPPER}} .pp-slider-arrow' => 'background-color: {{VALUE}};',
 				),
 				'condition' => array(
-					'products_template_type'                => array( 'default', 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
-					'products_layout_type' => 'slider',
-					'arrows'               => 'yes',
+					'products_template_type' => array( 'default', 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
+					'products_layout_type'   => 'slider',
+					'arrows'                 => 'yes',
 				),
 			)
 		);
@@ -3954,9 +3954,9 @@ class Woo_Products extends Techt_Base {
 					'{{WRAPPER}} .pp-slider-arrow' => 'color: {{VALUE}};',
 				),
 				'condition' => array(
-					'products_template_type'                => array( 'default', 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
-					'products_layout_type' => 'slider',
-					'arrows'               => 'yes',
+					'products_template_type' => array( 'default', 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
+					'products_layout_type'   => 'slider',
+					'arrows'                 => 'yes',
 				),
 			)
 		);
@@ -3970,9 +3970,9 @@ class Woo_Products extends Techt_Base {
 				'default'     => '1px',
 				'selector'    => '{{WRAPPER}} .pp-slider-arrow',
 				'condition'   => array(
-					'products_template_type'                => array( 'default', 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
-					'products_layout_type' => 'slider',
-					'arrows'               => 'yes',
+					'products_template_type' => array( 'default', 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
+					'products_layout_type'   => 'slider',
+					'arrows'                 => 'yes',
 				),
 			)
 		);
@@ -3987,9 +3987,9 @@ class Woo_Products extends Techt_Base {
 					'{{WRAPPER}} .pp-slider-arrow' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
 				'condition'  => array(
-					'products_template_type'                => array( 'default', 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
-					'products_layout_type' => 'slider',
-					'arrows'               => 'yes',
+					'products_template_type' => array( 'default', 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
+					'products_layout_type'   => 'slider',
+					'arrows'                 => 'yes',
 				),
 			)
 		);
@@ -4001,9 +4001,9 @@ class Woo_Products extends Techt_Base {
 			array(
 				'label'     => esc_html__( 'Hover', 'petrona' ),
 				'condition' => array(
-					'products_template_type'                => array( 'default', 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
-					'products_layout_type' => 'slider',
-					'arrows'               => 'yes',
+					'products_template_type' => array( 'default', 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
+					'products_layout_type'   => 'slider',
+					'arrows'                 => 'yes',
 				),
 			)
 		);
@@ -4018,9 +4018,9 @@ class Woo_Products extends Techt_Base {
 					'{{WRAPPER}} .pp-slider-arrow:hover' => 'background-color: {{VALUE}};',
 				),
 				'condition' => array(
-					'products_template_type'                => array( 'default', 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
-					'products_layout_type' => 'slider',
-					'arrows'               => 'yes',
+					'products_template_type' => array( 'default', 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
+					'products_layout_type'   => 'slider',
+					'arrows'                 => 'yes',
 				),
 			)
 		);
@@ -4035,9 +4035,9 @@ class Woo_Products extends Techt_Base {
 					'{{WRAPPER}} .pp-slider-arrow:hover' => 'color: {{VALUE}};',
 				),
 				'condition' => array(
-					'products_template_type'                => array( 'default', 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
-					'products_layout_type' => 'slider',
-					'arrows'               => 'yes',
+					'products_template_type' => array( 'default', 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
+					'products_layout_type'   => 'slider',
+					'arrows'                 => 'yes',
 				),
 			)
 		);
@@ -4052,9 +4052,9 @@ class Woo_Products extends Techt_Base {
 					'{{WRAPPER}} .pp-slider-arrow:hover' => 'border-color: {{VALUE}};',
 				),
 				'condition' => array(
-					'products_template_type'                => array( 'default', 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
-					'products_layout_type' => 'slider',
-					'arrows'               => 'yes',
+					'products_template_type' => array( 'default', 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
+					'products_layout_type'   => 'slider',
+					'arrows'                 => 'yes',
 				),
 			)
 		);
@@ -4074,9 +4074,9 @@ class Woo_Products extends Techt_Base {
 				),
 				'separator'  => 'before',
 				'condition'  => array(
-					'products_template_type'                => array( 'default', 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
-					'products_layout_type' => 'slider',
-					'arrows'               => 'yes',
+					'products_template_type' => array( 'default', 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
+					'products_layout_type'   => 'slider',
+					'arrows'                 => 'yes',
 				),
 			)
 		);
@@ -4091,29 +4091,29 @@ class Woo_Products extends Techt_Base {
 				'label'     => esc_html__( 'Dots', 'petrona' ),
 				'tab'       => Controls_Manager::TAB_STYLE,
 				'condition' => array(
-					'products_template_type'                => array( 'default', 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
-					'products_layout_type' => 'slider',
-					'carousel_pagination'  => 'yes',
+					'products_template_type' => array( 'default', 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
+					'products_layout_type'   => 'slider',
+					'carousel_pagination'    => 'yes',
 				),
 			)
 		);
 
 		$this->add_control(
 			'dots_position',
-			[
-				'label'                 => esc_html__( 'Position', 'petrona' ),
-				'type'                  => Controls_Manager::SELECT,
-				'options'               => [
-					'inside'     => esc_html__( 'Inside', 'petrona' ),
-					'outside'    => esc_html__( 'Outside', 'petrona' ),
-				],
-				'default'               => 'outside',
-				'condition' => array(
-					'products_template_type'                => array( 'default', 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
-					'products_layout_type' => 'slider',
-					'carousel_pagination'  => 'yes',
+			array(
+				'label'     => esc_html__( 'Position', 'petrona' ),
+				'type'      => Controls_Manager::SELECT,
+				'options'   => array(
+					'inside'  => esc_html__( 'Inside', 'petrona' ),
+					'outside' => esc_html__( 'Outside', 'petrona' ),
 				),
-			]
+				'default'   => 'outside',
+				'condition' => array(
+					'products_template_type' => array( 'default', 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
+					'products_layout_type'   => 'slider',
+					'carousel_pagination'    => 'yes',
+				),
+			)
 		);
 
 		$this->add_responsive_control(
@@ -4133,9 +4133,9 @@ class Woo_Products extends Techt_Base {
 					'{{WRAPPER}} .swiper-container-wrap .swiper-pagination-bullet' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
 				),
 				'condition'  => array(
-					'products_template_type'                => array( 'default', 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
-					'products_layout_type' => 'slider',
-					'carousel_pagination'  => 'yes',
+					'products_template_type' => array( 'default', 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
+					'products_layout_type'   => 'slider',
+					'carousel_pagination'    => 'yes',
 				),
 			)
 		);
@@ -4157,9 +4157,9 @@ class Woo_Products extends Techt_Base {
 					'{{WRAPPER}} .swiper-container-wrap-dots-inside .swiper-pagination' => 'bottom: -{{SIZE}}{{UNIT}};',
 				),
 				'condition'  => array(
-					'products_template_type'                => array( 'default', 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
-					'products_layout_type' => 'slider',
-					'carousel_pagination'  => 'yes',
+					'products_template_type' => array( 'default', 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
+					'products_layout_type'   => 'slider',
+					'carousel_pagination'    => 'yes',
 				),
 			)
 		);
@@ -4181,9 +4181,9 @@ class Woo_Products extends Techt_Base {
 					'{{WRAPPER}} .swiper-container-wrap .swiper-pagination-bullet' => 'margin-left: calc( {{SIZE}}{{UNIT}}/2 ); margin-right: calc( {{SIZE}}{{UNIT}}/2 );',
 				),
 				'condition'  => array(
-					'products_template_type'                => array( 'default', 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
-					'products_layout_type' => 'slider',
-					'carousel_pagination'  => 'yes',
+					'products_template_type' => array( 'default', 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
+					'products_layout_type'   => 'slider',
+					'carousel_pagination'    => 'yes',
 				),
 			)
 		);
@@ -4195,9 +4195,9 @@ class Woo_Products extends Techt_Base {
 			array(
 				'label'     => esc_html__( 'Normal', 'petrona' ),
 				'condition' => array(
-					'products_template_type'                => array( 'default', 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
-					'products_layout_type' => 'slider',
-					'carousel_pagination'  => 'yes',
+					'products_template_type' => array( 'default', 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
+					'products_layout_type'   => 'slider',
+					'carousel_pagination'    => 'yes',
 				),
 			)
 		);
@@ -4212,9 +4212,9 @@ class Woo_Products extends Techt_Base {
 					'{{WRAPPER}} .swiper-container-wrap .swiper-pagination-bullet' => 'background: {{VALUE}};',
 				),
 				'condition' => array(
-					'products_template_type'                => array( 'default', 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
-					'products_layout_type' => 'slider',
-					'carousel_pagination'  => 'yes',
+					'products_template_type' => array( 'default', 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
+					'products_layout_type'   => 'slider',
+					'carousel_pagination'    => 'yes',
 				),
 			)
 		);
@@ -4228,9 +4228,9 @@ class Woo_Products extends Techt_Base {
 				'default'     => '1px',
 				'selector'    => '{{WRAPPER}} .swiper-container-wrap .swiper-pagination-bullet',
 				'condition'   => array(
-					'products_template_type'                => array( 'default', 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
-					'products_layout_type' => 'slider',
-					'carousel_pagination'  => 'yes',
+					'products_template_type' => array( 'default', 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
+					'products_layout_type'   => 'slider',
+					'carousel_pagination'    => 'yes',
 				),
 			)
 		);
@@ -4245,9 +4245,9 @@ class Woo_Products extends Techt_Base {
 					'{{WRAPPER}} .swiper-container-wrap .swiper-pagination-bullet' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
 				'condition'  => array(
-					'products_template_type'                => array( 'default', 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
-					'products_layout_type' => 'slider',
-					'carousel_pagination'  => 'yes',
+					'products_template_type' => array( 'default', 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
+					'products_layout_type'   => 'slider',
+					'carousel_pagination'    => 'yes',
 				),
 			)
 		);
@@ -4258,9 +4258,9 @@ class Woo_Products extends Techt_Base {
 				'name'      => 'dots_box_shadow',
 				'selector'  => '{{WRAPPER}} .swiper-container-wrap .swiper-pagination-bullet',
 				'condition' => array(
-					'products_template_type'                => array( 'default', 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
-					'products_layout_type' => 'slider',
-					'arrows'               => 'yes',
+					'products_template_type' => array( 'default', 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
+					'products_layout_type'   => 'slider',
+					'arrows'                 => 'yes',
 				),
 			)
 		);
@@ -4272,9 +4272,9 @@ class Woo_Products extends Techt_Base {
 			array(
 				'label'     => esc_html__( 'Active', 'petrona' ),
 				'condition' => array(
-					'products_template_type'                => array( 'default', 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
-					'products_layout_type' => 'slider',
-					'carousel_pagination'  => 'yes',
+					'products_template_type' => array( 'default', 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
+					'products_layout_type'   => 'slider',
+					'carousel_pagination'    => 'yes',
 				),
 			)
 		);
@@ -4289,9 +4289,9 @@ class Woo_Products extends Techt_Base {
 					'{{WRAPPER}} .swiper-container-wrap .swiper-pagination-bullet.swiper-pagination-bullet-active' => 'background: {{VALUE}};',
 				),
 				'condition' => array(
-					'products_template_type'                => array( 'default', 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
-					'products_layout_type' => 'slider',
-					'carousel_pagination'  => 'yes',
+					'products_template_type' => array( 'default', 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
+					'products_layout_type'   => 'slider',
+					'carousel_pagination'    => 'yes',
 				),
 			)
 		);
@@ -4306,9 +4306,9 @@ class Woo_Products extends Techt_Base {
 					'{{WRAPPER}} .swiper-container-wrap .swiper-pagination-bullet.swiper-pagination-bullet-active' => 'border-color: {{VALUE}};',
 				),
 				'condition' => array(
-					'products_template_type'                => array( 'default', 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
-					'products_layout_type' => 'slider',
-					'carousel_pagination'  => 'yes',
+					'products_template_type' => array( 'default', 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
+					'products_layout_type'   => 'slider',
+					'carousel_pagination'    => 'yes',
 				),
 			)
 		);
@@ -4319,9 +4319,9 @@ class Woo_Products extends Techt_Base {
 				'name'      => 'dots_box_shadow_active',
 				'selector'  => '{{WRAPPER}} .swiper-container-wrap .swiper-pagination-bullet.swiper-pagination-bullet-active',
 				'condition' => array(
-					'products_template_type'                => array( 'default', 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
-					'products_layout_type' => 'slider',
-					'arrows'               => 'yes',
+					'products_template_type' => array( 'default', 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
+					'products_layout_type'   => 'slider',
+					'arrows'                 => 'yes',
 				),
 			)
 		);
@@ -4333,9 +4333,9 @@ class Woo_Products extends Techt_Base {
 			array(
 				'label'     => esc_html__( 'Hover', 'petrona' ),
 				'condition' => array(
-					'products_template_type'                => array( 'default', 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
-					'products_layout_type' => 'slider',
-					'carousel_pagination'  => 'yes',
+					'products_template_type' => array( 'default', 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
+					'products_layout_type'   => 'slider',
+					'carousel_pagination'    => 'yes',
 				),
 			)
 		);
@@ -4350,9 +4350,9 @@ class Woo_Products extends Techt_Base {
 					'{{WRAPPER}} .swiper-container-wrap .swiper-pagination-bullet:hover' => 'background: {{VALUE}};',
 				),
 				'condition' => array(
-					'products_template_type'                => array( 'default', 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
-					'products_layout_type' => 'slider',
-					'carousel_pagination'  => 'yes',
+					'products_template_type' => array( 'default', 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
+					'products_layout_type'   => 'slider',
+					'carousel_pagination'    => 'yes',
 				),
 			)
 		);
@@ -4367,9 +4367,9 @@ class Woo_Products extends Techt_Base {
 					'{{WRAPPER}} .swiper-container-wrap .swiper-pagination-bullet:hover' => 'border-color: {{VALUE}};',
 				),
 				'condition' => array(
-					'products_template_type'                => array( 'default', 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
-					'products_layout_type' => 'slider',
-					'carousel_pagination'  => 'yes',
+					'products_template_type' => array( 'default', 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
+					'products_layout_type'   => 'slider',
+					'carousel_pagination'    => 'yes',
 				),
 			)
 		);
@@ -4381,8 +4381,8 @@ class Woo_Products extends Techt_Base {
 				'selector'  => '{{WRAPPER}} .swiper-container-wrap .swiper-pagination-bullet:hover',
 				'condition' => array(
 					'products_template_type' => array( 'default', 'skin-1', 'skin-2', 'skin-3', 'skin-4', 'skin-5' ),
-					'products_layout_type' => 'slider',
-					'arrows'               => 'yes',
+					'products_layout_type'   => 'slider',
+					'arrows'                 => 'yes',
 				),
 			)
 		);
@@ -4452,11 +4452,9 @@ class Woo_Products extends Techt_Base {
 
 						$query_args['paged'] = $paged;
 					}
-				} else {
+				} elseif ( $settings['slider_products_per_page'] > 0 ) {
 
-					if ( $settings['slider_products_per_page'] > 0 ) {
 						$query_args['posts_per_page'] = $settings['slider_products_per_page'];
-					}
 				}
 
 				// Get current post categories and pass to filter.
@@ -4547,22 +4545,22 @@ class Woo_Products extends Techt_Base {
 
 			if ( is_product() && ! empty( $product->get_id() ) ) {
 
-				$product_id  = $product->get_id();
-				$upsells     = $product->get_upsell_ids();
+				$product_id = $product->get_id();
+				$upsells    = $product->get_upsell_ids();
 
 				if ( ! empty( $upsells ) ) {
 
 					$meta_query = WC()->query->get_meta_query();
 
-					$query_args = [
+					$query_args = array(
 						'post_type'      => 'product',
 						'post_status'    => 'publish',
 						'posts_per_page' => -1,
 						'paged'          => 1,
 						'post__in'       => $upsells,
-						'post__not_in'   => [ $product_id ],
+						'post__not_in'   => array( $product_id ),
 						'meta_query'     => $meta_query,
-					];
+					);
 
 					if ( 'grid' === $settings['products_layout_type'] ) {
 						if ( $settings['products_per_page'] > 0 ) {
@@ -4578,10 +4576,8 @@ class Woo_Products extends Techt_Base {
 							}
 							$query_args['paged'] = $paged;
 						}
-					} else {
-						if ( $settings['slider_products_per_page'] > 0 ) {
+					} elseif ( $settings['slider_products_per_page'] > 0 ) {
 							$query_args['posts_per_page'] = $settings['slider_products_per_page'];
-						}
 					}
 				} else {
 					$query_args = array(
@@ -4614,10 +4610,10 @@ class Woo_Products extends Techt_Base {
 			$cart_data = WC()->cart;
 			if ( ! WC()->cart->is_empty() ) {
 
-				$upsell_ids = $cart_item_ids = [];
+				$upsell_ids = $cart_item_ids = array();
 
 				// Loop through cart items
-				foreach( $cart_data->get_cart() as $cart_item ) {
+				foreach ( $cart_data->get_cart() as $cart_item ) {
 					// Merge all cart items upsells ids.
 					$upsell_ids      = array_merge( $upsell_ids, $cart_item['data']->get_upsell_ids() );
 					$cart_item_ids[] = $cart_item['product_id'];
@@ -4631,7 +4627,7 @@ class Woo_Products extends Techt_Base {
 
 					$meta_query = WC()->query->get_meta_query();
 
-					$query_args = [
+					$query_args = array(
 						'post_type'      => 'product',
 						'post_status'    => 'publish',
 						'posts_per_page' => -1,
@@ -4639,7 +4635,7 @@ class Woo_Products extends Techt_Base {
 						'post__in'       => $upsell_ids,
 						'post__not_in'   => $cart_item_ids,
 						'meta_query'     => $meta_query,
-					];
+					);
 
 					if ( 'grid' === $settings['products_layout_type'] ) {
 						if ( $settings['products_per_page'] > 0 ) {
@@ -4655,10 +4651,8 @@ class Woo_Products extends Techt_Base {
 							}
 							$query_args['paged'] = $paged;
 						}
-					} else {
-						if ( $settings['slider_products_per_page'] > 0 ) {
+					} elseif ( $settings['slider_products_per_page'] > 0 ) {
 							$query_args['posts_per_page'] = $settings['slider_products_per_page'];
-						}
 					}
 				} else {
 					$query_args = array(
@@ -4718,11 +4712,9 @@ class Woo_Products extends Techt_Base {
 
 					$query_args['paged'] = $paged;
 				}
-			} else {
+			} elseif ( $settings['slider_products_per_page'] > 0 ) {
 
-				if ( $settings['slider_products_per_page'] > 0 ) {
 					$query_args['posts_per_page'] = $settings['slider_products_per_page'];
-				}
 			}
 
 			// Default ordering args.
@@ -4881,18 +4873,18 @@ class Woo_Products extends Techt_Base {
 	}
 
 	private static function get_network_icon_data( $network_name ) {
-		$prefix = 'fa ';
+		$prefix  = 'fa ';
 		$library = '';
 
 		if ( Icons_Manager::is_migration_allowed() ) {
-			$prefix = 'fas ';
+			$prefix  = 'fas ';
 			$library = 'fa-solid';
 		}
 
-		return [
-			'value' => $prefix . 'fa-' . $network_name,
+		return array(
+			'value'   => $prefix . 'fa-' . $network_name,
 			'library' => $library,
-		];
+		);
 	}
 
 	/**
@@ -4973,7 +4965,7 @@ class Woo_Products extends Techt_Base {
 		$tablet_space  = ( isset( $settings['column_gap_tablet']['size'] ) && $settings['column_gap_tablet']['size'] ) ? absint( $settings['column_gap_tablet']['size'] ) : 10;
 		$mobile_space  = ( isset( $settings['column_gap_mobile']['size'] ) && $settings['column_gap_mobile']['size'] ) ? absint( $settings['column_gap_mobile']['size'] ) : 10;
 
-		$slider_options = [
+		$slider_options = array(
 			'direction'             => 'horizontal',
 			'slidesPerView'         => $desktop_show,
 			'slidesPerGroup'        => $desktop_scroll,
@@ -4985,7 +4977,7 @@ class Woo_Products extends Techt_Base {
 			'watchSlidesVisibility' => true,
 			'observer'              => true,
 			'observeParents'        => true,
-		];
+		);
 
 		if ( 'yes' === $settings['autoplay'] && ! empty( $settings['autoplay_speed'] ) ) {
 			$autoplay_speed = $settings['autoplay_speed'];
@@ -5036,9 +5028,10 @@ class Woo_Products extends Techt_Base {
 		);
 
 		$this->add_render_attribute(
-			'wrapper', [
+			'wrapper',
+			array(
 				'data-woo_slider' => wp_json_encode( $slider_options ),
-			]
+			)
 		);
 	}
 
@@ -5092,22 +5085,24 @@ class Woo_Products extends Techt_Base {
 			}
 
 			$this->add_render_attribute(
-				'inner', [
-					'class' => [
+				'inner',
+				array(
+					'class' => array(
 						' columns-' . $woocommerce_loop['columns'],
-					],
-				]
+					),
+				)
 			);
 		} else {
 			$woocommerce_loop['columns'] = '';
 			if ( 'yes' === ( $settings['arrows'] || $settings['carousel_pagination'] ) ) {
 
 				$this->add_render_attribute(
-					'inner', [
-						'class' => [
+					'inner',
+					array(
+						'class' => array(
 							'pp-slick-dotted',
-						],
-					]
+						),
+					)
 				);
 			}
 		}
@@ -5125,9 +5120,9 @@ class Woo_Products extends Techt_Base {
 		if ( 'grid' === $settings['products_layout_type'] ) {
 			if ( '' !== $settings['pagination_type'] ) {
 				// add_filter( 'wc_get_template', [ $this, 'woo_pagination_template' ], 10, 5 );
-				add_filter( 'woocommerce_pagination_args', [ $this, 'woo_pagination_options' ] );
+				add_filter( 'woocommerce_pagination_args', array( $this, 'woo_pagination_options' ) );
 				woocommerce_pagination();
-				remove_filter( 'woocommerce_pagination_args', [ $this, 'woo_pagination_options' ] );
+				remove_filter( 'woocommerce_pagination_args', array( $this, 'woo_pagination_options' ) );
 				// remove_filter( 'wc_get_template', [ $this, 'woo_pagination_template' ], 10, 5 );
 			}
 		}
@@ -5143,7 +5138,7 @@ class Woo_Products extends Techt_Base {
 
 		$settings = $this->get_settings_for_display();
 
-		$skin = $settings['products_template_type'];
+		$skin    = $settings['products_template_type'];
 		$page_id = 0;
 
 		if ( null !== \Elementor\Plugin::$instance->documents->get_current() ) {
@@ -5153,19 +5148,20 @@ class Woo_Products extends Techt_Base {
 		$product_id = ( is_product() ) ? ( $product->get_id() ) : 0;
 
 		$this->add_render_attribute(
-			'wrapper', [
-				'class' => [
+			'wrapper',
+			array(
+				'class'           => array(
 					'woocommerce',
 					'pp-woocommerce',
 					'pp-woo-products-' . $settings['products_layout_type'],
 					'pp-woo-skin-' . $skin,
 					'pp-woo--align-' . $skin == 'default' ? 'center' : $settings['alignment'],
 					'pp-woo-query-' . $settings['source'],
-				],
-				'data-page'        => $page_id,
-				'data-skin'        => $skin,
+				),
+				'data-page'       => $page_id,
+				'data-skin'       => $skin,
 				'data-product-id' => $product_id,
-			]
+			)
 		);
 
 		if ( 'slider' === $settings['products_layout_type'] ) {
@@ -5203,23 +5199,25 @@ class Woo_Products extends Techt_Base {
 		$products_columns_mobile = isset( $settings['products_columns_mobile'] ) ? $settings['products_columns_mobile'] : '1';
 
 		$this->add_render_attribute(
-			'inner', [
-				'class' => [
+			'inner',
+			array(
+				'class' => array(
 					'pp-woo-products-inner',
 					'pp-woo-product__column-' . $products_columns,
 					'pp-woo-product__column-tablet-' . $products_columns_tablet,
 					'pp-woo-product__column-mobile-' . $products_columns_mobile,
-				],
-			]
+				),
+			)
 		);
 
 		if ( '' !== $settings['products_hover_style'] ) {
 			$this->add_render_attribute(
-				'inner', [
-					'class' => [
+				'inner',
+				array(
+					'class' => array(
 						'pp-woo-product__hover-' . $settings['products_hover_style'],
-					],
-				]
+					),
+				)
 			);
 		}
 
@@ -5227,12 +5225,13 @@ class Woo_Products extends Techt_Base {
 			$swiper_class = 'swiper';
 
 			$this->add_render_attribute(
-				'inner', [
-					'class' => [
+				'inner',
+				array(
+					'class' => array(
 						'pp-swiper-slider',
-						$swiper_class
-					],
-				]
+						$swiper_class,
+					),
+				)
 			);
 
 			if ( is_rtl() ) {
@@ -5268,7 +5267,7 @@ class Woo_Products extends Techt_Base {
 
 		// if ( $echo ) {
 		// 	// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-		// 	echo $loop_start;
+		//  echo $loop_start;
 		// } else {
 			echo $loop_start;
 		// }
@@ -5301,12 +5300,12 @@ class Woo_Products extends Techt_Base {
 		$query = $this->get_query();
 
 		if ( 'yes' === $settings['show_add_cart'] && 'yes' === $settings['change_add_to_cart_text'] ) {
-			self::$add_to_cart_text = $settings['add_to_cart_simple_text'] ? $settings['add_to_cart_simple_text'] : esc_html__( 'Add to cart', 'petrona' );
+			self::$add_to_cart_text    = $settings['add_to_cart_simple_text'] ? $settings['add_to_cart_simple_text'] : esc_html__( 'Add to cart', 'petrona' );
 			self::$select_options_text = $settings['add_to_cart_variable_text'] ? $settings['add_to_cart_variable_text'] : esc_html__( 'Select options', 'petrona' );
-			self::$view_products_text = $settings['add_to_cart_group_text'] ? $settings['add_to_cart_group_text'] : esc_html__( 'View products', 'petrona' );
-			self::$read_more_text = $settings['add_to_cart_read_more_text'] ? $settings['add_to_cart_read_more_text'] : esc_html__( 'Read more', 'petrona' );
+			self::$view_products_text  = $settings['add_to_cart_group_text'] ? $settings['add_to_cart_group_text'] : esc_html__( 'View products', 'petrona' );
+			self::$read_more_text      = $settings['add_to_cart_read_more_text'] ? $settings['add_to_cart_read_more_text'] : esc_html__( 'Read more', 'petrona' );
 
-			add_filter( 'woocommerce_product_add_to_cart_text', [ $this, 'add_to_cart_button_text' ], 10, 2 );
+			add_filter( 'woocommerce_product_add_to_cart_text', array( $this, 'add_to_cart_button_text' ), 10, 2 );
 		}
 
 		while ( $query->have_posts() ) :
@@ -5315,7 +5314,7 @@ class Woo_Products extends Techt_Base {
 		endwhile;
 
 		if ( 'yes' === $settings['show_add_cart'] && 'yes' === $settings['change_add_to_cart_text'] ) {
-			remove_filter( 'woocommerce_product_add_to_cart_text', [ $this, 'add_to_cart_button_text' ], 10, 2 );
+			remove_filter( 'woocommerce_product_add_to_cart_text', array( $this, 'add_to_cart_button_text' ), 10, 2 );
 		}
 	}
 
@@ -5326,16 +5325,15 @@ class Woo_Products extends Techt_Base {
 	 */
 	public function render_woo_loop_template() {
 
-        $settings = $this->get_settings_for_display();
+		$settings = $this->get_settings_for_display();
 
-        $template = $settings['products_template_type'];
+		$template = $settings['products_template_type'];
 
-		if($template == 'default'){
+		if ( $template == 'default' ) {
 			wc_get_template_part( 'content', 'product' );
-		}else{
+		} else {
 			include $this->get_widget_template( 'content-product-' . $template );
 		}
-		
 	}
 	/**
 	 * Render woo loop end.
@@ -5344,7 +5342,7 @@ class Woo_Products extends Techt_Base {
 	 */
 	public function render_woo_loop_end() {
 		// include POWERPACK_ELEMENTS_PATH . 'modules/woocommerce/templates/loop/loop-end.php';
-        woocommerce_product_loop_end();
+		woocommerce_product_loop_end();
 	}
 
 	/**
@@ -5377,7 +5375,7 @@ class Woo_Products extends Techt_Base {
 
 			$widget_id = $this->get_id();
 
-            include $this->get_widget_template( 'quick-view-modal' );
+			include $this->get_widget_template( 'quick-view-modal' );
 		}
 	}
 
@@ -5515,7 +5513,7 @@ class Woo_Products extends Techt_Base {
 	public function is_top_rated_product_2( $product_id ) {
 
 		$settings = $this->get_settings_for_display();
-        
+
 		$rating = $settings['number_of_rating_2'];
 
 		if ( empty( $rating ) ) {
@@ -5531,7 +5529,7 @@ class Woo_Products extends Techt_Base {
 		return $total_rating >= $rating;
 	}
 
-    /**
+	/**
 	 * Product Flip Image.
 	 *
 	 * @param  string $image_size  Size of image.
@@ -5551,7 +5549,7 @@ class Woo_Products extends Techt_Base {
 		}
 	}
 
-    /**
+	/**
 	 * Short Description.
 	 *
 	 * @since 1.0
@@ -5564,12 +5562,13 @@ class Woo_Products extends Techt_Base {
 		}
 	}
 
-    /**
+	/**
 	 * Product Categories.
 	 *
 	 * @since 2.9.11
 	 */
-	public function woo_shop_product_categories() { ?>
+	public function woo_shop_product_categories() {
+		?>
 		<span class="pp-woo-product-category">
 			<?php
 			global $product;
@@ -5579,7 +5578,7 @@ class Woo_Products extends Techt_Base {
 			$product_categories = wp_strip_all_tags( $product_categories );
 
 			if ( $product_categories ) {
-				$product_categories_arr = explode( ',', $product_categories );
+				$product_categories_arr  = explode( ',', $product_categories );
 				$product_categories_list = implode( ', ', $product_categories_arr );
 
 				echo esc_html( $product_categories_list );
@@ -5589,13 +5588,14 @@ class Woo_Products extends Techt_Base {
 		<?php
 	}
 
-    /**
+	/**
 	 * Parent Category.
 	 *
 	 * @since 1.1.0
 	 */
 	public function woo_shop_parent_category() {
-		if ( apply_filters( 'pp_woo_shop_parent_category', true ) ) : ?>
+		if ( apply_filters( 'pp_woo_shop_parent_category', true ) ) :
+			?>
 			<span class="pp-woo-product-category">
 				<?php
 				global $product;
@@ -5606,7 +5606,7 @@ class Woo_Products extends Techt_Base {
 
 				if ( $product_categories ) {
 					list( $parent_cat ) = explode( ',', $product_categories );
-					$product_cat = apply_filters( 'pp_woo_products_category', $parent_cat, $parent_cat );
+					$product_cat        = apply_filters( 'pp_woo_products_category', $parent_cat, $parent_cat );
 
 					echo esc_html( $product_cat );
 				}
@@ -5702,8 +5702,8 @@ class Woo_Products extends Techt_Base {
 	 * @access protected
 	 */
 	protected function render_arrows() {
-		
-        $settings = $this->get_settings_for_display();
+
+		$settings = $this->get_settings_for_display();
 
 		if ( 'slider' !== $settings['products_layout_type'] ) {
 			return;
@@ -5728,7 +5728,7 @@ class Woo_Products extends Techt_Base {
 		}
 
 		$migrated = isset( $settings['__fa4_migrated']['select_arrow'] );
-		$is_new = ! isset( $settings['arrow'] ) && $migration_allowed;
+		$is_new   = ! isset( $settings['arrow'] ) && $migration_allowed;
 
 		if ( 'yes' === $settings['arrows'] ) {
 			if ( $has_icon ) {
@@ -5744,22 +5744,28 @@ class Woo_Products extends Techt_Base {
 				$prev_arrow = 'fa fa-angle-left';
 			}
 
-			if ( ! empty( $settings['arrow'] ) || ( ! empty( $settings['select_arrow']['value'] ) && $is_new ) ) { ?>
+			if ( ! empty( $settings['arrow'] ) || ( ! empty( $settings['select_arrow']['value'] ) && $is_new ) ) {
+				?>
 				<div class="pp-slider-arrow elementor-swiper-button-prev swiper-button-prev-<?php echo esc_attr( $this->get_id() ); ?>">
-					<?php if ( $is_new || $migrated ) :
-						Icons_Manager::render_icon( $prev_arrow, [ 'aria-hidden' => 'true' ] );
-					else : ?>
+					<?php
+					if ( $is_new || $migrated ) :
+						Icons_Manager::render_icon( $prev_arrow, array( 'aria-hidden' => 'true' ) );
+					else :
+						?>
 						<i <?php $this->print_render_attribute_string( 'arrow-icon' ); ?>></i>
 					<?php endif; ?>
 				</div>
 				<div class="pp-slider-arrow elementor-swiper-button-next swiper-button-next-<?php echo esc_attr( $this->get_id() ); ?>">
-					<?php if ( $is_new || $migrated ) :
-						Icons_Manager::render_icon( $next_arrow, [ 'aria-hidden' => 'true' ] );
-					else : ?>
+					<?php
+					if ( $is_new || $migrated ) :
+						Icons_Manager::render_icon( $next_arrow, array( 'aria-hidden' => 'true' ) );
+					else :
+						?>
 						<i <?php $this->print_render_attribute_string( 'arrow-icon' ); ?>></i>
 					<?php endif; ?>
 				</div>
-			<?php }
+				<?php
+			}
 		}
 	}
 
@@ -5772,8 +5778,8 @@ class Woo_Products extends Techt_Base {
 	 * @access public
 	 */
 	public function render_empty() {
-		
-        $settings = $this->get_settings_for_display();
+
+		$settings = $this->get_settings_for_display();
 
 		?>
 		<div class="pp-wooproducts-empty">
@@ -5791,7 +5797,7 @@ class Woo_Products extends Techt_Base {
 	public function render() {
 
 		$settings = $this->get_settings_for_display();
-        
+
 		$this->render_query();
 
 		$query = $this->get_query();
@@ -5810,14 +5816,13 @@ class Woo_Products extends Techt_Base {
 				$this->render_pagination_structure();
 				$this->render_reset_loop();
 			$this->render_inner_end();
-			if ( 'slider' === $settings['products_layout_type'] ) {
-				$this->render_dots();
-				$this->render_arrows();
-			}
+		if ( 'slider' === $settings['products_layout_type'] ) {
+			$this->render_dots();
+			$this->render_arrows();
+		}
 		$this->render_wrapper_end();
 
 		$this->quick_view_modal();
-
 	}
 }
 

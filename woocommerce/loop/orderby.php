@@ -35,8 +35,9 @@ $id_suffix = wp_unique_id();
 			<span><?php echo esc_html( $catalog_orderby_options[ $orderby ] ); ?></span>
 		</div>
 		<div class="dropdown-content">
-			<?php foreach ( $catalog_orderby_options as $id => $name ) : 
-				$link = sprintf('?orderby=%1$s', $id);
+			<?php
+			foreach ( $catalog_orderby_options as $id => $name ) :
+				$link   = sprintf( '?orderby=%1$s', $id );
 				$active = $orderby == $id ? 'active' : '';
 				?>
 				<a href="<?php echo esc_url( $link ); ?>" class="list-item <?php echo esc_attr( $active ); ?>"><?php echo esc_html( $name ); ?></a>

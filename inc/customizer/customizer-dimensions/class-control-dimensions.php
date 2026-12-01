@@ -4,7 +4,7 @@
  *
  * @package     OceanWP WordPress theme
  * @subpackage  Controls
- * @see   		https://github.com/aristath/kirki
+ * @see         https://github.com/aristath/kirki
  * @license     http://opensource.org/licenses/https://opensource.org/licenses/MIT
  * @since       1.0
  */
@@ -51,7 +51,8 @@ class Techt_Customizer_Dimensions_Control extends WP_Customize_Control {
 
 		?><li id="<?php echo esc_attr( $id ); ?>" class="<?php echo esc_attr( $class ); ?>">
 			<?php $this->render_content(); ?>
-		</li><?php
+		</li>
+		<?php
 	}
 
 	/**
@@ -62,9 +63,9 @@ class Techt_Customizer_Dimensions_Control extends WP_Customize_Control {
 	public function to_json() {
 		parent::to_json();
 
-		$this->json['id'] 		= $this->id;
-		$this->json['l10n']    	= $this->l10n();
-		$this->json['title'] 	= esc_html__( 'Link values together', 'petrona' );
+		$this->json['id']    = $this->id;
+		$this->json['l10n']  = $this->l10n();
+		$this->json['title'] = esc_html__( 'Link values together', 'petrona' );
 
 		$this->json['inputAttrs'] = '';
 		foreach ( $this->input_attrs as $attr => $value ) {
@@ -72,20 +73,19 @@ class Techt_Customizer_Dimensions_Control extends WP_Customize_Control {
 		}
 
 		$this->json['desktop'] = array();
-	    $this->json['tablet']  = array();
-	    $this->json['mobile']  = array();
+		$this->json['tablet']  = array();
+		$this->json['mobile']  = array();
 
-	    foreach ( $this->settings as $setting_key => $setting ) {
+		foreach ( $this->settings as $setting_key => $setting ) {
 
-	    	list( $_key ) = explode( '_', $setting_key );
+			list( $_key ) = explode( '_', $setting_key );
 
-	        $this->json[ $_key ][ $setting_key ] = array(
-	            'id'        => $setting->id,
-	            'link'      => $this->get_link( $setting_key ),
-	            'value'     => $this->value( $setting_key ),
-	        );
-	    }
-
+			$this->json[ $_key ][ $setting_key ] = array(
+				'id'    => $setting->id,
+				'link'  => $this->get_link( $setting_key ),
+				'value' => $this->value( $setting_key ),
+			);
+		}
 	}
 
 	/**
@@ -130,52 +130,52 @@ class Techt_Customizer_Dimensions_Control extends WP_Customize_Control {
 		<# } #>
 
 		<ul class="desktop control-wrap active">
-	        <# _.each( data.desktop, function( args, key ) { #>
-	            <li class="dimension-wrap {{ key }}">
-	                <input {{{ data.inputAttrs }}} type="number" class="dimension-{{ key }}" {{{ args.link }}} value="{{{ args.value }}}" />
-	                <span class="dimension-label">{{ data.l10n[ key ] }}</span>
-	            </li>
-	        <# } ); #>
+			<# _.each( data.desktop, function( args, key ) { #>
+				<li class="dimension-wrap {{ key }}">
+					<input {{{ data.inputAttrs }}} type="number" class="dimension-{{ key }}" {{{ args.link }}} value="{{{ args.value }}}" />
+					<span class="dimension-label">{{ data.l10n[ key ] }}</span>
+				</li>
+			<# } ); #>
 
-	        <li class="dimension-wrap">
-	            <div class="link-dimensions">
-	                <span class="dashicons dashicons-admin-links techt-linked" data-element="{{ data.id }}" title="{{ data.title }}"></span>
-	                <span class="dashicons dashicons-editor-unlink techt-unlinked" data-element="{{ data.id }}" title="{{ data.title }}"></span>
-	            </div>
-	        </li>
-	    </ul>
+			<li class="dimension-wrap">
+				<div class="link-dimensions">
+					<span class="dashicons dashicons-admin-links techt-linked" data-element="{{ data.id }}" title="{{ data.title }}"></span>
+					<span class="dashicons dashicons-editor-unlink techt-unlinked" data-element="{{ data.id }}" title="{{ data.title }}"></span>
+				</div>
+			</li>
+		</ul>
 
-	    <ul class="tablet control-wrap">
-	        <# _.each( data.tablet, function( args, key ) { #>
-	            <li class="dimension-wrap {{ key }}">
-	                <input {{{ data.inputAttrs }}} type="number" class="dimension-{{ key }}" {{{ args.link }}} value="{{{ args.value }}}" />
-	                <span class="dimension-label">{{ data.l10n[ key ] }}</span>
-	            </li>
-	        <# } ); #>
+		<ul class="tablet control-wrap">
+			<# _.each( data.tablet, function( args, key ) { #>
+				<li class="dimension-wrap {{ key }}">
+					<input {{{ data.inputAttrs }}} type="number" class="dimension-{{ key }}" {{{ args.link }}} value="{{{ args.value }}}" />
+					<span class="dimension-label">{{ data.l10n[ key ] }}</span>
+				</li>
+			<# } ); #>
 
-	        <li class="dimension-wrap">
-	            <div class="link-dimensions">
-	                <span class="dashicons dashicons-admin-links techt-linked" data-element="{{ data.id }}_tablet" title="{{ data.title }}"></span>
-	                <span class="dashicons dashicons-editor-unlink techt-unlinked" data-element="{{ data.id }}_tablet" title="{{ data.title }}"></span>
-	            </div>
-	        </li>
-	    </ul>
+			<li class="dimension-wrap">
+				<div class="link-dimensions">
+					<span class="dashicons dashicons-admin-links techt-linked" data-element="{{ data.id }}_tablet" title="{{ data.title }}"></span>
+					<span class="dashicons dashicons-editor-unlink techt-unlinked" data-element="{{ data.id }}_tablet" title="{{ data.title }}"></span>
+				</div>
+			</li>
+		</ul>
 
-	    <ul class="mobile control-wrap">
-	        <# _.each( data.mobile, function( args, key ) { #>
-	            <li class="dimension-wrap {{ key }}">
-	                <input {{{ data.inputAttrs }}} type="number" class="dimension-{{ key }}" {{{ args.link }}} value="{{{ args.value }}}" />
-	                <span class="dimension-label">{{ data.l10n[ key ] }}</span>
-	            </li>
-	        <# } ); #>
+		<ul class="mobile control-wrap">
+			<# _.each( data.mobile, function( args, key ) { #>
+				<li class="dimension-wrap {{ key }}">
+					<input {{{ data.inputAttrs }}} type="number" class="dimension-{{ key }}" {{{ args.link }}} value="{{{ args.value }}}" />
+					<span class="dimension-label">{{ data.l10n[ key ] }}</span>
+				</li>
+			<# } ); #>
 
-	        <li class="dimension-wrap">
-	            <div class="link-dimensions">
-	                <span class="dashicons dashicons-admin-links techt-linked" data-element="{{ data.id }}_mobile" title="{{ data.title }}"></span>
-	                <span class="dashicons dashicons-editor-unlink techt-unlinked" data-element="{{ data.id }}_mobile" title="{{ data.title }}"></span>
-	            </div>
-	        </li>
-	    </ul>
+			<li class="dimension-wrap">
+				<div class="link-dimensions">
+					<span class="dashicons dashicons-admin-links techt-linked" data-element="{{ data.id }}_mobile" title="{{ data.title }}"></span>
+					<span class="dashicons dashicons-editor-unlink techt-unlinked" data-element="{{ data.id }}_mobile" title="{{ data.title }}"></span>
+				</div>
+			</li>
+		</ul>
 
 		<?php
 	}
@@ -189,18 +189,18 @@ class Techt_Customizer_Dimensions_Control extends WP_Customize_Control {
 	 */
 	protected function l10n( $id = false ) {
 		$translation_strings = array(
-			'desktop_top' 		=> esc_attr__( 'Top', 'petrona' ),
-			'desktop_right' 	=> esc_attr__( 'Right', 'petrona' ),
-			'desktop_bottom' 	=> esc_attr__( 'Bottom', 'petrona' ),
-			'desktop_left' 		=> esc_attr__( 'Left', 'petrona' ),
-			'tablet_top' 		=> esc_attr__( 'Top', 'petrona' ),
-			'tablet_right' 		=> esc_attr__( 'Right', 'petrona' ),
-			'tablet_bottom' 	=> esc_attr__( 'Bottom', 'petrona' ),
-			'tablet_left' 		=> esc_attr__( 'Left', 'petrona' ),
-			'mobile_top' 		=> esc_attr__( 'Top', 'petrona' ),
-			'mobile_right' 		=> esc_attr__( 'Right', 'petrona' ),
-			'mobile_bottom' 	=> esc_attr__( 'Bottom', 'petrona' ),
-			'mobile_left' 		=> esc_attr__( 'Left', 'petrona' ),
+			'desktop_top'    => esc_attr__( 'Top', 'petrona' ),
+			'desktop_right'  => esc_attr__( 'Right', 'petrona' ),
+			'desktop_bottom' => esc_attr__( 'Bottom', 'petrona' ),
+			'desktop_left'   => esc_attr__( 'Left', 'petrona' ),
+			'tablet_top'     => esc_attr__( 'Top', 'petrona' ),
+			'tablet_right'   => esc_attr__( 'Right', 'petrona' ),
+			'tablet_bottom'  => esc_attr__( 'Bottom', 'petrona' ),
+			'tablet_left'    => esc_attr__( 'Left', 'petrona' ),
+			'mobile_top'     => esc_attr__( 'Top', 'petrona' ),
+			'mobile_right'   => esc_attr__( 'Right', 'petrona' ),
+			'mobile_bottom'  => esc_attr__( 'Bottom', 'petrona' ),
+			'mobile_left'    => esc_attr__( 'Left', 'petrona' ),
 		);
 		if ( false === $id ) {
 			return $translation_strings;

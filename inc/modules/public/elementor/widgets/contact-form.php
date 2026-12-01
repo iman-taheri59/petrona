@@ -11,7 +11,9 @@ use Elementor\Core\Kits\Documents\Tabs\Global_Colors;
 use Elementor\Widget_Base;
 use Elementor\Utils;
 
-if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly
+}
 
 class Techt_Contact_Form7_Widget extends Techt_Base {
 
@@ -28,7 +30,7 @@ class Techt_Contact_Form7_Widget extends Techt_Base {
 	}
 
 	public function get_categories() {
-		return [ 'techt-category' ];
+		return array( 'techt-category' );
 	}
 
 	protected function register_controls() {
@@ -47,12 +49,15 @@ class Techt_Contact_Form7_Widget extends Techt_Base {
 			$active_form = array_keys( $avaliable_forms )[0];
 		}
 
-		$this->add_control( 'form_shortcode', array(
-			'label'   => esc_html__( 'Select Form', 'petrona' ),
-			'type'    => Controls_Manager::SELECT,
-			'default' => $active_form,
-			'options' => $avaliable_forms,
-		) );
+		$this->add_control(
+			'form_shortcode',
+			array(
+				'label'   => esc_html__( 'Select Form', 'petrona' ),
+				'type'    => Controls_Manager::SELECT,
+				'default' => $active_form,
+				'options' => $avaliable_forms,
+			)
+		);
 
 		$this->end_controls_section();
 
@@ -128,11 +133,11 @@ class Techt_Contact_Form7_Widget extends Techt_Base {
 		$this->add_responsive_control(
 			'invalid_notice_alignment',
 			array(
-				'label'   => esc_html__( 'Alignment', 'petrona' ),
-				'type'    => Controls_Manager::CHOOSE,
-				'default' => 'left',
-				'options' => array(
-					'left'    => array(
+				'label'     => esc_html__( 'Alignment', 'petrona' ),
+				'type'      => Controls_Manager::CHOOSE,
+				'default'   => 'left',
+				'options'   => array(
+					'left'   => array(
 						'title' => esc_html__( 'Left', 'petrona' ),
 						'icon'  => 'fa fa-align-left',
 					),
@@ -140,12 +145,12 @@ class Techt_Contact_Form7_Widget extends Techt_Base {
 						'title' => esc_html__( 'Center', 'petrona' ),
 						'icon'  => 'fa fa-align-center',
 					),
-					'right' => array(
+					'right'  => array(
 						'title' => esc_html__( 'Right', 'petrona' ),
 						'icon'  => 'fa fa-align-right',
 					),
 				),
-				'selectors'  => array(
+				'selectors' => array(
 					'{{WRAPPER}} .wpcf7 span.wpcf7-not-valid-tip' => 'text-align: {{VALUE}};display: block;',
 				),
 			)
@@ -265,10 +270,10 @@ class Techt_Contact_Form7_Widget extends Techt_Base {
 		$this->add_group_control(
 			Group_Control_Border::get_type(),
 			array(
-				'name'           => 'input_border',
-				'label'          => esc_html__( 'Border', 'petrona' ),
-				'placeholder'    => '1px',
-				'selector'       => '{{WRAPPER}} .wpcf7 .wpcf7-form-control:not(.wpcf7-submit):not(.wpcf7-checkbox):not(.wpcf7-radio):not(.wpcf7-acceptance):not(.wpcf7-file)',
+				'name'        => 'input_border',
+				'label'       => esc_html__( 'Border', 'petrona' ),
+				'placeholder' => '1px',
+				'selector'    => '{{WRAPPER}} .wpcf7 .wpcf7-form-control:not(.wpcf7-submit):not(.wpcf7-checkbox):not(.wpcf7-radio):not(.wpcf7-acceptance):not(.wpcf7-file)',
 			)
 		);
 
@@ -324,10 +329,10 @@ class Techt_Contact_Form7_Widget extends Techt_Base {
 		$this->add_group_control(
 			Group_Control_Border::get_type(),
 			array(
-				'name'           => 'input_focus_border',
-				'label'          => esc_html__( 'Border', 'petrona' ),
-				'placeholder'    => '1px',
-				'selector'       => '{{WRAPPER}} .wpcf7 .wpcf7-form-control:not(.wpcf7-submit):not(.wpcf7-checkbox):not(.wpcf7-radio):not(.wpcf7-acceptance):not(.wpcf7-file):focus',
+				'name'        => 'input_focus_border',
+				'label'       => esc_html__( 'Border', 'petrona' ),
+				'placeholder' => '1px',
+				'selector'    => '{{WRAPPER}} .wpcf7 .wpcf7-form-control:not(.wpcf7-submit):not(.wpcf7-checkbox):not(.wpcf7-radio):not(.wpcf7-acceptance):not(.wpcf7-file):focus',
 			)
 		);
 
@@ -370,10 +375,10 @@ class Techt_Contact_Form7_Widget extends Techt_Base {
 		$this->add_group_control(
 			Group_Control_Border::get_type(),
 			array(
-				'name'           => 'input_invalid_border',
-				'label'          => esc_html__( 'Border', 'petrona' ),
-				'placeholder'    => '1px',
-				'selector'       => '{{WRAPPER}} .wpcf7 .wpcf7-form-control:not(.wpcf7-submit):not(.wpcf7-checkbox):not(.wpcf7-radio):not(.wpcf7-acceptance):not(.wpcf7-file).wpcf7-not-valid',
+				'name'        => 'input_invalid_border',
+				'label'       => esc_html__( 'Border', 'petrona' ),
+				'placeholder' => '1px',
+				'selector'    => '{{WRAPPER}} .wpcf7 .wpcf7-form-control:not(.wpcf7-submit):not(.wpcf7-checkbox):not(.wpcf7-radio):not(.wpcf7-acceptance):not(.wpcf7-file).wpcf7-not-valid',
 			)
 		);
 
@@ -392,10 +397,10 @@ class Techt_Contact_Form7_Widget extends Techt_Base {
 		$this->add_responsive_control(
 			'textarea_min_height',
 			array(
-				'label'       => esc_html__( 'Textarea Minimal Height', 'petrona' ),
-				'type'        => Controls_Manager::NUMBER,
-				'default'     => '',
-				'selectors'   => array(
+				'label'     => esc_html__( 'Textarea Minimal Height', 'petrona' ),
+				'type'      => Controls_Manager::NUMBER,
+				'default'   => '',
+				'selectors' => array(
 					'{{WRAPPER}} .wpcf7 .wpcf7-form-control.wpcf7-textarea' => 'height: {{VALUE}}px; min-height: {{VALUE}}px;',
 				),
 				'separator' => 'before',
@@ -428,7 +433,7 @@ class Techt_Contact_Form7_Widget extends Techt_Base {
 				'label'       => _x( 'Background Type', 'Background Control', 'petrona' ),
 				'type'        => Controls_Manager::CHOOSE,
 				'options'     => array(
-					'color' => array(
+					'color'    => array(
 						'title' => _x( 'Classic', 'Background Control', 'petrona' ),
 						'icon'  => 'fa fa-paint-brush',
 					),
@@ -449,9 +454,9 @@ class Techt_Contact_Form7_Widget extends Techt_Base {
 				'label'     => _x( 'Color', 'Background Control', 'petrona' ),
 				'type'      => Controls_Manager::COLOR,
 				'default'   => '',
-				'global' => [
+				'global'    => array(
 					'default' => Global_Colors::COLOR_PRIMARY,
-				],
+				),
 				'title'     => _x( 'Background Color', 'Background Control', 'petrona' ),
 				'selectors' => array(
 					'{{WRAPPER}} .wpcf7 input.wpcf7-submit' => 'background-color: {{VALUE}};',
@@ -465,18 +470,18 @@ class Techt_Contact_Form7_Widget extends Techt_Base {
 		$this->add_control(
 			'submit_bg_color_stop',
 			array(
-				'label'      => _x( 'Location', 'Background Control', 'petrona' ),
-				'type'       => Controls_Manager::SLIDER,
-				'size_units' => array( '%' ),
-				'default'    => array(
+				'label'       => _x( 'Location', 'Background Control', 'petrona' ),
+				'type'        => Controls_Manager::SLIDER,
+				'size_units'  => array( '%' ),
+				'default'     => array(
 					'unit' => '%',
 					'size' => 0,
 				),
 				'render_type' => 'ui',
-				'condition' => array(
+				'condition'   => array(
 					'submit_bg' => array( 'gradient' ),
 				),
-				'of_type' => 'gradient',
+				'of_type'     => 'gradient',
 			)
 		);
 
@@ -490,17 +495,17 @@ class Techt_Contact_Form7_Widget extends Techt_Base {
 				'condition'   => array(
 					'submit_bg' => array( 'gradient' ),
 				),
-				'of_type' => 'gradient',
+				'of_type'     => 'gradient',
 			)
 		);
 
 		$this->add_control(
 			'submit_bg_color_b_stop',
 			array(
-				'label'      => _x( 'Location', 'Background Control', 'petrona' ),
-				'type'       => Controls_Manager::SLIDER,
-				'size_units' => array( '%' ),
-				'default'    => array(
+				'label'       => _x( 'Location', 'Background Control', 'petrona' ),
+				'type'        => Controls_Manager::SLIDER,
+				'size_units'  => array( '%' ),
+				'default'     => array(
 					'unit' => '%',
 					'size' => 100,
 				),
@@ -508,16 +513,16 @@ class Techt_Contact_Form7_Widget extends Techt_Base {
 				'condition'   => array(
 					'submit_bg' => array( 'gradient' ),
 				),
-				'of_type' => 'gradient',
+				'of_type'     => 'gradient',
 			)
 		);
 
 		$this->add_control(
 			'submit_bg_gradient_type',
 			array(
-				'label'   => _x( 'Type', 'Background Control', 'petrona' ),
-				'type'    => Controls_Manager::SELECT,
-				'options' => array(
+				'label'       => _x( 'Type', 'Background Control', 'petrona' ),
+				'type'        => Controls_Manager::SELECT,
+				'options'     => array(
 					'linear' => _x( 'Linear', 'Background Control', 'petrona' ),
 					'radial' => _x( 'Radial', 'Background Control', 'petrona' ),
 				),
@@ -526,7 +531,7 @@ class Techt_Contact_Form7_Widget extends Techt_Base {
 				'condition'   => array(
 					'submit_bg' => array( 'gradient' ),
 				),
-				'of_type' => 'gradient',
+				'of_type'     => 'gradient',
 			)
 		);
 
@@ -540,28 +545,28 @@ class Techt_Contact_Form7_Widget extends Techt_Base {
 					'unit' => 'deg',
 					'size' => 180,
 				),
-				'range' => array(
+				'range'      => array(
 					'deg' => array(
 						'step' => 10,
 					),
 				),
-				'selectors' => array(
+				'selectors'  => array(
 					'{{WRAPPER}} .wpcf7 input.wpcf7-submit' => 'background-color: transparent; background-image: linear-gradient({{SIZE}}{{UNIT}}, {{submit_bg_color.VALUE}} {{submit_bg_color_stop.SIZE}}{{submit_bg_color_stop.UNIT}}, {{submit_bg_color_b.VALUE}} {{submit_bg_color_b_stop.SIZE}}{{submit_bg_color_b_stop.UNIT}})',
 				),
-				'condition' => array(
+				'condition'  => array(
 					'submit_bg'               => array( 'gradient' ),
 					'submit_bg_gradient_type' => 'linear',
 				),
-				'of_type' => 'gradient',
+				'of_type'    => 'gradient',
 			)
 		);
 
 		$this->add_control(
 			'submit_bg_gradient_position',
 			array(
-				'label'   => _x( 'Position', 'Background Control', 'petrona' ),
-				'type'    => Controls_Manager::SELECT,
-				'options' => array(
+				'label'     => _x( 'Position', 'Background Control', 'petrona' ),
+				'type'      => Controls_Manager::SELECT,
+				'options'   => array(
 					'center center' => _x( 'Center Center', 'Background Control', 'petrona' ),
 					'center left'   => _x( 'Center Left', 'Background Control', 'petrona' ),
 					'center right'  => _x( 'Center Right', 'Background Control', 'petrona' ),
@@ -572,7 +577,7 @@ class Techt_Contact_Form7_Widget extends Techt_Base {
 					'bottom left'   => _x( 'Bottom Left', 'Background Control', 'petrona' ),
 					'bottom right'  => _x( 'Bottom Right', 'Background Control', 'petrona' ),
 				),
-				'default' => 'center center',
+				'default'   => 'center center',
 				'selectors' => array(
 					'{{WRAPPER}} .wpcf7 input.wpcf7-submit' => 'background-color: transparent; background-image: radial-gradient(at {{VALUE}}, {{submit_bg_color.VALUE}} {{submit_bg_color_stop.SIZE}}{{submit_bg_color_stop.UNIT}}, {{submit_bg_color_b.VALUE}} {{submit_bg_color_b_stop.SIZE}}{{submit_bg_color_b_stop.UNIT}})',
 				),
@@ -580,15 +585,15 @@ class Techt_Contact_Form7_Widget extends Techt_Base {
 					'submit_bg'               => array( 'gradient' ),
 					'submit_bg_gradient_type' => 'radial',
 				),
-				'of_type' => 'gradient',
+				'of_type'   => 'gradient',
 			)
 		);
 
 		$this->add_control(
 			'submit_color',
 			array(
-				'label' => esc_html__( 'Text Color', 'petrona' ),
-				'type' => Controls_Manager::COLOR,
+				'label'     => esc_html__( 'Text Color', 'petrona' ),
+				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
 					'{{WRAPPER}} .wpcf7 input.wpcf7-submit' => 'color: {{VALUE}}',
 				),
@@ -599,9 +604,9 @@ class Techt_Contact_Form7_Widget extends Techt_Base {
 			Group_Control_Typography::get_type(),
 			array(
 				'name'     => 'submit_typography',
-				'global' => [
+				'global'   => array(
 					'default' => Global_Typography::TYPOGRAPHY_TEXT,
-				],
+				),
 				'selector' => '{{WRAPPER}}  .wpcf7 input.wpcf7-submit',
 			)
 		);
@@ -664,7 +669,7 @@ class Techt_Contact_Form7_Widget extends Techt_Base {
 				'label'       => _x( 'Background Type', 'Background Control', 'petrona' ),
 				'type'        => Controls_Manager::CHOOSE,
 				'options'     => array(
-					'color' => array(
+					'color'    => array(
 						'title' => _x( 'Classic', 'Background Control', 'petrona' ),
 						'icon'  => 'fa fa-paint-brush',
 					),
@@ -685,9 +690,9 @@ class Techt_Contact_Form7_Widget extends Techt_Base {
 				'label'     => _x( 'Color', 'Background Control', 'petrona' ),
 				'type'      => Controls_Manager::COLOR,
 				'default'   => '',
-				'global' => [
+				'global'    => array(
 					'default' => Global_Colors::COLOR_PRIMARY,
-				],
+				),
 				'title'     => _x( 'Background Color', 'Background Control', 'petrona' ),
 				'selectors' => array(
 					'{{WRAPPER}} .wpcf7 input.wpcf7-submit:hover' => 'background-color: {{VALUE}};',
@@ -701,18 +706,18 @@ class Techt_Contact_Form7_Widget extends Techt_Base {
 		$this->add_control(
 			'submit_hover_bg_color_stop',
 			array(
-				'label'      => _x( 'Location', 'Background Control', 'petrona' ),
-				'type'       => Controls_Manager::SLIDER,
-				'size_units' => array( '%' ),
-				'default'    => array(
+				'label'       => _x( 'Location', 'Background Control', 'petrona' ),
+				'type'        => Controls_Manager::SLIDER,
+				'size_units'  => array( '%' ),
+				'default'     => array(
 					'unit' => '%',
 					'size' => 0,
 				),
 				'render_type' => 'ui',
-				'condition' => array(
+				'condition'   => array(
 					'submit_hover_bg' => array( 'gradient' ),
 				),
-				'of_type' => 'gradient',
+				'of_type'     => 'gradient',
 			)
 		);
 
@@ -726,17 +731,17 @@ class Techt_Contact_Form7_Widget extends Techt_Base {
 				'condition'   => array(
 					'submit_hover_bg' => array( 'gradient' ),
 				),
-				'of_type' => 'gradient',
+				'of_type'     => 'gradient',
 			)
 		);
 
 		$this->add_control(
 			'submit_hover_bg_color_b_stop',
 			array(
-				'label'      => _x( 'Location', 'Background Control', 'petrona' ),
-				'type'       => Controls_Manager::SLIDER,
-				'size_units' => array( '%' ),
-				'default'    => array(
+				'label'       => _x( 'Location', 'Background Control', 'petrona' ),
+				'type'        => Controls_Manager::SLIDER,
+				'size_units'  => array( '%' ),
+				'default'     => array(
 					'unit' => '%',
 					'size' => 100,
 				),
@@ -744,16 +749,16 @@ class Techt_Contact_Form7_Widget extends Techt_Base {
 				'condition'   => array(
 					'submit_hover_bg' => array( 'gradient' ),
 				),
-				'of_type' => 'gradient',
+				'of_type'     => 'gradient',
 			)
 		);
 
 		$this->add_control(
 			'submit_hover_bg_gradient_type',
 			array(
-				'label'   => _x( 'Type', 'Background Control', 'petrona' ),
-				'type'    => Controls_Manager::SELECT,
-				'options' => array(
+				'label'       => _x( 'Type', 'Background Control', 'petrona' ),
+				'type'        => Controls_Manager::SELECT,
+				'options'     => array(
 					'linear' => _x( 'Linear', 'Background Control', 'petrona' ),
 					'radial' => _x( 'Radial', 'Background Control', 'petrona' ),
 				),
@@ -762,7 +767,7 @@ class Techt_Contact_Form7_Widget extends Techt_Base {
 				'condition'   => array(
 					'submit_hover_bg' => array( 'gradient' ),
 				),
-				'of_type' => 'gradient',
+				'of_type'     => 'gradient',
 			)
 		);
 
@@ -776,28 +781,28 @@ class Techt_Contact_Form7_Widget extends Techt_Base {
 					'unit' => 'deg',
 					'size' => 180,
 				),
-				'range' => array(
+				'range'      => array(
 					'deg' => array(
 						'step' => 10,
 					),
 				),
-				'selectors' => array(
+				'selectors'  => array(
 					'{{WRAPPER}} .wpcf7 input.wpcf7-submit:hover' => 'background-color: transparent; background-image: linear-gradient({{SIZE}}{{UNIT}}, {{submit_hover_bg_color.VALUE}} {{submit_hover_bg_color_stop.SIZE}}{{submit_hover_bg_color_stop.UNIT}}, {{submit_hover_bg_color_b.VALUE}} {{submit_hover_bg_color_b_stop.SIZE}}{{submit_hover_bg_color_b_stop.UNIT}})',
 				),
-				'condition' => array(
+				'condition'  => array(
 					'submit_hover_bg'               => array( 'gradient' ),
 					'submit_hover_bg_gradient_type' => 'linear',
 				),
-				'of_type' => 'gradient',
+				'of_type'    => 'gradient',
 			)
 		);
 
 		$this->add_control(
 			'submit_hover_bg_gradient_position',
 			array(
-				'label'   => _x( 'Position', 'Background Control', 'petrona' ),
-				'type'    => Controls_Manager::SELECT,
-				'options' => array(
+				'label'     => _x( 'Position', 'Background Control', 'petrona' ),
+				'type'      => Controls_Manager::SELECT,
+				'options'   => array(
 					'center center' => _x( 'Center Center', 'Background Control', 'petrona' ),
 					'center left'   => _x( 'Center Left', 'Background Control', 'petrona' ),
 					'center right'  => _x( 'Center Right', 'Background Control', 'petrona' ),
@@ -808,7 +813,7 @@ class Techt_Contact_Form7_Widget extends Techt_Base {
 					'bottom left'   => _x( 'Bottom Left', 'Background Control', 'petrona' ),
 					'bottom right'  => _x( 'Bottom Right', 'Background Control', 'petrona' ),
 				),
-				'default' => 'center center',
+				'default'   => 'center center',
 				'selectors' => array(
 					'{{WRAPPER}} .wpcf7 input.wpcf7-submit:hover' => 'background-color: transparent; background-image: radial-gradient(at {{VALUE}}, {{submit_hover_bg_color.VALUE}} {{submit_hover_bg_color_stop.SIZE}}{{submit_hover_bg_color_stop.UNIT}}, {{submit_hover_bg_color_b.VALUE}} {{submit_hover_bg_color_b_stop.SIZE}}{{submit_hover_bg_color_b_stop.UNIT}})',
 				),
@@ -816,15 +821,15 @@ class Techt_Contact_Form7_Widget extends Techt_Base {
 					'submit_hover_bg'               => array( 'gradient' ),
 					'submit_hover_bg_gradient_type' => 'radial',
 				),
-				'of_type' => 'gradient',
+				'of_type'   => 'gradient',
 			)
 		);
 
 		$this->add_control(
 			'submit_hover_color',
 			array(
-				'label' => esc_html__( 'Text Color', 'petrona' ),
-				'type' => Controls_Manager::COLOR,
+				'label'     => esc_html__( 'Text Color', 'petrona' ),
+				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
 					'{{WRAPPER}} .wpcf7 input.wpcf7-submit:hover' => 'color: {{VALUE}}',
 				),
@@ -834,8 +839,8 @@ class Techt_Contact_Form7_Widget extends Techt_Base {
 		$this->add_group_control(
 			Group_Control_Typography::get_type(),
 			array(
-				'name' => 'submit_hover_typography',
-				'label' => esc_html__( 'Typography', 'petrona' ),
+				'name'     => 'submit_hover_typography',
+				'label'    => esc_html__( 'Typography', 'petrona' ),
 				'selector' => '{{WRAPPER}}  .wpcf7 input.wpcf7-submit:hover',
 			)
 		);
@@ -898,7 +903,7 @@ class Techt_Contact_Form7_Widget extends Techt_Base {
 				'label'       => _x( 'Background Type', 'Background Control', 'petrona' ),
 				'type'        => Controls_Manager::CHOOSE,
 				'options'     => array(
-					'color' => array(
+					'color'    => array(
 						'title' => _x( 'Classic', 'Background Control', 'petrona' ),
 						'icon'  => 'fa fa-paint-brush',
 					),
@@ -919,9 +924,9 @@ class Techt_Contact_Form7_Widget extends Techt_Base {
 				'label'     => _x( 'Color', 'Background Control', 'petrona' ),
 				'type'      => Controls_Manager::COLOR,
 				'default'   => '',
-				'global' => [
+				'global'    => array(
 					'default' => Global_Colors::COLOR_PRIMARY,
-				],
+				),
 				'title'     => _x( 'Background Color', 'Background Control', 'petrona' ),
 				'selectors' => array(
 					'{{WRAPPER}} .wpcf7 input.wpcf7-submit:focus' => 'background-color: {{VALUE}};',
@@ -935,18 +940,18 @@ class Techt_Contact_Form7_Widget extends Techt_Base {
 		$this->add_control(
 			'submit_focus_bg_color_stop',
 			array(
-				'label'      => _x( 'Location', 'Background Control', 'petrona' ),
-				'type'       => Controls_Manager::SLIDER,
-				'size_units' => array( '%' ),
-				'default'    => array(
+				'label'       => _x( 'Location', 'Background Control', 'petrona' ),
+				'type'        => Controls_Manager::SLIDER,
+				'size_units'  => array( '%' ),
+				'default'     => array(
 					'unit' => '%',
 					'size' => 0,
 				),
 				'render_type' => 'ui',
-				'condition' => array(
+				'condition'   => array(
 					'submit_focus_bg' => array( 'gradient' ),
 				),
-				'of_type' => 'gradient',
+				'of_type'     => 'gradient',
 			)
 		);
 
@@ -960,17 +965,17 @@ class Techt_Contact_Form7_Widget extends Techt_Base {
 				'condition'   => array(
 					'submit_focus_bg' => array( 'gradient' ),
 				),
-				'of_type' => 'gradient',
+				'of_type'     => 'gradient',
 			)
 		);
 
 		$this->add_control(
 			'submit_focus_bg_color_b_stop',
 			array(
-				'label'      => _x( 'Location', 'Background Control', 'petrona' ),
-				'type'       => Controls_Manager::SLIDER,
-				'size_units' => array( '%' ),
-				'default'    => array(
+				'label'       => _x( 'Location', 'Background Control', 'petrona' ),
+				'type'        => Controls_Manager::SLIDER,
+				'size_units'  => array( '%' ),
+				'default'     => array(
 					'unit' => '%',
 					'size' => 100,
 				),
@@ -978,16 +983,16 @@ class Techt_Contact_Form7_Widget extends Techt_Base {
 				'condition'   => array(
 					'submit_focus_bg' => array( 'gradient' ),
 				),
-				'of_type' => 'gradient',
+				'of_type'     => 'gradient',
 			)
 		);
 
 		$this->add_control(
 			'submit_focus_bg_gradient_type',
 			array(
-				'label'   => _x( 'Type', 'Background Control', 'petrona' ),
-				'type'    => Controls_Manager::SELECT,
-				'options' => array(
+				'label'       => _x( 'Type', 'Background Control', 'petrona' ),
+				'type'        => Controls_Manager::SELECT,
+				'options'     => array(
 					'linear' => _x( 'Linear', 'Background Control', 'petrona' ),
 					'radial' => _x( 'Radial', 'Background Control', 'petrona' ),
 				),
@@ -996,7 +1001,7 @@ class Techt_Contact_Form7_Widget extends Techt_Base {
 				'condition'   => array(
 					'submit_focus_bg' => array( 'gradient' ),
 				),
-				'of_type' => 'gradient',
+				'of_type'     => 'gradient',
 			)
 		);
 
@@ -1010,28 +1015,28 @@ class Techt_Contact_Form7_Widget extends Techt_Base {
 					'unit' => 'deg',
 					'size' => 180,
 				),
-				'range' => array(
+				'range'      => array(
 					'deg' => array(
 						'step' => 10,
 					),
 				),
-				'selectors' => array(
+				'selectors'  => array(
 					'{{WRAPPER}} .wpcf7 input.wpcf7-submit:focus' => 'background-color: transparent; background-image: linear-gradient({{SIZE}}{{UNIT}}, {{submit_focus_bg_color.VALUE}} {{submit_focus_bg_color_stop.SIZE}}{{submit_focus_bg_color_stop.UNIT}}, {{submit_focus_bg_color_b.VALUE}} {{submit_focus_bg_color_b_stop.SIZE}}{{submit_focus_bg_color_b_stop.UNIT}})',
 				),
-				'condition' => array(
+				'condition'  => array(
 					'submit_focus_bg'               => array( 'gradient' ),
 					'submit_focus_bg_gradient_type' => 'linear',
 				),
-				'of_type' => 'gradient',
+				'of_type'    => 'gradient',
 			)
 		);
 
 		$this->add_control(
 			'submit_focus_bg_gradient_position',
 			array(
-				'label'   => _x( 'Position', 'Background Control', 'petrona' ),
-				'type'    => Controls_Manager::SELECT,
-				'options' => array(
+				'label'     => _x( 'Position', 'Background Control', 'petrona' ),
+				'type'      => Controls_Manager::SELECT,
+				'options'   => array(
 					'center center' => _x( 'Center Center', 'Background Control', 'petrona' ),
 					'center left'   => _x( 'Center Left', 'Background Control', 'petrona' ),
 					'center right'  => _x( 'Center Right', 'Background Control', 'petrona' ),
@@ -1042,7 +1047,7 @@ class Techt_Contact_Form7_Widget extends Techt_Base {
 					'bottom left'   => _x( 'Bottom Left', 'Background Control', 'petrona' ),
 					'bottom right'  => _x( 'Bottom Right', 'Background Control', 'petrona' ),
 				),
-				'default' => 'center center',
+				'default'   => 'center center',
 				'selectors' => array(
 					'{{WRAPPER}} .wpcf7 input.wpcf7-submit:focus' => 'background-color: transparent; background-image: radial-gradient(at {{VALUE}}, {{submit_focus_bg_color.VALUE}} {{submit_focus_bg_color_stop.SIZE}}{{submit_focus_bg_color_stop.UNIT}}, {{submit_focus_bg_color_b.VALUE}} {{submit_focus_bg_color_b_stop.SIZE}}{{submit_focus_bg_color_b_stop.UNIT}})',
 				),
@@ -1050,15 +1055,15 @@ class Techt_Contact_Form7_Widget extends Techt_Base {
 					'submit_focus_bg'               => array( 'gradient' ),
 					'submit_focus_bg_gradient_type' => 'radial',
 				),
-				'of_type' => 'gradient',
+				'of_type'   => 'gradient',
 			)
 		);
 
 		$this->add_control(
 			'submit_focus_color',
 			array(
-				'label' => esc_html__( 'Text Color', 'petrona' ),
-				'type' => Controls_Manager::COLOR,
+				'label'     => esc_html__( 'Text Color', 'petrona' ),
+				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
 					'{{WRAPPER}} .wpcf7 input.wpcf7-submit:focus' => 'color: {{VALUE}}',
 				),
@@ -1068,8 +1073,8 @@ class Techt_Contact_Form7_Widget extends Techt_Base {
 		$this->add_group_control(
 			Group_Control_Typography::get_type(),
 			array(
-				'name' => 'submit_focus_typography',
-				'label' => esc_html__( 'Typography', 'petrona' ),
+				'name'     => 'submit_focus_typography',
+				'label'    => esc_html__( 'Typography', 'petrona' ),
 				'selector' => '{{WRAPPER}}  .wpcf7 input.wpcf7-submit:focus',
 			)
 		);
@@ -1130,7 +1135,7 @@ class Techt_Contact_Form7_Widget extends Techt_Base {
 				'selectors'  => array(
 					'{{WRAPPER}} .wpcf7 input.wpcf7-submit' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
-				'separator' => 'before',
+				'separator'  => 'before',
 			)
 		);
 
@@ -1207,11 +1212,11 @@ class Techt_Contact_Form7_Widget extends Techt_Base {
 		$this->add_responsive_control(
 			'alert_alignment',
 			array(
-				'label'   => esc_html__( 'Alignment', 'petrona' ),
-				'type'    => Controls_Manager::CHOOSE,
-				'default' => 'left',
-				'options' => array(
-					'left'    => array(
+				'label'     => esc_html__( 'Alignment', 'petrona' ),
+				'type'      => Controls_Manager::CHOOSE,
+				'default'   => 'left',
+				'options'   => array(
+					'left'   => array(
 						'title' => esc_html__( 'Left', 'petrona' ),
 						'icon'  => 'fa fa-align-left',
 					),
@@ -1219,12 +1224,12 @@ class Techt_Contact_Form7_Widget extends Techt_Base {
 						'title' => esc_html__( 'Center', 'petrona' ),
 						'icon'  => 'fa fa-align-center',
 					),
-					'right' => array(
+					'right'  => array(
 						'title' => esc_html__( 'Right', 'petrona' ),
 						'icon'  => 'fa fa-align-right',
 					),
 				),
-				'selectors'  => array(
+				'selectors' => array(
 					'{{WRAPPER}} .wpcf7 div.wpcf7-response-output' => 'text-align: {{VALUE}};',
 				),
 			)
@@ -1264,10 +1269,10 @@ class Techt_Contact_Form7_Widget extends Techt_Base {
 		$this->add_group_control(
 			Group_Control_Border::get_type(),
 			array(
-				'name'           => 'sent_border',
-				'label'          => esc_html__( 'Border', 'petrona' ),
-				'placeholder'    => '1px',
-				'selector'       => '{{WRAPPER}} .wpcf7 div.wpcf7-mail-sent-ok',
+				'name'        => 'sent_border',
+				'label'       => esc_html__( 'Border', 'petrona' ),
+				'placeholder' => '1px',
+				'selector'    => '{{WRAPPER}} .wpcf7 div.wpcf7-mail-sent-ok',
 			)
 		);
 
@@ -1313,10 +1318,10 @@ class Techt_Contact_Form7_Widget extends Techt_Base {
 		$this->add_group_control(
 			Group_Control_Border::get_type(),
 			array(
-				'name'           => 'error_border',
-				'label'          => esc_html__( 'Border', 'petrona' ),
-				'placeholder'    => '1px',
-				'selector'       => '{{WRAPPER}} .wpcf7 div.wpcf7-mail-sent-ng',
+				'name'        => 'error_border',
+				'label'       => esc_html__( 'Border', 'petrona' ),
+				'placeholder' => '1px',
+				'selector'    => '{{WRAPPER}} .wpcf7 div.wpcf7-mail-sent-ng',
 			)
 		);
 
@@ -1362,10 +1367,10 @@ class Techt_Contact_Form7_Widget extends Techt_Base {
 		$this->add_group_control(
 			Group_Control_Border::get_type(),
 			array(
-				'name'           => 'invalid_alert_border',
-				'label'          => esc_html__( 'Border', 'petrona' ),
-				'placeholder'    => '1px',
-				'selector'       => '{{WRAPPER}} .wpcf7 div.wpcf7-validation-errors',
+				'name'        => 'invalid_alert_border',
+				'label'       => esc_html__( 'Border', 'petrona' ),
+				'placeholder' => '1px',
+				'selector'    => '{{WRAPPER}} .wpcf7 div.wpcf7-validation-errors',
 			)
 		);
 
@@ -1384,7 +1389,7 @@ class Techt_Contact_Form7_Widget extends Techt_Base {
 				'type'      => Controls_Manager::HEADING,
 				'separator' => 'before',
 			)
-	);
+		);
 
 		$this->add_control(
 			'spam_color',
@@ -1411,10 +1416,10 @@ class Techt_Contact_Form7_Widget extends Techt_Base {
 		$this->add_group_control(
 			Group_Control_Border::get_type(),
 			array(
-				'name'           => 'spam_border',
-				'label'          => esc_html__( 'Border', 'petrona' ),
-				'placeholder'    => '1px',
-				'selector'       => '{{WRAPPER}} .wpcf7 div.wpcf7-spam-blocked',
+				'name'        => 'spam_border',
+				'label'       => esc_html__( 'Border', 'petrona' ),
+				'placeholder' => '1px',
+				'selector'    => '{{WRAPPER}} .wpcf7 div.wpcf7-spam-blocked',
 			)
 		);
 
@@ -1439,10 +1444,12 @@ class Techt_Contact_Form7_Widget extends Techt_Base {
 			return array();
 		}
 
-		$forms = \WPCF7_ContactForm::find( array(
-			'orderby' => 'title',
-			'order'   => 'ASC',
-		) );
+		$forms = \WPCF7_ContactForm::find(
+			array(
+				'orderby' => 'title',
+				'order'   => 'ASC',
+			)
+		);
 
 		if ( empty( $forms ) ) {
 			return array();
@@ -1486,9 +1493,7 @@ class Techt_Contact_Form7_Widget extends Techt_Base {
 		}
 
 		$this->_close_wrap();
-
 	}
-
 }
 
 Plugin::instance()->widgets_manager->register( new Techt_Contact_Form7_Widget() );

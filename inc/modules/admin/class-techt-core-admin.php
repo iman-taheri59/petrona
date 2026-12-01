@@ -1,7 +1,7 @@
 <?php
 
-class Techt_Core_Admin
-{
+class Techt_Core_Admin {
+
 
 	/**
 	 * The ID of this plugin.
@@ -28,10 +28,9 @@ class Techt_Core_Admin
 	 * @param      string    $plugin_name       The name of this plugin.
 	 * @param      string    $version    The version of this plugin.
 	 */
-	public function __construct($plugin_name, $version)
-	{
+	public function __construct( $plugin_name, $version ) {
 		$this->plugin_name = $plugin_name;
-		$this->version = $version;
+		$this->version     = $version;
 	}
 
 	/**
@@ -39,8 +38,7 @@ class Techt_Core_Admin
 	 *
 	 * @since    1.0.0
 	 */
-	public function enqueue_styles()
-	{
+	public function enqueue_styles() {
 
 		/**
 		 * This function is provided for demonstration purposes only.
@@ -53,14 +51,13 @@ class Techt_Core_Admin
 		 * between the defined hooks and the functions defined in this
 		 * class.
 		 */
-		wp_enqueue_style('wp-color-picker');
-		wp_enqueue_style('techt-select2', TECHT_MADULES_URL . '/admin/assets/css/select.css', false, $this->version, 'all');
-		wp_enqueue_style($this->plugin_name, TECHT_MADULES_URL . '/admin/assets/css/metaboxes.css', array('wp-color-picker'), $this->version, 'all');
-		if(! is_rtl()){
-			wp_style_add_data( $this->plugin_name, 'ltr', 'replace' ); 
+		wp_enqueue_style( 'wp-color-picker' );
+		wp_enqueue_style( 'techt-select2', TECHT_MADULES_URL . '/admin/assets/css/select.css', false, $this->version, 'all' );
+		wp_enqueue_style( $this->plugin_name, TECHT_MADULES_URL . '/admin/assets/css/metaboxes.css', array( 'wp-color-picker' ), $this->version, 'all' );
+		if ( ! is_rtl() ) {
+			wp_style_add_data( $this->plugin_name, 'ltr', 'replace' );
 			wp_enqueue_style( $this->plugin_name, get_stylesheet_uri() );
 		}
-		
 	}
 
 	/**
@@ -68,8 +65,7 @@ class Techt_Core_Admin
 	 *
 	 * @since    1.0.0
 	 */
-	public function enqueue_scripts()
-	{
+	public function enqueue_scripts() {
 
 		/**
 		 * This function is provided for demonstration purposes only.
@@ -83,9 +79,9 @@ class Techt_Core_Admin
 		 * class.
 		 */
 
-		wp_enqueue_script('techt-select2', TECHT_MADULES_URL . '/admin/assets/js/select.js', array('jquery'), $this->version, false);
-		wp_enqueue_script($this->plugin_name, TECHT_MADULES_URL . '/admin/assets/js/metaboxes.js', array('jquery', 'wp-color-picker'), $this->version, false);
-		wp_enqueue_script('wp-color-picker-alpha', TECHT_MADULES_URL . '/admin/assets/js/wp-color-picker-alpha.min.js', array('jquery', 'wp-color-picker'), $this->version, false);
+		wp_enqueue_script( 'techt-select2', TECHT_MADULES_URL . '/admin/assets/js/select.js', array( 'jquery' ), $this->version, false );
+		wp_enqueue_script( $this->plugin_name, TECHT_MADULES_URL . '/admin/assets/js/metaboxes.js', array( 'jquery', 'wp-color-picker' ), $this->version, false );
+		wp_enqueue_script( 'wp-color-picker-alpha', TECHT_MADULES_URL . '/admin/assets/js/wp-color-picker-alpha.min.js', array( 'jquery', 'wp-color-picker' ), $this->version, false );
 		wp_add_inline_script(
 			'wp-color-picker-alpha',
 			'jQuery( function() { jQuery( ".color-picker" ).wpColorPicker(); } );'

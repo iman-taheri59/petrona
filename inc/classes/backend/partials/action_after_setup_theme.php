@@ -1,5 +1,7 @@
-<?php 
-if ( ! defined( 'ABSPATH' ) ) die( esc_html__( 'Direct access forbidden.', 'petrona' ) );
+<?php
+if ( ! defined( 'ABSPATH' ) ) {
+	die( esc_html__( 'Direct access forbidden.', 'petrona' ) );
+}
 
 /*
  * Make theme available for translation.
@@ -37,10 +39,10 @@ add_theme_support( 'post-thumbnails' );
  * @package Petrona
  * @since 1.0
  */
-register_nav_menus( 
-    array(
-        'main-menu' => esc_html__( 'Main Menu', 'petrona' ),
-    ) 
+register_nav_menus(
+	array(
+		'main-menu' => esc_html__( 'Main Menu', 'petrona' ),
+	)
 );
 
 /**
@@ -48,9 +50,17 @@ register_nav_menus(
  * @package Petrona
  * @since 1.0
  */
-add_theme_support( 'html5', array(
-    'search-form', 'comment-form', 'comment-list', 'gallery', 'caption', 'script', 'style',
-    ) 
+add_theme_support(
+	'html5',
+	array(
+		'search-form',
+		'comment-form',
+		'comment-list',
+		'gallery',
+		'caption',
+		'script',
+		'style',
+	)
 );
 
 /**
@@ -58,10 +68,16 @@ add_theme_support( 'html5', array(
  * @package Petrona
  * @since 1.0
  */
-add_theme_support( 'custom-background', apply_filters( 'techt_custom_background_args', array (
-    'default-color' => 'ffffff',
-    'default-image' => '',
-) ) );
+add_theme_support(
+	'custom-background',
+	apply_filters(
+		'techt_custom_background_args',
+		array(
+			'default-color' => 'ffffff',
+			'default-image' => '',
+		)
+	)
+);
 
 /**
  * Enable support for custom Header Image.
@@ -69,10 +85,10 @@ add_theme_support( 'custom-background', apply_filters( 'techt_custom_background_
  * @since 1.0
  */
 $args = array(
-    'flex-width'    => true,
-    'width'         => 1920,
-    'flex-height'    => true,
-    'height'        => 600,
+	'flex-width'  => true,
+	'width'       => 1920,
+	'flex-height' => true,
+	'height'      => 600,
 );
 add_theme_support( 'custom-header', $args );
 
@@ -87,26 +103,26 @@ $logo_height = 60;
 
 // If the retina setting is active, double the recommended width and height.
 if ( get_theme_mod( 'retina_logo', false ) ) {
-    $logo_width  = floor( $logo_width * 2 );
-    $logo_height = floor( $logo_height * 2 );
+	$logo_width  = floor( $logo_width * 2 );
+	$logo_height = floor( $logo_height * 2 );
 }
 $techt_custom_logo = array(
-    'height'      => $logo_height,
-    'width'       => $logo_width,
-    'flex-height' => true,
-    'flex-width'  => true,
+	'height'      => $logo_height,
+	'width'       => $logo_width,
+	'flex-height' => true,
+	'flex-width'  => true,
 );
 add_theme_support( 'custom-logo', $techt_custom_logo );
 
 
-/** 
+/**
  * Enable WP Responsive embedded content
  *
  * @since 1.0
  */
 add_theme_support( 'responsive-embeds' );
 
-/** 
+/**
  * Enable WP Gutenberg Align Wide
  *
  * @since 1.0
@@ -114,14 +130,14 @@ add_theme_support( 'responsive-embeds' );
 add_theme_support( 'align-wide' );
 
 
-/** 
+/**
  * Enable selective refresh for widgets.
  *
  * @since 1.0
  */
 add_theme_support( 'customize-selective-refresh-widgets' );
 
-/** 
+/**
  * Enable WP Gutenberg Block Style
  *
  * @since 1.0

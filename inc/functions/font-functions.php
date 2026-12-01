@@ -13,7 +13,8 @@
  */
 function techt_get_standard_fonts() {
 	return apply_filters(
-		'techt_google_fonts_array', array(
+		'techt_google_fonts_array',
+		array(
 			'Arial, Helvetica, sans-serif',
 			'Arial Black, Gadget, sans-serif',
 			'Bookman Old Style, serif',
@@ -68,12 +69,12 @@ function techt_enqueue_google_font( $font ) {
 
 	// Sanitize font name
 	$font = trim( $font );
-	
+
 	$base_url = 'https://fonts.googleapis.com/css';
 
 	// Apply the chosen subset from customizer
 	$subsets     = '';
-	$get_subsets = Techt_Utility::theme_options( array('font_subsets', array( 'latin' ) ) );
+	$get_subsets = Techt_Utility::theme_options( array( 'font_subsets', array( 'latin' ) ) );
 
 	if ( ! empty( $get_subsets ) ) {
 		$font_subsets = array();
@@ -123,9 +124,9 @@ function techt_enqueue_google_fonts_url( $font ) {
 	$base_url = 'https://fonts.googleapis.com/css';
 
 	// Apply the chosen subset from customizer
-	$subsets     = '';
+	$subsets = '';
 
-	$get_subsets = Techt_Utility::theme_options( array('font_subsets', array( 'latin' ) ) );
+	$get_subsets = Techt_Utility::theme_options( array( 'font_subsets', array( 'latin' ) ) );
 
 	if ( ! empty( $get_subsets ) ) {
 		$font_subsets = array();
@@ -162,10 +163,11 @@ function techt_enqueue_google_fonts_url( $font ) {
  */
 function techt_get_persian_fonts_array() {
 	return apply_filters(
-		'techt_persian_fonts_array', array(
+		'techt_persian_fonts_array',
+		array(
 			'Vazir',
 			'VazirWOL',
-			'VazirFD'
+			'VazirFD',
 		)
 	);
 }
@@ -195,7 +197,6 @@ function techt_enqueue_persian_font( $font ) {
 	// Weights
 	$weights = apply_filters( 'techt_font_weights', array( '100', '300', '400', '500', '700', '900' ) );
 
-	
 	$url = get_theme_file_uri( '/assets/css/persian-fonts.css' );
 
 	// Enqueue style
@@ -222,7 +223,7 @@ function techt_enqueue_persian_fonts_url( $font ) {
 	$base_url = 'https://v1.fontapi.ir/css/';
 
 	// Weights
-	$weights = apply_filters( 'techt_font_weights',  array( '100', '300', '400', '500', '700', '900' ) );
+	$weights = apply_filters( 'techt_font_weights', array( '100', '300', '400', '500', '700', '900' ) );
 
 	// Add weights to URL
 	if ( ! empty( $weights ) ) {

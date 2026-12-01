@@ -1,6 +1,6 @@
 <?php
 use Elementor\Controls_Manager;
-Class Techt_Image_Tag extends \Elementor\Core\DynamicTags\Data_Tag {
+class Techt_Image_Tag extends \Elementor\Core\DynamicTags\Data_Tag {
 
 	/**
 	* Get Name
@@ -29,7 +29,7 @@ Class Techt_Image_Tag extends \Elementor\Core\DynamicTags\Data_Tag {
 	public function get_title() {
 		return esc_html__( 'Featured Images', 'petrona' );
 	}
-   
+
 	/**
 	* Get Group
 	*
@@ -55,7 +55,7 @@ Class Techt_Image_Tag extends \Elementor\Core\DynamicTags\Data_Tag {
 	* @return array
 	*/
 	public function get_categories() {
-		return [ \Elementor\Modules\DynamicTags\Module::IMAGE_CATEGORY ];
+		return array( \Elementor\Modules\DynamicTags\Module::IMAGE_CATEGORY );
 	}
 
 	/**
@@ -94,10 +94,10 @@ Class Techt_Image_Tag extends \Elementor\Core\DynamicTags\Data_Tag {
 		$thumbnail_id = get_post_thumbnail_id();
 
 		if ( $thumbnail_id ) {
-			$image_data = [
-				'id' => $thumbnail_id,
+			$image_data = array(
+				'id'  => $thumbnail_id,
 				'url' => wp_get_attachment_image_src( $thumbnail_id, 'full' )[0],
-			];
+			);
 		} else {
 			$image_data = $this->get_settings( 'fallback_image' );
 		}

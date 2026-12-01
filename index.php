@@ -10,6 +10,6 @@
  *
  * @package Petrona
  */
-get_header(); 
-    do_action('techt_archive_template');
-get_footer(); 
+get_header();
+	do_action( 'techt_archive_template' );
+get_footer();

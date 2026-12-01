@@ -1,7 +1,7 @@
 <?php
 
-class Techt_Core_Public
-{
+class Techt_Core_Public {
+
 
 	/**
 	 * The ID of this plugin.
@@ -28,11 +28,10 @@ class Techt_Core_Public
 	 * @param      string    $plugin_name       The name of the plugin.
 	 * @param      string    $version    The version of this plugin.
 	 */
-	public function __construct($plugin_name, $version)
-	{
+	public function __construct( $plugin_name, $version ) {
 
 		$this->plugin_name = $plugin_name;
-		$this->version = $version;
+		$this->version     = $version;
 	}
 
 	/**
@@ -40,8 +39,7 @@ class Techt_Core_Public
 	 *
 	 * @since    1.0.0
 	 */
-	public function enqueue_styles()
-	{
+	public function enqueue_styles() {
 
 		/**
 		 * This function is provided for demonstration purposes only.
@@ -54,11 +52,11 @@ class Techt_Core_Public
 		 * between the defined hooks and the functions defined in this
 		 * class.
 		 */
-	
+
 		// $suffix = (defined('SCRIPT_DEBUG') && SCRIPT_DEBUG) ? '' : '.min';
 		$ltr = ! is_rtl() ? '-ltr' : '';
 
-		wp_enqueue_style($this->plugin_name, TECHT_MADULES_URL . '/public/assets/css/techt-public' . $ltr . '.css', array(), $this->version, 'all');	
+		wp_enqueue_style( $this->plugin_name, TECHT_MADULES_URL . '/public/assets/css/techt-public' . $ltr . '.css', array(), $this->version, 'all' );
 	}
 
 	/**
@@ -66,8 +64,7 @@ class Techt_Core_Public
 	 *
 	 * @since    1.0.0
 	 */
-	public function enqueue_scripts()
-	{
+	public function enqueue_scripts() {
 
 		/**
 		 * This function is provided for demonstration purposes only.
@@ -82,6 +79,5 @@ class Techt_Core_Public
 		 */
 
 		//wp_enqueue_script( $this->plugin_name, TECHT_MADULES_URL . 'public/js/techt-public.js', array( 'jquery' ), $this->version, false );
-
 	}
 }

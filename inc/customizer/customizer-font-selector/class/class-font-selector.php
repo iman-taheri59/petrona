@@ -48,47 +48,58 @@ class Techt_Font_Selector extends WP_Customize_Control {
 
 			<select class="techt-typography-select" <?php $this->link(); ?>>
 				<option value="" 
-				<?php if ( ! $this_val ) {
-					echo 'selected="selected"';} ?>><?php esc_html_e( 'Default', 'petrona' ); ?></option>
+				<?php
+				if ( ! $this_val ) {
+					echo 'selected="selected"';}
+				?>
+					><?php esc_html_e( 'Default', 'petrona' ); ?></option>
 				<?php
 
 				// Persian font options
 				$persian_fonts = techt_get_persian_fonts_array();
-				if ( ! empty( $persian_fonts ) ) { ?>
+				if ( ! empty( $persian_fonts ) ) {
+					?>
 					<optgroup label="<?php esc_attr_e( 'Persian Fonts', 'petrona' ); ?>">
 						<?php
 						// Loop through font options and add to select
-						foreach ( $persian_fonts as $font ) { ?>
-							<option value="<?php echo esc_html( $font ); ?>" <?php selected( $font, $this_val ); 	?>><?php echo esc_html( $font ); ?></option>
+						foreach ( $persian_fonts as $font ) {
+							?>
+							<option value="<?php echo esc_html( $font ); ?>" <?php selected( $font, $this_val ); ?>><?php echo esc_html( $font ); ?></option>
 						<?php } ?>
 					</optgroup>
-				<?php }
+					<?php
+				}
 				// Get Standard font options
 				$std_fonts = techt_get_standard_fonts();
-				if ( ! empty( $std_fonts ) ) { ?>
+				if ( ! empty( $std_fonts ) ) {
+					?>
 					<optgroup label="<?php esc_attr_e( 'Standard Fonts', 'petrona' ); ?>">
 						<?php
 						// Loop through font options and add to select
 						foreach ( $std_fonts as $font ) {
-						?>
-							<option value="<?php echo esc_html( $font ); ?>" <?php selected( $font, $this_val ); 	?>><?php echo esc_html( $font ); ?></option>
+							?>
+							<option value="<?php echo esc_html( $font ); ?>" <?php selected( $font, $this_val ); ?>><?php echo esc_html( $font ); ?></option>
 						<?php } ?>
 					</optgroup>
-				<?php }
+					<?php
+				}
 				// Google font options
 				$google_fonts = techt_get_google_fonts_array();
-				if ( ! empty( $google_fonts ) ) { ?>
+				if ( ! empty( $google_fonts ) ) {
+					?>
 					<optgroup label="<?php esc_attr_e( 'Google Fonts', 'petrona' ); ?>">
 						<?php
 						// Loop through font options and add to select
-						foreach ( $google_fonts as $font ) { ?>
-							<option value="<?php echo esc_html( $font ); ?>" <?php selected( $font, $this_val ); 	?>><?php echo esc_html( $font ); ?></option>
+						foreach ( $google_fonts as $font ) {
+							?>
+							<option value="<?php echo esc_html( $font ); ?>" <?php selected( $font, $this_val ); ?>><?php echo esc_html( $font ); ?></option>
 						<?php } ?>
 					</optgroup>
-				<?php }
-			
-			?>	
-			</select>
+					<?php
+				}
+
+				?>
+						</select>
 		</label>
 		<?php
 	}

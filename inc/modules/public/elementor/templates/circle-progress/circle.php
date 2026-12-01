@@ -5,7 +5,7 @@
 
 $settings   = $this->get_settings_for_display();
 $size       = isset( $settings['circle_size']['size'] ) ? $settings['circle_size']['size'] : $settings['circle_size'];
-$size 		= $size ? $size : 110;
+$size       = $size ? $size : 110;
 $radius     = $size / 2;
 $center     = $radius;
 $viewbox    = sprintf( '0 0 %1$s %1$s', $size );
@@ -33,12 +33,12 @@ $meter_stroke = ( 'color' === $settings['bg_stroke_type'] ) ? $settings['val_bg_
 $value_stroke = ( 'color' === $settings['val_stroke_type'] ) ? $settings['val_stroke_color'] : 'url(#techt-circle-progress-value-gradient-' . $this->get_id() . ')';
 
 // Tablet size data.
-$tablet_size    = isset($settings['circle_size_tablet']['size']) ? intval($settings['circle_size_tablet']['size']) : $size;
+$tablet_size    = isset( $settings['circle_size_tablet']['size'] ) ? intval( $settings['circle_size_tablet']['size'] ) : $size;
 $tablet_viewbox = sprintf( '0 0 %1$s %1$s', $tablet_size );
 $tablet_center  = $tablet_size / 2;
 
-$tablet_val_stroke = isset( $settings['value_stroke_tablet']['size'] ) ? intval($settings['value_stroke_tablet']['size']) : $val_stroke;
-$tablet_bg_stroke  = isset( $settings['bg_stroke_tablet']['size'] ) ? intval($settings['bg_stroke_tablet']['size']) : $bg_stroke;
+$tablet_val_stroke = isset( $settings['value_stroke_tablet']['size'] ) ? intval( $settings['value_stroke_tablet']['size'] ) : $val_stroke;
+$tablet_bg_stroke  = isset( $settings['bg_stroke_tablet']['size'] ) ? intval( $settings['bg_stroke_tablet']['size'] ) : $bg_stroke;
 
 $tablet_max    = ( $tablet_val_stroke >= $tablet_bg_stroke ) ? $tablet_val_stroke : $tablet_bg_stroke;
 $tablet_radius = ( $tablet_size / 2 ) - ( $tablet_max / 2 );
@@ -46,12 +46,12 @@ $tablet_radius = ( $tablet_size / 2 ) - ( $tablet_max / 2 );
 $tablet_circumference = 2 * M_PI * $tablet_radius;
 
 // Mobile size data.
-$mobile_size    = isset($settings['circle_size_mobile']['size']) ? intval($settings['circle_size_mobile']['size']) : $tablet_size;
+$mobile_size    = isset( $settings['circle_size_mobile']['size'] ) ? intval( $settings['circle_size_mobile']['size'] ) : $tablet_size;
 $mobile_viewbox = sprintf( '0 0 %1$s %1$s', $mobile_size );
 $mobile_center  = $mobile_size / 2;
 
-$mobile_val_stroke = isset( $settings['value_stroke_mobile']['size'] ) ? intval($settings['value_stroke_mobile']['size']) : $tablet_val_stroke;
-$mobile_bg_stroke  = isset( $settings['bg_stroke_mobile']['size'] ) ? intval($settings['bg_stroke_mobile']['size']) : $tablet_bg_stroke;
+$mobile_val_stroke = isset( $settings['value_stroke_mobile']['size'] ) ? intval( $settings['value_stroke_mobile']['size'] ) : $tablet_val_stroke;
+$mobile_bg_stroke  = isset( $settings['bg_stroke_mobile']['size'] ) ? intval( $settings['bg_stroke_mobile']['size'] ) : $tablet_bg_stroke;
 
 $mobile_max    = ( $mobile_val_stroke >= $mobile_bg_stroke ) ? $mobile_val_stroke : $mobile_bg_stroke;
 $mobile_radius = ( $mobile_size / 2 ) - ( $mobile_max / 2 );
@@ -68,7 +68,7 @@ $responsive_sizes = array(
 		'bgStroke'      => $bg_stroke,
 		'circumference' => $circumference,
 	),
-	'tablet' => array(
+	'tablet'  => array(
 		'size'          => $tablet_size,
 		'viewBox'       => $tablet_viewbox,
 		'center'        => $tablet_center,
@@ -77,7 +77,7 @@ $responsive_sizes = array(
 		'bgStroke'      => $tablet_bg_stroke,
 		'circumference' => $tablet_circumference,
 	),
-	'mobile' => array(
+	'mobile'  => array(
 		'size'          => $mobile_size,
 		'viewBox'       => $mobile_viewbox,
 		'center'        => $mobile_center,
@@ -88,8 +88,8 @@ $responsive_sizes = array(
 	),
 );
 
-$val_bg_gradient_angle     = ! empty( $settings['val_bg_gradient_angle'] ) ? intval($settings['val_bg_gradient_angle']) : 0;
-$val_stroke_gradient_angle = ! empty( $settings['val_stroke_gradient_angle'] ) ? intval($settings['val_stroke_gradient_angle']) : 0;
+$val_bg_gradient_angle     = ! empty( $settings['val_bg_gradient_angle'] ) ? intval( $settings['val_bg_gradient_angle'] ) : 0;
+$val_stroke_gradient_angle = ! empty( $settings['val_stroke_gradient_angle'] ) ? intval( $settings['val_stroke_gradient_angle'] ) : 0;
 
 ?>
 <svg class="techt-circle-progress" width="<?php echo $size; ?>" height="<?php echo $size; ?>" viewBox="<?php echo $viewbox; ?>" data-radius="<?php echo $radius; ?>" data-circumference="<?php echo $circumference; ?>" data-responsive-sizes="<?php echo esc_attr( json_encode( $responsive_sizes ) ); ?>">

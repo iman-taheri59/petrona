@@ -7,7 +7,9 @@ use Elementor\Controls_Manager;
 use Elementor\Core\Kits\Documents\Tabs\Global_Colors;
 use Elementor\Core\Kits\Documents\Tabs\Global_Typography;
 
-if (!defined('ABSPATH')) exit; // Exit if accessed directly
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly
+}
 
 /**
  * Advance Heading Widget.
@@ -15,36 +17,32 @@ if (!defined('ABSPATH')) exit; // Exit if accessed directly
  *
  * @since 1.0
  */
-class Techt_Advance_Button_Widget extends Widget_Button
-{
+class Techt_Advance_Button_Widget extends Widget_Button {
+
 	use Button_Trait;
-    public function get_name()
-	{
+
+	public function get_name() {
 		return 'petrona-advance-button';
 	}
 
-	public function get_title()
-	{
-		return esc_html__('Advance Button', 'petrona');
+	public function get_title() {
+		return esc_html__( 'Advance Button', 'petrona' );
 	}
 
-	public function get_icon()
-	{
+	public function get_icon() {
 		return 'eicon-button';
 	}
 
-	public function get_categories()
-	{
-		return ['techt-category'];
+	public function get_categories() {
+		return array( 'techt-category' );
 	}
 
-    /**
+	/**
 	 * Render widget output on the frontend.
 	 *
 	 * @since 1.0
 	 */
-	protected function render()
-	{
+	protected function render() {
 		if ( empty( $instance ) ) {
 			$instance = $this;
 		}
@@ -58,7 +56,7 @@ class Techt_Advance_Button_Widget extends Widget_Button
 			$instance->add_render_attribute( 'button', 'class', 'elementor-button-link' );
 		}
 
-		$instance->add_render_attribute( 'button', ['class'=>['elementor-button', 'techt-advance-button', 'petrona-line-effect']] );
+		$instance->add_render_attribute( 'button', array( 'class' => array( 'elementor-button', 'techt-advance-button', 'petrona-line-effect' ) ) );
 		$instance->add_render_attribute( 'button', 'role', 'button' );
 		if ( ! empty( $settings['button_css_id'] ) ) {
 			$instance->add_render_attribute( 'button', 'id', $settings['button_css_id'] );
@@ -77,11 +75,11 @@ class Techt_Advance_Button_Widget extends Widget_Button
 			<a <?php $instance->print_render_attribute_string( 'button' ); ?>>
 				<?php $this->render_text( $instance ); ?>
 				<div class="petrona-line vertical"></div>
-  				<div class="petrona-line horizontal"></div>
+					<div class="petrona-line horizontal"></div>
 			</a>
 		</div>
 		<?php
-    }
+	}
 	protected function content_template() {
 		?>
 		<#
@@ -105,11 +103,10 @@ class Techt_Advance_Button_Widget extends Widget_Button
 					<span {{{ view.getRenderAttributeString( 'text' ) }}}>{{{ settings.text }}}</span>
 				</span>
 				<div class="line vertical"></div>
-  				<div class="line horizontal"></div>
+					<div class="line horizontal"></div>
 			</a>
 		</div>
 		<?php
 	}
-	
 }
-Plugin::instance()->widgets_manager->register(new Techt_Advance_Button_Widget());
+Plugin::instance()->widgets_manager->register( new Techt_Advance_Button_Widget() );

@@ -50,7 +50,6 @@ class Techt_Core {
 		$this->load_dependencies();
 		$this->define_admin_hooks();
 		$this->define_public_hooks();
-		
 	}
 
 	/**
@@ -71,34 +70,34 @@ class Techt_Core {
 	 */
 	private function load_dependencies() {
 
-		require_once TECHT_MADULES_PATH . '/includes/class-techt-core-loader.php';		
+		require_once TECHT_MADULES_PATH . '/includes/class-techt-core-loader.php';
 
 		/**
 		 * The Post like features
 		 */
-		require_once TECHT_MADULES_PATH . '/includes/post-like.php';	
-		
+		require_once TECHT_MADULES_PATH . '/includes/post-like.php';
+
 		/**
 		 * The login/register features
 		 */
 		require_once TECHT_MADULES_PATH . '/includes/login-register.php';
 
-		require_once TECHT_MADULES_PATH . '/includes/class-techt-download-handler.php'; 
+		require_once TECHT_MADULES_PATH . '/includes/class-techt-download-handler.php';
 
 		/**
 		 * The Image Resizer Scripts
 		 */
-		require_once TECHT_MADULES_PATH . '/includes/aq_resizer.php';		
+		require_once TECHT_MADULES_PATH . '/includes/aq_resizer.php';
 
 		/**
 		* Core Utility File
 		*/
-		require_once TECHT_MADULES_PATH . '/includes/class-techt-core-utility.php';		
+		require_once TECHT_MADULES_PATH . '/includes/class-techt-core-utility.php';
 
 		/**
 		 * Common Functions
 		*/
-		require_once TECHT_MADULES_PATH . '/includes/techt-common.php';	
+		require_once TECHT_MADULES_PATH . '/includes/techt-common.php';
 
 		/**
 		 * Custom Post Type
@@ -108,7 +107,7 @@ class Techt_Core {
 		/**
 		 * The class responsible for defining all actions that occur in the admin area.
 		 */
-		require_once TECHT_MADULES_PATH . '/admin/class-techt-core-admin.php';		
+		require_once TECHT_MADULES_PATH . '/admin/class-techt-core-admin.php';
 
 		/**
 		 * The class loading all meta box for page, portfolio, posts and templates.
@@ -127,11 +126,9 @@ class Techt_Core {
 		 */
 		require_once TECHT_MADULES_PATH . '/public/elementor/class-techt-elementor.php';
 
-        
-        require_once TECHT_MADULES_PATH . '/includes/nav_menu_fields.php';
+		require_once TECHT_MADULES_PATH . '/includes/nav_menu_fields.php';
 
 		$this->loader = new Techt_Core_Loader();
-
 	}
 
 	/**
@@ -147,7 +144,6 @@ class Techt_Core {
 
 		$this->loader->add_action( 'admin_enqueue_scripts', $plugin_admin, 'enqueue_styles' );
 		$this->loader->add_action( 'admin_enqueue_scripts', $plugin_admin, 'enqueue_scripts' );
-
 	}
 
 	/**
@@ -163,7 +159,6 @@ class Techt_Core {
 
 		$this->loader->add_action( 'wp_enqueue_scripts', $plugin_public, 'enqueue_styles' );
 		$this->loader->add_action( 'wp_enqueue_scripts', $plugin_public, 'enqueue_scripts' );
-
 	}
 
 
@@ -174,9 +169,8 @@ class Techt_Core {
 	 * @since    1.0.0
 	 */
 	public function run() {
-		
+
 		$this->loader->run();
-		
 	}
 
 	/**
@@ -209,5 +203,4 @@ class Techt_Core {
 	public function get_version() {
 		return $this->version;
 	}
-
 }

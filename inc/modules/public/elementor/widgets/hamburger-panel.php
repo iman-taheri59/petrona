@@ -16,7 +16,9 @@ use Elementor\Widget_Base;
 use Elementor\Utils;
 use Oxin_Core_Utility;
 
-if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly
+}
 
 class Techt_Hamburger_Panel extends Techt_Base {
 
@@ -33,7 +35,7 @@ class Techt_Hamburger_Panel extends Techt_Base {
 	}
 
 	public function get_categories() {
-		return ['techt-category'];
+		return array( 'techt-category' );
 	}
 
 	protected function register_controls() {
@@ -105,47 +107,47 @@ class Techt_Hamburger_Panel extends Techt_Base {
 			)
 		);
 		// $this->add_control(
-		// 	'panel_toggle_icon',
-		// 	[
-		// 		'label' => __( 'Icon', 'petrona' ),
-		// 		'type' => Controls_Manager::ICONS,
-		// 		'label_block' => false,
-		// 		'skin'        => 'inline',
-		// 		'default' => [
-		// 			'value' => 'techt-icon-align-justify-1',
-		// 			'library' => 'techt-icons'
-		// 		],
-		// 	]
+		//  'panel_toggle_icon',
+		//  [
+		//      'label' => __( 'Icon', 'petrona' ),
+		//      'type' => Controls_Manager::ICONS,
+		//      'label_block' => false,
+		//      'skin'        => 'inline',
+		//      'default' => [
+		//          'value' => 'techt-icon-align-justify-1',
+		//          'library' => 'techt-icons'
+		//      ],
+		//  ]
 		// );
 
 		// $this->add_control(
-		// 	'panel_toggle_active_icon',
-		// 	array(
-		// 		'label'       => esc_html__( 'Active Icon', 'petrona' ),
-		// 		'type'        => Controls_Manager::ICONS,
-		// 		'label_block' => false,
-		// 		'skin'        => 'inline',
-		// 		'file'        => '',
-		// 		'default' => [
-		// 			'value' => 'techt-icon-cancel',
-		// 			'library' => 'techt-icons'
-		// 		],
-		// 	)
+		//  'panel_toggle_active_icon',
+		//  array(
+		//      'label'       => esc_html__( 'Active Icon', 'petrona' ),
+		//      'type'        => Controls_Manager::ICONS,
+		//      'label_block' => false,
+		//      'skin'        => 'inline',
+		//      'file'        => '',
+		//      'default' => [
+		//          'value' => 'techt-icon-cancel',
+		//          'library' => 'techt-icons'
+		//      ],
+		//  )
 		// );
 
 		// $this->add_control(
-		// 	'panel_close_icon',
-		// 	array(
-		// 		'label'       => esc_html__( 'Close Icon', 'petrona' ),
-		// 		'type'        => Controls_Manager::ICONS,
-		// 		'label_block' => false,
-		// 		'skin'        => 'inline',
-		// 		'file'        => '',
-		// 		'default' => [
-		// 			'value' => 'techt-icon-cancel',
-		// 			'library' => 'techt-icons'
-		// 		],
-		// 	)
+		//  'panel_close_icon',
+		//  array(
+		//      'label'       => esc_html__( 'Close Icon', 'petrona' ),
+		//      'type'        => Controls_Manager::ICONS,
+		//      'label_block' => false,
+		//      'skin'        => 'inline',
+		//      'file'        => '',
+		//      'default' => [
+		//          'value' => 'techt-icon-cancel',
+		//          'library' => 'techt-icons'
+		//      ],
+		//  )
 		// );
 		$this->add_control(
 			'panel_toggle_label',
@@ -159,18 +161,18 @@ class Techt_Hamburger_Panel extends Techt_Base {
 		$this->add_responsive_control(
 			'panel_toggle_label_alignment',
 			array(
-				'label'   => esc_html__( 'Toggle Alignment', 'petrona' ),
-				'type'    => Controls_Manager::CHOOSE,
-				'options' => array(
+				'label'     => esc_html__( 'Toggle Alignment', 'petrona' ),
+				'type'      => Controls_Manager::CHOOSE,
+				'options'   => array(
 					'flex-start' => array(
 						'title' => esc_html__( 'Start', 'petrona' ),
 						'icon'  => ! is_rtl() ? 'eicon-h-align-left' : 'eicon-h-align-right',
 					),
-					'center' => array(
+					'center'     => array(
 						'title' => esc_html__( 'Center', 'petrona' ),
 						'icon'  => 'eicon-h-align-center',
 					),
-					'flex-end' => array(
+					'flex-end'   => array(
 						'title' => esc_html__( 'End', 'petrona' ),
 						'icon'  => ! is_rtl() ? 'eicon-h-align-right' : 'eicon-h-align-left',
 					),
@@ -183,16 +185,16 @@ class Techt_Hamburger_Panel extends Techt_Base {
 
 		$this->add_control(
 			'panel_template_id',
-			[
-				'label' => esc_html__('Choose Template', 'petrona'),
-				'type' => Controls_Manager::SELECT,
+			array(
+				'label'       => esc_html__( 'Choose Template', 'petrona' ),
+				'type'        => Controls_Manager::SELECT,
 				'label_block' => true,
 				'options'     => $this->get_techt_templates(),
 				'edit_button' => array(
 					'active' => true,
 					'label'  => __( 'Edit Template', 'petrona' ),
 				),
-			]
+			)
 		);
 
 		$this->end_controls_section();
@@ -207,9 +209,9 @@ class Techt_Hamburger_Panel extends Techt_Base {
 		$this->add_control(
 			'position',
 			array(
-				'label'       => esc_html__( 'Position', 'petrona' ),
-				'type'        => Controls_Manager::SELECT,
-				'default'     => 'right',
+				'label'   => esc_html__( 'Position', 'petrona' ),
+				'type'    => Controls_Manager::SELECT,
+				'default' => 'right',
 				'options' => array(
 					'right' => esc_html__( 'Right', 'petrona' ),
 					'left'  => esc_html__( 'Left', 'petrona' ),
@@ -220,9 +222,9 @@ class Techt_Hamburger_Panel extends Techt_Base {
 		$this->add_control(
 			'animation_effect',
 			array(
-				'label'       => esc_html__( 'Effect', 'petrona' ),
-				'type'        => Controls_Manager::SELECT,
-				'default'     => 'slide',
+				'label'   => esc_html__( 'Effect', 'petrona' ),
+				'type'    => Controls_Manager::SELECT,
+				'default' => 'slide',
 				'options' => array(
 					'slide' => esc_html__( 'Slide', 'petrona' ),
 					'fade'  => esc_html__( 'Fade', 'petrona' ),
@@ -234,12 +236,12 @@ class Techt_Hamburger_Panel extends Techt_Base {
 		$this->add_control(
 			'z_index',
 			array(
-				'label'   => esc_html__( 'Z-Index', 'petrona' ),
-				'type'    => Controls_Manager::NUMBER,
-				'min'     => 1,
-				'max'     => 100000,
-				'step'    => 1,
-				'selectors'  => array(
+				'label'     => esc_html__( 'Z-Index', 'petrona' ),
+				'type'      => Controls_Manager::NUMBER,
+				'min'       => 1,
+				'max'       => 100000,
+				'step'      => 1,
+				'selectors' => array(
 					'{{WRAPPER}} ' . $css_scheme['instance'] => 'z-index: {{VALUE}};',
 				),
 			)
@@ -268,7 +270,7 @@ class Techt_Hamburger_Panel extends Techt_Base {
 				'default'      => 'yes',
 				'condition'    => array(
 					'ajax_template' => 'yes',
-				)
+				),
 			)
 		);
 
@@ -289,14 +291,15 @@ class Techt_Hamburger_Panel extends Techt_Base {
 				'label'      => esc_html__( 'Panel Width', 'petrona' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => array(
-					'px', '%',
+					'px',
+					'%',
 				),
 				'range'      => array(
 					'px' => array(
 						'min' => 250,
 						'max' => 800,
 					),
-					'%' => array(
+					'%'  => array(
 						'min' => 10,
 						'max' => 100,
 					),
@@ -370,8 +373,8 @@ class Techt_Hamburger_Panel extends Techt_Base {
 		$this->add_control(
 			'cover_bg_color',
 			array(
-				'label' => esc_html__( 'Background color', 'petrona' ),
-				'type'  => Controls_Manager::COLOR,
+				'label'     => esc_html__( 'Background color', 'petrona' ),
+				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
 					'{{WRAPPER}} ' . $css_scheme['cover'] => 'background-color: {{VALUE}};',
 				),
@@ -435,21 +438,21 @@ class Techt_Hamburger_Panel extends Techt_Base {
 				'separator' => 'before',
 				'condition' => array(
 					'ajax_template' => 'yes',
-				)
+				),
 			)
 		);
 
 		$this->add_control(
 			'content_loader_color',
 			array(
-				'label' => esc_html__( 'Loader color', 'petrona' ),
-				'type'  => Controls_Manager::COLOR,
+				'label'     => esc_html__( 'Loader color', 'petrona' ),
+				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
 					'{{WRAPPER}} ' . $css_scheme['content'] . ' .techt-hamburger-panel-loader' => 'border-color: {{VALUE}}; border-top-color: white;',
 				),
 				'condition' => array(
 					'ajax_template' => 'yes',
-				)
+				),
 			)
 		);
 
@@ -476,7 +479,7 @@ class Techt_Hamburger_Panel extends Techt_Base {
 		$this->add_group_control(
 			Group_Control_Background::get_type(),
 			array(
-				'name'     => 'toggle_background',
+				'name'           => 'toggle_background',
 				'fields_options' => array(
 					'color' => array(
 						'global' => array(
@@ -484,7 +487,7 @@ class Techt_Hamburger_Panel extends Techt_Base {
 						),
 					),
 				),
-				'selector' => '{{WRAPPER}} ' . $css_scheme['toggle'],
+				'selector'       => '{{WRAPPER}} ' . $css_scheme['toggle'],
 			)
 		);
 
@@ -500,7 +503,7 @@ class Techt_Hamburger_Panel extends Techt_Base {
 		$this->add_group_control(
 			Group_Control_Background::get_type(),
 			array(
-				'name'     => 'toggle_background_hover',
+				'name'           => 'toggle_background_hover',
 				'fields_options' => array(
 					'color' => array(
 						'global' => array(
@@ -508,7 +511,7 @@ class Techt_Hamburger_Panel extends Techt_Base {
 						),
 					),
 				),
-				'selector' => '{{WRAPPER}} ' . $css_scheme['toggle'] . ':hover',
+				'selector'       => '{{WRAPPER}} ' . $css_scheme['toggle'] . ':hover',
 			)
 		);
 
@@ -654,8 +657,8 @@ class Techt_Hamburger_Panel extends Techt_Base {
 			Group_Control_Typography::get_type(),
 			array(
 				'name'     => 'toggle_label_typography',
-				'selector' => '{{WRAPPER}} '. $css_scheme['label'],
-				'global' => array(
+				'selector' => '{{WRAPPER}} ' . $css_scheme['label'],
+				'global'   => array(
 					'default' => Global_Typography::TYPOGRAPHY_PRIMARY,
 				),
 			)
@@ -686,7 +689,7 @@ class Techt_Hamburger_Panel extends Techt_Base {
 			array(
 				'name'     => 'toggle_label_typography_hover',
 				'selector' => '{{WRAPPER}} ' . $css_scheme['toggle'] . ':hover ' . $css_scheme['label'],
-				'global' => array(
+				'global'   => array(
 					'default' => Global_Typography::TYPOGRAPHY_PRIMARY,
 				),
 			)
@@ -697,7 +700,6 @@ class Techt_Hamburger_Panel extends Techt_Base {
 		$this->end_controls_tabs();
 
 		$this->end_controls_section();
-
 	}
 
 	protected function render() {
@@ -706,14 +708,14 @@ class Techt_Hamburger_Panel extends Techt_Base {
 
 		$panel_settings = $this->get_settings();
 
-		$template_id          = isset( $panel_settings['panel_template_id'] ) ? $panel_settings['panel_template_id'] : '0';
-		$position             = isset( $panel_settings['position'] ) ? $panel_settings['position'] : 'right';
-		$animation_effect     = isset( $panel_settings['animation_effect'] ) ? $panel_settings['animation_effect'] : 'slide';
-		$ajax_template        = isset( $panel_settings['ajax_template'] ) ? filter_var( $panel_settings['ajax_template'], FILTER_VALIDATE_BOOLEAN ) : false;
-		$ajax_template_cache  = isset( $panel_settings['ajax_template_cache'] ) ? filter_var( $panel_settings['ajax_template_cache'], FILTER_VALIDATE_BOOLEAN ) : false;
+		$template_id         = isset( $panel_settings['panel_template_id'] ) ? $panel_settings['panel_template_id'] : '0';
+		$position            = isset( $panel_settings['position'] ) ? $panel_settings['position'] : 'right';
+		$animation_effect    = isset( $panel_settings['animation_effect'] ) ? $panel_settings['animation_effect'] : 'slide';
+		$ajax_template       = isset( $panel_settings['ajax_template'] ) ? filter_var( $panel_settings['ajax_template'], FILTER_VALIDATE_BOOLEAN ) : false;
+		$ajax_template_cache = isset( $panel_settings['ajax_template_cache'] ) ? filter_var( $panel_settings['ajax_template_cache'], FILTER_VALIDATE_BOOLEAN ) : false;
 
 		$widget_id = $this->get_id();
-		$secret = defined( 'NONCE_KEY' ) ? NONCE_KEY : '';
+		$secret    = defined( 'NONCE_KEY' ) ? NONCE_KEY : '';
 		$signature = md5( $template_id . $widget_id . $secret );
 
 		$settings = array(
@@ -728,20 +730,23 @@ class Techt_Hamburger_Panel extends Techt_Base {
 			add_filter( 'techt/rest/endpoint/elementor-template/cached', array( $this, 'disable_template_cache' ) );
 		}
 
-		$this->add_render_attribute( 'instance', array(
-			'class' => array(
-				'techt-hamburger-panel',
-				'techt-hamburger-panel-' . $position . '-position',
-				'techt-hamburger-panel-' . $animation_effect . '-effect',
-			),
-			'data-settings' => json_encode( $settings ),
-		) );
+		$this->add_render_attribute(
+			'instance',
+			array(
+				'class'         => array(
+					'techt-hamburger-panel',
+					'techt-hamburger-panel-' . $position . '-position',
+					'techt-hamburger-panel-' . $animation_effect . '-effect',
+				),
+				'data-settings' => json_encode( $settings ),
+			)
+		);
 
 		$close_button_html = $this->_get_icon( 'panel_close_icon', '<div class="techt-hamburger-panel__close-button techt-icon">%s</div>', '', false );
 
 		$toggle_control_html = '';
-		$toggle_icon        = $this->_get_icon( 'panel_toggle_icon', '<span class="techt-hamburger-panel__icon icon-normal techt-icon">%s</span>', '', false );
-		$toggle_active_icon = $this->_get_icon( 'panel_toggle_active_icon', '<span class="techt-hamburger-panel__icon icon-active techt-icon">%s</span>', '', false );
+		$toggle_icon         = $this->_get_icon( 'panel_toggle_icon', '<span class="techt-hamburger-panel__icon icon-normal techt-icon">%s</span>', '', false );
+		$toggle_active_icon  = $this->_get_icon( 'panel_toggle_active_icon', '<span class="techt-hamburger-panel__icon icon-active techt-icon">%s</span>', '', false );
 
 		if ( ! empty( $toggle_icon ) && ! empty( $toggle_active_icon ) ) {
 			$toggle_control_html .= sprintf( '<div class="techt-hamburger-panel__toggle-icon">%1$s%2$s</div>', $toggle_icon, $toggle_active_icon );
@@ -769,35 +774,38 @@ class Techt_Hamburger_Panel extends Techt_Base {
 					<?php
 						echo $close_button_html;
 
-						if ( ! empty( $template_id ) ) {
-							$link = add_query_arg(
-								array(
-									'elementor' => '',
-								),
-								get_permalink( $template_id )
-							);
+					if ( ! empty( $template_id ) ) {
+						$link = add_query_arg(
+							array(
+								'elementor' => '',
+							),
+							get_permalink( $template_id )
+						);
 
-							if ( $this->in_elementor() ) {
-								echo sprintf( '<div class="techt__edit-cover" data-template-edit-link="%s"><i class="eicon-edit"></i><span>%s</span></div>', $link, esc_html__( 'Edit Template', 'petrona' ) );
-							}
+						if ( $this->in_elementor() ) {
+							printf( '<div class="techt__edit-cover" data-template-edit-link="%s"><i class="eicon-edit"></i><span>%s</span></div>', $link, esc_html__( 'Edit Template', 'petrona' ) );
 						}
+					}
 
-						$this->add_render_attribute( 'techt-hamburger-panel__content', array(
-							'class'            => 'techt-hamburger-panel__content',
-							'data-template-id' => ! empty( $template_id ) ? $template_id : 'false',
-						) );
+						$this->add_render_attribute(
+							'techt-hamburger-panel__content',
+							array(
+								'class'            => 'techt-hamburger-panel__content',
+								'data-template-id' => ! empty( $template_id ) ? $template_id : 'false',
+							)
+						);
 
 						$content_html = '';
 
-						if ( ! empty( $template_id ) && ! $ajax_template ) {
-							$content_html .= $this->get_template_content( $template_id );
-						} else if ( ! $ajax_template ) {
-							$content_html = $this->no_templates_message();
-						} else {
-							$content_html .= '<div class="techt-hamburger-panel-loader"></div>';
-						}
+					if ( ! empty( $template_id ) && ! $ajax_template ) {
+						$content_html .= $this->get_template_content( $template_id );
+					} elseif ( ! $ajax_template ) {
+						$content_html = $this->no_templates_message();
+					} else {
+						$content_html .= '<div class="techt-hamburger-panel-loader"></div>';
+					}
 
-						echo sprintf( '<div %1$s>%2$s</div>', $this->get_render_attribute_string( 'techt-hamburger-panel__content' ), $content_html );
+						printf( '<div %1$s>%2$s</div>', $this->get_render_attribute_string( 'techt-hamburger-panel__content' ), $content_html );
 					?>
 				</div>
 			</div>
@@ -806,13 +814,13 @@ class Techt_Hamburger_Panel extends Techt_Base {
 		$techt_hamburger_panel = apply_filters(
 			'techt_hamburger_panel_js_localize',
 			array(
-				'ajaxurl'        => esc_url( admin_url( 'admin-ajax.php' ) ),
-				'isMobile'       => filter_var( wp_is_mobile(), FILTER_VALIDATE_BOOLEAN ) ? 'true' : 'false',
+				'ajaxurl'     => esc_url( admin_url( 'admin-ajax.php' ) ),
+				'isMobile'    => filter_var( wp_is_mobile(), FILTER_VALIDATE_BOOLEAN ) ? 'true' : 'false',
 				// 'templateApiUrl' => $rest_api_url . 'jet-blocks-api/v1/elementor-template',
-				'devMode'        => is_user_logged_in() ? 'true' : 'false',
-				'restNonce'      => wp_create_nonce( 'wp_rest' ),
+				'devMode'     => is_user_logged_in() ? 'true' : 'false',
+				'restNonce'   => wp_create_nonce( 'wp_rest' ),
 				// Nonce consumed by check_ajax_referer( 'techt-addons' ) on the server.
-				'addonsNonce'    => wp_create_nonce( 'techt-addons' ),
+				'addonsNonce' => wp_create_nonce( 'techt-addons' ),
 			)
 		);
 		wp_localize_script( 'techt-frontend-widget-scripts', 'techt_hamburger_panel_settings', $techt_hamburger_panel );
@@ -853,7 +861,7 @@ class Techt_Hamburger_Panel extends Techt_Base {
 			esc_url( admin_url( '/edit.php' ) )
 		);
 
-		$new_link = '<span>' . esc_html__( 'Select an existing template or create a ', 'petrona' ) . '</span><a class="techt-new-template-link elementor-clickable" href="' . $url . '" target="_blank" rel="noopener noreferrer">' . esc_html__( 'new one', 'petrona' ) . '</a>' ;
+		$new_link = '<span>' . esc_html__( 'Select an existing template or create a ', 'petrona' ) . '</span><a class="techt-new-template-link elementor-clickable" href="' . $url . '" target="_blank" rel="noopener noreferrer">' . esc_html__( 'new one', 'petrona' ) . '</a>';
 
 		return sprintf(
 			'<div class="techt-no-template-message">%1$s%2$s</div>',
@@ -861,7 +869,6 @@ class Techt_Hamburger_Panel extends Techt_Base {
 			$this->in_elementor() ? $new_link : ''
 		);
 	}
-
 }
 
 Plugin::instance()->widgets_manager->register( new Techt_Hamburger_Panel() );

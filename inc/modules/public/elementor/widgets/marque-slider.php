@@ -1,5 +1,6 @@
 <?php
 namespace Elementor;
+
 use Elementor\Core\Kits\Documents\Tabs\Global_Typography;
 use Elementor\Core\Kits\Documents\Tabs\Global_Colors;
 
@@ -59,7 +60,7 @@ class Techt_Marque_slider extends Techt_Base {
 	}
 
 	public function get_categories() {
-		return [ 'techt-category' ];
+		return array( 'techt-category' );
 	}
 
 	/**
@@ -73,14 +74,14 @@ class Techt_Marque_slider extends Techt_Base {
 	protected function register_controls() {
 		$this->start_controls_section(
 			'section_marque',
-			[
+			array(
 				'label' => esc_html__( 'Marque', 'petrona' ),
-			]
+			)
 		);
 
-        $repeater = new Repeater();
+		$repeater = new Repeater();
 
-        $repeater->add_control(
+		$repeater->add_control(
 			'title',
 			array(
 				'label'     => esc_html__( 'Title', 'petrona' ),
@@ -89,12 +90,12 @@ class Techt_Marque_slider extends Techt_Base {
 				'dynamic'   => array( 'active' => true ),
 			)
 		);
-        $repeater->add_control(
+		$repeater->add_control(
 			'icon',
-			[
+			array(
 				'label' => esc_html__( 'Icon', 'petrona' ),
-				'type' => \Elementor\Controls_Manager::ICONS,
-			]
+				'type'  => \Elementor\Controls_Manager::ICONS,
+			)
 		);
 		$this->add_control(
 			'item_list',
@@ -103,16 +104,16 @@ class Techt_Marque_slider extends Techt_Base {
 				'fields'      => $repeater->get_controls(),
 				'default'     => array(
 					array(
-						'title'                 => esc_html__( 'Item #1', 'petrona' ),
+						'title' => esc_html__( 'Item #1', 'petrona' ),
 					),
-                    array(
-						'title'                 => esc_html__( 'Item #2', 'petrona' ),
+					array(
+						'title' => esc_html__( 'Item #2', 'petrona' ),
 					),
-                    array(
-						'title'                 => esc_html__( 'Item #3', 'petrona' ),
+					array(
+						'title' => esc_html__( 'Item #3', 'petrona' ),
 					),
-                    array(
-						'title'                 => esc_html__( 'Item #4', 'petrona' ),
+					array(
+						'title' => esc_html__( 'Item #4', 'petrona' ),
 					),
 				),
 				'title_field' => '{{{ title }}}',
@@ -122,9 +123,9 @@ class Techt_Marque_slider extends Techt_Base {
 
 		$this->start_controls_section(
 			'section_settings',
-			[
+			array(
 				'label' => esc_html__( 'Settings', 'petrona' ),
-			]
+			)
 		);
 		$this->add_control(
 			'animation_direction',
@@ -133,218 +134,218 @@ class Techt_Marque_slider extends Techt_Base {
 				'type'    => Controls_Manager::SELECT,
 				'default' => 'scroll-right-left',
 				'options' => array(
-					'scroll-right-left' => esc_html__('Right to Left', 'petrona' ),
-					'scroll-left-right' => esc_html__('Left to Right', 'petrona' ),
+					'scroll-right-left' => esc_html__( 'Right to Left', 'petrona' ),
+					'scroll-left-right' => esc_html__( 'Left to Right', 'petrona' ),
 				),
 			)
 		);
 		$this->add_control(
 			'pause_on_hover',
-			[
-				'label' => esc_html__( 'Pause on Hover', 'petrona' ),
-				'type' => \Elementor\Controls_Manager::SWITCHER,
-				'label_on' => esc_html__( 'Yes', 'petrona' ),
-				'label_off' => esc_html__( 'No', 'petrona' ),
+			array(
+				'label'        => esc_html__( 'Pause on Hover', 'petrona' ),
+				'type'         => \Elementor\Controls_Manager::SWITCHER,
+				'label_on'     => esc_html__( 'Yes', 'petrona' ),
+				'label_off'    => esc_html__( 'No', 'petrona' ),
 				'return_value' => 'yes',
-				'default' => 'yes',
-			]
+				'default'      => 'yes',
+			)
 		);
 		$this->end_controls_section();
 		$this->start_controls_section(
 			'content_style',
-			[
+			array(
 				'label' => esc_html__( 'Content', 'petrona' ),
-				'tab' => Controls_Manager::TAB_STYLE,
-			]
+				'tab'   => Controls_Manager::TAB_STYLE,
+			)
 		);
 
-        $this->add_responsive_control(
+		$this->add_responsive_control(
 			'content_margin',
-			[
-				'label' => esc_html__( 'Margin', 'petrona' ),
-				'type' => Controls_Manager::DIMENSIONS,
-				'size_units' => [ 'px', '%' ],
-				'selectors' => [
+			array(
+				'label'      => esc_html__( 'Margin', 'petrona' ),
+				'type'       => Controls_Manager::DIMENSIONS,
+				'size_units' => array( 'px', '%' ),
+				'selectors'  => array(
 					'{{WRAPPER}} .techt-marque-slider-wrapper' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-				],
-			]
+				),
+			)
 		);
-		
+
 		$this->add_responsive_control(
 			'content_padding',
-			[
-				'label' => esc_html__( 'Padding', 'petrona' ),
-				'type' => Controls_Manager::DIMENSIONS,
-				'size_units' => [ 'px' ],
-				'selectors' => [
+			array(
+				'label'      => esc_html__( 'Padding', 'petrona' ),
+				'type'       => Controls_Manager::DIMENSIONS,
+				'size_units' => array( 'px' ),
+				'selectors'  => array(
 					'{{WRAPPER}} .techt-marque-slider-wrapper' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-				],
-			]
+				),
+			)
 		);
 		$this->add_group_control(
 			\Elementor\Group_Control_Background::get_type(),
-			[
-				'name' => 'content_background',
-				'types' => [ 'classic', 'gradient' ],
+			array(
+				'name'     => 'content_background',
+				'types'    => array( 'classic', 'gradient' ),
 				'selector' => '{{WRAPPER}} .techt-marque-slider-wrapper',
-			]
+			)
 		);
 
 		$this->end_controls_section();
 
 		$this->start_controls_section(
 			'marque_title_style',
-			[
+			array(
 				'label' => esc_html__( 'Text', 'petrona' ),
-				'tab' => Controls_Manager::TAB_STYLE,
-			]
+				'tab'   => Controls_Manager::TAB_STYLE,
+			)
 		);
 		$this->add_responsive_control(
 			'title_margin',
-			[
-				'label' => esc_html__( 'Margin', 'petrona' ),
-				'type' => Controls_Manager::DIMENSIONS,
-				'size_units' => [ 'px', '%' ],
-				'selectors' => [
+			array(
+				'label'      => esc_html__( 'Margin', 'petrona' ),
+				'type'       => Controls_Manager::DIMENSIONS,
+				'size_units' => array( 'px', '%' ),
+				'selectors'  => array(
 					'{{WRAPPER}} .techt-marque-slider-wrapper ul.marque-list li .text' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-				],
-			]
+				),
+			)
 		);
-		
+
 		$this->add_responsive_control(
 			'title_padding',
-			[
-				'label' => esc_html__( 'Padding', 'petrona' ),
-				'type' => Controls_Manager::DIMENSIONS,
-				'size_units' => [ 'px'],
-				'selectors' => [
+			array(
+				'label'      => esc_html__( 'Padding', 'petrona' ),
+				'type'       => Controls_Manager::DIMENSIONS,
+				'size_units' => array( 'px' ),
+				'selectors'  => array(
 					'{{WRAPPER}} .techt-marque-slider-wrapper ul.marque-list li .text' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-				],
-			]
+				),
+			)
 		);
 
 		$this->add_control(
 			'title_color',
-			[
-				'label' => esc_html__( 'Color', 'petrona' ),
-				'type' => Controls_Manager::COLOR,
-				'selectors' => [
+			array(
+				'label'     => esc_html__( 'Color', 'petrona' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => array(
 					'{{WRAPPER}} .techt-marque-slider-wrapper ul.marque-list li .text' => 'color: {{VALUE}};',
-				],
-			]
+				),
+			)
 		);
 
 		$this->add_group_control(
 			Group_Control_Typography::get_type(),
-			[
-				'name' => 'title_typography',
+			array(
+				'name'     => 'title_typography',
 				'selector' => '{{WRAPPER}} .techt-marque-slider-wrapper ul.marque-list li .text',
-				'global' => [
+				'global'   => array(
 					'default' => Global_Typography::TYPOGRAPHY_TEXT,
-				],
-			]
+				),
+			)
 		);
 
-        $this->add_group_control(
+		$this->add_group_control(
 			\Elementor\Group_Control_Text_Stroke::get_type(),
-			[
-				'name' => 'title_stroke',
+			array(
+				'name'     => 'title_stroke',
 				'selector' => '{{WRAPPER}} .techt-marque-slider-wrapper ul.marque-list li .text',
-			]
+			)
 		);
 
-        $this->add_group_control(
+		$this->add_group_control(
 			\Elementor\Group_Control_Text_Shadow::get_type(),
-			[
-				'name' => 'title_shadow',
+			array(
+				'name'     => 'title_shadow',
 				'selector' => '{{WRAPPER}} .techt-marque-slider-wrapper ul.marque-list li .text',
-			]
+			)
 		);
 
 		$this->end_controls_section();
 
-        $this->start_controls_section(
+		$this->start_controls_section(
 			'marque_icon_style',
-			[
+			array(
 				'label' => esc_html__( 'Icon', 'petrona' ),
-				'tab' => Controls_Manager::TAB_STYLE,
-			]
+				'tab'   => Controls_Manager::TAB_STYLE,
+			)
 		);
 		$this->add_responsive_control(
 			'icon_margin',
-			[
-				'label' => esc_html__( 'Margin', 'petrona' ),
-				'type' => Controls_Manager::DIMENSIONS,
-				'size_units' => [ 'px', '%' ],
-				'selectors' => [
+			array(
+				'label'      => esc_html__( 'Margin', 'petrona' ),
+				'type'       => Controls_Manager::DIMENSIONS,
+				'size_units' => array( 'px', '%' ),
+				'selectors'  => array(
 					'{{WRAPPER}} .techt-marque-slider-wrapper ul.marque-list li .icon' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-				],
-			]
+				),
+			)
 		);
-		
+
 		$this->add_responsive_control(
 			'icon_padding',
-			[
-				'label' => esc_html__( 'Padding', 'petrona' ),
-				'type' => Controls_Manager::DIMENSIONS,
-				'size_units' => [ 'px'],
-				'selectors' => [
+			array(
+				'label'      => esc_html__( 'Padding', 'petrona' ),
+				'type'       => Controls_Manager::DIMENSIONS,
+				'size_units' => array( 'px' ),
+				'selectors'  => array(
 					'{{WRAPPER}} .techt-marque-slider-wrapper ul.marque-list li .icon' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-				],
-			]
+				),
+			)
 		);
 
 		$this->add_control(
 			'icon_color',
-			[
-				'label' => esc_html__( 'Color', 'petrona' ),
-				'type' => Controls_Manager::COLOR,
-				'selectors' => [
+			array(
+				'label'     => esc_html__( 'Color', 'petrona' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => array(
 					'{{WRAPPER}} .techt-marque-slider-wrapper ul.marque-list li .icon i' => 'color: {{VALUE}};',
-                    '{{WRAPPER}} .techt-marque-slider-wrapper ul.marque-list li .icon svg' => 'fill: {{VALUE}};',
-				],
-			]
+					'{{WRAPPER}} .techt-marque-slider-wrapper ul.marque-list li .icon svg' => 'fill: {{VALUE}};',
+				),
+			)
 		);
 
-        $this->add_responsive_control(
+		$this->add_responsive_control(
 			'icon_size',
-			[
-				'type' => \Elementor\Controls_Manager::SLIDER,
-				'label' => esc_html__( 'Size', 'petrona' ),
-				'range' => [
-					'px' => [
+			array(
+				'type'            => \Elementor\Controls_Manager::SLIDER,
+				'label'           => esc_html__( 'Size', 'petrona' ),
+				'range'           => array(
+					'px' => array(
 						'min' => 0,
 						'max' => 100,
-					],
-				],
-				'devices' => [ 'desktop', 'tablet', 'mobile' ],
-				'desktop_default' => [
+					),
+				),
+				'devices'         => array( 'desktop', 'tablet', 'mobile' ),
+				'desktop_default' => array(
 					'size' => 30,
 					'unit' => 'px',
-				],
-				'tablet_default' => [
+				),
+				'tablet_default'  => array(
 					'size' => 30,
 					'unit' => 'px',
-				],
-				'mobile_default' => [
+				),
+				'mobile_default'  => array(
 					'size' => 25,
 					'unit' => 'px',
-				],
-				'selectors' => [
+				),
+				'selectors'       => array(
 					'{{WRAPPER}} .techt-marque-slider-wrapper ul.marque-list li .icon' => 'font-size: {{SIZE}}{{UNIT}};',
-				],
-			]
+				),
+			)
 		);
 
-        $this->add_group_control(
+		$this->add_group_control(
 			\Elementor\Group_Control_Border::get_type(),
-			[
-				'name' => 'icon_border',
+			array(
+				'name'     => 'icon_border',
 				'selector' => '{{WRAPPER}} .techt-marque-slider-wrapper ul.marque-list li .icon',
-			]
+			)
 		);
-		
-        $this->add_control(
+
+		$this->add_control(
 			'icon_border_radius',
 			array(
 				'label'      => esc_html__( 'Border Radius', 'petrona' ),
@@ -355,7 +356,7 @@ class Techt_Marque_slider extends Techt_Base {
 				),
 			)
 		);
-        
+
 		$this->end_controls_section();
 	}
 
@@ -368,34 +369,34 @@ class Techt_Marque_slider extends Techt_Base {
 	 * @access protected
 	 */
 	protected function render() {
-		$settings = $this->get_settings_for_display();
+		$settings          = $this->get_settings_for_display();
 		$hover_pause_class = $settings['pause_on_hover'] ? ' hover-pause' : '';
 		?>
 		<div class="techt-marque-slider-wrapper">
-            <?php
-            if ( $settings['item_list'] ) {
-                echo '<ul class="marque-list '.$settings['animation_direction']. $hover_pause_class .'">';
-                foreach (  $settings['item_list'] as $item ) {
-                    echo '<li class="marque-item"> ';
-                    echo '<span class="icon elementor-icon">';
-				    \Elementor\Icons_Manager::render_icon( $item['icon'], [ 'aria-hidden' => 'true' ] );
-			        echo '</span>';
-                    echo '<span class="text">' . $item['title'] . '</span>';
-                    echo '</li>';
-                }
-				foreach (  $settings['item_list'] as $item ) {
-                    echo '<li class="marque-item"> ';
-                    echo '<span class="icon elementor-icon">';
-				    \Elementor\Icons_Manager::render_icon( $item['icon'], [ 'aria-hidden' => 'true' ] );
-			        echo '</span>';
-                    echo '<span class="text">' . $item['title'] . '</span>';
-                    echo '</li>';
-                }
-                echo '</ul>';
-            }
-            ?>
-        </div>
-	    <?php
+			<?php
+			if ( $settings['item_list'] ) {
+				echo '<ul class="marque-list ' . $settings['animation_direction'] . $hover_pause_class . '">';
+				foreach ( $settings['item_list'] as $item ) {
+					echo '<li class="marque-item"> ';
+					echo '<span class="icon elementor-icon">';
+					\Elementor\Icons_Manager::render_icon( $item['icon'], array( 'aria-hidden' => 'true' ) );
+					echo '</span>';
+					echo '<span class="text">' . $item['title'] . '</span>';
+					echo '</li>';
+				}
+				foreach ( $settings['item_list'] as $item ) {
+					echo '<li class="marque-item"> ';
+					echo '<span class="icon elementor-icon">';
+					\Elementor\Icons_Manager::render_icon( $item['icon'], array( 'aria-hidden' => 'true' ) );
+					echo '</span>';
+					echo '<span class="text">' . $item['title'] . '</span>';
+					echo '</li>';
+				}
+				echo '</ul>';
+			}
+			?>
+		</div>
+		<?php
 	}
 
 	/**
@@ -407,9 +408,7 @@ class Techt_Marque_slider extends Techt_Base {
 	 * @access protected
 	 */
 	protected function content_template() {
-		
 	}
-
 } // end class
 
 Plugin::instance()->widgets_manager->register( new Techt_Marque_slider() );

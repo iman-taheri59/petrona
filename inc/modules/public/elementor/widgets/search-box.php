@@ -6,7 +6,9 @@ use Elementor\Group_Control_Border;
 use Elementor\Group_Control_Box_Shadow;
 use Elementor\Group_Control_Typography;
 
-if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly
+}
 
 class Techt_Search_Box extends Techt_Base {
 
@@ -71,7 +73,7 @@ class Techt_Search_Box extends Techt_Base {
 		$this->add_advanced_icon_control(
 			'search_submit_icon',
 			array(
-				'label'     => esc_html__( 'Submit Button Icon', 'petrona' ),
+				'label'       => esc_html__( 'Submit Button Icon', 'petrona' ),
 				'type'        => Controls_Manager::ICON,
 				'label_block' => false,
 				'file'        => '',
@@ -81,7 +83,7 @@ class Techt_Search_Box extends Techt_Base {
 					'value'   => 'fas fa-search',
 					'library' => 'fa-solid',
 				),
-				'condition' => array(
+				'condition'   => array(
 					'show_search_submit' => 'true',
 				),
 			)
@@ -108,7 +110,7 @@ class Techt_Search_Box extends Techt_Base {
 				'label_off'    => esc_html__( 'No', 'petrona' ),
 				'return_value' => 'true',
 				'default'      => '',
-				'condition' => array(
+				'condition'    => array(
 					'show_search_in_popup' => 'true',
 				),
 			)
@@ -127,7 +129,7 @@ class Techt_Search_Box extends Techt_Base {
 					'value'   => 'fas fa-search',
 					'library' => 'fa-solid',
 				),
-				'condition' => array(
+				'condition'   => array(
 					'show_search_in_popup' => 'true',
 				),
 			)
@@ -136,7 +138,7 @@ class Techt_Search_Box extends Techt_Base {
 		$this->add_advanced_icon_control(
 			'search_close_icon',
 			array(
-				'label'     => esc_html__( 'Popup Close Button Icon', 'petrona' ),
+				'label'       => esc_html__( 'Popup Close Button Icon', 'petrona' ),
 				'type'        => Controls_Manager::ICON,
 				'label_block' => false,
 				'file'        => '',
@@ -146,7 +148,7 @@ class Techt_Search_Box extends Techt_Base {
 					'value'   => 'fas fa-times',
 					'library' => 'fa-solid',
 				),
-				'condition' => array(
+				'condition'   => array(
 					'show_search_in_popup' => 'true',
 				),
 			)
@@ -155,16 +157,16 @@ class Techt_Search_Box extends Techt_Base {
 		$this->add_control(
 			'popup_show_effect',
 			array(
-				'label'   => esc_html__( 'Show Effect', 'petrona' ),
-				'type'    => Controls_Manager::SELECT,
-				'options' => array(
+				'label'     => esc_html__( 'Show Effect', 'petrona' ),
+				'type'      => Controls_Manager::SELECT,
+				'options'   => array(
 					'none'      => esc_html__( 'None', 'petrona' ),
 					'fade'      => esc_html__( 'Fade', 'petrona' ),
 					'scale'     => esc_html__( 'Scale', 'petrona' ),
 					'move-up'   => esc_html__( 'Move Up', 'petrona' ),
 					'move-down' => esc_html__( 'Move Down', 'petrona' ),
 				),
-				'default' => 'move-up',
+				'default'   => 'move-up',
 				'condition' => array(
 					'show_search_in_popup' => 'true',
 				),
@@ -207,7 +209,7 @@ class Techt_Search_Box extends Techt_Base {
 		$this->start_controls_section(
 			'section_form_style',
 			array(
-				'label' => esc_html__( 'Form', 'petrona' ),
+				'label'      => esc_html__( 'Form', 'petrona' ),
 				'tab'        => Controls_Manager::TAB_STYLE,
 				'show_label' => false,
 			)
@@ -216,16 +218,16 @@ class Techt_Search_Box extends Techt_Base {
 		$this->add_control(
 			'form_input_style',
 			array(
-				'label'     => esc_html__( 'Input Field', 'petrona' ),
-				'type'      => Controls_Manager::HEADING,
+				'label' => esc_html__( 'Input Field', 'petrona' ),
+				'type'  => Controls_Manager::HEADING,
 			)
 		);
 
 		$this->add_group_control(
 			Group_Control_Typography::get_type(),
 			array(
-				'name'      => 'form_input_typography',
-				'selector'  => '{{WRAPPER}} ' . $css_scheme['form_input'],
+				'name'     => 'form_input_typography',
+				'selector' => '{{WRAPPER}} ' . $css_scheme['form_input'],
 			)
 		);
 
@@ -241,8 +243,8 @@ class Techt_Search_Box extends Techt_Base {
 		$this->add_control(
 			'form_input_bg_color',
 			array(
-				'label'  => esc_html__( 'Background Color', 'petrona' ),
-				'type'   => Controls_Manager::COLOR,
+				'label'     => esc_html__( 'Background Color', 'petrona' ),
+				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
 					'{{WRAPPER}} ' . $css_scheme['form_input'] => 'background-color: {{VALUE}}',
 				),
@@ -252,8 +254,8 @@ class Techt_Search_Box extends Techt_Base {
 		$this->add_control(
 			'form_input_color',
 			array(
-				'label'  => esc_html__( 'Text Color', 'petrona' ),
-				'type'   => Controls_Manager::COLOR,
+				'label'     => esc_html__( 'Text Color', 'petrona' ),
+				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
 					'{{WRAPPER}} ' . $css_scheme['form_input'] => 'color: {{VALUE}}',
 				),
@@ -263,8 +265,8 @@ class Techt_Search_Box extends Techt_Base {
 		$this->add_control(
 			'form_input_placeholder_color',
 			array(
-				'label'  => esc_html__( 'Placeholder Color', 'petrona' ),
-				'type'   => Controls_Manager::COLOR,
+				'label'     => esc_html__( 'Placeholder Color', 'petrona' ),
+				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
 					'{{WRAPPER}} ' . $css_scheme['form_input'] . '::-webkit-input-placeholder' => 'color: {{VALUE}}',
 					'{{WRAPPER}} ' . $css_scheme['form_input'] . '::-moz-placeholder'          => 'color: {{VALUE}}',
@@ -293,8 +295,8 @@ class Techt_Search_Box extends Techt_Base {
 		$this->add_control(
 			'form_input_bg_color_focus',
 			array(
-				'label'  => esc_html__( 'Background Color', 'petrona' ),
-				'type'   => Controls_Manager::COLOR,
+				'label'     => esc_html__( 'Background Color', 'petrona' ),
+				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
 					'{{WRAPPER}} ' . $css_scheme['form_input'] . ':focus' => 'background-color: {{VALUE}}',
 				),
@@ -304,8 +306,8 @@ class Techt_Search_Box extends Techt_Base {
 		$this->add_control(
 			'form_input_color_focus',
 			array(
-				'label'  => esc_html__( 'Text Color', 'petrona' ),
-				'type'   => Controls_Manager::COLOR,
+				'label'     => esc_html__( 'Text Color', 'petrona' ),
+				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
 					'{{WRAPPER}} ' . $css_scheme['form_input'] . ':focus' => 'color: {{VALUE}}',
 				),
@@ -315,8 +317,8 @@ class Techt_Search_Box extends Techt_Base {
 		$this->add_control(
 			'form_input_placeholder_color_focus',
 			array(
-				'label'  => esc_html__( 'Placeholder Color', 'petrona' ),
-				'type'   => Controls_Manager::COLOR,
+				'label'     => esc_html__( 'Placeholder Color', 'petrona' ),
+				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
 					'{{WRAPPER}} ' . $css_scheme['form_input'] . ':focus::-webkit-input-placeholder' => 'color: {{VALUE}}',
 					'{{WRAPPER}} ' . $css_scheme['form_input'] . ':focus::-moz-placeholder'          => 'color: {{VALUE}}',
@@ -328,8 +330,8 @@ class Techt_Search_Box extends Techt_Base {
 		$this->add_control(
 			'form_input_border_color_focus',
 			array(
-				'label'  => esc_html__( 'Border Color', 'petrona' ),
-				'type'   => Controls_Manager::COLOR,
+				'label'     => esc_html__( 'Border Color', 'petrona' ),
+				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
 					'{{WRAPPER}} ' . $css_scheme['form_input'] . ':focus' => 'border-color: {{VALUE}}',
 				),
@@ -358,9 +360,9 @@ class Techt_Search_Box extends Techt_Base {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', '%', 'em' ),
 				'selectors'  => array(
-					'{{WRAPPER}} '  . $css_scheme['form_input'] => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} ' . $css_scheme['form_input'] => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
-				'separator' => 'before',
+				'separator'  => 'before',
 			)
 		);
 
@@ -371,7 +373,7 @@ class Techt_Search_Box extends Techt_Base {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', '%', 'em' ),
 				'selectors'  => array(
-					'{{WRAPPER}} '  . $css_scheme['form_input'] => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} ' . $css_scheme['form_input'] => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
 			)
 		);
@@ -379,10 +381,10 @@ class Techt_Search_Box extends Techt_Base {
 		$this->add_group_control(
 			Group_Control_Border::get_type(),
 			array(
-				'name'           => 'form_input_border',
-				'label'          => esc_html__( 'Border', 'petrona' ),
-				'placeholder'    => '1px',
-				'selector'       => '{{WRAPPER}} ' . $css_scheme['form_input'],
+				'name'        => 'form_input_border',
+				'label'       => esc_html__( 'Border', 'petrona' ),
+				'placeholder' => '1px',
+				'selector'    => '{{WRAPPER}} ' . $css_scheme['form_input'],
 			)
 		);
 
@@ -445,8 +447,8 @@ class Techt_Search_Box extends Techt_Base {
 		$this->add_control(
 			'form_submit_bg_color',
 			array(
-				'label'  => esc_html__( 'Background Color', 'petrona' ),
-				'type'   => Controls_Manager::COLOR,
+				'label'     => esc_html__( 'Background Color', 'petrona' ),
+				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
 					'{{WRAPPER}} ' . $css_scheme['form_submit'] => 'background-color: {{VALUE}}',
 				),
@@ -456,8 +458,8 @@ class Techt_Search_Box extends Techt_Base {
 		$this->add_control(
 			'form_submit_color',
 			array(
-				'label'  => esc_html__( 'Text Color', 'petrona' ),
-				'type'   => Controls_Manager::COLOR,
+				'label'     => esc_html__( 'Text Color', 'petrona' ),
+				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
 					'{{WRAPPER}} ' . $css_scheme['form_submit'] => 'color: {{VALUE}}',
 				),
@@ -476,8 +478,8 @@ class Techt_Search_Box extends Techt_Base {
 		$this->add_control(
 			'form_submit_bg_color_hover',
 			array(
-				'label'  => esc_html__( 'Background Color', 'petrona' ),
-				'type'   => Controls_Manager::COLOR,
+				'label'     => esc_html__( 'Background Color', 'petrona' ),
+				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
 					'{{WRAPPER}} ' . $css_scheme['form_submit'] . ':hover' => 'background-color: {{VALUE}}',
 				),
@@ -487,8 +489,8 @@ class Techt_Search_Box extends Techt_Base {
 		$this->add_control(
 			'form_submit_color_hover',
 			array(
-				'label'  => esc_html__( 'Text Color', 'petrona' ),
-				'type'   => Controls_Manager::COLOR,
+				'label'     => esc_html__( 'Text Color', 'petrona' ),
+				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
 					'{{WRAPPER}} ' . $css_scheme['form_submit'] . ':hover' => 'color: {{VALUE}}',
 				),
@@ -498,8 +500,8 @@ class Techt_Search_Box extends Techt_Base {
 		$this->add_control(
 			'form_submit_hover_border_color',
 			array(
-				'label' => esc_html__( 'Border Color', 'petrona' ),
-				'type' => Controls_Manager::COLOR,
+				'label'     => esc_html__( 'Border Color', 'petrona' ),
+				'type'      => Controls_Manager::COLOR,
 				'condition' => array(
 					'form_submit_border_border!' => '',
 				),
@@ -520,9 +522,9 @@ class Techt_Search_Box extends Techt_Base {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', '%', 'em' ),
 				'selectors'  => array(
-					'{{WRAPPER}} '  . $css_scheme['form_submit'] => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} ' . $css_scheme['form_submit'] => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
-				'separator' => 'before',
+				'separator'  => 'before',
 			)
 		);
 
@@ -533,7 +535,7 @@ class Techt_Search_Box extends Techt_Base {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', '%', 'em' ),
 				'selectors'  => array(
-					'{{WRAPPER}} '  . $css_scheme['form_submit'] => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} ' . $css_scheme['form_submit'] => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
 			)
 		);
@@ -541,10 +543,10 @@ class Techt_Search_Box extends Techt_Base {
 		$this->add_group_control(
 			Group_Control_Border::get_type(),
 			array(
-				'name'           => 'form_submit_border',
-				'label'          => esc_html__( 'Border', 'petrona' ),
-				'placeholder'    => '1px',
-				'selector'       => '{{WRAPPER}} ' . $css_scheme['form_submit'],
+				'name'        => 'form_submit_border',
+				'label'       => esc_html__( 'Border', 'petrona' ),
+				'placeholder' => '1px',
+				'selector'    => '{{WRAPPER}} ' . $css_scheme['form_submit'],
 			)
 		);
 
@@ -580,8 +582,8 @@ class Techt_Search_Box extends Techt_Base {
 		$this->add_control(
 			'form_bg_color',
 			array(
-				'label'  => esc_html__( 'Background Color', 'petrona' ),
-				'type'   => Controls_Manager::COLOR,
+				'label'     => esc_html__( 'Background Color', 'petrona' ),
+				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
 					'{{WRAPPER}} ' . $css_scheme['form'] => 'background-color: {{VALUE}}',
 				),
@@ -595,7 +597,7 @@ class Techt_Search_Box extends Techt_Base {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', '%', 'em' ),
 				'selectors'  => array(
-					'{{WRAPPER}} '  . $css_scheme['form'] => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} ' . $css_scheme['form'] => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
 			)
 		);
@@ -607,7 +609,7 @@ class Techt_Search_Box extends Techt_Base {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', '%', 'em' ),
 				'selectors'  => array(
-					'{{WRAPPER}} '  . $css_scheme['form'] => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} ' . $css_scheme['form'] => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
 			)
 		);
@@ -615,10 +617,10 @@ class Techt_Search_Box extends Techt_Base {
 		$this->add_group_control(
 			Group_Control_Border::get_type(),
 			array(
-				'name'           => 'form_border',
-				'label'          => esc_html__( 'Border', 'petrona' ),
-				'placeholder'    => '1px',
-				'selector'       => '{{WRAPPER}} ' . $css_scheme['form'],
+				'name'        => 'form_border',
+				'label'       => esc_html__( 'Border', 'petrona' ),
+				'placeholder' => '1px',
+				'selector'    => '{{WRAPPER}} ' . $css_scheme['form'],
 			)
 		);
 
@@ -659,14 +661,14 @@ class Techt_Search_Box extends Techt_Base {
 		$this->add_responsive_control(
 			'popup_width',
 			array(
-				'label' => esc_html__( 'Popup Content Width', 'petrona' ),
-				'type'  => Controls_Manager::SLIDER,
-				'range' => array(
+				'label'      => esc_html__( 'Popup Content Width', 'petrona' ),
+				'type'       => Controls_Manager::SLIDER,
+				'range'      => array(
 					'px' => array(
 						'min' => 100,
 						'max' => 1000,
 					),
-					'%' => array(
+					'%'  => array(
 						'min' => 0,
 						'max' => 100,
 					),
@@ -682,8 +684,8 @@ class Techt_Search_Box extends Techt_Base {
 		$this->add_control(
 			'popup_bg_color',
 			array(
-				'label'  => esc_html__( 'Background Color', 'petrona' ),
-				'type'   => Controls_Manager::COLOR,
+				'label'     => esc_html__( 'Background Color', 'petrona' ),
+				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
 					'{{WRAPPER}} ' . $css_scheme['popup'] => 'background-color: {{VALUE}}',
 				),
@@ -697,7 +699,7 @@ class Techt_Search_Box extends Techt_Base {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', '%', 'em' ),
 				'selectors'  => array(
-					'{{WRAPPER}} '  . $css_scheme['popup'] => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} ' . $css_scheme['popup'] => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
 			)
 		);
@@ -709,7 +711,7 @@ class Techt_Search_Box extends Techt_Base {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', '%', 'em' ),
 				'selectors'  => array(
-					'{{WRAPPER}} '  . $css_scheme['popup'] => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} ' . $css_scheme['popup'] => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
 			)
 		);
@@ -717,10 +719,10 @@ class Techt_Search_Box extends Techt_Base {
 		$this->add_group_control(
 			Group_Control_Border::get_type(),
 			array(
-				'name'           => 'popup_border',
-				'label'          => esc_html__( 'Border', 'petrona' ),
-				'placeholder'    => '1px',
-				'selector'       => '{{WRAPPER}} ' . $css_scheme['popup'],
+				'name'        => 'popup_border',
+				'label'       => esc_html__( 'Border', 'petrona' ),
+				'placeholder' => '1px',
+				'selector'    => '{{WRAPPER}} ' . $css_scheme['popup'],
 			)
 		);
 
@@ -759,10 +761,10 @@ class Techt_Search_Box extends Techt_Base {
 		$this->add_control(
 			'popup_vert_position',
 			array(
-				'label'   => esc_html__( 'Vertical Postition by', 'petrona' ),
-				'type'    => Controls_Manager::SELECT,
-				'default' => 'top',
-				'options' => array(
+				'label'     => esc_html__( 'Vertical Postition by', 'petrona' ),
+				'type'      => Controls_Manager::SELECT,
+				'default'   => 'top',
+				'options'   => array(
 					'top'    => esc_html__( 'Top', 'petrona' ),
 					'bottom' => esc_html__( 'Bottom', 'petrona' ),
 				),
@@ -783,7 +785,7 @@ class Techt_Search_Box extends Techt_Base {
 						'min' => -400,
 						'max' => 400,
 					),
-					'%' => array(
+					'%'  => array(
 						'min' => -100,
 						'max' => 100,
 					),
@@ -792,7 +794,7 @@ class Techt_Search_Box extends Techt_Base {
 						'max' => 50,
 					),
 				),
-				'condition' => array(
+				'condition'  => array(
 					'popup_vert_position' => 'top',
 					'full_screen_popup'   => '',
 				),
@@ -813,7 +815,7 @@ class Techt_Search_Box extends Techt_Base {
 						'min' => -400,
 						'max' => 400,
 					),
-					'%' => array(
+					'%'  => array(
 						'min' => -100,
 						'max' => 100,
 					),
@@ -822,7 +824,7 @@ class Techt_Search_Box extends Techt_Base {
 						'max' => 50,
 					),
 				),
-				'condition' => array(
+				'condition'  => array(
 					'popup_vert_position' => 'bottom',
 					'full_screen_popup'   => '',
 				),
@@ -835,10 +837,10 @@ class Techt_Search_Box extends Techt_Base {
 		$this->add_control(
 			'popup_hor_position',
 			array(
-				'label'   => esc_html__( 'Horizontal Position by', 'petrona' ),
-				'type'    => Controls_Manager::SELECT,
-				'default' => 'left',
-				'options' => array(
+				'label'     => esc_html__( 'Horizontal Position by', 'petrona' ),
+				'type'      => Controls_Manager::SELECT,
+				'default'   => 'left',
+				'options'   => array(
 					'left'  => esc_html__( 'Left', 'petrona' ),
 					'right' => esc_html__( 'Right', 'petrona' ),
 				),
@@ -859,7 +861,7 @@ class Techt_Search_Box extends Techt_Base {
 						'min' => -400,
 						'max' => 400,
 					),
-					'%' => array(
+					'%'  => array(
 						'min' => -100,
 						'max' => 100,
 					),
@@ -868,7 +870,7 @@ class Techt_Search_Box extends Techt_Base {
 						'max' => 50,
 					),
 				),
-				'condition' => array(
+				'condition'  => array(
 					'popup_hor_position' => 'left',
 					'full_screen_popup'  => '',
 				),
@@ -889,7 +891,7 @@ class Techt_Search_Box extends Techt_Base {
 						'min' => -400,
 						'max' => 400,
 					),
-					'%' => array(
+					'%'  => array(
 						'min' => -100,
 						'max' => 100,
 					),
@@ -898,7 +900,7 @@ class Techt_Search_Box extends Techt_Base {
 						'max' => 50,
 					),
 				),
-				'condition' => array(
+				'condition'  => array(
 					'popup_hor_position' => 'right',
 					'full_screen_popup'  => '',
 				),
@@ -952,8 +954,8 @@ class Techt_Search_Box extends Techt_Base {
 		$this->add_control(
 			'popup_trigger_bg_color',
 			array(
-				'label'  => esc_html__( 'Background Color', 'petrona' ),
-				'type'   => Controls_Manager::COLOR,
+				'label'     => esc_html__( 'Background Color', 'petrona' ),
+				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
 					'{{WRAPPER}} ' . $css_scheme['popup_trigger'] => 'background-color: {{VALUE}}',
 				),
@@ -963,8 +965,8 @@ class Techt_Search_Box extends Techt_Base {
 		$this->add_control(
 			'popup_trigger_color',
 			array(
-				'label'  => esc_html__( 'Text Color', 'petrona' ),
-				'type'   => Controls_Manager::COLOR,
+				'label'     => esc_html__( 'Text Color', 'petrona' ),
+				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
 					'{{WRAPPER}} ' . $css_scheme['popup_trigger'] => 'color: {{VALUE}}',
 				),
@@ -983,8 +985,8 @@ class Techt_Search_Box extends Techt_Base {
 		$this->add_control(
 			'popup_trigger_bg_color_hover',
 			array(
-				'label'  => esc_html__( 'Background Color', 'petrona' ),
-				'type'   => Controls_Manager::COLOR,
+				'label'     => esc_html__( 'Background Color', 'petrona' ),
+				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
 					'{{WRAPPER}} ' . $css_scheme['popup_trigger'] . ':hover' => 'background-color: {{VALUE}}',
 				),
@@ -994,8 +996,8 @@ class Techt_Search_Box extends Techt_Base {
 		$this->add_control(
 			'popup_trigger_color_hover',
 			array(
-				'label'  => esc_html__( 'Text Color', 'petrona' ),
-				'type'   => Controls_Manager::COLOR,
+				'label'     => esc_html__( 'Text Color', 'petrona' ),
+				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
 					'{{WRAPPER}} ' . $css_scheme['popup_trigger'] . ':hover' => 'color: {{VALUE}}',
 				),
@@ -1005,8 +1007,8 @@ class Techt_Search_Box extends Techt_Base {
 		$this->add_control(
 			'popup_trigger_hover_border_color',
 			array(
-				'label' => esc_html__( 'Border Color', 'petrona' ),
-				'type' => Controls_Manager::COLOR,
+				'label'     => esc_html__( 'Border Color', 'petrona' ),
+				'type'      => Controls_Manager::COLOR,
 				'condition' => array(
 					'popup_trigger_border_border!' => '',
 				),
@@ -1023,24 +1025,24 @@ class Techt_Search_Box extends Techt_Base {
 		$this->add_responsive_control(
 			'popup_trigger_alignment',
 			array(
-				'label'   => esc_html__( 'Alignment', 'petrona' ),
-				'type'    => Controls_Manager::CHOOSE,
-				'options' => array(
+				'label'     => esc_html__( 'Alignment', 'petrona' ),
+				'type'      => Controls_Manager::CHOOSE,
+				'options'   => array(
 					'flex-start' => array(
 						'title' => esc_html__( 'Start', 'petrona' ),
 						'icon'  => ! is_rtl() ? 'eicon-h-align-left' : 'eicon-h-align-right',
 					),
-					'center' => array(
+					'center'     => array(
 						'title' => esc_html__( 'Center', 'petrona' ),
 						'icon'  => 'eicon-h-align-center',
 					),
-					'flex-end' => array(
+					'flex-end'   => array(
 						'title' => esc_html__( 'End', 'petrona' ),
 						'icon'  => ! is_rtl() ? 'eicon-h-align-right' : 'eicon-h-align-left',
 					),
 				),
 				'selectors' => array(
-					'{{WRAPPER}} '  . $css_scheme['popup_trigger_container'] => 'justify-content: {{VALUE}};',
+					'{{WRAPPER}} ' . $css_scheme['popup_trigger_container'] => 'justify-content: {{VALUE}};',
 				),
 				'separator' => 'before',
 			)
@@ -1053,7 +1055,7 @@ class Techt_Search_Box extends Techt_Base {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', '%', 'em' ),
 				'selectors'  => array(
-					'{{WRAPPER}} '  . $css_scheme['popup_trigger'] => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} ' . $css_scheme['popup_trigger'] => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
 			)
 		);
@@ -1065,7 +1067,7 @@ class Techt_Search_Box extends Techt_Base {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', '%', 'em' ),
 				'selectors'  => array(
-					'{{WRAPPER}} '  . $css_scheme['popup_trigger'] => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} ' . $css_scheme['popup_trigger'] => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
 			)
 		);
@@ -1073,10 +1075,10 @@ class Techt_Search_Box extends Techt_Base {
 		$this->add_group_control(
 			Group_Control_Border::get_type(),
 			array(
-				'name'           => 'popup_trigger_border',
-				'label'          => esc_html__( 'Border', 'petrona' ),
-				'placeholder'    => '1px',
-				'selector'       => '{{WRAPPER}} ' . $css_scheme['popup_trigger'],
+				'name'        => 'popup_trigger_border',
+				'label'       => esc_html__( 'Border', 'petrona' ),
+				'placeholder' => '1px',
+				'selector'    => '{{WRAPPER}} ' . $css_scheme['popup_trigger'],
 			)
 		);
 
@@ -1144,8 +1146,8 @@ class Techt_Search_Box extends Techt_Base {
 		$this->add_control(
 			'popup_close_bg_color',
 			array(
-				'label'  => esc_html__( 'Background Color', 'petrona' ),
-				'type'   => Controls_Manager::COLOR,
+				'label'     => esc_html__( 'Background Color', 'petrona' ),
+				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
 					'{{WRAPPER}} ' . $css_scheme['popup_close'] => 'background-color: {{VALUE}}',
 				),
@@ -1155,8 +1157,8 @@ class Techt_Search_Box extends Techt_Base {
 		$this->add_control(
 			'popup_close_color',
 			array(
-				'label'  => esc_html__( 'Text Color', 'petrona' ),
-				'type'   => Controls_Manager::COLOR,
+				'label'     => esc_html__( 'Text Color', 'petrona' ),
+				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
 					'{{WRAPPER}} ' . $css_scheme['popup_close'] => 'color: {{VALUE}}',
 				),
@@ -1175,8 +1177,8 @@ class Techt_Search_Box extends Techt_Base {
 		$this->add_control(
 			'popup_close_bg_color_hover',
 			array(
-				'label'  => esc_html__( 'Background Color', 'petrona' ),
-				'type'   => Controls_Manager::COLOR,
+				'label'     => esc_html__( 'Background Color', 'petrona' ),
+				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
 					'{{WRAPPER}} ' . $css_scheme['popup_close'] . ':hover' => 'background-color: {{VALUE}}',
 				),
@@ -1186,8 +1188,8 @@ class Techt_Search_Box extends Techt_Base {
 		$this->add_control(
 			'popup_close_color_hover',
 			array(
-				'label'  => esc_html__( 'Text Color', 'petrona' ),
-				'type'   => Controls_Manager::COLOR,
+				'label'     => esc_html__( 'Text Color', 'petrona' ),
+				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
 					'{{WRAPPER}} ' . $css_scheme['popup_close'] . ':hover' => 'color: {{VALUE}}',
 				),
@@ -1197,8 +1199,8 @@ class Techt_Search_Box extends Techt_Base {
 		$this->add_control(
 			'popup_close_hover_border_color',
 			array(
-				'label' => esc_html__( 'Border Color', 'petrona' ),
-				'type' => Controls_Manager::COLOR,
+				'label'     => esc_html__( 'Border Color', 'petrona' ),
+				'type'      => Controls_Manager::COLOR,
 				'condition' => array(
 					'popup_close_border_border!' => '',
 				),
@@ -1219,9 +1221,9 @@ class Techt_Search_Box extends Techt_Base {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', '%', 'em' ),
 				'selectors'  => array(
-					'{{WRAPPER}} '  . $css_scheme['popup_close'] => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} ' . $css_scheme['popup_close'] => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
-				'separator' => 'before',
+				'separator'  => 'before',
 			)
 		);
 
@@ -1232,7 +1234,7 @@ class Techt_Search_Box extends Techt_Base {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', '%', 'em' ),
 				'selectors'  => array(
-					'{{WRAPPER}} '  . $css_scheme['popup_close'] => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} ' . $css_scheme['popup_close'] => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
 			)
 		);
@@ -1240,10 +1242,10 @@ class Techt_Search_Box extends Techt_Base {
 		$this->add_group_control(
 			Group_Control_Border::get_type(),
 			array(
-				'name'           => 'popup_close_border',
-				'label'          => esc_html__( 'Border', 'petrona' ),
-				'placeholder'    => '1px',
-				'selector'       => '{{WRAPPER}} ' . $css_scheme['popup_close'],
+				'name'        => 'popup_close_border',
+				'label'       => esc_html__( 'Border', 'petrona' ),
+				'placeholder' => '1px',
+				'selector'    => '{{WRAPPER}} ' . $css_scheme['popup_close'],
 			)
 		);
 
@@ -1268,7 +1270,6 @@ class Techt_Search_Box extends Techt_Base {
 		);
 
 		$this->end_controls_section();
-
 	}
 
 	protected function render() {
@@ -1279,6 +1280,5 @@ class Techt_Search_Box extends Techt_Base {
 		require $this->get_widget_template( 'index' );
 		$this->_close_wrap();
 	}
-	
 }
 Plugin::instance()->widgets_manager->register( new Techt_Search_Box() );

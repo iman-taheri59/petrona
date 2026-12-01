@@ -8,11 +8,13 @@ $settings = $this->get_settings();
 	<label class="techt-search__label">
 		<input type="search" class="techt-search__field" placeholder="<?php echo esc_attr( $settings['search_placeholder'] ); ?>" value="<?php echo get_search_query(); ?>" name="s" />
 	</label>
-	<?php if ( 'true' ===  $settings['show_search_submit'] ) : ?>
-	<button type="submit" class="techt-search__submit"><?php
+	<?php if ( 'true' === $settings['show_search_submit'] ) : ?>
+	<button type="submit" class="techt-search__submit">
+		<?php
 		$this->_icon( 'search_submit_icon', '<span class="techt-search__submit-icon techt-elements-icon">%s</span>' );
 		$this->_html( 'search_submit_label', '<div class="techt-search__submit-label">%s</div>' );
-	?></button>
+		?>
+	</button>
 	<?php endif; ?>
 	<?php if ( isset( $settings['is_product_search'] ) && 'true' === $settings['is_product_search'] ) : ?>
 		<input type="hidden" name="post_type" value="product" />

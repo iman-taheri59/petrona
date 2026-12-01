@@ -11,7 +11,9 @@ use Elementor\Core\Kits\Documents\Tabs\Global_Colors;
 use Elementor\Widget_Base;
 use Elementor\Utils;
 
-if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly
+}
 
 class Techt_Site_Logo extends Techt_Base {
 
@@ -28,7 +30,7 @@ class Techt_Site_Logo extends Techt_Base {
 	}
 
 	public function get_categories() {
-		return [ 'techt-category' ];
+		return array( 'techt-category' );
 	}
 
 	protected function register_controls() {
@@ -57,12 +59,12 @@ class Techt_Site_Logo extends Techt_Base {
 		$this->add_control(
 			'logo_image_from',
 			array(
-				'type'       => 'select',
-				'label'      => esc_html__( 'Logo Image From', 'petrona' ),
-				'default'    => 'theme_options',
-				'options'    => array(
+				'type'      => 'select',
+				'label'     => esc_html__( 'Logo Image From', 'petrona' ),
+				'default'   => 'theme_options',
+				'options'   => array(
 					'theme_options' => esc_html__( 'Theme Options', 'petrona' ),
-					'custom'    => esc_html__( 'Custom', 'petrona' ),
+					'custom'        => esc_html__( 'Custom', 'petrona' ),
 				),
 				'condition' => array(
 					'logo_type!' => 'text',
@@ -76,7 +78,7 @@ class Techt_Site_Logo extends Techt_Base {
 				'label'     => esc_html__( 'Logo Image', 'petrona' ),
 				'type'      => Controls_Manager::MEDIA,
 				'condition' => array(
-					'logo_type!' => 'text',
+					'logo_type!'      => 'text',
 					'logo_image_from' => 'custom',
 				),
 			)
@@ -85,12 +87,12 @@ class Techt_Site_Logo extends Techt_Base {
 		$this->add_control(
 			'retina_logo_from',
 			array(
-				'type'       => 'select',
-				'label'      => esc_html__( 'Retina Logo From', 'petrona' ),
-				'default'    => 'theme_options',
-				'options'    => array(
+				'type'      => 'select',
+				'label'     => esc_html__( 'Retina Logo From', 'petrona' ),
+				'default'   => 'theme_options',
+				'options'   => array(
 					'theme_options' => esc_html__( 'Theme Options', 'petrona' ),
-					'custom'    => esc_html__( 'Custom', 'petrona' ),
+					'custom'        => esc_html__( 'Custom', 'petrona' ),
 				),
 				'condition' => array(
 					'logo_type!' => 'text',
@@ -104,7 +106,7 @@ class Techt_Site_Logo extends Techt_Base {
 				'label'     => esc_html__( 'Retina Logo Image', 'petrona' ),
 				'type'      => Controls_Manager::MEDIA,
 				'condition' => array(
-					'logo_type!' => 'text',
+					'logo_type!'       => 'text',
 					'retina_logo_from' => 'custom',
 				),
 			)
@@ -113,10 +115,10 @@ class Techt_Site_Logo extends Techt_Base {
 		$this->add_control(
 			'logo_text_from',
 			array(
-				'type'       => 'select',
-				'label'      => esc_html__( 'Logo Text From', 'petrona' ),
-				'default'    => 'site_name',
-				'options'    => array(
+				'type'      => 'select',
+				'label'     => esc_html__( 'Logo Text From', 'petrona' ),
+				'default'   => 'site_name',
+				'options'   => array(
 					'site_name' => esc_html__( 'Site Name', 'petrona' ),
 					'custom'    => esc_html__( 'Custom', 'petrona' ),
 				),
@@ -182,7 +184,7 @@ class Techt_Site_Logo extends Techt_Base {
 					'inline' => esc_html__( 'Inline', 'petrona' ),
 					'block'  => esc_html__( 'Text Below Image', 'petrona' ),
 				),
-				'condition' => array(
+				'condition'   => array(
 					'logo_type' => 'both',
 				),
 			)
@@ -202,19 +204,19 @@ class Techt_Site_Logo extends Techt_Base {
 		$this->add_responsive_control(
 			'logo_alignment',
 			array(
-				'label'   => esc_html__( 'Logo Alignment', 'petrona' ),
-				'type'    => Controls_Manager::CHOOSE,
-				'default' => 'flex-start',
-				'options' => array(
+				'label'     => esc_html__( 'Logo Alignment', 'petrona' ),
+				'type'      => Controls_Manager::CHOOSE,
+				'default'   => 'flex-start',
+				'options'   => array(
 					'flex-start' => array(
 						'title' => esc_html__( 'Start', 'petrona' ),
 						'icon'  => ! is_rtl() ? 'eicon-h-align-left' : 'eicon-h-align-right',
 					),
-					'center' => array(
+					'center'     => array(
 						'title' => esc_html__( 'Center', 'petrona' ),
 						'icon'  => 'eicon-h-align-center',
 					),
-					'flex-end' => array(
+					'flex-end'   => array(
 						'title' => esc_html__( 'End', 'petrona' ),
 						'icon'  => ! is_rtl() ? 'eicon-h-align-right' : 'eicon-h-align-left',
 					),
@@ -232,28 +234,28 @@ class Techt_Site_Logo extends Techt_Base {
 				'type'        => Controls_Manager::CHOOSE,
 				'default'     => 'center',
 				'label_block' => true,
-				'options' => array(
+				'options'     => array(
 					'flex-start' => array(
 						'title' => esc_html__( 'Top', 'petrona' ),
-						'icon' => 'eicon-v-align-top',
+						'icon'  => 'eicon-v-align-top',
 					),
-					'center' => array(
+					'center'     => array(
 						'title' => esc_html__( 'Middle', 'petrona' ),
-						'icon' => 'eicon-v-align-middle',
+						'icon'  => 'eicon-v-align-middle',
 					),
-					'flex-end' => array(
+					'flex-end'   => array(
 						'title' => esc_html__( 'Bottom', 'petrona' ),
-						'icon' => 'eicon-v-align-bottom',
+						'icon'  => 'eicon-v-align-bottom',
 					),
-					'baseline' => array(
+					'baseline'   => array(
 						'title' => esc_html__( 'Baseline', 'petrona' ),
-						'icon' => 'eicon-v-align-bottom',
+						'icon'  => 'eicon-v-align-bottom',
 					),
 				),
-				'selectors' => array(
+				'selectors'   => array(
 					'{{WRAPPER}} .techt-logo__link' => 'align-items: {{VALUE}}',
 				),
-				'condition' => array(
+				'condition'   => array(
 					'logo_type'    => 'both',
 					'logo_display' => 'inline',
 				),
@@ -276,9 +278,9 @@ class Techt_Site_Logo extends Techt_Base {
 			array(
 				'label'     => esc_html__( 'Color', 'petrona' ),
 				'type'      => Controls_Manager::COLOR,
-				'global' => [
+				'global'    => array(
 					'default' => Global_Colors::COLOR_ACCENT,
-				],
+				),
 				'selectors' => array(
 					'{{WRAPPER}} .techt-logo__text' => 'color: {{VALUE}}',
 				),
@@ -289,9 +291,9 @@ class Techt_Site_Logo extends Techt_Base {
 			Group_Control_Typography::get_type(),
 			array(
 				'name'     => 'text_logo_typography',
-				'global' => [
+				'global'   => array(
 					'default' => Global_Typography::TYPOGRAPHY_PRIMARY,
-				],
+				),
 				'selector' => '{{WRAPPER}} .techt-logo__text',
 			)
 		);
@@ -324,10 +326,10 @@ class Techt_Site_Logo extends Techt_Base {
 		$this->add_responsive_control(
 			'text_logo_alignment',
 			array(
-				'label'   => esc_html__( 'Alignment', 'petrona' ),
-				'type'    => Controls_Manager::CHOOSE,
-				'options' => array(
-					'left' => array(
+				'label'     => esc_html__( 'Alignment', 'petrona' ),
+				'type'      => Controls_Manager::CHOOSE,
+				'options'   => array(
+					'left'   => array(
 						'title' => esc_html__( 'Left', 'petrona' ),
 						'icon'  => 'fa fa-align-left',
 					),
@@ -335,7 +337,7 @@ class Techt_Site_Logo extends Techt_Base {
 						'title' => esc_html__( 'Center', 'petrona' ),
 						'icon'  => 'fa fa-align-center',
 					),
-					'right' => array(
+					'right'  => array(
 						'title' => esc_html__( 'Right', 'petrona' ),
 						'icon'  => 'fa fa-align-right',
 					),
@@ -351,7 +353,6 @@ class Techt_Site_Logo extends Techt_Base {
 		);
 
 		$this->end_controls_section();
-
 	}
 
 	protected function render() {
@@ -359,7 +360,7 @@ class Techt_Site_Logo extends Techt_Base {
 		$this->_context = 'render';
 
 		$this->_open_wrap();
-		require $this->get_widget_template('index');
+		require $this->get_widget_template( 'index' );
 		$this->_close_wrap();
 	}
 
@@ -380,7 +381,6 @@ class Techt_Site_Logo extends Techt_Base {
 		}
 
 		return true;
-
 	}
 
 	/**
@@ -438,22 +438,25 @@ class Techt_Site_Logo extends Techt_Base {
 	 */
 	public function _get_logo_image() {
 
-		$settings = $this->get_settings();
-		$type     = isset( $settings['logo_type'] ) ? esc_attr( $settings['logo_type'] ) : 'text';
-		$logo_from   = isset( $settings['logo_image_from'] ) ? esc_attr( $settings['logo_image_from'] ) : 'theme_options';
-		$retina_logo_from   = isset( $settings['retina_logo_from'] ) ? esc_attr( $settings['retina_logo_from'] ) : 'theme_options';
-		$custom_image    = isset( $settings['logo_image'] ) ? $settings['logo_image'] : false;
+		$settings            = $this->get_settings();
+		$type                = isset( $settings['logo_type'] ) ? esc_attr( $settings['logo_type'] ) : 'text';
+		$logo_from           = isset( $settings['logo_image_from'] ) ? esc_attr( $settings['logo_image_from'] ) : 'theme_options';
+		$retina_logo_from    = isset( $settings['retina_logo_from'] ) ? esc_attr( $settings['retina_logo_from'] ) : 'theme_options';
+		$custom_image        = isset( $settings['logo_image'] ) ? $settings['logo_image'] : false;
 		$custom_image_retina = isset( $settings['logo_image_retina'] ) ? $settings['logo_image_retina'] : false;
-		$image_retina = [];
+		$image_retina        = array();
 		if ( 'text' === $type ) {
 			return;
 		}
-		$image = [];
+		$image = array();
 		if ( 'theme_options' === $logo_from ) {
-			
-			$logo_id = get_theme_mod( 'custom_logo' );
-			$logo_url = wp_get_attachment_url($logo_id);
-			$image = ['id' => $logo_id, 'url' => $logo_url];
+
+			$logo_id  = get_theme_mod( 'custom_logo' );
+			$logo_url = wp_get_attachment_url( $logo_id );
+			$image    = array(
+				'id'  => $logo_id,
+				'url' => $logo_url,
+			);
 		} else {
 			$image = $custom_image;
 		}
@@ -462,7 +465,7 @@ class Techt_Site_Logo extends Techt_Base {
 			$image_retina = $custom_image_retina;
 		}
 
-		$image_src    = $this->_get_logo_image_src( $image );
+		$image_src        = $this->_get_logo_image_src( $image );
 		$image_retina_src = $this->_get_logo_image_src( $image_retina );
 
 		if ( empty( $image_src ) && empty( $image_retina_src ) ) {
@@ -502,6 +505,5 @@ class Techt_Site_Logo extends Techt_Base {
 
 		return false;
 	}
-
 }
 Plugin::instance()->widgets_manager->register( new Techt_Site_Logo() );

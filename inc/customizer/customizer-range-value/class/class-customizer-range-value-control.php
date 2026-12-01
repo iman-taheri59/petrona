@@ -159,7 +159,7 @@ class Techt_Customizer_Range_Value_Control extends WP_Customize_Control {
 	 * @access public
 	 */
 	protected function content_template() {
-	?>
+		?>
 		<# if ( data.label ) { #>
 			<span class="customize-control-title">
 				<span>{{{ data.label }}}</span>

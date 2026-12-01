@@ -39,7 +39,6 @@ class Techt_Columns_Customize_Range_Control extends WP_Customize_Control {
 		// get registered script object for jquery-ui
 		$ui = $wp_scripts->query( 'jquery-ui-core' );
 		wp_enqueue_style( 'range-columns-ui', get_theme_file_uri( '/inc/customizer/customizer-column-range/assets/range-value-ui.css' ) );
-
 	}
 
 	/**
@@ -50,12 +49,15 @@ class Techt_Columns_Customize_Range_Control extends WP_Customize_Control {
 	public function render_content() {
 		$val = esc_attr( $this->value() );
 
-		$attrs = shortcode_atts( array(
-			'min'     => 1,
-			'max'     => 12,
-			'step'    => 1,
-			'maxCols' => 6,
-		), $this->input_attrs );
+		$attrs = shortcode_atts(
+			array(
+				'min'     => 1,
+				'max'     => 12,
+				'step'    => 1,
+				'maxCols' => 6,
+			),
+			$this->input_attrs
+		);
 
 		$widgets_num = sizeof( explode( ',', $val ) ) + 1;
 		$widgets_num = min( intval( $attrs['maxCols'] ), $widgets_num );
@@ -64,15 +66,19 @@ class Techt_Columns_Customize_Range_Control extends WP_Customize_Control {
 		<label>
 			<?php if ( ! empty( $this->label ) ) : ?>
 				<span class="customize-control-title"><?php echo esc_html( $this->label ); ?></span>
-			<?php endif;
-			if ( ! empty( $this->description ) ) : ?>
+				<?php
+			endif;
+			if ( ! empty( $this->description ) ) :
+				?>
 				<span class="description customize-control-description"><?php echo esc_html( $this->description ); ?></span>
 			<?php endif; ?>
 		</label>
 		<select id="js-widgets-num-<?php echo sanitize_html_class( $this->id ); ?>" style="margin-bottom: 1em;">
-		<?php for ( $i=0; $i <= (int)$attrs['maxCols']; $i++ ) {
+		<?php
+		for ( $i = 0; $i <= (int) $attrs['maxCols']; $i++ ) {
 			printf( '<option value="%1$d"%2$s>%1$d</option>', wp_kses_post( $i ), selected( $i, $widgets_num ) );
-		} ?>
+		}
+		?>
 		</select>
 		<div id="js-layout-<?php echo sanitize_html_class( $this->id ); ?>"></div>
 		<script>

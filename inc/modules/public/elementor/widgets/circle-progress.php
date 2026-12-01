@@ -9,7 +9,9 @@ use Elementor\Modules\DynamicTags\Module as TagsModule;
 use Elementor\Core\Kits\Documents\Tabs\Global_Typography;
 use Elementor\Core\Kits\Documents\Tabs\Global_Colors;
 
-if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly
+}
 
 class Techt_Circle_Progress_Widget extends Techt_Base {
 
@@ -26,7 +28,7 @@ class Techt_Circle_Progress_Widget extends Techt_Base {
 	}
 
 	public function get_categories() {
-		return [ 'techt-category' ];
+		return array( 'techt-category' );
 	}
 
 	public function get_script_depends() {
@@ -71,7 +73,7 @@ class Techt_Circle_Progress_Widget extends Techt_Base {
 						'max' => 100,
 					),
 				),
-				'dynamic' => version_compare( ELEMENTOR_VERSION, '2.7.0', '>=' ) ?
+				'dynamic'    => version_compare( ELEMENTOR_VERSION, '2.7.0', '>=' ) ?
 					array(
 						'active'     => true,
 						'categories' => array(
@@ -79,7 +81,7 @@ class Techt_Circle_Progress_Widget extends Techt_Base {
 							TagsModule::NUMBER_CATEGORY,
 						),
 					) : array(),
-				'condition' => array(
+				'condition'  => array(
 					'values_type' => 'percent',
 				),
 			)
@@ -223,23 +225,23 @@ class Techt_Circle_Progress_Widget extends Techt_Base {
 		$this->add_responsive_control(
 			'circle_size',
 			array(
-				'label'      => esc_html__( 'Circle Size', 'petrona' ),
-				'type'       => Controls_Manager::SLIDER,
-				'size_units' => array( 'px' ),
-				'default'    => array(
+				'label'       => esc_html__( 'Circle Size', 'petrona' ),
+				'type'        => Controls_Manager::SLIDER,
+				'size_units'  => array( 'px' ),
+				'default'     => array(
 					'unit' => 'px',
 					'size' => 185,
 				),
-				'range'      => array(
+				'range'       => array(
 					'px' => array(
 						'min' => 100,
 						'max' => 600,
 					),
 				),
-				'selectors' => array(
+				'selectors'   => array(
 					'{{WRAPPER}} .techt-circle-progress-bar' => 'max-width: {{SIZE}}{{UNIT}}',
 					'{{WRAPPER}} .techt-circle-progress' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}}',
-					'{{WRAPPER}} .position-in-circle'  => 'height: {{SIZE}}{{UNIT}}',
+					'{{WRAPPER}} .position-in-circle'    => 'height: {{SIZE}}{{UNIT}}',
 
 				),
 				'render_type' => 'template',
@@ -287,10 +289,10 @@ class Techt_Circle_Progress_Widget extends Techt_Base {
 		$this->add_control(
 			'bg_stroke_type',
 			array(
-				'label'       => esc_html__( 'Background Stroke Type', 'petrona' ),
-				'type'        => Controls_Manager::CHOOSE,
-				'options'     => array(
-					'color' => array(
+				'label'   => esc_html__( 'Background Stroke Type', 'petrona' ),
+				'type'    => Controls_Manager::CHOOSE,
+				'options' => array(
+					'color'    => array(
 						'title' => esc_html__( 'Classic', 'petrona' ),
 						'icon'  => 'fa fa-paint-brush',
 					),
@@ -299,7 +301,7 @@ class Techt_Circle_Progress_Widget extends Techt_Base {
 						'icon'  => 'fa fa-barcode',
 					),
 				),
-				'default'     => 'color',
+				'default' => 'color',
 			)
 		);
 
@@ -357,10 +359,10 @@ class Techt_Circle_Progress_Widget extends Techt_Base {
 		$this->add_control(
 			'val_stroke_type',
 			array(
-				'label'       => esc_html__( 'Value Stroke Color Type', 'petrona' ),
-				'type'        => Controls_Manager::CHOOSE,
-				'options'     => array(
-					'color' => array(
+				'label'   => esc_html__( 'Value Stroke Color Type', 'petrona' ),
+				'type'    => Controls_Manager::CHOOSE,
+				'options' => array(
+					'color'    => array(
 						'title' => esc_html__( 'Classic', 'petrona' ),
 						'icon'  => 'fa fa-paint-brush',
 					),
@@ -369,7 +371,7 @@ class Techt_Circle_Progress_Widget extends Techt_Base {
 						'icon'  => 'fa fa-barcode',
 					),
 				),
-				'default'     => 'color',
+				'default' => 'color',
 			)
 		);
 
@@ -461,10 +463,10 @@ class Techt_Circle_Progress_Widget extends Techt_Base {
 		$this->add_control(
 			'line_endings',
 			array(
-				'label'   => esc_html__( 'Progress Line Endings', 'petrona' ),
-				'type'    => Controls_Manager::SELECT,
-				'default' => 'butt',
-				'options' => array(
+				'label'     => esc_html__( 'Progress Line Endings', 'petrona' ),
+				'type'      => Controls_Manager::SELECT,
+				'default'   => 'butt',
+				'options'   => array(
 					'butt'  => esc_html__( 'Flat', 'petrona' ),
 					'round' => esc_html__( 'Rounded', 'petrona' ),
 				),
@@ -506,11 +508,11 @@ class Techt_Circle_Progress_Widget extends Techt_Base {
 		$this->add_control(
 			'number_color',
 			array(
-				'label' => esc_html__( 'Color', 'petrona' ),
-				'type' => Controls_Manager::COLOR,
-				'global' => [
+				'label'     => esc_html__( 'Color', 'petrona' ),
+				'type'      => Controls_Manager::COLOR,
+				'global'    => array(
 					'default' => Global_Colors::COLOR_PRIMARY,
-				],
+				),
 				'selectors' => array(
 					'{{WRAPPER}} .techt-circle-counter .circle-val' => 'color: {{VALUE}}',
 				),
@@ -521,9 +523,9 @@ class Techt_Circle_Progress_Widget extends Techt_Base {
 			Group_Control_Typography::get_type(),
 			array(
 				'name'     => 'number_typography',
-				'global' => [
+				'global'   => array(
 					'default' => Global_Typography::TYPOGRAPHY_PRIMARY,
-				],
+				),
 				'selector' => '{{WRAPPER}} .techt-circle-counter .circle-val',
 			)
 		);
@@ -546,7 +548,9 @@ class Techt_Circle_Progress_Widget extends Techt_Base {
 				'label'      => esc_html__( 'Prefix Font Size', 'petrona' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => array(
-					'px', 'em', 'rem',
+					'px',
+					'em',
+					'rem',
 				),
 				'range'      => array(
 					'px' => array(
@@ -593,16 +597,16 @@ class Techt_Circle_Progress_Widget extends Techt_Base {
 						'title' => esc_html__( 'Top', 'petrona' ),
 						'icon'  => 'eicon-v-align-top',
 					),
-					'center' => array(
+					'center'     => array(
 						'title' => esc_html__( 'Center', 'petrona' ),
 						'icon'  => 'eicon-v-align-middle',
 					),
-					'flex-end' => array(
+					'flex-end'   => array(
 						'title' => esc_html__( 'Bottom', 'petrona' ),
 						'icon'  => 'eicon-v-align-bottom',
 					),
 				),
-				'selectors'  => array(
+				'selectors'   => array(
 					'{{WRAPPER}} .techt-circle-counter .circle-val .techt-circle-counter__prefix' => 'align-self: {{VALUE}};',
 				),
 			)
@@ -614,7 +618,9 @@ class Techt_Circle_Progress_Widget extends Techt_Base {
 				'label'      => esc_html__( 'Suffix Font Size', 'petrona' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => array(
-					'px', 'em', 'rem',
+					'px',
+					'em',
+					'rem',
 				),
 				'range'      => array(
 					'px' => array(
@@ -661,16 +667,16 @@ class Techt_Circle_Progress_Widget extends Techt_Base {
 						'title' => esc_html__( 'Top', 'petrona' ),
 						'icon'  => 'eicon-v-align-top',
 					),
-					'center' => array(
+					'center'     => array(
 						'title' => esc_html__( 'Center', 'petrona' ),
 						'icon'  => 'eicon-v-align-middle',
 					),
-					'flex-end' => array(
+					'flex-end'   => array(
 						'title' => esc_html__( 'Bottom', 'petrona' ),
 						'icon'  => 'eicon-v-align-bottom',
 					),
 				),
-				'selectors'  => array(
+				'selectors'   => array(
 					'{{WRAPPER}} .techt-circle-counter .circle-val .techt-circle-counter__suffix' => 'align-self: {{VALUE}};',
 				),
 			)
@@ -688,11 +694,11 @@ class Techt_Circle_Progress_Widget extends Techt_Base {
 		$this->add_control(
 			'title_color',
 			array(
-				'label' => esc_html__( 'Color', 'petrona' ),
-				'type' => Controls_Manager::COLOR,
-				'global' => [
+				'label'     => esc_html__( 'Color', 'petrona' ),
+				'type'      => Controls_Manager::COLOR,
+				'global'    => array(
 					'default' => Global_Colors::COLOR_SECONDARY,
-				],
+				),
 				'selectors' => array(
 					'{{WRAPPER}} .techt-circle-counter .techt-circle-counter__title' => 'color: {{VALUE}}',
 				),
@@ -703,9 +709,9 @@ class Techt_Circle_Progress_Widget extends Techt_Base {
 			Group_Control_Typography::get_type(),
 			array(
 				'name'     => 'title_typography',
-				'global' => [
+				'global'   => array(
 					'default' => Global_Typography::TYPOGRAPHY_PRIMARY,
-				],
+				),
 				'selector' => '{{WRAPPER}} .techt-circle-counter .techt-circle-counter__title',
 			)
 		);
@@ -734,11 +740,11 @@ class Techt_Circle_Progress_Widget extends Techt_Base {
 		$this->add_control(
 			'subtitle_color',
 			array(
-				'label'  => esc_html__( 'Color', 'petrona' ),
-				'type'   => Controls_Manager::COLOR,
-				'global' => [
+				'label'     => esc_html__( 'Color', 'petrona' ),
+				'type'      => Controls_Manager::COLOR,
+				'global'    => array(
 					'default' => Global_Colors::COLOR_TEXT,
-				],
+				),
 				'selectors' => array(
 					'{{WRAPPER}} .techt-circle-counter .techt-circle-counter__subtitle' => 'color: {{VALUE}}',
 				),
@@ -749,9 +755,9 @@ class Techt_Circle_Progress_Widget extends Techt_Base {
 			Group_Control_Typography::get_type(),
 			array(
 				'name'     => 'subtitle_typography',
-				'global' => [
+				'global'   => array(
 					'default' => Global_Typography::TYPOGRAPHY_SECONDARY,
-				],
+				),
 				'selector' => '{{WRAPPER}} .techt-circle-counter .techt-circle-counter__subtitle',
 			)
 		);
@@ -769,15 +775,13 @@ class Techt_Circle_Progress_Widget extends Techt_Base {
 		);
 
 		$this->end_controls_section();
-
 	}
 
 	protected function render() {
 		$this->_context = 'render';
 		$this->_open_wrap();
-		require $this->get_widget_template('index');
+		require $this->get_widget_template( 'index' );
 		$this->_close_wrap();
 	}
-
 }
 Plugin::instance()->widgets_manager->register( new Techt_Circle_Progress_Widget() );

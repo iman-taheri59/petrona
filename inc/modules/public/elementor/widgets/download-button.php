@@ -12,7 +12,9 @@ use Elementor\Core\Kits\Documents\Tabs\Global_Typography;
 use Elementor\Widget_Base;
 use Elementor\Utils;
 
-if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly
+}
 
 class Techt_Download_Button extends Techt_Base {
 
@@ -29,7 +31,7 @@ class Techt_Download_Button extends Techt_Base {
 	}
 
 	public function get_categories() {
-		return [ 'techt-category' ];
+		return array( 'techt-category' );
 	}
 
 	protected function register_controls() {
@@ -46,7 +48,7 @@ class Techt_Download_Button extends Techt_Base {
 			array(
 				'label'       => esc_html__( 'Download ID', 'petrona' ),
 				'type'        => Controls_Manager::TEXT,
-				'dynamic'     => array( 'active' => true, ),
+				'dynamic'     => array( 'active' => true ),
 				'description' => esc_html__( 'Here you can specify ID of media library element which will be downloaded on button click', 'petrona' ),
 				'default'     => array(),
 			)
@@ -85,14 +87,14 @@ class Techt_Download_Button extends Techt_Base {
 		$this->add_advanced_icon_control(
 			'download_icon',
 			array(
-				'label'       => esc_html__( 'Download Link Icon', 'petrona' ),
-				'type'        => Controls_Manager::ICON,
-				'label_block' => true,
+				'label'            => esc_html__( 'Download Link Icon', 'petrona' ),
+				'type'             => Controls_Manager::ICON,
+				'label_block'      => true,
 				'fa4compatibility' => 'icon',
-				'fa5_default' => [
-					'value' => 'fas fa-download',
+				'fa5_default'      => array(
+					'value'   => 'fas fa-download',
 					'library' => 'fa-solid',
-				],
+				),
 			)
 		);
 
@@ -120,19 +122,19 @@ class Techt_Download_Button extends Techt_Base {
 		$this->add_responsive_control(
 			'button_self_alignment',
 			array(
-				'label'   => esc_html__( 'Button Alignment', 'petrona' ),
-				'type'    => Controls_Manager::CHOOSE,
-				'default' => '',
-				'options' => array(
-					'left' => array(
+				'label'        => esc_html__( 'Button Alignment', 'petrona' ),
+				'type'         => Controls_Manager::CHOOSE,
+				'default'      => '',
+				'options'      => array(
+					'left'    => array(
 						'title' => esc_html__( 'Left', 'petrona' ),
 						'icon'  => 'eicon-h-align-left',
 					),
-					'center' => array(
+					'center'  => array(
 						'title' => esc_html__( 'Center', 'petrona' ),
 						'icon'  => 'eicon-h-align-center',
 					),
-					'right' => array(
+					'right'   => array(
 						'title' => esc_html__( 'Right', 'petrona' ),
 						'icon'  => 'eicon-h-align-right',
 					),
@@ -148,11 +150,11 @@ class Techt_Download_Button extends Techt_Base {
 		$this->add_responsive_control(
 			'button_alignment',
 			array(
-				'label'   => esc_html__( 'Text Alignment', 'petrona' ),
-				'type'    => Controls_Manager::CHOOSE,
-				'default' => 'left',
-				'options' => array(
-					'left'    => array(
+				'label'     => esc_html__( 'Text Alignment', 'petrona' ),
+				'type'      => Controls_Manager::CHOOSE,
+				'default'   => 'left',
+				'options'   => array(
+					'left'   => array(
 						'title' => esc_html__( 'Left', 'petrona' ),
 						'icon'  => 'fa fa-align-left',
 					),
@@ -160,12 +162,12 @@ class Techt_Download_Button extends Techt_Base {
 						'title' => esc_html__( 'Center', 'petrona' ),
 						'icon'  => 'fa fa-align-center',
 					),
-					'right' => array(
+					'right'  => array(
 						'title' => esc_html__( 'Right', 'petrona' ),
 						'icon'  => 'fa fa-align-right',
 					),
 				),
-				'selectors'  => array(
+				'selectors' => array(
 					'{{WRAPPER}} ' . $css_scheme['button'] . ', {{WRAPPER}} .techt-download__text' => 'text-align: {{VALUE}};',
 				),
 			)
@@ -183,17 +185,17 @@ class Techt_Download_Button extends Techt_Base {
 		$this->add_control(
 			'button_icon_size',
 			array(
-				'label' => esc_html__( 'Icon Size', 'petrona' ),
-				'type' => Controls_Manager::SLIDER,
-				'range' => array(
+				'label'     => esc_html__( 'Icon Size', 'petrona' ),
+				'type'      => Controls_Manager::SLIDER,
+				'range'     => array(
 					'px' => array(
 						'min' => 7,
 						'max' => 90,
 					),
 				),
 				'selectors' => array(
-					'{{WRAPPER}} ' . $css_scheme['icon'] . ' i'=> 'font-size: {{SIZE}}{{UNIT}};',
-					'{{WRAPPER}} ' . $css_scheme['icon'] . ' svg'=> 'width: {{SIZE}}{{UNIT}};height: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} ' . $css_scheme['icon'] . ' i' => 'font-size: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} ' . $css_scheme['icon'] . ' svg' => 'width: {{SIZE}}{{UNIT}};height: {{SIZE}}{{UNIT}};',
 				),
 			)
 		);
@@ -312,7 +314,7 @@ class Techt_Download_Button extends Techt_Base {
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
 					'{{WRAPPER}} ' . $css_scheme['icon'] . ' i' => 'color: {{VALUE}}',
-					'{{WRAPPER}} ' . $css_scheme['icon'] . ' svg'	=> 'fill: {{VALUE}}',
+					'{{WRAPPER}} ' . $css_scheme['icon'] . ' svg'   => 'fill: {{VALUE}}',
 				),
 			)
 		);
@@ -341,9 +343,9 @@ class Techt_Download_Button extends Techt_Base {
 			Group_Control_Typography::get_type(),
 			array(
 				'name'     => 'button_typography',
-				'global' => [
+				'global'   => array(
 					'default' => Global_Typography::TYPOGRAPHY_ACCENT,
-				],
+				),
 				'selector' => '{{WRAPPER}}  ' . $css_scheme['button_label'],
 			)
 		);
@@ -372,9 +374,9 @@ class Techt_Download_Button extends Techt_Base {
 			Group_Control_Typography::get_type(),
 			array(
 				'name'     => 'button_sub_typography',
-				'global' => [
+				'global'   => array(
 					'default' => Global_Typography::TYPOGRAPHY_ACCENT,
-				],
+				),
 				'selector' => '{{WRAPPER}}  ' . $css_scheme['button_sublabel'],
 			)
 		);
@@ -483,9 +485,9 @@ class Techt_Download_Button extends Techt_Base {
 			Group_Control_Typography::get_type(),
 			array(
 				'name'     => 'button_hover_typography',
-				'global' => [
+				'global'   => array(
 					'default' => Global_Typography::TYPOGRAPHY_ACCENT,
-				],
+				),
 				'selector' => '{{WRAPPER}} ' . $css_scheme['button'] . ':hover ' . $css_scheme['button_label'],
 			)
 		);
@@ -514,10 +516,10 @@ class Techt_Download_Button extends Techt_Base {
 			Group_Control_Typography::get_type(),
 			array(
 				'name'     => 'button_hover_sub_typography',
-				'global' => [
+				'global'   => array(
 					'default' => Global_Typography::TYPOGRAPHY_ACCENT,
-				],
-				'selector' => '{{WRAPPER}} ' . $css_scheme['button'] . ':hover '. $css_scheme['button_sublabel'],
+				),
+				'selector' => '{{WRAPPER}} ' . $css_scheme['button'] . ':hover ' . $css_scheme['button_sublabel'],
 			)
 		);
 
@@ -526,7 +528,6 @@ class Techt_Download_Button extends Techt_Base {
 		$this->end_controls_tabs();
 
 		$this->end_controls_section();
-
 	}
 
 	/**
@@ -554,9 +555,8 @@ class Techt_Download_Button extends Techt_Base {
 		$this->_context = 'render';
 
 		$this->_open_wrap();
-		require $this->get_widget_template('index');
+		require $this->get_widget_template( 'index' );
 		$this->_close_wrap();
 	}
-
 }
 Plugin::instance()->widgets_manager->register( new Techt_Download_Button() );

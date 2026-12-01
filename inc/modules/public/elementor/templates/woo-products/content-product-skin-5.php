@@ -16,29 +16,29 @@ if ( empty( $product ) || ! $product->is_visible() ) {
 	return;
 }
 
-$settings = $this->get_settings_for_display();
-$post_id    = $product->get_id();
-$class      = array();
-$classes    = array();
-$classes[]  = 'post-' . $post_id;
+$settings  = $this->get_settings_for_display();
+$post_id   = $product->get_id();
+$class     = array();
+$classes   = array();
+$classes[] = 'post-' . $post_id;
 // $wc_classes = esc_attr( implode( ' ', wc_product_post_class( $classes, $class, $post_id ) ) );
 
-$sale_badge_position = $settings['sale_badge_position'];
-$featured_badge_position = $settings['featured_badge_position'];
-$top_rating_badge_position = $settings['top_rating_badge_position'];
+$sale_badge_position         = $settings['sale_badge_position'];
+$featured_badge_position     = $settings['featured_badge_position'];
+$top_rating_badge_position   = $settings['top_rating_badge_position'];
 $best_selling_badge_position = $settings['best_selling_badge_position'];
-$quick_view_type = $settings['quick_view_type'];
-$quick_view_text = $settings['quick_view_text'];
+$quick_view_type             = $settings['quick_view_type'];
+$quick_view_text             = $settings['quick_view_text'];
 if ( '' === $quick_view_text ) {
 	$quick_view_text = esc_html__( 'Quick View', 'petrona' );
 }
 $add_to_wishlist_text = esc_html__( 'Add to Wishlist', 'petrona' );
-$image_size = $settings['thumbnail_size'];
+$image_size           = $settings['thumbnail_size'];
 if ( 'custom' === $image_size ) {
-	$image_size = array();
+	$image_size        = array();
 	$custom_image_size = $settings['thumbnail_custom_dimension'];
-	$image_size[0] = $custom_image_size['height'];
-	$image_size[1] = $custom_image_size['width'];
+	$image_size[0]     = $custom_image_size['height'];
+	$image_size[1]     = $custom_image_size['width'];
 }
 if ( ! $image_size ) {
 	$image_size = 'woocommerce_thumbnail';
@@ -104,7 +104,7 @@ if ( 'slider' === $settings['products_layout_type'] ) {
 
 				//echo '<span class="pp-action-item fa fa-eye"></span>';
 				echo '<span class="pp-action-item pp-icon">';
-				self::render_product_icon('eye');
+				self::render_product_icon( 'eye' );
 				echo '</span>';
 				echo '<span class="pp-action-tooltip">' . wp_kses_post( $quick_view_text ) . '</span>';
 			echo '</div>';
@@ -117,19 +117,19 @@ if ( 'slider' === $settings['products_layout_type'] ) {
 			if ( $product->is_type( 'variable' ) ) {
 				$product_atc_url = $product->get_permalink();
 
-				$ajax_atc_class       = '';
-				$ajax_atc_icon_class  = '';
+				$ajax_atc_class      = '';
+				$ajax_atc_icon_class = '';
 			} else {
 				$product_atc_url = $product->add_to_cart_url();
 
-				$ajax_atc_class       = ' ajax_add_to_cart add_to_cart_button ';
-				$ajax_atc_icon_class  = ' pp-ajax-add-cart-icon ';
+				$ajax_atc_class      = ' ajax_add_to_cart add_to_cart_button ';
+				$ajax_atc_icon_class = ' pp-ajax-add-cart-icon ';
 			}
 
 			echo '<a href=' . esc_url( $product_atc_url ) . ' class="pp-action-item-wrap pp-cart-section ' . esc_attr( $ajax_atc_class ) . esc_attr( $cart_class ) . ' product_type_' . esc_attr( $product->get_type() ) . '" data-quantity="1" data-product_id="' . esc_attr( $post_id ) . '">';
 				//echo '<span class="pp-action-item pp-ajax-add-cart-icon fa fa-shopping-cart"></span>';
 				echo '<span class="pp-action-item ' . esc_attr( $ajax_atc_icon_class ) . ' pp-icon">';
-				self::render_product_icon('shopping-cart');
+				self::render_product_icon( 'shopping-cart' );
 				echo '</span>';
 				echo '<span class="pp-action-tooltip">' . wp_kses_post( $product->add_to_cart_text() ) . '</span>';
 			echo '</a>';

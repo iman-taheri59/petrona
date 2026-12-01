@@ -35,12 +35,12 @@ class Techt_Query extends Base_Data_Control {
 	 * @return array Settings.
 	 */
 	protected function get_default_settings() {
-		return [
+		return array(
 			'label_block' => true,
 			'multiple'    => false,
-			'options'     => [],
+			'options'     => array(),
 			'post_type'   => 'all',
-		];
+		);
 	}
 
 	/**
@@ -51,7 +51,7 @@ class Techt_Query extends Base_Data_Control {
 	 */
 	public function enqueue() {
 
-		wp_register_script( 'techt-query-control', TECHT_MADULES_URL . '/public/assets/js/query-post.js', [ 'jquery' ], '1.0.0' );
+		wp_register_script( 'techt-query-control', TECHT_MADULES_URL . '/public/assets/js/query-post.js', array( 'jquery' ), '1.0.0' );
 		wp_enqueue_script( 'techt-query-control' );
 	}
 

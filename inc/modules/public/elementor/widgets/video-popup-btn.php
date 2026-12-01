@@ -1,8 +1,10 @@
 <?php
 namespace Elementor;
 
-if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
- 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly
+}
+
 /**
  * Techt Bubble Header
  * @since 1.0
@@ -22,7 +24,7 @@ class Techt_Video_Popup_btn_Widget extends Techt_Base {
 	}
 
 	public function get_categories() {
-		return [ 'techt-category' ];
+		return array( 'techt-category' );
 	}
 
 	/**
@@ -34,126 +36,126 @@ class Techt_Video_Popup_btn_Widget extends Techt_Base {
 
 		$this->start_controls_section(
 			'social_info_section',
-			[
+			array(
 				'label' => esc_html__( 'Headings', 'petrona' ),
-				'tab' => Controls_Manager::TAB_CONTENT,
-			]
+				'tab'   => Controls_Manager::TAB_CONTENT,
+			)
 		);
 
 		$this->add_control(
 			'video_link',
-			[
+			array(
 				'label'       => esc_html__( 'Video URL', 'petrona' ),
 				'type'        => Controls_Manager::TEXT,
 				'label_block' => true,
 				'placeholder' => esc_html__( 'Video URL', 'petrona' ),
 				'default'     => 'https://www.aparat.com/embed/QZfUu',
-			]
+			)
 		);
 
 		$this->add_control(
 			'video_btn_icon',
-			[
-				'label' => esc_html__( 'Button Icon', 'petrona' ),
-				'type' => Controls_Manager::ICONS,
-				'default' => [
-					'value' => 'techt-icon-play',
+			array(
+				'label'   => esc_html__( 'Button Icon', 'petrona' ),
+				'type'    => Controls_Manager::ICONS,
+				'default' => array(
+					'value'   => 'techt-icon-play',
 					'library' => 'petrona',
-				],
-			]
+				),
+			)
 		);
 
 		$this->add_responsive_control(
 			'align_content',
-			[
-				'label'   => esc_html__( 'Details Alignment', 'petrona' ),
-				'type'    => Controls_Manager::CHOOSE,
-				'label_block' => true,
-				'options' => [
-					'left' => [
+			array(
+				'label'        => esc_html__( 'Details Alignment', 'petrona' ),
+				'type'         => Controls_Manager::CHOOSE,
+				'label_block'  => true,
+				'options'      => array(
+					'left'   => array(
 						'title' => esc_html__( 'Left', 'petrona' ),
 						'icon'  => 'fa fa-align-left',
-					],
-					'center' => [
+					),
+					'center' => array(
 						'title' => esc_html__( 'Center', 'petrona' ),
 						'icon'  => 'fa fa-align-center',
-					],
-					'right' => [
+					),
+					'right'  => array(
 						'title' => esc_html__( 'Right', 'petrona' ),
 						'icon'  => 'fa fa-align-right',
-					],
-				],
-				'default' => 'center',
+					),
+				),
+				'default'      => 'center',
 				'prefix_class' => 'elementor-align%s-',
-			]
+			)
 		);
 
 		$this->end_controls_section();
-		
+
 		$this->start_controls_section(
 			'section_style_button',
-			[
-				'label'     => esc_html__( 'Button', 'petrona' ),
-				'tab'       => Controls_Manager::TAB_STYLE,
-			]
+			array(
+				'label' => esc_html__( 'Button', 'petrona' ),
+				'tab'   => Controls_Manager::TAB_STYLE,
+			)
 		);
 
 		$this->add_control(
 			'button_bg_color',
-			[
-				'label' => esc_html__( 'Button Background', 'petrona' ),
-				'type' => Controls_Manager::COLOR,
-				'selectors' => [
+			array(
+				'label'     => esc_html__( 'Button Background', 'petrona' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => array(
 					'{{WRAPPER}} .video-box .overlay-box span' => 'background-color: {{VALUE}}',
-				],
-			]
-		);			
+				),
+			)
+		);
 		$this->add_control(
 			'button_hover_bg_color',
-			[
-				'label' => esc_html__( 'Button Hover Background', 'petrona' ),
-				'type' => Controls_Manager::COLOR,
-				'selectors' => [
+			array(
+				'label'     => esc_html__( 'Button Hover Background', 'petrona' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => array(
 					'{{WRAPPER}} .video-box .overlay-box span:hover' => 'background-color: {{VALUE}}',
-				],
-			]
+				),
+			)
 		);
 		$this->add_group_control(
 			Group_Control_Box_Shadow::get_type(),
-			[
-				'name' => 'box_shadow',
-				'label' => esc_html__( 'Box Shadow', 'petrona' ),
-				'selector' =>'{{WRAPPER}} .video-box .ripple, .video-box .ripple::before, .video-box .ripple::after',
-			]
-		);	
+			array(
+				'name'     => 'box_shadow',
+				'label'    => esc_html__( 'Box Shadow', 'petrona' ),
+				'selector' => '{{WRAPPER}} .video-box .ripple, .video-box .ripple::before, .video-box .ripple::after',
+			)
+		);
 
 		$this->add_responsive_control(
 			'button_size',
-			[
-				'label' => esc_html__( 'Button Size', 'petrona' ),
-				'type' => Controls_Manager::SLIDER,
-				'size_units' => [ 'px' ],
-				'range' => [
-					'px' => [
+			array(
+				'label'      => esc_html__( 'Button Size', 'petrona' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => array( 'px' ),
+				'range'      => array(
+					'px' => array(
 						'min' => 1,
 						'max' => 300,
-					],
-				],
-				'default' => [
+					),
+				),
+				'default'    => array(
 					'unit' => 'px',
 					'size' => 70,
-				],
-				'selectors' => [
+				),
+				'selectors'  => array(
 					'{{WRAPPER}} .video-box .overlay-box span' => 'width: {{SIZE}}{{UNIT}};height: {{SIZE}}{{UNIT}};',
-				],
-			]
+				),
+			)
 		);
 		$this->add_group_control(
 			\Elementor\Group_Control_Border::get_type(),
-			[
-				'name' => 'button_border',
+			array(
+				'name'     => 'button_border',
 				'selector' => '{{WRAPPER}} .video-box .overlay-box span',
-			]
+			)
 		);
 
 		$this->add_control(
@@ -168,70 +170,69 @@ class Techt_Video_Popup_btn_Widget extends Techt_Base {
 			)
 		);
 		// $this->add_control(
-		// 	'ripple_colors',
-		// 	[
-		// 		'label' => esc_html__( 'Ripple Color', 'petrona' ),
-		// 		'type' => Controls_Manager::COLOR,
-		// 		'default' => '#ffffff',
-		// 		'selectors' => [
-		// 			'{{WRAPPER}} .video-box .ripple, .video-box .ripple:before, .video-box .ripple:after' => 'color: {{VALUE}}',
-		// 		],
-		// 	]
-		// );	
+		//  'ripple_colors',
+		//  [
+		//      'label' => esc_html__( 'Ripple Color', 'petrona' ),
+		//      'type' => Controls_Manager::COLOR,
+		//      'default' => '#ffffff',
+		//      'selectors' => [
+		//          '{{WRAPPER}} .video-box .ripple, .video-box .ripple:before, .video-box .ripple:after' => 'color: {{VALUE}}',
+		//      ],
+		//  ]
+		// );
 		$this->end_controls_section();
-		
+
 		$this->start_controls_section(
 			'section_style_icon',
-			[
-				'label'     => esc_html__( 'Icon', 'petrona' ),
-				'tab'       => Controls_Manager::TAB_STYLE,
-			]
+			array(
+				'label' => esc_html__( 'Icon', 'petrona' ),
+				'tab'   => Controls_Manager::TAB_STYLE,
+			)
 		);
 		$this->add_control(
 			'icon_color',
-			[
-				'label' => esc_html__( 'Icon Color', 'petrona' ),
-				'type' => Controls_Manager::COLOR,
-				'selectors' => [
+			array(
+				'label'     => esc_html__( 'Icon Color', 'petrona' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => array(
 					'{{WRAPPER}} .video-box .overlay-box span' => 'color: {{VALUE}}',
 					'{{WRAPPER}} .video-box .overlay-box span svg' => 'fill: {{VALUE}}',
-				],
-			]
-		);	
+				),
+			)
+		);
 
 		$this->add_control(
 			'icon_hover_color',
-			[
-				'label' => esc_html__( 'Icon Hover Color', 'petrona' ),
-				'type' => Controls_Manager::COLOR,
-				'selectors' => [
+			array(
+				'label'     => esc_html__( 'Icon Hover Color', 'petrona' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => array(
 					'{{WRAPPER}} .video-box .overlay-box span:hover' => 'color: {{VALUE}}',
 					'{{WRAPPER}} .video-box .overlay-box span:hover svg' => 'fill: {{VALUE}}',
-				],
-			]
+				),
+			)
 		);
 
 		$this->add_responsive_control(
 			'icon_size',
-			[
-				'label' => esc_html__( 'Icon Size', 'petrona' ),
-				'type' => Controls_Manager::SLIDER,
-				'size_units' => [ 'px' ],
-				'range' => [
-					'px' => [
+			array(
+				'label'      => esc_html__( 'Icon Size', 'petrona' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => array( 'px' ),
+				'range'      => array(
+					'px' => array(
 						'min' => 1,
 						'max' => 100,
-					],
-				],
-				'selectors' => [
+					),
+				),
+				'selectors'  => array(
 					'{{WRAPPER}} .video-box .overlay-box span' => 'font-size: {{SIZE}}{{UNIT}};',
 					'{{WRAPPER}} .video-box .overlay-box span svg' => 'width: {{SIZE}}{{UNIT}};height: {{SIZE}}{{UNIT}};',
-				],
-			]
+				),
+			)
 		);
-		
-		$this->end_controls_section();
 
+		$this->end_controls_section();
 	}
 
 
@@ -240,11 +241,11 @@ class Techt_Video_Popup_btn_Widget extends Techt_Base {
 	 *
 	 * @since 1.0
 	 */
-	protected function render() { 
+	protected function render() {
 		$settings = $this->get_settings_for_display(); ?>
-		<?php if( $settings['video_link'] ) { ?>
+		<?php if ( $settings['video_link'] ) { ?>
 			<div class="video-box">		
-				<a href="<?php echo esc_url( $settings['video_link'] ); ?>" class="lightbox-image overlay-box"><span class="flaticon-media-play-symbol"><?php Icons_Manager::render_icon( $settings['video_btn_icon'], [ 'aria-hidden' => 'true' ] ); ?><i class="ripple"></i></span></a>
+				<a href="<?php echo esc_url( $settings['video_link'] ); ?>" class="lightbox-image overlay-box"><span class="flaticon-media-play-symbol"><?php Icons_Manager::render_icon( $settings['video_btn_icon'], array( 'aria-hidden' => 'true' ) ); ?><i class="ripple"></i></span></a>
 			</div><!--  /.video-box -->
 		<?php } ?>
 		

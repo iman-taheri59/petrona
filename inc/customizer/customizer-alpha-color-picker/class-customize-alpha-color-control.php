@@ -58,9 +58,13 @@ class Techt_Customize_Alpha_Color_Control extends WP_Customize_Control {
 	 * stand alone class we'll register and enqueue them here.
 	 */
 	public function enqueue() {
-		wp_enqueue_script( 'techt-alpha-color-picker', get_theme_file_uri( '/inc/customizer/customizer-alpha-color-picker/js/alpha-color-picker.js' ), array( 'jquery', 'wp-color-picker' ), '1.0', true	);
-		wp_enqueue_style( 'techt-alpha-color-picker', get_theme_file_uri( '/inc/customizer/customizer-alpha-color-picker/css/alpha-color-picker.css' ), array( 'wp-color-picker' ),
-			'1.0'	);
+		wp_enqueue_script( 'techt-alpha-color-picker', get_theme_file_uri( '/inc/customizer/customizer-alpha-color-picker/js/alpha-color-picker.js' ), array( 'jquery', 'wp-color-picker' ), '1.0', true );
+		wp_enqueue_style(
+			'techt-alpha-color-picker',
+			get_theme_file_uri( '/inc/customizer/customizer-alpha-color-picker/css/alpha-color-picker.css' ),
+			array( 'wp-color-picker' ),
+			'1.0'
+		);
 	}
 	/**
 	 * Render the control.

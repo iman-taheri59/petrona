@@ -12,7 +12,9 @@ use Elementor\Repeater;
 use Elementor\Widget_Base;
 use Elementor\Utils;
 
-if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly
+}
 
 class Techt_Animated_Box extends Techt_Base {
 
@@ -29,7 +31,7 @@ class Techt_Animated_Box extends Techt_Base {
 	}
 
 	public function get_categories() {
-		return [ 'techt-category' ];
+		return array( 'techt-category' );
 	}
 
 	protected function register_controls() {
@@ -193,10 +195,10 @@ class Techt_Animated_Box extends Techt_Base {
 				'label'       => esc_html__( 'Button Link', 'petrona' ),
 				'type'        => Controls_Manager::URL,
 				'placeholder' => 'http://your-link.com',
-				'default' => array(
+				'default'     => array(
 					'url' => '#',
 				),
-				'dynamic' => array( 'active' => true ),
+				'dynamic'     => array( 'active' => true ),
 			)
 		);
 
@@ -233,8 +235,8 @@ class Techt_Animated_Box extends Techt_Base {
 				'label'      => esc_html__( 'Height', 'petrona' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => array( 'px', 'rem', 'vh' ),
-				'range' => array(
-					'px' => array(
+				'range'      => array(
+					'px'  => array(
 						'min' => 100,
 						'max' => 1000,
 					),
@@ -243,11 +245,11 @@ class Techt_Animated_Box extends Techt_Base {
 						'max' => 50,
 					),
 				),
-				'default' => array(
+				'default'    => array(
 					'size' => 250,
 					'unit' => 'px',
 				),
-				'selectors' => array(
+				'selectors'  => array(
 					'{{WRAPPER}} ' . $css_scheme['animated_box'] => 'height: {{SIZE}}{{UNIT}};',
 				),
 			)
@@ -260,9 +262,9 @@ class Techt_Animated_Box extends Techt_Base {
 				'type'    => Controls_Manager::SELECT,
 				'default' => 'hover',
 				'options' => array(
-					'hover'        => esc_html__( 'Hover', 'petrona' ),
-					'click'        => esc_html__( 'Click', 'petrona' ),
-					'toggle'       => esc_html__( 'Toggle Button', 'petrona' ),
+					'hover'  => esc_html__( 'Hover', 'petrona' ),
+					'click'  => esc_html__( 'Click', 'petrona' ),
+					'toggle' => esc_html__( 'Toggle Button', 'petrona' ),
 				),
 			)
 		);
@@ -273,17 +275,17 @@ class Techt_Animated_Box extends Techt_Base {
 				'label'      => esc_html__( 'Fill percent for reveal full image', 'petrona' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => array( '%' ),
-				'range' => array(
+				'range'      => array(
 					'%' => array(
 						'min' => 10,
 						'max' => 100,
 					),
 				),
-				'default' => array(
+				'default'    => array(
 					'size' => 75,
 					'unit' => '%',
 				),
-				'condition' => array(
+				'condition'  => array(
 					'switch_event_type' => 'scratch',
 				),
 			)
@@ -292,10 +294,10 @@ class Techt_Animated_Box extends Techt_Base {
 		$this->add_control(
 			'animation_effect',
 			array(
-				'label'   => esc_html__( 'Animation Effect', 'petrona' ),
-				'type'    => Controls_Manager::SELECT,
-				'default' => 'techt-box-effect-1',
-				'groups'  => array(
+				'label'     => esc_html__( 'Animation Effect', 'petrona' ),
+				'type'      => Controls_Manager::SELECT,
+				'default'   => 'techt-box-effect-1',
+				'groups'    => array(
 					'simple' => array(
 						'label'   => esc_html__( 'Simple', 'petrona' ),
 						'options' => array(
@@ -303,14 +305,14 @@ class Techt_Animated_Box extends Techt_Base {
 							'techt-box-effect-18' => esc_html__( 'Blur', 'petrona' ),
 						),
 					),
-					'zoom'     => array(
+					'zoom'   => array(
 						'label'   => esc_html__( 'Zoom', 'petrona' ),
 						'options' => array(
 							'techt-box-effect-10' => esc_html__( 'Zoom In', 'petrona' ),
 							'techt-box-effect-11' => esc_html__( 'Zoom Out', 'petrona' ),
 						),
 					),
-					'pull'     => array(
+					'pull'   => array(
 						'label'   => esc_html__( 'Pull', 'petrona' ),
 						'options' => array(
 							'techt-box-effect-14' => esc_html__( 'Pull Left', 'petrona' ),
@@ -319,7 +321,7 @@ class Techt_Animated_Box extends Techt_Base {
 							'techt-box-effect-5'  => esc_html__( 'Pull Down', 'petrona' ),
 						),
 					),
-					'slide'     => array(
+					'slide'  => array(
 						'label'   => esc_html__( 'Slide', 'petrona' ),
 						'options' => array(
 							'techt-box-effect-16' => esc_html__( 'Slide Left', 'petrona' ),
@@ -331,12 +333,12 @@ class Techt_Animated_Box extends Techt_Base {
 					'3d'     => array(
 						'label'   => esc_html__( '3d', 'petrona' ),
 						'options' => array(
-							'techt-box-effect-1'  => esc_html__( 'Flip Horizontal', 'petrona' ),
-							'techt-box-effect-2'  => esc_html__( 'Flip Vertical', 'petrona' ),
-							'techt-box-effect-3'  => esc_html__( 'Fall Up', 'petrona' ),
-							'techt-box-effect-4'  => esc_html__( 'Fall Right', 'petrona' ),
-							'techt-box-effect-7'  => esc_html__( 'Flip Horizontal 3D', 'petrona' ),
-							'techt-box-effect-8'  => esc_html__( 'Flip Vertical 3D', 'petrona' ),
+							'techt-box-effect-1' => esc_html__( 'Flip Horizontal', 'petrona' ),
+							'techt-box-effect-2' => esc_html__( 'Flip Vertical', 'petrona' ),
+							'techt-box-effect-3' => esc_html__( 'Fall Up', 'petrona' ),
+							'techt-box-effect-4' => esc_html__( 'Fall Right', 'petrona' ),
+							'techt-box-effect-7' => esc_html__( 'Flip Horizontal 3D', 'petrona' ),
+							'techt-box-effect-8' => esc_html__( 'Flip Vertical 3D', 'petrona' ),
 						),
 					),
 				),
@@ -349,10 +351,10 @@ class Techt_Animated_Box extends Techt_Base {
 		$this->add_control(
 			'paper_fold_direction',
 			array(
-				'label'   => esc_html__( 'Paper Fold Direction', 'petrona' ),
-				'type'    => Controls_Manager::SELECT,
-				'default' => 'left',
-				'options' => array(
+				'label'     => esc_html__( 'Paper Fold Direction', 'petrona' ),
+				'type'      => Controls_Manager::SELECT,
+				'default'   => 'left',
+				'options'   => array(
 					'left'   => esc_html__( 'Left', 'petrona' ),
 					'top'    => esc_html__( 'Top', 'petrona' ),
 					'right'  => esc_html__( 'Right', 'petrona' ),
@@ -367,10 +369,10 @@ class Techt_Animated_Box extends Techt_Base {
 		$this->add_control(
 			'slide_out_direction',
 			array(
-				'label'   => esc_html__( 'Slide Out Direction', 'petrona' ),
-				'type'    => Controls_Manager::SELECT,
-				'default' => 'left',
-				'options' => array(
+				'label'     => esc_html__( 'Slide Out Direction', 'petrona' ),
+				'type'      => Controls_Manager::SELECT,
+				'default'   => 'left',
+				'options'   => array(
 					'left'   => esc_html__( 'Left', 'petrona' ),
 					'top'    => esc_html__( 'Top', 'petrona' ),
 					'right'  => esc_html__( 'Right', 'petrona' ),
@@ -428,17 +430,17 @@ class Techt_Animated_Box extends Techt_Base {
 		$this->add_control(
 			'front_vertical_alignment',
 			array(
-				'label'   => esc_html__( 'Content Alignment', 'petrona' ),
-				'type'    => Controls_Manager::SELECT,
-				'default' => 'center',
-				'options' => array(
+				'label'     => esc_html__( 'Content Alignment', 'petrona' ),
+				'type'      => Controls_Manager::SELECT,
+				'default'   => 'center',
+				'options'   => array(
 					'flex-start'    => esc_html__( 'Top', 'petrona' ),
 					'center'        => esc_html__( 'Center', 'petrona' ),
 					'flex-end'      => esc_html__( 'Bottom', 'petrona' ),
 					'space-between' => esc_html__( 'Space Between', 'petrona' ),
 				),
-				'selectors'  => array(
-					'{{WRAPPER}} '. $css_scheme['animated_box_front'] . ' .techt-animated-box__inner' => 'justify-content: {{VALUE}};',
+				'selectors' => array(
+					'{{WRAPPER}} ' . $css_scheme['animated_box_front'] . ' .techt-animated-box__inner' => 'justify-content: {{VALUE}};',
 				),
 			)
 		);
@@ -446,13 +448,13 @@ class Techt_Animated_Box extends Techt_Base {
 		$this->add_group_control(
 			Group_Control_Background::get_type(),
 			array(
-				'name'     => 'front_side_background',
-				'selector' => '{{WRAPPER}} ' . $css_scheme['animated_box_front'],
+				'name'           => 'front_side_background',
+				'selector'       => '{{WRAPPER}} ' . $css_scheme['animated_box_front'],
 				'fields_options' => array(
 					'color' => array(
-						'global' => [
+						'global'  => array(
 							'default' => Global_Colors::COLOR_PRIMARY,
-						],
+						),
 						'opacity' => 0.4,
 					),
 				),
@@ -478,7 +480,7 @@ class Techt_Animated_Box extends Techt_Base {
 				'label'       => esc_html__( 'Border', 'petrona' ),
 				'placeholder' => '1px',
 				'default'     => '1px',
-				'selector'  => '{{WRAPPER}} ' . $css_scheme['animated_box_front'],
+				'selector'    => '{{WRAPPER}} ' . $css_scheme['animated_box_front'],
 			)
 		);
 
@@ -500,7 +502,7 @@ class Techt_Animated_Box extends Techt_Base {
 		$this->add_group_control(
 			Group_Control_Box_Shadow::get_type(),
 			array(
-				'name' => 'front_box_shadow',
+				'name'     => 'front_box_shadow',
 				'selector' => '{{WRAPPER}} ' . $css_scheme['animated_box_front'],
 			)
 		);
@@ -510,7 +512,7 @@ class Techt_Animated_Box extends Techt_Base {
 			array(
 				'label'     => esc_html__( 'Overlay', 'petrona' ),
 				'type'      => Controls_Manager::HEADING,
-				'separator' => 'before'
+				'separator' => 'before',
 			)
 		);
 
@@ -523,42 +525,42 @@ class Techt_Animated_Box extends Techt_Base {
 		);
 		$this->add_responsive_control(
 			'front_overlay_opacity',
-			[
-				'type' => \Elementor\Controls_Manager::SLIDER,
-				'label' => esc_html__( 'Opacity', 'petrona' ),
-				'range' => [
-					'px' => [
+			array(
+				'type'      => \Elementor\Controls_Manager::SLIDER,
+				'label'     => esc_html__( 'Opacity', 'petrona' ),
+				'range'     => array(
+					'px' => array(
 						'min'  => 0,
 						'max'  => 1,
 						'step' => 0.01,
-					],
-				],
-				'devices' => [ 'desktop', 'tablet', 'mobile' ],
-				'selectors' => [
+					),
+				),
+				'devices'   => array( 'desktop', 'tablet', 'mobile' ),
+				'selectors' => array(
 					'{{WRAPPER}} ' . $css_scheme['animated_box_front'] . ' .techt-animated-box__overlay' => 'opacity: {{SIZE}};',
-				],
-			]
+				),
+			)
 		);
 		$this->add_control(
 			'front_order_heading',
 			array(
 				'label'     => esc_html__( 'Order', 'petrona' ),
 				'type'      => Controls_Manager::HEADING,
-				'separator' => 'before'
+				'separator' => 'before',
 			)
 		);
 
 		$this->add_control(
 			'front_side_icon_order',
 			array(
-				'label'   => esc_html__( 'Icon Order', 'petrona' ),
-				'type'    => Controls_Manager::NUMBER,
-				'default' => 1,
-				'min'     => 1,
-				'max'     => 2,
-				'step'    => 1,
+				'label'     => esc_html__( 'Icon Order', 'petrona' ),
+				'type'      => Controls_Manager::NUMBER,
+				'default'   => 1,
+				'min'       => 1,
+				'max'       => 2,
+				'step'      => 1,
 				'selectors' => array(
-					'{{WRAPPER}} '. $css_scheme['animated_box_icon_front'] => 'order: {{VALUE}};',
+					'{{WRAPPER}} ' . $css_scheme['animated_box_icon_front'] => 'order: {{VALUE}};',
 				),
 			)
 		);
@@ -566,14 +568,14 @@ class Techt_Animated_Box extends Techt_Base {
 		$this->add_control(
 			'front_side_content_order',
 			array(
-				'label'   => esc_html__( 'Content Order', 'petrona' ),
-				'type'    => Controls_Manager::NUMBER,
-				'default' => 2,
-				'min'     => 1,
-				'max'     => 2,
-				'step'    => 1,
+				'label'     => esc_html__( 'Content Order', 'petrona' ),
+				'type'      => Controls_Manager::NUMBER,
+				'default'   => 2,
+				'min'       => 1,
+				'max'       => 2,
+				'step'      => 1,
 				'selectors' => array(
-					'{{WRAPPER}} '. $css_scheme['animated_box_front'] . ' .techt-animated-box__content' => 'order: {{VALUE}};',
+					'{{WRAPPER}} ' . $css_scheme['animated_box_front'] . ' .techt-animated-box__content' => 'order: {{VALUE}};',
 				),
 			)
 		);
@@ -590,17 +592,17 @@ class Techt_Animated_Box extends Techt_Base {
 		$this->add_control(
 			'back_vertical_alignment',
 			array(
-				'label'   => esc_html__( 'Content Alignment', 'petrona' ),
-				'type'    => Controls_Manager::SELECT,
-				'default' => 'center',
-				'options' => array(
+				'label'     => esc_html__( 'Content Alignment', 'petrona' ),
+				'type'      => Controls_Manager::SELECT,
+				'default'   => 'center',
+				'options'   => array(
 					'flex-start'    => esc_html__( 'Top', 'petrona' ),
 					'center'        => esc_html__( 'Center', 'petrona' ),
 					'flex-end'      => esc_html__( 'Bottom', 'petrona' ),
 					'space-between' => esc_html__( 'Space Between', 'petrona' ),
 				),
-				'selectors'  => array(
-					'{{WRAPPER}} '. $css_scheme['animated_box_back'] . ' .techt-animated-box__inner' => 'justify-content: {{VALUE}};',
+				'selectors' => array(
+					'{{WRAPPER}} ' . $css_scheme['animated_box_back'] . ' .techt-animated-box__inner' => 'justify-content: {{VALUE}};',
 				),
 			)
 		);
@@ -608,13 +610,13 @@ class Techt_Animated_Box extends Techt_Base {
 		$this->add_group_control(
 			Group_Control_Background::get_type(),
 			array(
-				'name'     => 'back_side_background',
-				'selector' => '{{WRAPPER}} ' . $css_scheme['animated_box_back'],
+				'name'           => 'back_side_background',
+				'selector'       => '{{WRAPPER}} ' . $css_scheme['animated_box_back'],
 				'fields_options' => array(
 					'color' => array(
-						'global' => [
+						'global' => array(
 							'default' => Global_Colors::COLOR_SECONDARY,
-						],
+						),
 					),
 				),
 			)
@@ -659,7 +661,7 @@ class Techt_Animated_Box extends Techt_Base {
 		$this->add_group_control(
 			Group_Control_Box_Shadow::get_type(),
 			array(
-				'name'    => 'back_box_shadow',
+				'name'     => 'back_box_shadow',
 				'selector' => '{{WRAPPER}} ' . $css_scheme['animated_box_back'],
 			)
 		);
@@ -669,7 +671,7 @@ class Techt_Animated_Box extends Techt_Base {
 			array(
 				'label'     => esc_html__( 'Overlay', 'petrona' ),
 				'type'      => Controls_Manager::HEADING,
-				'separator' => 'before'
+				'separator' => 'before',
 			)
 		);
 
@@ -683,21 +685,21 @@ class Techt_Animated_Box extends Techt_Base {
 
 		$this->add_responsive_control(
 			'back_overlay_opacity',
-			[
-				'type' => \Elementor\Controls_Manager::SLIDER,
-				'label' => esc_html__( 'Opacity', 'petrona' ),
-				'range' => [
-					'px' => [
+			array(
+				'type'      => \Elementor\Controls_Manager::SLIDER,
+				'label'     => esc_html__( 'Opacity', 'petrona' ),
+				'range'     => array(
+					'px' => array(
 						'min'  => 0,
 						'max'  => 1,
 						'step' => 0.01,
-					],
-				],
-				'devices' => [ 'desktop', 'tablet', 'mobile' ],
-				'selectors' => [
+					),
+				),
+				'devices'   => array( 'desktop', 'tablet', 'mobile' ),
+				'selectors' => array(
 					'{{WRAPPER}} ' . $css_scheme['animated_box_back'] . ' .techt-animated-box__overlay' => 'opacity: {{SIZE}};',
-				],
-			]
+				),
+			)
 		);
 
 		$this->add_control(
@@ -705,21 +707,21 @@ class Techt_Animated_Box extends Techt_Base {
 			array(
 				'label'     => esc_html__( 'Order', 'petrona' ),
 				'type'      => Controls_Manager::HEADING,
-				'separator' => 'before'
+				'separator' => 'before',
 			)
 		);
 
 		$this->add_control(
 			'back_side_icon_order',
 			array(
-				'label'   => esc_html__( 'Icon Order', 'petrona' ),
-				'type'    => Controls_Manager::NUMBER,
-				'default' => 1,
-				'min'     => 1,
-				'max'     => 2,
-				'step'    => 1,
+				'label'     => esc_html__( 'Icon Order', 'petrona' ),
+				'type'      => Controls_Manager::NUMBER,
+				'default'   => 1,
+				'min'       => 1,
+				'max'       => 2,
+				'step'      => 1,
 				'selectors' => array(
-					'{{WRAPPER}} '. $css_scheme['animated_box_icon_back'] => 'order: {{VALUE}};',
+					'{{WRAPPER}} ' . $css_scheme['animated_box_icon_back'] => 'order: {{VALUE}};',
 				),
 			)
 		);
@@ -727,14 +729,14 @@ class Techt_Animated_Box extends Techt_Base {
 		$this->add_control(
 			'back_side_content_order',
 			array(
-				'label'   => esc_html__( 'Content Order', 'petrona' ),
-				'type'    => Controls_Manager::NUMBER,
-				'default' => 2,
-				'min'     => 1,
-				'max'     => 2,
-				'step'    => 1,
+				'label'     => esc_html__( 'Content Order', 'petrona' ),
+				'type'      => Controls_Manager::NUMBER,
+				'default'   => 2,
+				'min'       => 1,
+				'max'       => 2,
+				'step'      => 1,
 				'selectors' => array(
-					'{{WRAPPER}} '. $css_scheme['animated_box_back'] . ' .techt-animated-box__content' => 'order: {{VALUE}};',
+					'{{WRAPPER}} ' . $css_scheme['animated_box_back'] . ' .techt-animated-box__content' => 'order: {{VALUE}};',
 				),
 			)
 		);
@@ -748,7 +750,7 @@ class Techt_Animated_Box extends Techt_Base {
 			array(
 				'label'     => esc_html__( 'Toggle Button', 'petrona' ),
 				'type'      => Controls_Manager::HEADING,
-				'separator' => 'before'
+				'separator' => 'before',
 			)
 		);
 
@@ -767,7 +769,7 @@ class Techt_Animated_Box extends Techt_Base {
 				'name'     => 'toggle_button_style',
 				'label'    => esc_html__( 'Toggle Styles', 'petrona' ),
 				'selector' => '{{WRAPPER}} ' . $css_scheme['animated_box_toggle'],
-				'exclude' => array(
+				'exclude'  => array(
 					'box_size_width',
 					'box_size_height',
 				),
@@ -789,7 +791,7 @@ class Techt_Animated_Box extends Techt_Base {
 				'name'     => 'toggle_button_hover_style',
 				'label'    => esc_html__( 'Toggle Styles', 'petrona' ),
 				'selector' => '{{WRAPPER}} ' . $css_scheme['animated_box_toggle'] . ':hover',
-				'exclude' => array(
+				'exclude'  => array(
 					'box_size_width',
 					'box_size_height',
 				),
@@ -826,24 +828,24 @@ class Techt_Animated_Box extends Techt_Base {
 		$this->add_responsive_control(
 			'front_icon_box_alignment',
 			array(
-				'label'   => esc_html__( 'Alignment', 'petrona' ),
-				'type'    => Controls_Manager::CHOOSE,
-				'default' => 'center',
-				'options' => array(
+				'label'     => esc_html__( 'Alignment', 'petrona' ),
+				'type'      => Controls_Manager::CHOOSE,
+				'default'   => 'center',
+				'options'   => array(
 					'flex-start' => array(
 						'title' => esc_html__( 'Start', 'petrona' ),
 						'icon'  => ! is_rtl() ? 'eicon-h-align-left' : 'eicon-h-align-right',
 					),
-					'center' => array(
+					'center'     => array(
 						'title' => esc_html__( 'Center', 'petrona' ),
 						'icon'  => 'eicon-h-align-center',
 					),
-					'flex-end' => array(
+					'flex-end'   => array(
 						'title' => esc_html__( 'End', 'petrona' ),
 						'icon'  => ! is_rtl() ? 'eicon-h-align-right' : 'eicon-h-align-left',
 					),
 				),
-				'selectors'  => array(
+				'selectors' => array(
 					'{{WRAPPER}} ' . $css_scheme['animated_box_icon_front'] => 'justify-content: {{VALUE}};',
 				),
 			)
@@ -852,8 +854,8 @@ class Techt_Animated_Box extends Techt_Base {
 		$this->add_control(
 			'front_icon_color',
 			array(
-				'label' => esc_html__( 'Icon Color', 'petrona' ),
-				'type' => Controls_Manager::COLOR,
+				'label'     => esc_html__( 'Icon Color', 'petrona' ),
+				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
 					'{{WRAPPER}} ' . $css_scheme['animated_box_icon_front'] . ' i:before' => 'color: {{VALUE}}',
 					'{{WRAPPER}} ' . $css_scheme['animated_box_icon_front'] . ' svg' => 'fill: {{VALUE}}',
@@ -864,8 +866,8 @@ class Techt_Animated_Box extends Techt_Base {
 		$this->add_control(
 			'front_icon_bg_color',
 			array(
-				'label' => esc_html__( 'Icon Background Color', 'petrona' ),
-				'type' => Controls_Manager::COLOR,
+				'label'     => esc_html__( 'Icon Background Color', 'petrona' ),
+				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
 					'{{WRAPPER}} ' . $css_scheme['animated_box_icon_front'] . ' .techt-animated-box-icon-inner' => 'background-color: {{VALUE}}',
 				),
@@ -878,7 +880,9 @@ class Techt_Animated_Box extends Techt_Base {
 				'label'      => esc_html__( 'Icon Font Size', 'petrona' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => array(
-					'px', 'em', 'rem',
+					'px',
+					'em',
+					'rem',
 				),
 				'range'      => array(
 					'px' => array(
@@ -898,7 +902,9 @@ class Techt_Animated_Box extends Techt_Base {
 				'label'      => esc_html__( 'Icon Box Size', 'petrona' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => array(
-					'px', 'em', '%',
+					'px',
+					'em',
+					'%',
 				),
 				'range'      => array(
 					'px' => array(
@@ -919,7 +925,7 @@ class Techt_Animated_Box extends Techt_Base {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', '%' ),
 				'selectors'  => array(
-					'{{WRAPPER}} ' . $css_scheme['animated_box_icon_front']. ' .techt-animated-box-icon-inner' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} ' . $css_scheme['animated_box_icon_front'] . ' .techt-animated-box-icon-inner' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
 			)
 		);
@@ -967,24 +973,24 @@ class Techt_Animated_Box extends Techt_Base {
 		$this->add_responsive_control(
 			'back_icon_box_alignment',
 			array(
-				'label'   => esc_html__( 'Alignment', 'petrona' ),
-				'type'    => Controls_Manager::CHOOSE,
-				'default' => 'center',
-				'options' => array(
+				'label'     => esc_html__( 'Alignment', 'petrona' ),
+				'type'      => Controls_Manager::CHOOSE,
+				'default'   => 'center',
+				'options'   => array(
 					'flex-start' => array(
 						'title' => esc_html__( 'Start', 'petrona' ),
 						'icon'  => ! is_rtl() ? 'eicon-h-align-left' : 'eicon-h-align-right',
 					),
-					'center' => array(
+					'center'     => array(
 						'title' => esc_html__( 'Center', 'petrona' ),
 						'icon'  => 'eicon-h-align-center',
 					),
-					'flex-end' => array(
+					'flex-end'   => array(
 						'title' => esc_html__( 'End', 'petrona' ),
 						'icon'  => ! is_rtl() ? 'eicon-h-align-right' : 'eicon-h-align-left',
 					),
 				),
-				'selectors'  => array(
+				'selectors' => array(
 					'{{WRAPPER}} ' . $css_scheme['animated_box_icon_back'] => 'justify-content: {{VALUE}};',
 				),
 			)
@@ -993,8 +999,8 @@ class Techt_Animated_Box extends Techt_Base {
 		$this->add_control(
 			'back_icon_color',
 			array(
-				'label' => esc_html__( 'Icon Color', 'petrona' ),
-				'type' => Controls_Manager::COLOR,
+				'label'     => esc_html__( 'Icon Color', 'petrona' ),
+				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
 					'{{WRAPPER}} ' . $css_scheme['animated_box_icon_back'] . ' i:before' => 'color: {{VALUE}}',
 					'{{WRAPPER}} ' . $css_scheme['animated_box_icon_back'] . ' svg' => 'fill: {{VALUE}}',
@@ -1005,8 +1011,8 @@ class Techt_Animated_Box extends Techt_Base {
 		$this->add_control(
 			'back_icon_bg_color',
 			array(
-				'label' => esc_html__( 'Icon Background Color', 'petrona' ),
-				'type' => Controls_Manager::COLOR,
+				'label'     => esc_html__( 'Icon Background Color', 'petrona' ),
+				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
 					'{{WRAPPER}} ' . $css_scheme['animated_box_icon_back'] . ' .techt-animated-box-icon-inner' => 'background-color: {{VALUE}}',
 				),
@@ -1019,7 +1025,9 @@ class Techt_Animated_Box extends Techt_Base {
 				'label'      => esc_html__( 'Icon Font Size', 'petrona' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => array(
-					'px', 'em', 'rem',
+					'px',
+					'em',
+					'rem',
 				),
 				'range'      => array(
 					'px' => array(
@@ -1039,7 +1047,9 @@ class Techt_Animated_Box extends Techt_Base {
 				'label'      => esc_html__( 'Icon Box Size', 'petrona' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => array(
-					'px', 'em', '%',
+					'px',
+					'em',
+					'%',
 				),
 				'range'      => array(
 					'px' => array(
@@ -1126,24 +1136,24 @@ class Techt_Animated_Box extends Techt_Base {
 		$this->add_responsive_control(
 			'front_title_alignment',
 			array(
-				'label'   => esc_html__( 'Alignment', 'petrona' ),
-				'type'    => Controls_Manager::CHOOSE,
-				'default' => 'center',
-				'options' => array(
+				'label'     => esc_html__( 'Alignment', 'petrona' ),
+				'type'      => Controls_Manager::CHOOSE,
+				'default'   => 'center',
+				'options'   => array(
 					'flex-start' => array(
 						'title' => esc_html__( 'Start', 'petrona' ),
 						'icon'  => ! is_rtl() ? 'eicon-h-align-left' : 'eicon-h-align-right',
 					),
-					'center' => array(
+					'center'     => array(
 						'title' => esc_html__( 'Center', 'petrona' ),
 						'icon'  => 'eicon-h-align-center',
 					),
-					'flex-end' => array(
+					'flex-end'   => array(
 						'title' => esc_html__( 'End', 'petrona' ),
 						'icon'  => ! is_rtl() ? 'eicon-h-align-right' : 'eicon-h-align-left',
 					),
 				),
-				'selectors'  => array(
+				'selectors' => array(
 					'{{WRAPPER}} ' . $css_scheme['animated_box_title_front'] => 'align-self: {{VALUE}};',
 				),
 			)
@@ -1152,11 +1162,11 @@ class Techt_Animated_Box extends Techt_Base {
 		$this->add_responsive_control(
 			'front_title_text_alignment',
 			array(
-				'label'   => esc_html__( 'Text Alignment', 'petrona' ),
-				'type'    => Controls_Manager::CHOOSE,
-				'default' => 'center',
-				'options' => array(
-					'left'    => array(
+				'label'     => esc_html__( 'Text Alignment', 'petrona' ),
+				'type'      => Controls_Manager::CHOOSE,
+				'default'   => 'center',
+				'options'   => array(
+					'left'   => array(
 						'title' => esc_html__( 'Left', 'petrona' ),
 						'icon'  => 'fa fa-align-left',
 					),
@@ -1164,12 +1174,12 @@ class Techt_Animated_Box extends Techt_Base {
 						'title' => esc_html__( 'Center', 'petrona' ),
 						'icon'  => 'fa fa-align-center',
 					),
-					'right' => array(
+					'right'  => array(
 						'title' => esc_html__( 'Right', 'petrona' ),
 						'icon'  => 'fa fa-align-right',
 					),
 				),
-				'selectors'  => array(
+				'selectors' => array(
 					'{{WRAPPER}} ' . $css_scheme['animated_box_title_front'] => 'text-align: {{VALUE}};',
 				),
 			)
@@ -1178,8 +1188,8 @@ class Techt_Animated_Box extends Techt_Base {
 		$this->add_control(
 			'front_title_color',
 			array(
-				'label'  => esc_html__( 'Title Color', 'petrona' ),
-				'type'   => Controls_Manager::COLOR,
+				'label'     => esc_html__( 'Title Color', 'petrona' ),
+				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
 					'{{WRAPPER}} ' . $css_scheme['animated_box_title_front'] => 'color: {{VALUE}}',
 				),
@@ -1190,9 +1200,9 @@ class Techt_Animated_Box extends Techt_Base {
 			Group_Control_Typography::get_type(),
 			array(
 				'name'     => 'front_title_typography',
-				'global' => [
+				'global'   => array(
 					'default' => Global_Typography::TYPOGRAPHY_TEXT,
-				],
+				),
 				'selector' => '{{WRAPPER}} ' . $css_scheme['animated_box_title_front'],
 			)
 		);
@@ -1241,24 +1251,24 @@ class Techt_Animated_Box extends Techt_Base {
 		$this->add_responsive_control(
 			'back_title_alignment',
 			array(
-				'label'   => esc_html__( 'Alignment', 'petrona' ),
-				'type'    => Controls_Manager::CHOOSE,
-				'default' => 'center',
-				'options' => array(
+				'label'     => esc_html__( 'Alignment', 'petrona' ),
+				'type'      => Controls_Manager::CHOOSE,
+				'default'   => 'center',
+				'options'   => array(
 					'flex-start' => array(
 						'title' => esc_html__( 'Start', 'petrona' ),
 						'icon'  => ! is_rtl() ? 'eicon-h-align-left' : 'eicon-h-align-right',
 					),
-					'center' => array(
+					'center'     => array(
 						'title' => esc_html__( 'Center', 'petrona' ),
 						'icon'  => 'eicon-h-align-center',
 					),
-					'flex-end' => array(
+					'flex-end'   => array(
 						'title' => esc_html__( 'End', 'petrona' ),
 						'icon'  => ! is_rtl() ? 'eicon-h-align-right' : 'eicon-h-align-left',
 					),
 				),
-				'selectors'  => array(
+				'selectors' => array(
 					'{{WRAPPER}} ' . $css_scheme['animated_box_title_back'] => 'align-self: {{VALUE}};',
 				),
 			)
@@ -1267,11 +1277,11 @@ class Techt_Animated_Box extends Techt_Base {
 		$this->add_responsive_control(
 			'back_title_text_alignment',
 			array(
-				'label'   => esc_html__( 'Text Alignment', 'petrona' ),
-				'type'    => Controls_Manager::CHOOSE,
-				'default' => 'center',
-				'options' => array(
-					'left'    => array(
+				'label'     => esc_html__( 'Text Alignment', 'petrona' ),
+				'type'      => Controls_Manager::CHOOSE,
+				'default'   => 'center',
+				'options'   => array(
+					'left'   => array(
 						'title' => esc_html__( 'Left', 'petrona' ),
 						'icon'  => 'fa fa-align-left',
 					),
@@ -1279,12 +1289,12 @@ class Techt_Animated_Box extends Techt_Base {
 						'title' => esc_html__( 'Center', 'petrona' ),
 						'icon'  => 'fa fa-align-center',
 					),
-					'right' => array(
+					'right'  => array(
 						'title' => esc_html__( 'Right', 'petrona' ),
 						'icon'  => 'fa fa-align-right',
 					),
 				),
-				'selectors'  => array(
+				'selectors' => array(
 					'{{WRAPPER}} ' . $css_scheme['animated_box_title_back'] => 'text-align: {{VALUE}};',
 				),
 			)
@@ -1293,8 +1303,8 @@ class Techt_Animated_Box extends Techt_Base {
 		$this->add_control(
 			'back_title_color',
 			array(
-				'label'  => esc_html__( 'Title Color', 'petrona' ),
-				'type'   => Controls_Manager::COLOR,
+				'label'     => esc_html__( 'Title Color', 'petrona' ),
+				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
 					'{{WRAPPER}} ' . $css_scheme['animated_box_title_back'] => 'color: {{VALUE}}',
 				),
@@ -1305,9 +1315,9 @@ class Techt_Animated_Box extends Techt_Base {
 			Group_Control_Typography::get_type(),
 			array(
 				'name'     => 'back_title_typography',
-				'global' => [
+				'global'   => array(
 					'default' => Global_Typography::TYPOGRAPHY_TEXT,
-				],
+				),
 				'selector' => '{{WRAPPER}} ' . $css_scheme['animated_box_title_back'],
 			)
 		);
@@ -1374,24 +1384,24 @@ class Techt_Animated_Box extends Techt_Base {
 		$this->add_responsive_control(
 			'front_subtitle_alignment',
 			array(
-				'label'   => esc_html__( 'Alignment', 'petrona' ),
-				'type'    => Controls_Manager::CHOOSE,
-				'default' => 'center',
-				'options' => array(
+				'label'     => esc_html__( 'Alignment', 'petrona' ),
+				'type'      => Controls_Manager::CHOOSE,
+				'default'   => 'center',
+				'options'   => array(
 					'flex-start' => array(
 						'title' => esc_html__( 'Start', 'petrona' ),
 						'icon'  => ! is_rtl() ? 'eicon-h-align-left' : 'eicon-h-align-right',
 					),
-					'center' => array(
+					'center'     => array(
 						'title' => esc_html__( 'Center', 'petrona' ),
 						'icon'  => 'eicon-h-align-center',
 					),
-					'flex-end' => array(
+					'flex-end'   => array(
 						'title' => esc_html__( 'End', 'petrona' ),
 						'icon'  => ! is_rtl() ? 'eicon-h-align-right' : 'eicon-h-align-left',
 					),
 				),
-				'selectors'  => array(
+				'selectors' => array(
 					'{{WRAPPER}} ' . $css_scheme['animated_box_subtitle_front'] => 'align-self: {{VALUE}};',
 				),
 			)
@@ -1400,11 +1410,11 @@ class Techt_Animated_Box extends Techt_Base {
 		$this->add_responsive_control(
 			'front_subtitle_text_alignment',
 			array(
-				'label'   => esc_html__( 'Text Alignment', 'petrona' ),
-				'type'    => Controls_Manager::CHOOSE,
-				'default' => 'center',
-				'options' => array(
-					'left'    => array(
+				'label'     => esc_html__( 'Text Alignment', 'petrona' ),
+				'type'      => Controls_Manager::CHOOSE,
+				'default'   => 'center',
+				'options'   => array(
+					'left'   => array(
 						'title' => esc_html__( 'Left', 'petrona' ),
 						'icon'  => 'fa fa-align-left',
 					),
@@ -1412,12 +1422,12 @@ class Techt_Animated_Box extends Techt_Base {
 						'title' => esc_html__( 'Center', 'petrona' ),
 						'icon'  => 'fa fa-align-center',
 					),
-					'right' => array(
+					'right'  => array(
 						'title' => esc_html__( 'Right', 'petrona' ),
 						'icon'  => 'fa fa-align-right',
 					),
 				),
-				'selectors'  => array(
+				'selectors' => array(
 					'{{WRAPPER}} ' . $css_scheme['animated_box_subtitle_front'] => 'text-align: {{VALUE}};',
 				),
 			)
@@ -1426,8 +1436,8 @@ class Techt_Animated_Box extends Techt_Base {
 		$this->add_control(
 			'front_subtitle_color',
 			array(
-				'label'  => esc_html__( 'Color', 'petrona' ),
-				'type'   => Controls_Manager::COLOR,
+				'label'     => esc_html__( 'Color', 'petrona' ),
+				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
 					'{{WRAPPER}} ' . $css_scheme['animated_box_subtitle_front'] => 'color: {{VALUE}}',
 				),
@@ -1438,9 +1448,9 @@ class Techt_Animated_Box extends Techt_Base {
 			Group_Control_Typography::get_type(),
 			array(
 				'name'     => 'front_subtitle_typography',
-				'global' => [
+				'global'   => array(
 					'default' => Global_Typography::TYPOGRAPHY_TEXT,
-				],
+				),
 				'selector' => '{{WRAPPER}} ' . $css_scheme['animated_box_subtitle_front'],
 			)
 		);
@@ -1489,24 +1499,24 @@ class Techt_Animated_Box extends Techt_Base {
 		$this->add_responsive_control(
 			'back_subtitle_alignment',
 			array(
-				'label'   => esc_html__( 'Alignment', 'petrona' ),
-				'type'    => Controls_Manager::CHOOSE,
-				'default' => 'center',
-				'options' => array(
+				'label'     => esc_html__( 'Alignment', 'petrona' ),
+				'type'      => Controls_Manager::CHOOSE,
+				'default'   => 'center',
+				'options'   => array(
 					'flex-start' => array(
 						'title' => esc_html__( 'Start', 'petrona' ),
 						'icon'  => ! is_rtl() ? 'eicon-h-align-left' : 'eicon-h-align-right',
 					),
-					'center' => array(
+					'center'     => array(
 						'title' => esc_html__( 'Center', 'petrona' ),
 						'icon'  => 'eicon-h-align-center',
 					),
-					'flex-end' => array(
+					'flex-end'   => array(
 						'title' => esc_html__( 'End', 'petrona' ),
 						'icon'  => ! is_rtl() ? 'eicon-h-align-right' : 'eicon-h-align-left',
 					),
 				),
-				'selectors'  => array(
+				'selectors' => array(
 					'{{WRAPPER}} ' . $css_scheme['animated_box_subtitle_back'] => 'align-self: {{VALUE}};',
 				),
 			)
@@ -1515,11 +1525,11 @@ class Techt_Animated_Box extends Techt_Base {
 		$this->add_responsive_control(
 			'back_subtitle_text_alignment',
 			array(
-				'label'   => esc_html__( 'Text Alignment', 'petrona' ),
-				'type'    => Controls_Manager::CHOOSE,
-				'default' => 'center',
-				'options' => array(
-					'left'    => array(
+				'label'     => esc_html__( 'Text Alignment', 'petrona' ),
+				'type'      => Controls_Manager::CHOOSE,
+				'default'   => 'center',
+				'options'   => array(
+					'left'   => array(
 						'title' => esc_html__( 'Left', 'petrona' ),
 						'icon'  => 'fa fa-align-left',
 					),
@@ -1527,12 +1537,12 @@ class Techt_Animated_Box extends Techt_Base {
 						'title' => esc_html__( 'Center', 'petrona' ),
 						'icon'  => 'fa fa-align-center',
 					),
-					'right' => array(
+					'right'  => array(
 						'title' => esc_html__( 'Right', 'petrona' ),
 						'icon'  => 'fa fa-align-right',
 					),
 				),
-				'selectors'  => array(
+				'selectors' => array(
 					'{{WRAPPER}} ' . $css_scheme['animated_box_subtitle_back'] => 'text-align: {{VALUE}};',
 				),
 			)
@@ -1541,8 +1551,8 @@ class Techt_Animated_Box extends Techt_Base {
 		$this->add_control(
 			'back_subtitle_color',
 			array(
-				'label'  => esc_html__( 'Color', 'petrona' ),
-				'type'   => Controls_Manager::COLOR,
+				'label'     => esc_html__( 'Color', 'petrona' ),
+				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
 					'{{WRAPPER}} ' . $css_scheme['animated_box_subtitle_back'] => 'color: {{VALUE}}',
 				),
@@ -1553,9 +1563,9 @@ class Techt_Animated_Box extends Techt_Base {
 			Group_Control_Typography::get_type(),
 			array(
 				'name'     => 'back_subtitle_typography',
-				'global' => [
+				'global'   => array(
 					'default' => Global_Typography::TYPOGRAPHY_TEXT,
-				],
+				),
 				'selector' => '{{WRAPPER}} ' . $css_scheme['animated_box_subtitle_back'],
 			)
 		);
@@ -1622,11 +1632,11 @@ class Techt_Animated_Box extends Techt_Base {
 		$this->add_responsive_control(
 			'front_description_alignment',
 			array(
-				'label'   => esc_html__( 'Text Alignment', 'petrona' ),
-				'type'    => Controls_Manager::CHOOSE,
-				'default' => 'center',
-				'options' => array(
-					'left'    => array(
+				'label'     => esc_html__( 'Text Alignment', 'petrona' ),
+				'type'      => Controls_Manager::CHOOSE,
+				'default'   => 'center',
+				'options'   => array(
+					'left'   => array(
 						'title' => esc_html__( 'Left', 'petrona' ),
 						'icon'  => 'fa fa-align-left',
 					),
@@ -1634,12 +1644,12 @@ class Techt_Animated_Box extends Techt_Base {
 						'title' => esc_html__( 'Center', 'petrona' ),
 						'icon'  => 'fa fa-align-center',
 					),
-					'right' => array(
+					'right'  => array(
 						'title' => esc_html__( 'Right', 'petrona' ),
 						'icon'  => 'fa fa-align-right',
 					),
 				),
-				'selectors'  => array(
+				'selectors' => array(
 					'{{WRAPPER}} ' . $css_scheme['animated_box_desc_front'] => 'text-align: {{VALUE}};',
 				),
 			)
@@ -1648,8 +1658,8 @@ class Techt_Animated_Box extends Techt_Base {
 		$this->add_control(
 			'front_description_color',
 			array(
-				'label'  => esc_html__( 'Description Color', 'petrona' ),
-				'type'   => Controls_Manager::COLOR,
+				'label'     => esc_html__( 'Description Color', 'petrona' ),
+				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
 					'{{WRAPPER}} ' . $css_scheme['animated_box_desc_front'] => 'color: {{VALUE}}',
 				),
@@ -1660,9 +1670,9 @@ class Techt_Animated_Box extends Techt_Base {
 			Group_Control_Typography::get_type(),
 			array(
 				'name'     => 'front_description_typography',
-				'global' => [
+				'global'   => array(
 					'default' => Global_Typography::TYPOGRAPHY_TEXT,
-				],
+				),
 				'selector' => '{{WRAPPER}} ' . $css_scheme['animated_box_desc_front'],
 			)
 		);
@@ -1711,11 +1721,11 @@ class Techt_Animated_Box extends Techt_Base {
 		$this->add_responsive_control(
 			'back_description_alignment',
 			array(
-				'label'   => esc_html__( 'Text Alignment', 'petrona' ),
-				'type'    => Controls_Manager::CHOOSE,
-				'default' => 'center',
-				'options' => array(
-					'left'    => array(
+				'label'     => esc_html__( 'Text Alignment', 'petrona' ),
+				'type'      => Controls_Manager::CHOOSE,
+				'default'   => 'center',
+				'options'   => array(
+					'left'   => array(
 						'title' => esc_html__( 'Left', 'petrona' ),
 						'icon'  => 'fa fa-align-left',
 					),
@@ -1723,12 +1733,12 @@ class Techt_Animated_Box extends Techt_Base {
 						'title' => esc_html__( 'Center', 'petrona' ),
 						'icon'  => 'fa fa-align-center',
 					),
-					'right' => array(
+					'right'  => array(
 						'title' => esc_html__( 'Right', 'petrona' ),
 						'icon'  => 'fa fa-align-right',
 					),
 				),
-				'selectors'  => array(
+				'selectors' => array(
 					'{{WRAPPER}} ' . $css_scheme['animated_box_desc_back'] => 'text-align: {{VALUE}};',
 				),
 			)
@@ -1737,8 +1747,8 @@ class Techt_Animated_Box extends Techt_Base {
 		$this->add_control(
 			'back_description_color',
 			array(
-				'label'  => esc_html__( 'Description Color', 'petrona' ),
-				'type'   => Controls_Manager::COLOR,
+				'label'     => esc_html__( 'Description Color', 'petrona' ),
+				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
 					'{{WRAPPER}} ' . $css_scheme['animated_box_desc_back'] => 'color: {{VALUE}}',
 				),
@@ -1749,9 +1759,9 @@ class Techt_Animated_Box extends Techt_Base {
 			Group_Control_Typography::get_type(),
 			array(
 				'name'     => 'back_description_typography',
-				'global'   => [
+				'global'   => array(
 					'default' => Global_Typography::TYPOGRAPHY_TEXT,
-				],
+				),
 				'selector' => '{{WRAPPER}} ' . $css_scheme['animated_box_desc_back'],
 			)
 		);
@@ -1763,7 +1773,6 @@ class Techt_Animated_Box extends Techt_Base {
 				'selector' => '{{WRAPPER}} ' . $css_scheme['animated_box_desc_back'],
 			)
 		);
-
 
 		$this->add_responsive_control(
 			'back_description_padding',
@@ -1810,24 +1819,24 @@ class Techt_Animated_Box extends Techt_Base {
 		$this->add_responsive_control(
 			'back_button_alignment',
 			array(
-				'label'   => esc_html__( 'Alignment', 'petrona' ),
-				'type'    => Controls_Manager::CHOOSE,
-				'default' => 'center',
-				'options' => array(
+				'label'     => esc_html__( 'Alignment', 'petrona' ),
+				'type'      => Controls_Manager::CHOOSE,
+				'default'   => 'center',
+				'options'   => array(
 					'flex-start' => array(
 						'title' => esc_html__( 'Start', 'petrona' ),
 						'icon'  => ! is_rtl() ? 'eicon-h-align-left' : 'eicon-h-align-right',
 					),
-					'center' => array(
+					'center'     => array(
 						'title' => esc_html__( 'Center', 'petrona' ),
 						'icon'  => 'eicon-h-align-center',
 					),
-					'flex-end' => array(
+					'flex-end'   => array(
 						'title' => esc_html__( 'End', 'petrona' ),
 						'icon'  => ! is_rtl() ? 'eicon-h-align-right' : 'eicon-h-align-left',
 					),
 				),
-				'selectors'  => array(
+				'selectors' => array(
 					'{{WRAPPER}} ' . $css_scheme['animated_box_button'] => 'align-self: {{VALUE}};',
 				),
 			)
@@ -1861,15 +1870,15 @@ class Techt_Animated_Box extends Techt_Base {
 		$this->add_control(
 			'button_icon_position',
 			array(
-				'label'   => esc_html__( 'Icon Position', 'petrona' ),
-				'type'    => Controls_Manager::SELECT,
-				'options' => array(
-					'before'  => esc_html__( 'Before Text', 'petrona' ),
-					'after' => esc_html__( 'After Text', 'petrona' ),
+				'label'       => esc_html__( 'Icon Position', 'petrona' ),
+				'type'        => Controls_Manager::SELECT,
+				'options'     => array(
+					'before' => esc_html__( 'Before Text', 'petrona' ),
+					'after'  => esc_html__( 'After Text', 'petrona' ),
 				),
 				'default'     => 'after',
 				'render_type' => 'template',
-				'condition' => array(
+				'condition'   => array(
 					'add_button_icon' => 'yes',
 				),
 			)
@@ -1878,9 +1887,9 @@ class Techt_Animated_Box extends Techt_Base {
 		$this->add_control(
 			'button_icon_size',
 			array(
-				'label' => esc_html__( 'Icon Size', 'petrona' ),
-				'type' => Controls_Manager::SLIDER,
-				'range' => array(
+				'label'     => esc_html__( 'Icon Size', 'petrona' ),
+				'type'      => Controls_Manager::SLIDER,
+				'range'     => array(
 					'px' => array(
 						'min' => 7,
 						'max' => 90,
@@ -1918,7 +1927,7 @@ class Techt_Animated_Box extends Techt_Base {
 				'selectors'  => array(
 					'{{WRAPPER}} ' . $css_scheme['animated_box_button_icon'] => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
-				'condition' => array(
+				'condition'  => array(
 					'add_button_icon' => 'yes',
 				),
 			)
@@ -1971,11 +1980,11 @@ class Techt_Animated_Box extends Techt_Base {
 		$this->add_control(
 			'button_bg_color',
 			array(
-				'label' => esc_html__( 'Background Color', 'petrona' ),
-				'type' => Controls_Manager::COLOR,
-				'global' => [
+				'label'     => esc_html__( 'Background Color', 'petrona' ),
+				'type'      => Controls_Manager::COLOR,
+				'global'    => array(
 					'default' => Global_Colors::COLOR_PRIMARY,
-				],
+				),
 				'selectors' => array(
 					'{{WRAPPER}} ' . $css_scheme['animated_box_button'] => 'background-color: {{VALUE}}',
 				),
@@ -1986,9 +1995,9 @@ class Techt_Animated_Box extends Techt_Base {
 			Group_Control_Typography::get_type(),
 			array(
 				'name'     => 'button_typography',
-				'global' => [
+				'global'   => array(
 					'default' => Global_Typography::TYPOGRAPHY_ACCENT,
-				],
+				),
 				'selector' => '{{WRAPPER}}  ' . $css_scheme['animated_box_button'],
 			)
 		);
@@ -2099,7 +2108,6 @@ class Techt_Animated_Box extends Techt_Base {
 		$this->end_controls_tabs();
 
 		$this->end_controls_section();
-
 	}
 
 	protected function render() {
@@ -2134,6 +2142,5 @@ class Techt_Animated_Box extends Techt_Base {
 
 		return sprintf( 'data-settings=\'%1$s\'', $instance_settings );
 	}
-
 }
 Plugin::instance()->widgets_manager->register( new Techt_Animated_Box() );

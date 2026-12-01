@@ -16,28 +16,28 @@ if ( empty( $product ) || ! $product->is_visible() ) {
 	return;
 }
 
-$settings = $this->get_settings_for_display();
-$post_id    = $product->get_id();
-$class      = array();
-$classes    = array();
-$classes[]  = 'post-' . $post_id;
+$settings  = $this->get_settings_for_display();
+$post_id   = $product->get_id();
+$class     = array();
+$classes   = array();
+$classes[] = 'post-' . $post_id;
 // $wc_classes = esc_attr( implode( ' ', wc_product_post_class( $classes, $class, $post_id ) ) );
 
-$sale_badge_position = $settings['sale_badge_position'];
-$featured_badge_position = $settings['featured_badge_position'];
-$top_rating_badge_position = $settings['top_rating_badge_position'];
+$sale_badge_position         = $settings['sale_badge_position'];
+$featured_badge_position     = $settings['featured_badge_position'];
+$top_rating_badge_position   = $settings['top_rating_badge_position'];
 $best_selling_badge_position = $settings['best_selling_badge_position'];
-$quick_view_type = $settings['quick_view_type'];
-$quick_view_text = $settings['quick_view_text'];
+$quick_view_type             = $settings['quick_view_type'];
+$quick_view_text             = $settings['quick_view_text'];
 if ( '' === $quick_view_text ) {
 	$quick_view_text = esc_html__( 'Quick View', 'petrona' );
 }
 $image_size = $settings['thumbnail_size'];
 if ( 'custom' === $image_size ) {
-	$image_size = array();
+	$image_size        = array();
 	$custom_image_size = $settings['thumbnail_custom_dimension'];
-	$image_size[0] = $custom_image_size['height'];
-	$image_size[1] = $custom_image_size['width'];
+	$image_size[0]     = $custom_image_size['height'];
+	$image_size[1]     = $custom_image_size['width'];
 }
 if ( ! $image_size ) {
 	$image_size = 'woocommerce_thumbnail';

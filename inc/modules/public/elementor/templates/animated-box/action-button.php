@@ -15,13 +15,17 @@ if ( is_array( $button_url ) && empty( $button_url['url'] ) ) {
 	return false;
 }
 
-$this->add_render_attribute( 'url', 'class', array(
-	'elementor-button',
-	'elementor-size-md',
-	'techt-animated-box__button',
-	'techt-animated-box__button--back',
-	'techt-animated-box__button--icon-' . $position,
-) );
+$this->add_render_attribute(
+	'url',
+	'class',
+	array(
+		'elementor-button',
+		'elementor-size-md',
+		'techt-animated-box__button',
+		'techt-animated-box__button--back',
+		'techt-animated-box__button--icon-' . $position,
+	)
+);
 
 if ( is_array( $button_url ) ) {
 
@@ -38,17 +42,18 @@ if ( is_array( $button_url ) ) {
 			$this->add_render_attribute( 'url', 'rel', 'nofollow' );
 		}
 	}
-
 } else {
 	$this->add_render_attribute( 'url', 'href', $button_url );
 }
 
 ?>
-<a <?php echo $this->get_render_attribute_string( 'url' ); ?>><?php
+<a <?php echo $this->get_render_attribute_string( 'url' ); ?>>
+<?php
 	echo $this->_html( 'back_side_button_text', '<span class="techt-animated-box__button-text">%s</span>' );
 
-	if ( filter_var( $use_icon, FILTER_VALIDATE_BOOLEAN ) ) {
-		echo $this->_icon( 'button_icon', '<span class="techt-animated-box__button-icon techt-icon">%s</span>' );
-	}
-?></a>
+if ( filter_var( $use_icon, FILTER_VALIDATE_BOOLEAN ) ) {
+	echo $this->_icon( 'button_icon', '<span class="techt-animated-box__button-icon techt-icon">%s</span>' );
+}
+?>
+</a>
 

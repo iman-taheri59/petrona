@@ -1,7 +1,7 @@
 <?php
 
 // Elementor Classes
-use \Elementor\Control_Select2;
+use Elementor\Control_Select2;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Exit if accessed directly.

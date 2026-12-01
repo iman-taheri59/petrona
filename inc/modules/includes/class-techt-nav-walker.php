@@ -6,17 +6,17 @@
 // add_filter( 'wp_setup_nav_menu_item', 'techt_add_custom_nav_fields' );
 
 // function techt_add_custom_nav_fields( $menu_item ) {
-// 	$menu_item->enable_mega_menu  	= get_post_meta( $menu_item->ID, '_enable_mega_menu', true );
-// 	$menu_item->mega_menu_template  = get_post_meta( $menu_item->ID, '_mega_menu_template', true );
-// 	$menu_item->mega_menu_width     = get_post_meta( $menu_item->ID, '_mega_menu_width', true );
-// 	$menu_item->mega_menu_position  = get_post_meta( $menu_item->ID, 'mega_menu_position', true );
-// 	$menu_item->badge               = get_post_meta( $menu_item->ID, '_badge', true );
-// 	return $menu_item;
+//  $menu_item->enable_mega_menu    = get_post_meta( $menu_item->ID, '_enable_mega_menu', true );
+//  $menu_item->mega_menu_template  = get_post_meta( $menu_item->ID, '_mega_menu_template', true );
+//  $menu_item->mega_menu_width     = get_post_meta( $menu_item->ID, '_mega_menu_width', true );
+//  $menu_item->mega_menu_position  = get_post_meta( $menu_item->ID, 'mega_menu_position', true );
+//  $menu_item->badge               = get_post_meta( $menu_item->ID, '_badge', true );
+//  return $menu_item;
 // }
 
 class Techt_Nav_Walker extends Walker_Nav_Menu {
 
-	
+
 	/**
 	 * Starts the list before the elements are added.
 	 *
@@ -106,39 +106,39 @@ class Techt_Nav_Walker extends Walker_Nav_Menu {
 		}
 
 		/**
-        * Megamenu Options
-        */
-        $enable_mega_menu = '';
-        $mega_menu_template = '';
+		* Megamenu Options
+		*/
+		$enable_mega_menu      = '';
+		$mega_menu_template    = '';
 		$mega_menu_template_id = '';
-        $mega_menu_width = '';
-        $mega_menu_position = '';
-        $badge = '';
-        $enable_mega_menu = get_post_meta( $item->ID, '_menu_item_enable_mega_menu', true );
+		$mega_menu_width       = '';
+		$mega_menu_position    = '';
+		$badge                 = '';
+		$enable_mega_menu      = get_post_meta( $item->ID, '_menu_item_enable_mega_menu', true );
 		if ( 1 == $enable_mega_menu ) {
 			$mega_menu_template = get_post_meta( $item->ID, '_menu_item_mega_menu_template', true );
-			$mega_menu_width = get_post_meta( $item->ID, '_menu_item_mega_menu_width', true );
+			$mega_menu_width    = get_post_meta( $item->ID, '_menu_item_mega_menu_width', true );
 			$mega_menu_position = get_post_meta( $item->ID, '_menu_item_mega_menu_position', true );
-			$badge = get_post_meta( $item->ID, '_menu_item_badge', true );
-		
+			$badge              = get_post_meta( $item->ID, '_menu_item_badge', true );
+
 			global $post;
-			$mega_menu_template_id = ( !empty($mega_menu_template) ) ? $mega_menu_template : '' ;
-			if ( '' != $mega_menu_template_id) {
+			$mega_menu_template_id = ( ! empty( $mega_menu_template ) ) ? $mega_menu_template : '';
+			if ( '' != $mega_menu_template_id ) {
 				if ( class_exists( 'Elementor\Plugin' ) ) {
-					$mega_menu_template_id = ( !empty( $mega_menu_template ) ) ? $mega_menu_template : '' ;
+					$mega_menu_template_id = ( ! empty( $mega_menu_template ) ) ? $mega_menu_template : '';
 					if ( '' != $mega_menu_template_id ) {
-						$elementor = \Elementor\Plugin::instance();
+						$elementor         = \Elementor\Plugin::instance();
 						$mega_menu_content = $elementor->frontend->get_builder_content_for_display( $mega_menu_template_id );
 					}
 				}
 			}
-			
+
 			// Load Width Class
-			if ( $mega_menu_width == '2' ){
+			if ( $mega_menu_width == '2' ) {
 				$mega_menu_width_class = 'grid-item-2';
-			} elseif ( $mega_menu_width == '3' ){
+			} elseif ( $mega_menu_width == '3' ) {
 				$mega_menu_width_class = 'grid-item-3';
-			} elseif ( $mega_menu_width == '4' ){
+			} elseif ( $mega_menu_width == '4' ) {
 				$mega_menu_width_class = 'grid-item-4';
 			} else {
 				$mega_menu_width_class = 'grid-item-full';
@@ -147,20 +147,18 @@ class Techt_Nav_Walker extends Walker_Nav_Menu {
 			// Load post types
 			$post_type_class = 'rbt-post-type-' . get_post_type( get_the_ID() );
 
-			
 			// $classes[] = 'menu-item-' . $item->ID;
-
 
 			// Mega menu class
 			if ( '' != $mega_menu_template_id ) {
 				$mega_parent_class = 'with-megamenu position-static menu-item-open';
-				$classes[] = $mega_parent_class;
-				$classes[] = $mega_menu_width_class;
-				$classes[] = $mega_menu_position;
-				$classes[] = $post_type_class;
+				$classes[]         = $mega_parent_class;
+				$classes[]         = $mega_menu_width_class;
+				$classes[]         = $mega_menu_position;
+				$classes[]         = $post_type_class;
 			}
 		}
-		
+
 		/**
 		 * Filters the arguments for a single nav menu item.
 		 *
@@ -175,13 +173,13 @@ class Techt_Nav_Walker extends Walker_Nav_Menu {
 		$class_names = join( ' ', array_filter( $classes ) );
 		$class_names = $class_names ? ' class="' . esc_attr( $class_names ) . '"' : '';
 
-		$output .= $indent . '<div' . $class_names .'>';
+		$output .= $indent . '<div' . $class_names . '>';
 
 		$atts           = array();
 		$atts['title']  = ! empty( $item->attr_title ) ? $item->attr_title : '';
-		$atts['target'] = ! empty( $item->target )     ? $item->target     : '';
-		$atts['rel']    = ! empty( $item->xfn )        ? $item->xfn        : '';
-		$atts['href']   = ! empty( $item->url )        ? $item->url        : '';
+		$atts['target'] = ! empty( $item->target ) ? $item->target : '';
+		$atts['rel']    = ! empty( $item->xfn ) ? $item->xfn : '';
+		$atts['href']   = ! empty( $item->url ) ? $item->url : '';
 		$atts['class']  = 'menu-item-link menu-item-link-depth-' . $depth;
 
 		if ( 0 === $depth ) {
@@ -213,7 +211,7 @@ class Techt_Nav_Walker extends Walker_Nav_Menu {
 
 		foreach ( $atts as $attr => $value ) {
 			if ( ! empty( $value ) ) {
-				$value = ( 'href' === $attr ) ? esc_url( $value ) : esc_attr( $value );
+				$value       = ( 'href' === $attr ) ? esc_url( $value ) : esc_attr( $value );
 				$attributes .= ' ' . $attr . '="' . $value . '"';
 			}
 		}
@@ -228,7 +226,7 @@ class Techt_Nav_Walker extends Walker_Nav_Menu {
 			$desc = sprintf(
 				'<span class="techt-nav-item-desc %2$s">%1$s</span>',
 				$item->description,
-				( 0 === $depth ) ? 'top-level-desc'  : 'sub-level-desc'
+				( 0 === $depth ) ? 'top-level-desc' : 'sub-level-desc'
 			);
 		}
 
@@ -246,10 +244,10 @@ class Techt_Nav_Walker extends Walker_Nav_Menu {
 		 */
 		$title = apply_filters( 'nav_menu_item_title', $title, $item, $args, $depth );
 
-		$item_output = $args->before;
-		$item_output .= '<a'. $attributes .'>';
+		$item_output  = $args->before;
+		$item_output .= '<a' . $attributes . '>';
 
-		if ( (in_array( 'menu-item-has-children', $item->classes )) || ('' != $mega_menu_template_id && 1 == $enable_mega_menu) ) {
+		if ( ( in_array( 'menu-item-has-children', $item->classes ) ) || ( '' != $mega_menu_template_id && 1 == $enable_mega_menu ) ) {
 			$arrow_icon = isset( $args->widget_settings['dropdown_icon'] ) ? $args->widget_settings['dropdown_icon'] : 'fa fa-angle-down';
 
 			if ( $arrow_icon ) {
@@ -259,15 +257,15 @@ class Techt_Nav_Walker extends Walker_Nav_Menu {
 
 		$item_output .= $args->link_before . $title . $args->link_after;
 
-		if (!empty($badge)){
-			$item_output .= '<span class="rbt-badge-card"> '. $badge .' </span>';
+		if ( ! empty( $badge ) ) {
+			$item_output .= '<span class="rbt-badge-card"> ' . $badge . ' </span>';
 		}
 		$item_output .= '</a>';
 		// Mega menu
 		if ( defined( 'ELEMENTOR_PATH' ) && class_exists( 'Elementor\Widget_Base' ) ) {
-			if (! \Elementor\Plugin::$instance->preview->is_preview_mode() ) {
+			if ( ! \Elementor\Plugin::$instance->preview->is_preview_mode() ) {
 				if ( '' != $mega_menu_template_id && 1 == $enable_mega_menu ) {
-					$item_output .= '<div class="rbt-megamenu '. $mega_menu_width_class .'"><div class="wrapper pd-0">'. $mega_menu_content .'</div></div>';
+					$item_output .= '<div class="rbt-megamenu ' . $mega_menu_width_class . '"><div class="wrapper pd-0">' . $mega_menu_content . '</div></div>';
 				}
 			}
 		}
@@ -342,5 +340,4 @@ class Techt_Nav_Walker extends Walker_Nav_Menu {
 
 		$output .= "</div>{$n}";
 	}
-
 }

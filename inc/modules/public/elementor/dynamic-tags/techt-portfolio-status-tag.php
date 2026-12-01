@@ -1,5 +1,5 @@
 <?php
-Class Techt_Portfolio_Status_Tag extends \Elementor\Core\DynamicTags\Tag {
+class Techt_Portfolio_Status_Tag extends \Elementor\Core\DynamicTags\Tag {
 
 	/**
 	* Get Name
@@ -28,7 +28,7 @@ Class Techt_Portfolio_Status_Tag extends \Elementor\Core\DynamicTags\Tag {
 	public function get_title() {
 		return esc_html__( 'Portfolio Status', 'petrona' );
 	}
-   
+
 	/**
 	* Get Group
 	*
@@ -54,7 +54,7 @@ Class Techt_Portfolio_Status_Tag extends \Elementor\Core\DynamicTags\Tag {
 	* @return array
 	*/
 	public function get_categories() {
-		return [ \Elementor\Modules\DynamicTags\Module::TEXT_CATEGORY ];
+		return array( \Elementor\Modules\DynamicTags\Module::TEXT_CATEGORY );
 	}
 
 	/**
@@ -68,16 +68,16 @@ Class Techt_Portfolio_Status_Tag extends \Elementor\Core\DynamicTags\Tag {
 	* @return void
 	*/
 	public function render() {
-        if(get_post_type() != 'portfolio'){
-            return;
-        }
-        $value = \Techt_Utility::meta_options('portfolio_status');
-        if($value == 'complated'){
-            echo esc_html__('Complated', 'petrona');
-        }elseif($value == 'doing'){
-            echo esc_html__('Doing', 'petrona');
-        }elseif($value == 'canceled'){
-            echo esc_html__('Canceled', 'petrona');
-        }
+		if ( get_post_type() != 'portfolio' ) {
+			return;
+		}
+		$value = \Techt_Utility::meta_options( 'portfolio_status' );
+		if ( $value == 'complated' ) {
+			echo esc_html__( 'Complated', 'petrona' );
+		} elseif ( $value == 'doing' ) {
+			echo esc_html__( 'Doing', 'petrona' );
+		} elseif ( $value == 'canceled' ) {
+			echo esc_html__( 'Canceled', 'petrona' );
+		}
 	}
 }

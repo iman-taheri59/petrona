@@ -3,9 +3,9 @@
  * Features list start template
  */
 
-$settings      = $this->get_settings_for_display();
-$fold_enabled  = $this->_is_fold_enabled();
-$fold_attr     = '';
+$settings     = $this->get_settings_for_display();
+$fold_enabled = $this->_is_fold_enabled();
+$fold_attr    = '';
 
 if ( $fold_enabled ) {
 	$fold_settings = array(

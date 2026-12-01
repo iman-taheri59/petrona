@@ -18,28 +18,28 @@
 			<div class="page-content">
 				<?php if ( is_home() && current_user_can( 'publish_posts' ) ) : ?>
 					<p class="page-not-found-icon">
-		                <i class="far fa-frown-open"></i>
-		            </p>
+						<i class="far fa-frown-open"></i>
+					</p>
 					<p>
 					<?php
-						/* translators: %1$s: Permalinks of Get Start */ 
-						printf( wp_kses( __( 'Ready to publish your first post? <a href="%1$s">Get started here</a>.', 'petrona' ), array( 'a' => array( 'href' => array() ) ) ), esc_url( admin_url( 'post-new.php' ) ) ); 
+						/* translators: %1$s: Permalinks of Get Start */
+						printf( wp_kses( __( 'Ready to publish your first post? <a href="%1$s">Get started here</a>.', 'petrona' ), array( 'a' => array( 'href' => array() ) ) ), esc_url( admin_url( 'post-new.php' ) ) );
 					?>
 					</p>
 
 				<?php elseif ( is_search() ) : ?>
 					<p class="page-not-found-icon">
-		                <i class="far fa-frown-open"></i>
-		            </p>
+						<i class="far fa-frown-open"></i>
+					</p>
 					<p><?php esc_html_e( 'Sorry, but nothing matched your search terms. Please try again with some different keywords.', 'petrona' ); ?></p>
-					<?php get_search_form( ); ?>
+					<?php get_search_form(); ?>
 
 				<?php else : ?>
 					<p class="page-not-found-icon">
-					    <i class="far fa-frown-open"></i>
+						<i class="far fa-frown-open"></i>
 					</p>
 					<p><?php esc_html_e( 'It seems we can&rsquo;t find what you&rsquo;re looking for. Perhaps searching can help.', 'petrona' ); ?></p>
-					<?php get_search_form( ); ?>
+					<?php get_search_form(); ?>
 				<?php endif; ?>
 			</div><!-- .page-content -->
 		</div><!--  /.entry-content -->

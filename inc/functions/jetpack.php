@@ -11,11 +11,14 @@
  * See: https://jetpack.me/support/infinite-scroll/
  */
 function techt_jetpack_setup() {
-	add_theme_support( 'infinite-scroll', array(
-		'container' => 'main',
-		'render'    => 'techt_infinite_scroll_render',
-		'footer'    => 'page',
-	) );
+	add_theme_support(
+		'infinite-scroll',
+		array(
+			'container' => 'main',
+			'render'    => 'techt_infinite_scroll_render',
+			'footer'    => 'page',
+		)
+	);
 } // end function techt_jetpack_setup
 add_action( 'after_setup_theme', 'techt_jetpack_setup' );
 

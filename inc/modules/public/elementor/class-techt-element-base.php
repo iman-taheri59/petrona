@@ -1,17 +1,19 @@
 <?php
 namespace Elementor;
 
-if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly
+}
 
 abstract class Techt_Base extends Widget_Base {
 
-    public $_processed_item   = false;
-    public $_context          = 'render';
-	public $_new_icon_prefix  = 'selected_';
-	public $_processed_index  = 0;
+	public $_processed_item  = false;
+	public $_context         = 'render';
+	public $_new_icon_prefix = 'selected_';
+	public $_processed_index = 0;
 	private static $instance;
-   
-    /**
+
+	/**
 	 * Open standard wrapper
 	 *
 	 * @return void
@@ -20,7 +22,7 @@ abstract class Techt_Base extends Widget_Base {
 		printf( '<div class="elementor-%s techt-element">', $this->get_name() );
 	}
 
-    /**
+	/**
 	 * Close standard wrapper
 	 *
 	 * @return void
@@ -29,8 +31,8 @@ abstract class Techt_Base extends Widget_Base {
 		echo '</div>';
 	}
 
-	public function _swiper_container_class(){
-		$swiper_class =  'swiper';
+	public function _swiper_container_class() {
+		$swiper_class = 'swiper';
 		return $swiper_class;
 	}
 
@@ -51,7 +53,7 @@ abstract class Techt_Base extends Widget_Base {
 		return $is_active;
 	}
 
-    /**
+	/**
 	 * Print HTML markup if passed setting not empty.
 	 *
 	 * @param  string $setting Passed setting.
@@ -63,7 +65,6 @@ abstract class Techt_Base extends Widget_Base {
 	public function _html( $setting = null, $format = '%s' ) {
 
 		call_user_func( array( $this, sprintf( '_%s_html', $this->_context ) ), $setting, $format );
-
 	}
 
 	/**
@@ -80,10 +81,9 @@ abstract class Techt_Base extends Widget_Base {
 		ob_start();
 		$this->_html( $setting, $format );
 		return ob_get_clean();
-
 	}
 
-    /**
+	/**
 	 * Print HTML template
 	 *
 	 * @param  [type] $setting [description]
@@ -116,10 +116,9 @@ abstract class Techt_Base extends Widget_Base {
 		} else {
 			printf( $format, $val );
 		}
-
 	}
-   
-    /**
+
+	/**
 	 * Include global template if any of passed settings is defined
 	 *
 	 * @param  [type] $name     [description]
@@ -131,7 +130,6 @@ abstract class Techt_Base extends Widget_Base {
 		$template = $this->get_widget_template( $name );
 
 		call_user_func( array( $this, sprintf( '_%s_inc_if', $this->_context ) ), $template, $settings );
-
 	}
 
 	/**
@@ -150,9 +148,7 @@ abstract class Techt_Base extends Widget_Base {
 				include $file;
 				return;
 			}
-
 		}
-
 	}
 
 	/**
@@ -182,10 +178,9 @@ abstract class Techt_Base extends Widget_Base {
 
 		if ( ! empty( $value ) ) {
 			return sprintf( $format, $value );
-		}else{
-			return "";
+		} else {
+			return '';
 		}
-
 	}
 
 	/**
@@ -227,19 +222,18 @@ abstract class Techt_Base extends Widget_Base {
 			if ( ! empty( $templates['loop'] ) ) {
 				require $templates['loop'];
 			}
-			$this->_processed_index++;
+			++$this->_processed_index;
 		}
 
-		$this->_processed_item = false;
+		$this->_processed_item  = false;
 		$this->_processed_index = 0;
 
 		if ( ! empty( $templates['end'] ) ) {
 			require $templates['end'];
 		}
-
 	}
-   
-    /**
+
+	/**
 	 * Get globaly affected template
 	 *
 	 * @param  [type] $name [description]
@@ -247,7 +241,7 @@ abstract class Techt_Base extends Widget_Base {
 	 */
 	public function get_widget_template( $name = null ) {
 
-		$template = TECHT_WIDGET_TEMPLATES_PATH . str_replace("techt-","", $this->get_name()) . '/' . $name . '.php';
+		$template = TECHT_WIDGET_TEMPLATES_PATH . str_replace( 'techt-', '', $this->get_name() ) . '/' . $name . '.php';
 		return $template;
 	}
 
@@ -265,7 +259,7 @@ abstract class Techt_Base extends Widget_Base {
 			$_id = $id; // old control id
 			$id  = $this->_new_icon_prefix . $id;
 
-			$args['type'] = Controls_Manager::ICONS;
+			$args['type']             = Controls_Manager::ICONS;
 			$args['fa4compatibility'] = $_id;
 
 			unset( $args['file'] );
@@ -350,8 +344,7 @@ abstract class Techt_Base extends Widget_Base {
 
 				$icon_html = ob_get_clean();
 			}
-
-		} else if ( ! empty( $settings[ $setting ] ) ) {
+		} elseif ( ! empty( $settings[ $setting ] ) ) {
 
 			if ( empty( $icon_class ) ) {
 				$icon_class = $settings[ $setting ]['value'];
@@ -371,7 +364,6 @@ abstract class Techt_Base extends Widget_Base {
 		}
 
 		printf( $format, $icon_html );
-		
 	}
 
 	/**
@@ -388,7 +380,7 @@ abstract class Techt_Base extends Widget_Base {
 			$_id = $id; // old control id
 			$id  = $this->_new_icon_prefix . $id;
 
-			$args['type'] = Controls_Manager::ICONS;
+			$args['type']             = Controls_Manager::ICONS;
 			$args['fa4compatibility'] = $_id;
 
 			unset( $args['file'] );
@@ -409,40 +401,40 @@ abstract class Techt_Base extends Widget_Base {
 			$this->add_control( $id, $args );
 		}
 	}
-	// Get Techt Template 
-	function get_techt_templates($type = null) {
-		$temp_type ="";
-		is_null($type) || $type == "" ? $temp_type = 'block' :  $temp_type = $type;
-		 // Footer Templates Query
-		 $template_args = array( 
-            'post_type' => 'petrona_templates', 
-            'posts_per_page' => -1,
-            'meta_key' => 'petrona_template_types',
-            'meta_value'  => $temp_type,
-            // 'meta_compare' => '>=',
-            'orderby'      => 'meta_value',
-            'order'        => 'ASC',
-            'meta_query'   => array(
-                'relation' => 'OR',
-                array(
-                    'key'     => 'petrona_template_types',
-                    'value'   => $temp_type,
-                    'compare' => '==',
-                    'type'    => 'page',
-                ),
-            ),
-        );
+	// Get Techt Template
+	function get_techt_templates( $type = null ) {
+		$temp_type                                   = '';
+		is_null( $type ) || $type == '' ? $temp_type = 'block' : $temp_type = $type;
+		// Footer Templates Query
+		$template_args = array(
+			'post_type'      => 'petrona_templates',
+			'posts_per_page' => -1,
+			'meta_key'       => 'petrona_template_types',
+			'meta_value'     => $temp_type,
+			// 'meta_compare' => '>=',
+			'orderby'        => 'meta_value',
+			'order'          => 'ASC',
+			'meta_query'     => array(
+				'relation' => 'OR',
+				array(
+					'key'     => 'petrona_template_types',
+					'value'   => $temp_type,
+					'compare' => '==',
+					'type'    => 'page',
+				),
+			),
+		);
 
-        $get_templates = get_posts($template_args);
-        $templates = array();
-        if( $get_templates ) {
-            foreach ($get_templates as $value) {
-                $templates['default'] = esc_html__('Default', 'petrona');
-                $templates[$value->ID] = $value->post_title;
-            }
-        } else {
-            $templates['default'] = esc_html__('Default', 'petrona');
-        }
+		$get_templates = get_posts( $template_args );
+		$templates     = array();
+		if ( $get_templates ) {
+			foreach ( $get_templates as $value ) {
+				$templates['default']    = esc_html__( 'Default', 'petrona' );
+				$templates[ $value->ID ] = $value->post_title;
+			}
+		} else {
+			$templates['default'] = esc_html__( 'Default', 'petrona' );
+		}
 
 		return $templates;
 	}
@@ -450,23 +442,23 @@ abstract class Techt_Base extends Widget_Base {
 	/*get techt template*/
 
 
-	// Get Elementor Template 
+	// Get Elementor Template
 	function techt_elementor_templates() {
-    	$templates = \Elementor\Plugin::$instance->templates_manager->get_source( 'local' )->get_items();
-    	$types     = [];
+		$templates = \Elementor\Plugin::$instance->templates_manager->get_source( 'local' )->get_items();
+		$types     = array();
 
-    	if ( empty( $templates ) ) {
-    	    $options = [ '0' => esc_html__( 'You Haven’t Saved Templates Yet.', 'petrona' ) ];
-    	} else {
-    	    $options = [ '0' => esc_html__( 'Select Template', 'petrona' ) ];
-		
-    	    foreach ( $templates as $template ) {
-    	        $options[ $template['template_id'] ] = $template['title'] . ' (' . $template['type'] . ')';
-    	        $types[ $template['template_id'] ] = $template['type'];
-    	    }
-    	}
+		if ( empty( $templates ) ) {
+			$options = array( '0' => esc_html__( 'You Haven’t Saved Templates Yet.', 'petrona' ) );
+		} else {
+			$options = array( '0' => esc_html__( 'Select Template', 'petrona' ) );
 
-    	return $options;
+			foreach ( $templates as $template ) {
+				$options[ $template['template_id'] ] = $template['title'] . ' (' . $template['type'] . ')';
+				$types[ $template['template_id'] ]   = $template['type'];
+			}
+		}
+
+		return $options;
 	}
 
 	/*get template*/
@@ -480,7 +472,7 @@ abstract class Techt_Base extends Widget_Base {
 		}
 
 		if ( ! isset( $wp_roles ) ) {
-			$wp_roles = new \WP_Roles(); 
+			$wp_roles = new \WP_Roles();
 		}
 
 		$roles     = isset( $wp_roles->roles ) ? $wp_roles->roles : array();
@@ -510,38 +502,38 @@ abstract class Techt_Base extends Widget_Base {
 
 	function techt_get_term_options() {
 
-	$args = [];
-	$args['post_type'] = ['page'];
-	$args['posts_per_page'] = -1;
+		$args                   = array();
+		$args['post_type']      = array( 'page' );
+		$args['posts_per_page'] = -1;
 
-	$query = get_posts($args);
+		$query = get_posts( $args );
 
-	// Initate an empty array
-	$output = [];
+		// Initate an empty array
+		$output = array();
 
-	 if ( $query ) {
-		$output['']='Select Template';
-	    foreach ( $query as $post ){        
-	        $output[ $post->ID ] = $post->post_title;
-	    }
+		if ( $query ) {
+			$output[''] = 'Select Template';
+			foreach ( $query as $post ) {
+				$output[ $post->ID ] = $post->post_title;
+			}
+		}
+
+		return $output;
 	}
 
-	    return $output;
-	}
-
-	function techt_get_border_style(){
-    	return array(
-    	    'solid' => esc_html__( 'Solid', 'petrona' ),
+	function techt_get_border_style() {
+		return array(
+			'solid'  => esc_html__( 'Solid', 'petrona' ),
 			'dashed' => esc_html__( 'Dashed', 'petrona' ),
 			'dotted' => esc_html__( 'Dotted', 'petrona' ),
 			'groove' => esc_html__( 'Groove', 'petrona' ),
-			'inset' => esc_html__( 'Inset', 'petrona' ),
+			'inset'  => esc_html__( 'Inset', 'petrona' ),
 			'outset' => esc_html__( 'Outset', 'petrona' ),
-			'ridge' => esc_html__( 'Ridge', 'petrona' ),
-    	);
+			'ridge'  => esc_html__( 'Ridge', 'petrona' ),
+		);
 	}
 
-	function get_available_title_html_tags(){
+	function get_available_title_html_tags() {
 		return array(
 			'h1'   => esc_html__( 'H1', 'petrona' ),
 			'h2'   => esc_html__( 'H2', 'petrona' ),
@@ -554,7 +546,7 @@ abstract class Techt_Base extends Widget_Base {
 			'p'    => esc_html__( 'p', 'petrona' ),
 		);
 	}
-	
+
 	public function validate_html_tag( $tag ) {
 		$allowed_tags = array(
 			'article',
@@ -600,14 +592,14 @@ abstract class Techt_Base extends Widget_Base {
 
 		$ids = isset( $_POST['id'] ) ? $_POST['id'] : array();
 
-		$results = [];
+		$results = array();
 
 		$query = new \WP_Query(
-			[
+			array(
 				'post_type'      => 'any',
 				'post__in'       => $ids,
 				'posts_per_page' => -1,
-			]
+			)
 		);
 
 		foreach ( $query->posts as $post ) {
@@ -729,10 +721,10 @@ abstract class Techt_Base extends Widget_Base {
 	//  *  Initiator
 	//  */
 	// public static function get_instance() {
-	// 	if ( ! isset( self::$instance ) ) {
-	// 		self::$instance = new self();
-	// 	}
-	// 	return self::$instance;
+	//  if ( ! isset( self::$instance ) ) {
+	//      self::$instance = new self();
+	//  }
+	//  return self::$instance;
 	// }
 
 	/**
@@ -772,7 +764,7 @@ abstract class Techt_Base extends Widget_Base {
 		// for multi-language plugins
 		$template_id = apply_filters( 'petrona/widgets/template_id', $template_id, $this );
 		$content     = \Elementor\Plugin::$instance->frontend->get_builder_content_for_display( $template_id );
-		$edit_link = add_query_arg(
+		$edit_link   = add_query_arg(
 			array(
 				'elementor' => '',
 			),
@@ -780,135 +772,133 @@ abstract class Techt_Base extends Widget_Base {
 		);
 
 		if ( $this->in_elementor() ) {
-			echo sprintf( '<div class="techt__edit-cover" data-template-edit-link="%s"><i class="eicon-edit"></i><span>%s</span></div>', $edit_link, esc_html__( 'Edit Template', 'petrona' ) );
+			printf( '<div class="techt__edit-cover" data-template-edit-link="%s"><i class="eicon-edit"></i><span>%s</span></div>', $edit_link, esc_html__( 'Edit Template', 'petrona' ) );
 		}
 
-
 		// if ( \Elementor\Plugin::$instance->editor->is_edit_mode() ) {
-		// 	$edit_url = add_query_arg(
-		// 		array(
-		// 			'elementor' => '',
-		// 		),
-		// 		get_permalink( $template_id )
-		// 	);
-		// 	$edit_link = sprintf(
-		// 		'<a class="techt-edit-template-link" href="%s" title="%s" target="_blank" rel="noopener noreferrer"><span class="dashicons dashicons-edit"></span></a>',
-		// 		esc_url( $edit_url ),
-		// 		esc_html__( 'Edit Template', 'luxin' )
-		// 	);
-		// 	$content .= $edit_link;
+		//  $edit_url = add_query_arg(
+		//      array(
+		//          'elementor' => '',
+		//      ),
+		//      get_permalink( $template_id )
+		//  );
+		//  $edit_link = sprintf(
+		//      '<a class="techt-edit-template-link" href="%s" title="%s" target="_blank" rel="noopener noreferrer"><span class="dashicons dashicons-edit"></span></a>',
+		//      esc_url( $edit_url ),
+		//      esc_html__( 'Edit Template', 'luxin' )
+		//  );
+		//  $content .= $edit_link;
 		// }
 
 		return $content;
 	}
 	// public function techt_basic_style_controls($control_id = null, $control_name = null, $control_selector = null, $condition = [] ){
-    //     $this->start_controls_section(
-    //         'techt_' . $control_id . '_styling',
-    //         [
-    //             'label' => esc_html__($control_name, 'petrona'),
-    //             'tab' => Controls_Manager::TAB_STYLE,
-    //             'condition'	=> $condition,
-    //         ]
-    //     );
-    //     $this->add_control(
-    //         'techt_' . $control_id . '_color',
-    //         [
-    //             'label' => esc_html__('Color', 'petrona'),
-    //             'type' => Controls_Manager::COLOR,
-    //             'selectors' => [
-    //                 '{{WRAPPER}} ' . $control_selector => 'color: {{VALUE}} !important;',
-    //             ],
-    //         ]
-    //     );
-    //     $this->add_control(
-    //         'techt_' . $control_id . '_bg_color',
-    //         [
-    //             'label' => esc_html__('Background Color', 'petrona'),
-    //             'type' => Controls_Manager::COLOR,
-    //             'selectors' => [
-    //                 '{{WRAPPER}} ' . $control_selector => 'background-color: {{VALUE}} !important;',
-    //             ],
-    //         ]
-    //     );
-    //     $this->add_group_control(
-    //         Group_Control_Typography::get_type(),
-    //         [
-    //             'name' => 'techt_' . $control_id . '_typography',
-    //             'label' => esc_html__('Typography', 'petrona'),
-    //             'selector' => '{{WRAPPER}} ' . $control_selector,
-    //         ]
-    //     );
-    //     $this->add_responsive_control(
-    //         'techt_' . $control_id . '_padding',
-    //         [
-    //             'label' => esc_html__('Padding', 'petrona'),
-    //             'type' => Controls_Manager::DIMENSIONS,
-    //             'size_units' => ['px', '%', 'em'],
-    //             'selectors' => [
-    //                 '{{WRAPPER}} ' . $control_selector => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-    //             ],
-    //             'separator' => 'before',
-    //         ]
-    //     );
-    //     $this->add_responsive_control(
-    //         'techt_' . $control_id . '_margin',
-    //         [
-    //             'label' => esc_html__('Margin', 'petrona'),
-    //             'type' => Controls_Manager::DIMENSIONS,
-    //             'size_units' => ['px', '%', 'em'],
-    //             'selectors' => [
-    //                 '{{WRAPPER}} ' . $control_selector => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-    //             ],
-    //             'separator' => 'before',
-    //         ]
-    //     );
-	// 	$this->add_group_control(
-	// 		Group_Control_Border::get_type(),
-	// 		array(
-	// 			'name'        => 'techt_' . $control_id . '_border',
-	// 			'label'       => esc_html__( 'Border', 'petrona' ),
-	// 			'placeholder' => '1px',
-	// 			'default'     => '1px',
-	// 			'selector'    => '{{WRAPPER}} ' . $control_selector,
-	// 		)
-	// 	);
+	//     $this->start_controls_section(
+	//         'techt_' . $control_id . '_styling',
+	//         [
+	//             'label' => esc_html__($control_name, 'petrona'),
+	//             'tab' => Controls_Manager::TAB_STYLE,
+	//             'condition'  => $condition,
+	//         ]
+	//     );
+	//     $this->add_control(
+	//         'techt_' . $control_id . '_color',
+	//         [
+	//             'label' => esc_html__('Color', 'petrona'),
+	//             'type' => Controls_Manager::COLOR,
+	//             'selectors' => [
+	//                 '{{WRAPPER}} ' . $control_selector => 'color: {{VALUE}} !important;',
+	//             ],
+	//         ]
+	//     );
+	//     $this->add_control(
+	//         'techt_' . $control_id . '_bg_color',
+	//         [
+	//             'label' => esc_html__('Background Color', 'petrona'),
+	//             'type' => Controls_Manager::COLOR,
+	//             'selectors' => [
+	//                 '{{WRAPPER}} ' . $control_selector => 'background-color: {{VALUE}} !important;',
+	//             ],
+	//         ]
+	//     );
+	//     $this->add_group_control(
+	//         Group_Control_Typography::get_type(),
+	//         [
+	//             'name' => 'techt_' . $control_id . '_typography',
+	//             'label' => esc_html__('Typography', 'petrona'),
+	//             'selector' => '{{WRAPPER}} ' . $control_selector,
+	//         ]
+	//     );
+	//     $this->add_responsive_control(
+	//         'techt_' . $control_id . '_padding',
+	//         [
+	//             'label' => esc_html__('Padding', 'petrona'),
+	//             'type' => Controls_Manager::DIMENSIONS,
+	//             'size_units' => ['px', '%', 'em'],
+	//             'selectors' => [
+	//                 '{{WRAPPER}} ' . $control_selector => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+	//             ],
+	//             'separator' => 'before',
+	//         ]
+	//     );
+	//     $this->add_responsive_control(
+	//         'techt_' . $control_id . '_margin',
+	//         [
+	//             'label' => esc_html__('Margin', 'petrona'),
+	//             'type' => Controls_Manager::DIMENSIONS,
+	//             'size_units' => ['px', '%', 'em'],
+	//             'selectors' => [
+	//                 '{{WRAPPER}} ' . $control_selector => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+	//             ],
+	//             'separator' => 'before',
+	//         ]
+	//     );
+	//  $this->add_group_control(
+	//      Group_Control_Border::get_type(),
+	//      array(
+	//          'name'        => 'techt_' . $control_id . '_border',
+	//          'label'       => esc_html__( 'Border', 'petrona' ),
+	//          'placeholder' => '1px',
+	//          'default'     => '1px',
+	//          'selector'    => '{{WRAPPER}} ' . $control_selector,
+	//      )
+	//  );
 
-	// 	$this->add_responsive_control(
-	// 		'techt_' . $control_id . '_border_radius',
-	// 		array(
-	// 			'label'      => __( 'Border Radius', 'petrona' ),
-	// 			'type'       => Controls_Manager::DIMENSIONS,
-	// 			'size_units' => array( 'px', '%' ),
-	// 			'selectors'  => array(
-	// 				'{{WRAPPER}} ' . $control_selector => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-	// 			),
-	// 		)
-	// 	);
-	// 	$this->add_responsive_control(
-	// 		'techt_' . $control_id . '_align',
-	// 		[
-	// 			'label'   => esc_html__('Alignment', 'petrona'),
-	// 			'type'    => Controls_Manager::CHOOSE,
-	// 			'options' => [
-	// 				'left' => [
-	// 					'title' => esc_html__( 'Left', 'textdomain' ),
-	// 					'icon' => 'eicon-text-align-left',
-	// 				],
-	// 				'center' => [
-	// 					'title' => esc_html__( 'Center', 'textdomain' ),
-	// 					'icon' => 'eicon-text-align-center',
-	// 				],
-	// 				'right' => [
-	// 					'title' => esc_html__( 'Right', 'textdomain' ),
-	// 					'icon' => 'eicon-text-align-right',
-	// 				],
-	// 			],
-	// 			'selectors' => [
-	// 				'{{WRAPPER}} ' . $control_selector => 'text-align: {{VALUE}};',
-	// 			],
-	// 		]
-	// 	);
-    //     $this->end_controls_section();
-    // }
-
+	//  $this->add_responsive_control(
+	//      'techt_' . $control_id . '_border_radius',
+	//      array(
+	//          'label'      => __( 'Border Radius', 'petrona' ),
+	//          'type'       => Controls_Manager::DIMENSIONS,
+	//          'size_units' => array( 'px', '%' ),
+	//          'selectors'  => array(
+	//              '{{WRAPPER}} ' . $control_selector => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+	//          ),
+	//      )
+	//  );
+	//  $this->add_responsive_control(
+	//      'techt_' . $control_id . '_align',
+	//      [
+	//          'label'   => esc_html__('Alignment', 'petrona'),
+	//          'type'    => Controls_Manager::CHOOSE,
+	//          'options' => [
+	//              'left' => [
+	//                  'title' => esc_html__( 'Left', 'textdomain' ),
+	//                  'icon' => 'eicon-text-align-left',
+	//              ],
+	//              'center' => [
+	//                  'title' => esc_html__( 'Center', 'textdomain' ),
+	//                  'icon' => 'eicon-text-align-center',
+	//              ],
+	//              'right' => [
+	//                  'title' => esc_html__( 'Right', 'textdomain' ),
+	//                  'icon' => 'eicon-text-align-right',
+	//              ],
+	//          ],
+	//          'selectors' => [
+	//              '{{WRAPPER}} ' . $control_selector => 'text-align: {{VALUE}};',
+	//          ],
+	//      ]
+	//  );
+	//     $this->end_controls_section();
+	// }
 }

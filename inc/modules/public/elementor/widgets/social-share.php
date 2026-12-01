@@ -6,7 +6,7 @@ use Elementor\Core\Kits\Documents\Tabs\Global_Typography;
 use Elementor\Core\Kits\Documents\Tabs\Global_Colors;
 use Elementor\Group_Control_Border;
 
-if (!defined('ABSPATH')) {
+if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Exit if accessed directly.
 }
 
@@ -17,9 +17,9 @@ if (!defined('ABSPATH')) {
  *
  * @since 1.0.0
  */
-class Techt_Social_Share extends Widget_Base
-{
-    /**
+class Techt_Social_Share extends Widget_Base {
+
+	/**
 	 * Get widget name.
 	 *
 	 * Retrieve progressbar widget name.
@@ -29,8 +29,7 @@ class Techt_Social_Share extends Widget_Base
 	 *
 	 * @return string Widget name.
 	 */
-	public function get_name()
-	{
+	public function get_name() {
 		return 'techt-social-share';
 	}
 
@@ -44,9 +43,8 @@ class Techt_Social_Share extends Widget_Base
 	 *
 	 * @return string Widget title.
 	 */
-	public function get_title()
-	{
-		return esc_html__('Social Share', 'petrona');
+	public function get_title() {
+		return esc_html__( 'Social Share', 'petrona' );
 	}
 
 	/**
@@ -59,17 +57,15 @@ class Techt_Social_Share extends Widget_Base
 	 *
 	 * @return string Widget icon.
 	 */
-	public function get_icon()
-	{
+	public function get_icon() {
 		return 'eicon-social-icons';
 	}
 
-	public function get_categories()
-	{
-		return ['techt-category'];
+	public function get_categories() {
+		return array( 'techt-category' );
 	}
 
-    protected function register_controls() {
+	protected function register_controls() {
 
 		$this->start_controls_section(
 			'section_content',
@@ -81,18 +77,18 @@ class Techt_Social_Share extends Widget_Base
 		$this->add_control(
 			'share_title',
 			array(
-				'label'     => esc_html__( 'Share Title', 'petrona' ),
-				'type'      => Controls_Manager::TEXT,
+				'label' => esc_html__( 'Share Title', 'petrona' ),
+				'type'  => Controls_Manager::TEXT,
 			)
 		);
 
-        $this->add_responsive_control(
+		$this->add_responsive_control(
 			'share_title_alignment',
 			array(
-				'label'   => esc_html__( 'Alignment', 'petrona' ),
-				'type'    => Controls_Manager::CHOOSE,
-				'options' => array(
-					'left' => array(
+				'label'     => esc_html__( 'Alignment', 'petrona' ),
+				'type'      => Controls_Manager::CHOOSE,
+				'options'   => array(
+					'left'   => array(
 						'title' => esc_html__( 'Left', 'petrona' ),
 						'icon'  => 'eicon-text-align-left',
 					),
@@ -100,7 +96,7 @@ class Techt_Social_Share extends Widget_Base
 						'title' => esc_html__( 'Center', 'petrona' ),
 						'icon'  => 'eicon-text-align-center',
 					),
-					'right' => array(
+					'right'  => array(
 						'title' => esc_html__( 'Right', 'petrona' ),
 						'icon'  => 'eicon-text-align-right',
 					),
@@ -125,26 +121,26 @@ class Techt_Social_Share extends Widget_Base
 			Group_Control_Typography::get_type(),
 			array(
 				'name'     => 'title_typography',
-				'global' => [
+				'global'   => array(
 					'default' => Global_Typography::TYPOGRAPHY_PRIMARY,
-				],
+				),
 				'selector' => '{{WRAPPER}} .techt-share-title',
 			)
-		);	
-        $this->add_control(
+		);
+		$this->add_control(
 			'title_color',
 			array(
 				'label'     => esc_html__( 'Color', 'petrona' ),
 				'type'      => Controls_Manager::COLOR,
-				'global' => [
+				'global'    => array(
 					'default' => Global_Colors::COLOR_ACCENT,
-				],
+				),
 				'selectors' => array(
 					'{{WRAPPER}} .techt-share-title' => 'color: {{VALUE}}',
 				),
 			)
 		);
-        $this->add_control(
+		$this->add_control(
 			'title_gap',
 			array(
 				'label'      => esc_html__( 'Gap', 'petrona' ),
@@ -182,20 +178,20 @@ class Techt_Social_Share extends Widget_Base
 				),
 			)
 		);
-        $this->add_control(
+		$this->add_control(
 			'social_icon_hover_color',
 			array(
 				'label'     => esc_html__( 'Hover Color', 'petrona' ),
 				'type'      => Controls_Manager::COLOR,
-				'global' => [
+				'global'    => array(
 					'default' => Global_Colors::COLOR_ACCENT,
-				],
+				),
 				'selectors' => array(
 					'{{WRAPPER}} .techt-social-share-link:hover' => 'color: {{VALUE}}',
 				),
 			)
 		);
-        $this->add_control(
+		$this->add_control(
 			'social_icon_size',
 			array(
 				'label'      => esc_html__( 'Size', 'petrona' ),
@@ -212,7 +208,7 @@ class Techt_Social_Share extends Widget_Base
 				),
 			)
 		);
-        $this->add_control(
+		$this->add_control(
 			'buttons_gap',
 			array(
 				'label'      => esc_html__( 'Gap', 'petrona' ),
@@ -229,10 +225,10 @@ class Techt_Social_Share extends Widget_Base
 				),
 			)
 		);
-		
+
 		$this->end_controls_section();
 
-        $this->start_controls_section(
+		$this->start_controls_section(
 			'buttons_style',
 			array(
 				'label'      => esc_html__( 'Buttons', 'petrona' ),
@@ -241,7 +237,7 @@ class Techt_Social_Share extends Widget_Base
 			)
 		);
 
-        $this->add_responsive_control(
+		$this->add_responsive_control(
 			'button_width',
 			array(
 				'label'      => esc_html__( 'Width', 'petrona' ),
@@ -255,42 +251,42 @@ class Techt_Social_Share extends Widget_Base
 				),
 				'selectors'  => array(
 					'{{WRAPPER}} .techt-social-share-link' => 'width: {{SIZE}}{{UNIT}}',
-                    '{{WRAPPER}} .techt-social-share-link' => 'height: {{SIZE}}{{UNIT}}'
+					'{{WRAPPER}} .techt-social-share-link' => 'height: {{SIZE}}{{UNIT}}',
 				),
 			)
 		);
-        $this->add_control(
+		$this->add_control(
 			'buttons_normal_bg_color',
 			array(
 				'label'     => esc_html__( 'Normal Background Color', 'petrona' ),
 				'type'      => Controls_Manager::COLOR,
-				'global' => [
+				'global'    => array(
 					'default' => Global_Colors::COLOR_ACCENT,
-				],
+				),
 				'selectors' => array(
 					'{{WRAPPER}} .techt-social-share-link' => 'background: {{VALUE}}',
 				),
 			)
 		);
-        $this->add_control(
+		$this->add_control(
 			'buttons_hover_bg_color',
 			array(
 				'label'     => esc_html__( 'Hover Background Color', 'petrona' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .techt-social-share-link:hover' => 'background: {{VALUE}}'
+					'{{WRAPPER}} .techt-social-share-link:hover' => 'background: {{VALUE}}',
 				),
 			)
 		);
-        $this->add_group_control(
+		$this->add_group_control(
 			Group_Control_Border::get_type(),
 			array(
-				'name'        => 'buttons_border',
-				'label'       => esc_html__( 'Border', 'petrona' ),
-				'selector'    => '{{WRAPPER}} .techt-social-share-link',
+				'name'     => 'buttons_border',
+				'label'    => esc_html__( 'Border', 'petrona' ),
+				'selector' => '{{WRAPPER}} .techt-social-share-link',
 			)
 		);
-        $this->add_control(
+		$this->add_control(
 			'buttons_border_radius',
 			array(
 				'label'      => esc_html__( 'Border Radius', 'petrona' ),
@@ -301,10 +297,9 @@ class Techt_Social_Share extends Widget_Base
 				),
 			)
 		);
-        $this->end_controls_section();
-
+		$this->end_controls_section();
 	}
-    /**
+	/**
 	 * Render progressbar widget output on the frontend.
 	 *
 	 * Written in PHP and used to generate the final HTML.
@@ -312,18 +307,16 @@ class Techt_Social_Share extends Widget_Base
 	 * @since 1.0.0
 	 * @access protected
 	 */
-	protected function render()
-	{
-        $settings = $this->get_settings_for_display();
+	protected function render() {
+		$settings = $this->get_settings_for_display();
 
-        ?>
-        <div class="social-share">
-			<span class="techt-share-title"><?php echo $settings['share_title'] ?></span>
-			<?php techt_social_share_link() ?>
-        </div>
-        <?php
-    }
-
+		?>
+		<div class="social-share">
+			<span class="techt-share-title"><?php echo $settings['share_title']; ?></span>
+			<?php techt_social_share_link(); ?>
+		</div>
+		<?php
+	}
 }
 
-Plugin::instance()->widgets_manager->register(new Techt_Social_Share());
+Plugin::instance()->widgets_manager->register( new Techt_Social_Share() );

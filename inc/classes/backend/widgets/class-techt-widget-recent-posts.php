@@ -116,7 +116,7 @@ class Techt_Widget_Recent_Posts extends WP_Widget {
 				?>
 				<li class="techt-recent-posts-item">
 					<a class="image techt-shutter-effect" href="<?php the_permalink( $recent_post->ID ); ?>"<?php echo $aria_current; ?>>
-						<?php if( $show_feature_image && has_post_thumbnail($recent_post->ID)) : ?>
+						<?php if ( $show_feature_image && has_post_thumbnail( $recent_post->ID ) ) : ?>
 							<?php echo get_the_post_thumbnail( $recent_post->ID, 'thumbnail' ); ?>
 						<?php endif; ?>
 						<i class=" techt-icon-new-window"></i>
@@ -150,11 +150,11 @@ class Techt_Widget_Recent_Posts extends WP_Widget {
 	 * @return array Updated settings to save.
 	 */
 	public function update( $new_instance, $old_instance ) {
-		$instance              = $old_instance;
-		$instance['feature_image'] 	= isset( $instance['show_feature_image'] ) ? (bool) $instance['show_feature_image'] : true;
-		$instance['title']     		= sanitize_text_field( $new_instance['title'] );
-		$instance['number']    		= (int) $new_instance['number'];
-		$instance['show_date'] 		= isset( $new_instance['show_date'] ) ? (bool) $new_instance['show_date'] : true;
+		$instance                  = $old_instance;
+		$instance['feature_image'] = isset( $instance['show_feature_image'] ) ? (bool) $instance['show_feature_image'] : true;
+		$instance['title']         = sanitize_text_field( $new_instance['title'] );
+		$instance['number']        = (int) $new_instance['number'];
+		$instance['show_date']     = isset( $new_instance['show_date'] ) ? (bool) $new_instance['show_date'] : true;
 		return $instance;
 	}
 
@@ -167,9 +167,9 @@ class Techt_Widget_Recent_Posts extends WP_Widget {
 	 */
 	public function form( $instance ) {
 		$show_feature_image = isset( $instance['show_feature_image'] ) ? (bool) $instance['show_feature_image'] : true;
-		$title     			= isset( $instance['title'] ) ? esc_attr( $instance['title'] ) : '';
-		$number    			= isset( $instance['number'] ) ? absint( $instance['number'] ) : 5;
-		$show_date 			= isset( $instance['show_date'] ) ? (bool) $instance['show_date'] : true;
+		$title              = isset( $instance['title'] ) ? esc_attr( $instance['title'] ) : '';
+		$number             = isset( $instance['number'] ) ? absint( $instance['number'] ) : 5;
+		$show_date          = isset( $instance['show_date'] ) ? (bool) $instance['show_date'] : true;
 		?>
 		<p>
 			<label for="<?php echo $this->get_field_id( 'title' ); ?>"><?php _e( 'Title:' ); ?></label>

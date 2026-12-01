@@ -19,9 +19,9 @@ class Techt_Toggle_Control extends WP_Customize_Control {
 	public function enqueue() {
 		wp_enqueue_script( 'techt-customizer-toggle-control', get_theme_file_uri( '/inc/customizer/customizer-toggle-control/js/customizer-toggle-control.js' ), array( 'jquery' ), rand(), true );
 		wp_enqueue_style( 'techt-pure-css-toggle-buttons', get_theme_file_uri( '/inc/customizer/customizer-toggle-control/css/pure-css-togle-buttons.css' ), array(), rand() );
-		if (is_rtl()){
+		if ( is_rtl() ) {
 			wp_style_add_data( 'techt-pure-css-toggle-buttons', 'rtl', 'replace' );
-			wp_enqueue_style('techt-pure-css-toggle-buttons', get_stylesheet_uri());
+			wp_enqueue_style( 'techt-pure-css-toggle-buttons', get_stylesheet_uri() );
 		}
 
 		$css = '
@@ -50,24 +50,31 @@ class Techt_Toggle_Control extends WP_Customize_Control {
 			}
 
 		';
-		wp_add_inline_style( 'techt-pure-css-toggle-buttons' , $css );
+		wp_add_inline_style( 'techt-pure-css-toggle-buttons', $css );
 	}
 
 	/**
 	 * Render the control's content.
-	 * 
+	 *
 	 * @version 1.0
 	 */
-	public function render_content() { ?>
+	public function render_content() {
+		?>
 		<label>
 			<div class="toggle-render-element">
 				<span class="customize-control-title toggle-element-title"><?php echo esc_html( $this->label ); ?></span>
-				<input id="cb<?php echo esc_attr($this->instance_number); ?>" type="checkbox" class="tgl tgl-<?php echo esc_attr($this->type); ?>" value="<?php echo esc_attr( $this->value() ); ?>" <?php $this->link(); checked( $this->value() ); ?> />
-				<label for="cb<?php echo esc_attr($this->instance_number); ?>" class="tgl-btn"></label>
+				<input id="cb<?php echo esc_attr( $this->instance_number ); ?>" type="checkbox" class="tgl tgl-<?php echo esc_attr( $this->type ); ?>" value="<?php echo esc_attr( $this->value() ); ?>" 
+				<?php
+				$this->link();
+				checked( $this->value() );
+				?>
+				/>
+				<label for="cb<?php echo esc_attr( $this->instance_number ); ?>" class="tgl-btn"></label>
 			</div>
 			<?php if ( ! empty( $this->description ) ) : ?>
-			<span class="description customize-control-description"><?php echo esc_html($this->description); ?></span>
+			<span class="description customize-control-description"><?php echo esc_html( $this->description ); ?></span>
 			<?php endif; ?>
 		</label>
-	<?php }
+		<?php
+	}
 }

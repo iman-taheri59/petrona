@@ -9,7 +9,9 @@ use Elementor\Core\Schemes\Color;
 use Elementor\Core\Schemes\Typography;
 use Elementor\Widget_Base;
 
-if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly
+}
 
 class Techt_Group_Control_Box_Style extends Elementor\Group_Control_Base {
 
@@ -21,13 +23,13 @@ class Techt_Group_Control_Box_Style extends Elementor\Group_Control_Base {
 
 	protected function init_fields() {
 
-		$fields = [];
+		$fields = array();
 
 		$fields['background'] = array(
 			'label'       => _x( 'Background Type', 'Background Control', 'petrona' ),
 			'type'        => Controls_Manager::CHOOSE,
 			'options'     => array(
-				'color' => array(
+				'color'    => array(
 					'title' => _x( 'Classic', 'Background Control', 'petrona' ),
 					'icon'  => 'fa fa-paint-brush',
 				),
@@ -54,18 +56,18 @@ class Techt_Group_Control_Box_Style extends Elementor\Group_Control_Base {
 		);
 
 		$fields['color_stop'] = array(
-			'label'      => _x( 'Location', 'Background Control', 'petrona' ),
-			'type'       => Controls_Manager::SLIDER,
-			'size_units' => array( '%' ),
-			'default'    => array(
+			'label'       => _x( 'Location', 'Background Control', 'petrona' ),
+			'type'        => Controls_Manager::SLIDER,
+			'size_units'  => array( '%' ),
+			'default'     => array(
 				'unit' => '%',
 				'size' => 0,
 			),
 			'render_type' => 'ui',
-			'condition' => array(
+			'condition'   => array(
 				'background' => array( 'gradient' ),
 			),
-			'of_type' => 'gradient',
+			'of_type'     => 'gradient',
 		);
 
 		$fields['color_b'] = array(
@@ -76,14 +78,14 @@ class Techt_Group_Control_Box_Style extends Elementor\Group_Control_Base {
 			'condition'   => array(
 				'background' => array( 'gradient' ),
 			),
-			'of_type' => 'gradient',
+			'of_type'     => 'gradient',
 		);
 
 		$fields['color_b_stop'] = array(
-			'label'      => _x( 'Location', 'Background Control', 'petrona' ),
-			'type'       => Controls_Manager::SLIDER,
-			'size_units' => array( '%' ),
-			'default'    => array(
+			'label'       => _x( 'Location', 'Background Control', 'petrona' ),
+			'type'        => Controls_Manager::SLIDER,
+			'size_units'  => array( '%' ),
+			'default'     => array(
 				'unit' => '%',
 				'size' => 100,
 			),
@@ -91,13 +93,13 @@ class Techt_Group_Control_Box_Style extends Elementor\Group_Control_Base {
 			'condition'   => array(
 				'background' => array( 'gradient' ),
 			),
-			'of_type' => 'gradient',
+			'of_type'     => 'gradient',
 		);
 
 		$fields['gradient_type'] = array(
-			'label'   => _x( 'Type', 'Background Control', 'petrona' ),
-			'type'    => Controls_Manager::SELECT,
-			'options' => array(
+			'label'       => _x( 'Type', 'Background Control', 'petrona' ),
+			'type'        => Controls_Manager::SELECT,
+			'options'     => array(
 				'linear' => _x( 'Linear', 'Background Control', 'petrona' ),
 				'radial' => _x( 'Radial', 'Background Control', 'petrona' ),
 			),
@@ -106,7 +108,7 @@ class Techt_Group_Control_Box_Style extends Elementor\Group_Control_Base {
 			'condition'   => array(
 				'background' => array( 'gradient' ),
 			),
-			'of_type' => 'gradient',
+			'of_type'     => 'gradient',
 		);
 
 		$fields['gradient_angle'] = array(
@@ -117,25 +119,25 @@ class Techt_Group_Control_Box_Style extends Elementor\Group_Control_Base {
 				'unit' => 'deg',
 				'size' => 180,
 			),
-			'range' => array(
+			'range'      => array(
 				'deg' => array(
 					'step' => 10,
 				),
 			),
-			'selectors' => array(
+			'selectors'  => array(
 				'{{SELECTOR}}' => 'background-color: transparent; background-image: linear-gradient({{SIZE}}{{UNIT}}, {{color.VALUE}} {{color_stop.SIZE}}{{color_stop.UNIT}}, {{color_b.VALUE}} {{color_b_stop.SIZE}}{{color_b_stop.UNIT}})',
 			),
-			'condition' => array(
+			'condition'  => array(
 				'background'    => array( 'gradient' ),
 				'gradient_type' => 'linear',
 			),
-			'of_type' => 'gradient',
+			'of_type'    => 'gradient',
 		);
 
 		$fields['gradient_position'] = array(
-			'label'   => _x( 'Position', 'Background Control', 'petrona' ),
-			'type'    => Controls_Manager::SELECT,
-			'options' => array(
+			'label'     => _x( 'Position', 'Background Control', 'petrona' ),
+			'type'      => Controls_Manager::SELECT,
+			'options'   => array(
 				'center center' => _x( 'Center Center', 'Background Control', 'petrona' ),
 				'center left'   => _x( 'Center Left', 'Background Control', 'petrona' ),
 				'center right'  => _x( 'Center Right', 'Background Control', 'petrona' ),
@@ -146,7 +148,7 @@ class Techt_Group_Control_Box_Style extends Elementor\Group_Control_Base {
 				'bottom left'   => _x( 'Bottom Left', 'Background Control', 'petrona' ),
 				'bottom right'  => _x( 'Bottom Right', 'Background Control', 'petrona' ),
 			),
-			'default' => 'center center',
+			'default'   => 'center center',
 			'selectors' => array(
 				'{{SELECTOR}}' => 'background-color: transparent; background-image: radial-gradient(at {{VALUE}}, {{color.VALUE}} {{color_stop.SIZE}}{{color_stop.UNIT}}, {{color_b.VALUE}} {{color_b_stop.SIZE}}{{color_b_stop.UNIT}})',
 			),
@@ -154,14 +156,14 @@ class Techt_Group_Control_Box_Style extends Elementor\Group_Control_Base {
 				'background'    => array( 'gradient' ),
 				'gradient_type' => 'radial',
 			),
-			'of_type' => 'gradient',
+			'of_type'   => 'gradient',
 		);
 
 		$fields['box_font_color'] = array(
 			'label'     => esc_html__( 'Font Color', 'petrona' ),
 			'type'      => Controls_Manager::COLOR,
 			'selectors' => array(
-				'{{SELECTOR}}' => 'color: {{VALUE}}',
+				'{{SELECTOR}}'     => 'color: {{VALUE}}',
 				'{{SELECTOR}} svg' => 'fill: {{VALUE}}',
 			),
 		);
@@ -170,7 +172,9 @@ class Techt_Group_Control_Box_Style extends Elementor\Group_Control_Base {
 			'label'      => esc_html__( 'Font Size', 'petrona' ),
 			'type'       => Controls_Manager::SLIDER,
 			'size_units' => array(
-				'px', 'em', 'rem',
+				'px',
+				'em',
+				'rem',
 			),
 			'responsive' => true,
 			'range'      => array(
@@ -189,7 +193,9 @@ class Techt_Group_Control_Box_Style extends Elementor\Group_Control_Base {
 			'label'      => esc_html__( 'Box Size', 'petrona' ),
 			'type'       => Controls_Manager::SLIDER,
 			'size_units' => array(
-				'px', 'em', '%',
+				'px',
+				'em',
+				'%',
 			),
 			'range'      => array(
 				'px' => array(
@@ -207,7 +213,9 @@ class Techt_Group_Control_Box_Style extends Elementor\Group_Control_Base {
 			'label'      => esc_html__( 'Box Size Width', 'petrona' ),
 			'type'       => Controls_Manager::SLIDER,
 			'size_units' => array(
-				'px', 'em', '%',
+				'px',
+				'em',
+				'%',
 			),
 			'range'      => array(
 				'px' => array(
@@ -225,7 +233,9 @@ class Techt_Group_Control_Box_Style extends Elementor\Group_Control_Base {
 			'label'      => esc_html__( 'Box Size Height', 'petrona' ),
 			'type'       => Controls_Manager::SLIDER,
 			'size_units' => array(
-				'px', 'em', '%',
+				'px',
+				'em',
+				'%',
 			),
 			'range'      => array(
 				'px' => array(
@@ -240,9 +250,9 @@ class Techt_Group_Control_Box_Style extends Elementor\Group_Control_Base {
 		);
 
 		$fields['box_border'] = array(
-			'label'   => _x( 'Border Type', 'Border Control', 'petrona' ),
-			'type'    => Controls_Manager::SELECT,
-			'options' => array(
+			'label'     => _x( 'Border Type', 'Border Control', 'petrona' ),
+			'type'      => Controls_Manager::SELECT,
+			'options'   => array(
 				''       => __( 'None', 'petrona' ),
 				'solid'  => _x( 'Solid', 'Border Control', 'petrona' ),
 				'double' => _x( 'Double', 'Border Control', 'petrona' ),
@@ -266,9 +276,9 @@ class Techt_Group_Control_Box_Style extends Elementor\Group_Control_Base {
 		);
 
 		$fields['box_border_color'] = array(
-			'label' => _x( 'Color', 'Border Control', 'petrona' ),
-			'type' => Controls_Manager::COLOR,
-			'default' => '',
+			'label'     => _x( 'Color', 'Border Control', 'petrona' ),
+			'type'      => Controls_Manager::COLOR,
+			'default'   => '',
 			'selectors' => array(
 				'{{SELECTOR}}' => 'border-color: {{VALUE}};',
 			),
@@ -287,13 +297,13 @@ class Techt_Group_Control_Box_Style extends Elementor\Group_Control_Base {
 		);
 
 		$fields['allow_box_shadow'] = array(
-			'label' => _x( 'Box Shadow', 'Box Shadow Control', 'petrona' ),
-			'type' => Controls_Manager::SWITCHER,
-			'label_on' => esc_html__( 'Yes', 'petrona' ),
-			'label_off' => esc_html__( 'No', 'petrona' ),
+			'label'        => _x( 'Box Shadow', 'Box Shadow Control', 'petrona' ),
+			'type'         => Controls_Manager::SWITCHER,
+			'label_on'     => esc_html__( 'Yes', 'petrona' ),
+			'label_off'    => esc_html__( 'No', 'petrona' ),
 			'return_value' => 'yes',
-			'separator' => 'before',
-			'render_type' => 'ui',
+			'separator'    => 'before',
+			'render_type'  => 'ui',
 		);
 
 		$fields['box_shadow'] = array(
@@ -308,16 +318,16 @@ class Techt_Group_Control_Box_Style extends Elementor\Group_Control_Base {
 		);
 
 		$fields['box_shadow_position'] = array(
-			'label' => _x( 'Position', 'Box Shadow Control', 'petrona' ),
-			'type' => Controls_Manager::SELECT,
-			'options' => array(
+			'label'       => _x( 'Position', 'Box Shadow Control', 'petrona' ),
+			'type'        => Controls_Manager::SELECT,
+			'options'     => array(
 				' '     => _x( 'Outline', 'Box Shadow Control', 'petrona' ),
 				'inset' => _x( 'Inset', 'Box Shadow Control', 'petrona' ),
 			),
-			'condition' => array(
+			'condition'   => array(
 				'allow_box_shadow!' => '',
 			),
-			'default' => ' ',
+			'default'     => ' ',
 			'render_type' => 'ui',
 		);
 
@@ -325,21 +335,24 @@ class Techt_Group_Control_Box_Style extends Elementor\Group_Control_Base {
 	}
 
 	protected function prepare_fields( $fields ) {
-		array_walk( $fields, function ( &$field, $field_name ) {
-			if ( in_array( $field_name, array( 'popover_toggle' ) ) ) {
-				return;
-			}
+		array_walk(
+			$fields,
+			function ( &$field, $field_name ) {
+				if ( in_array( $field_name, array( 'popover_toggle' ) ) ) {
+					return;
+				}
 
-			$condition = array(
-				'popover_toggle!' => '',
-			);
+				$condition = array(
+					'popover_toggle!' => '',
+				);
 
-			if( isset( $field['condition'] ) ) {
-				$field['condition'] = array_merge( $field['condition'], $condition );
-			} else {
-				$field['condition'] = $condition;
+				if ( isset( $field['condition'] ) ) {
+					$field['condition'] = array_merge( $field['condition'], $condition );
+				} else {
+					$field['condition'] = $condition;
+				}
 			}
-		} );
+		);
 
 		return parent::prepare_fields( $fields );
 	}

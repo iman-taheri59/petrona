@@ -10,7 +10,7 @@ class Techt_Engine_Dynamic_Tags_Module extends Elementor\Modules\DynamicTags\Mod
 
 	public function get_tag_classes_names() {
 
-		$common_tags = array(
+		$common_tags    = array(
 			'Techt_Image_Tag',
 			'Techt_Title_Tag',
 			'Techt_Excerpt_Tag',
@@ -22,10 +22,10 @@ class Techt_Engine_Dynamic_Tags_Module extends Elementor\Modules\DynamicTags\Mod
 			'Techt_Portfolio_Client_Tag',
 		);
 
-		if(get_post_type() != 'portfolio'){
+		if ( get_post_type() != 'portfolio' ) {
 			return $common_tags;
-		}else{
-			return array_merge($common_tags, $portfolio_tags);
+		} else {
+			return array_merge( $common_tags, $portfolio_tags );
 		}
 	}
 
@@ -61,8 +61,6 @@ class Techt_Engine_Dynamic_Tags_Module extends Elementor\Modules\DynamicTags\Mod
 			if ( class_exists( $tag_class ) ) {
 				$dynamic_tags->register_tag( $tag_class );
 			}
-
 		}
-
 	}
 }

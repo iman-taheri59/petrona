@@ -8,7 +8,7 @@
 * @since 1.0
 */
 	do_action( 'techt_footer_template_locator' ); ?>
-    </div>
-    <?php wp_footer(); ?>
+	</div>
+	<?php wp_footer(); ?>
 </body>
 </html>

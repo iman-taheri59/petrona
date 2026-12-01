@@ -1,5 +1,5 @@
 <?php
-Class Techt_Portfolio_Year_Tag extends \Elementor\Core\DynamicTags\Tag {
+class Techt_Portfolio_Year_Tag extends \Elementor\Core\DynamicTags\Tag {
 
 	/**
 	* Get Name
@@ -28,7 +28,7 @@ Class Techt_Portfolio_Year_Tag extends \Elementor\Core\DynamicTags\Tag {
 	public function get_title() {
 		return esc_html__( 'Portfolio activation year', 'petrona' );
 	}
-   
+
 	/**
 	* Get Group
 	*
@@ -54,7 +54,7 @@ Class Techt_Portfolio_Year_Tag extends \Elementor\Core\DynamicTags\Tag {
 	* @return array
 	*/
 	public function get_categories() {
-		return [ \Elementor\Modules\DynamicTags\Module::TEXT_CATEGORY ];
+		return array( \Elementor\Modules\DynamicTags\Module::TEXT_CATEGORY );
 	}
 
 	/**
@@ -68,9 +68,9 @@ Class Techt_Portfolio_Year_Tag extends \Elementor\Core\DynamicTags\Tag {
 	* @return void
 	*/
 	public function render() {
-        if(get_post_type() != 'portfolio'){
-            return;
-        }
-		echo wp_kses_post( \Techt_Utility::meta_options('portfolio_year') );
+		if ( get_post_type() != 'portfolio' ) {
+			return;
+		}
+		echo wp_kses_post( \Techt_Utility::meta_options( 'portfolio_year' ) );
 	}
 }

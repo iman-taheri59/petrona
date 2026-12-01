@@ -60,7 +60,7 @@ class Techt_Widget_Sidebar extends Widget_Base {
 	}
 
 	public function get_categories() {
-		return [ 'techt-category' ];
+		return array( 'techt-category' );
 	}
 
 	/**
@@ -74,7 +74,7 @@ class Techt_Widget_Sidebar extends Widget_Base {
 	 * @return array Widget keywords.
 	 */
 	public function get_keywords() {
-		return [ 'sidebar', 'widget' ];
+		return array( 'sidebar', 'widget' );
 	}
 
 	/**
@@ -88,7 +88,7 @@ class Techt_Widget_Sidebar extends Widget_Base {
 	protected function register_controls() {
 		global $wp_registered_sidebars;
 
-		$options = [];
+		$options = array();
 
 		if ( ! $wp_registered_sidebars ) {
 			$options[''] = __( 'No sidebars were found', 'petrona' );
@@ -105,96 +105,99 @@ class Techt_Widget_Sidebar extends Widget_Base {
 
 		$this->start_controls_section(
 			'section_sidebar',
-			[
+			array(
 				'label' => __( 'Sidebar', 'petrona' ),
-			]
+			)
 		);
 
-		$this->add_control( 'sidebar', [
-			'label' => __( 'Choose Sidebar', 'petrona' ),
-			'type' => Controls_Manager::SELECT,
-			'default' => $default_key,
-			'options' => $options,
-		] );
+		$this->add_control(
+			'sidebar',
+			array(
+				'label'   => __( 'Choose Sidebar', 'petrona' ),
+				'type'    => Controls_Manager::SELECT,
+				'default' => $default_key,
+				'options' => $options,
+			)
+		);
 
 		$this->end_controls_section();
-		
+
 		$this->start_controls_section(
 			'section_style_main_heading',
-			[
-				'label'     => esc_html__( 'Widget Styling', 'petrona' ),
-				'tab'       => Controls_Manager::TAB_STYLE,
-			]
+			array(
+				'label' => esc_html__( 'Widget Styling', 'petrona' ),
+				'tab'   => Controls_Manager::TAB_STYLE,
+			)
 		);
 
 		$this->add_control(
 			'titles_colors',
-			[
-				'label' => esc_html__( 'Widget Title Color', 'petrona' ),
-				'type' => Controls_Manager::COLOR,
-				'default' => '#101010',
-				'selectors' => [
+			array(
+				'label'     => esc_html__( 'Widget Title Color', 'petrona' ),
+				'type'      => Controls_Manager::COLOR,
+				'default'   => '#101010',
+				'selectors' => array(
 					'{{WRAPPER}} .widget-title' => 'color: {{VALUE}}',
-				],
-			]
-		);	
+				),
+			)
+		);
 
 		$this->add_group_control(
 			Group_Control_Typography::get_type(),
-			[
+			array(
 				'name'     => 'main_heading_typography',
-				'global' => [
+				'global'   => array(
 					'default' => Global_Typography::TYPOGRAPHY_ACCENT,
-				],
+				),
 				'selector' => '{{WRAPPER}} .widget-title',
-			]
+			)
 		);
 
 		$this->add_responsive_control(
 			'title_margin',
-			[
-				'label'                 => __( 'Title Margin', 'petrona' ),
-				'type'                  => Controls_Manager::DIMENSIONS,
-				'size_units'            => [ 'px', 'rem', 'em' ],
-				'selectors'             => [
+			array(
+				'label'      => __( 'Title Margin', 'petrona' ),
+				'type'       => Controls_Manager::DIMENSIONS,
+				'size_units' => array( 'px', 'rem', 'em' ),
+				'selectors'  => array(
 					'{{WRAPPER}} .widget-title' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-				],
-			]
+				),
+			)
 		);
 
 		$this->add_responsive_control(
 			'widget_margin',
-			[
-				'label'                 => __( 'Widget Margin', 'petrona' ),
-				'type'                  => Controls_Manager::DIMENSIONS,
-				'size_units'            => [ 'px', 'rem', 'em' ],
-				'selectors'             => [
+			array(
+				'label'      => __( 'Widget Margin', 'petrona' ),
+				'type'       => Controls_Manager::DIMENSIONS,
+				'size_units' => array( 'px', 'rem', 'em' ),
+				'selectors'  => array(
 					'{{WRAPPER}} .widget' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-				],
-			]
-		);	
+				),
+			)
+		);
 
 		$this->add_control(
 			'content_colors',
-			[
-				'label' => esc_html__( 'Widget Content Color', 'petrona' ),
-				'type' => Controls_Manager::COLOR,
-				'default' => '#101010',
-				'selectors' => [
+			array(
+				'label'     => esc_html__( 'Widget Content Color', 'petrona' ),
+				'type'      => Controls_Manager::COLOR,
+				'default'   => '#101010',
+				'selectors' => array(
 					'{{WRAPPER}} .widget-title + *' => 'color: {{VALUE}}',
-				],
-			]
-		);	
+				),
+			)
+		);
 
 		$this->add_group_control(
 			Group_Control_Typography::get_type(),
-			[
+			array(
 				'name'     => 'content_typography',
-				'global' => [
+				'global'   => array(
 					'default' => Global_Typography::TYPOGRAPHY_ACCENT,
-				],
+				),
 				'selector' => '{{WRAPPER}} .widget-title + *',
-			]
+			)
 		);
 
 		$this->end_controls_section();
@@ -215,13 +218,14 @@ class Techt_Widget_Sidebar extends Widget_Base {
 			return;
 		}
 
-		if( $sidebar == 'footer-widgets' ) { ?>
+		if ( $sidebar == 'footer-widgets' ) { ?>
 		<div class="footer-top-block">
 			<div class="row">
 				<?php dynamic_sidebar( $sidebar ); ?>
 			</div><!--  /.row -->
 		</div><!--  /.footer-top-block -->
-		<?php } else {
+			<?php
+		} else {
 			dynamic_sidebar( $sidebar );
 		}
 	}

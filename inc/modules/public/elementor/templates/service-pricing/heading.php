@@ -10,9 +10,11 @@ $subtitle_tag  = isset( $settings['subtitle_html_tag'] ) ? $settings['subtitle_h
 
 ?>
 <div class="service-pricing__heading">
-	<?php if ( 'inside' === $icon_position ) {
+	<?php
+	if ( 'inside' === $icon_position ) {
 		$this->_icon( 'icon', '<div class="service-pricing__icon"><div class="service-pricing__icon-box"><span class="techt-icon">%s</span></div></div>' );
-	} ?>
+	}
+	?>
 	<?php $this->_html( 'title', '<' . $title_tag . ' class="service-pricing__title">%s</' . $title_tag . '>' ); ?>
 	<?php $this->_html( 'subtitle', '<' . $subtitle_tag . ' class="service-pricing__subtitle">%s</' . $subtitle_tag . '>' ); ?>
 </div>

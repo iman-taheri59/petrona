@@ -11,13 +11,15 @@ use Elementor\Core\Kits\Documents\Tabs\Global_Colors;
 use Elementor\Widget_Base;
 use Elementor\Utils;
 
-if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly
+}
 
 class Techt_Nav_Menu extends Techt_Base {
 
-	public $__new_icon_prefix  = 'selected_';
-	public $__context = 'render';
-	public $__processed_item   = false;
+	public $__new_icon_prefix = 'selected_';
+	public $__context         = 'render';
+	public $__processed_item  = false;
 
 	public function get_name() {
 		return 'techt-nav-menu';
@@ -36,7 +38,7 @@ class Techt_Nav_Menu extends Techt_Base {
 	}
 
 	public function get_categories() {
-		return [ 'techt-category' ];
+		return array( 'techt-category' );
 	}
 
 	protected function register_controls() {
@@ -82,17 +84,17 @@ class Techt_Nav_Menu extends Techt_Base {
 		$this->add_control(
 			'dropdown_position',
 			array(
-				'label'   => esc_html__( 'Dropdown Placement', 'petrona' ),
-				'type'    => Controls_Manager::SELECT,
-				'default' => 'right-side',
-				'options' => array(
+				'label'     => esc_html__( 'Dropdown Placement', 'petrona' ),
+				'type'      => Controls_Manager::SELECT,
+				'default'   => 'right-side',
+				'options'   => array(
 					'left-side'  => esc_html__( 'Left Side', 'petrona' ),
 					'right-side' => esc_html__( 'Right Side', 'petrona' ),
 					'bottom'     => esc_html__( 'At the bottom', 'petrona' ),
 				),
 				'condition' => array(
 					'layout' => 'vertical',
-				)
+				),
 			)
 		);
 
@@ -118,7 +120,7 @@ class Techt_Nav_Menu extends Techt_Base {
 		$this->add_control(
 			'nav_items_indicator',
 			array(
-				'label'   => esc_html__('Show Items Indicator', 'petrona'),
+				'label'   => esc_html__( 'Show Items Indicator', 'petrona' ),
 				'type'    => Controls_Manager::SWITCHER,
 				'default' => 'no',
 			)
@@ -127,19 +129,19 @@ class Techt_Nav_Menu extends Techt_Base {
 		$this->add_responsive_control(
 			'menu_alignment',
 			array(
-				'label'   => esc_html__( 'Menu Alignment', 'petrona' ),
-				'type'    => Controls_Manager::CHOOSE,
-				'default' => 'flex-start',
-				'options' => array(
-					'flex-start' => array(
+				'label'                => esc_html__( 'Menu Alignment', 'petrona' ),
+				'type'                 => Controls_Manager::CHOOSE,
+				'default'              => 'flex-start',
+				'options'              => array(
+					'flex-start'    => array(
 						'title' => esc_html__( 'Start', 'petrona' ),
 						'icon'  => ! is_rtl() ? 'eicon-h-align-left' : 'eicon-h-align-right',
 					),
-					'center' => array(
+					'center'        => array(
 						'title' => esc_html__( 'Center', 'petrona' ),
 						'icon'  => 'eicon-h-align-center',
 					),
-					'flex-end' => array(
+					'flex-end'      => array(
 						'title' => esc_html__( 'End', 'petrona' ),
 						'icon'  => ! is_rtl() ? 'eicon-h-align-right' : 'eicon-h-align-left',
 					),
@@ -154,23 +156,23 @@ class Techt_Nav_Menu extends Techt_Base {
 					'flex-end'      => 'justify-content: flex-end; text-align: right;',
 					'space-between' => 'justify-content: space-between; text-align: left;',
 				),
-				'selectors' => array(
+				'selectors'            => array(
 					'{{WRAPPER}} .techt-nav--horizontal' => '{{VALUE}}',
 					'{{WRAPPER}} .techt-nav--vertical .menu-item-link-top' => '{{VALUE}}',
 					'{{WRAPPER}} .techt-nav--vertical-sub-bottom .menu-item-link-sub' => '{{VALUE}}',
 
 					'(mobile){{WRAPPER}} .techt-mobile-menu .menu-item-link' => '{{VALUE}}',
 				),
-				'prefix_class' => 'techt-nav%s-align-',
+				'prefix_class'         => 'techt-nav%s-align-',
 			)
 		);
 
 		$this->add_control(
 			'menu_alignment_style',
 			array(
-				'type'       => Controls_Manager::HIDDEN,
-				'default'    => 'style',
-				'selectors'  => array(
+				'type'      => Controls_Manager::HIDDEN,
+				'default'   => 'style',
+				'selectors' => array(
 					'body:not(.rtl) {{WRAPPER}} .techt-nav--horizontal .techt-nav__sub' => 'text-align: left;',
 					'body.rtl {{WRAPPER}} .techt-nav--horizontal .techt-nav__sub' => 'text-align: right;',
 				),
@@ -193,11 +195,11 @@ class Techt_Nav_Menu extends Techt_Base {
 		$this->add_control(
 			'mobile_trigger_alignment',
 			array(
-				'label'   => esc_html__( 'Mobile Trigger Alignment', 'petrona' ),
-				'type'    => Controls_Manager::CHOOSE,
-				'default' => 'left',
-				'options' => array(
-					'left' => array(
+				'label'     => esc_html__( 'Mobile Trigger Alignment', 'petrona' ),
+				'type'      => Controls_Manager::CHOOSE,
+				'default'   => 'left',
+				'options'   => array(
+					'left'   => array(
 						'title' => esc_html__( 'Start', 'petrona' ),
 						'icon'  => ! is_rtl() ? 'eicon-h-align-left' : 'eicon-h-align-right',
 					),
@@ -205,7 +207,7 @@ class Techt_Nav_Menu extends Techt_Base {
 						'title' => esc_html__( 'Center', 'petrona' ),
 						'icon'  => 'eicon-h-align-center',
 					),
-					'right' => array(
+					'right'  => array(
 						'title' => esc_html__( 'End', 'petrona' ),
 						'icon'  => ! is_rtl() ? 'eicon-h-align-right' : 'eicon-h-align-left',
 					),
@@ -253,17 +255,17 @@ class Techt_Nav_Menu extends Techt_Base {
 		$this->add_control(
 			'mobile_menu_layout',
 			array(
-				'label' => esc_html__( 'Mobile Menu Layout', 'petrona' ),
+				'label'       => esc_html__( 'Mobile Menu Layout', 'petrona' ),
 				'label_block' => true,
-				'type'  => Controls_Manager::SELECT,
-				'default' => 'default',
-				'options' => array(
+				'type'        => Controls_Manager::SELECT,
+				'default'     => 'default',
+				'options'     => array(
 					'default'    => esc_html__( 'Default', 'petrona' ),
 					'full-width' => esc_html__( 'Full Width', 'petrona' ),
 					'left-side'  => esc_html__( 'Slide From The Left Side ', 'petrona' ),
 					'right-side' => esc_html__( 'Slide From The Right Side ', 'petrona' ),
 				),
-				'condition' => array(
+				'condition'   => array(
 					'mobile_trigger_visible' => 'yes',
 				),
 			)
@@ -283,19 +285,19 @@ class Techt_Nav_Menu extends Techt_Base {
 		$this->add_responsive_control(
 			'nav_vertical_menu_width',
 			array(
-				'label' => esc_html__( 'Vertical Menu Width', 'petrona' ),
-				'type'  => Controls_Manager::SLIDER,
+				'label'      => esc_html__( 'Vertical Menu Width', 'petrona' ),
+				'type'       => Controls_Manager::SLIDER,
 				'size_units' => array( 'px', '%' ),
-				'range' => array(
+				'range'      => array(
 					'px' => array(
 						'min' => 100,
 						'max' => 1000,
 					),
 				),
-				'selectors' => array(
+				'selectors'  => array(
 					'{{WRAPPER}} .techt-nav-wrap' => 'width: {{SIZE}}{{UNIT}};',
 				),
-				'condition' => array(
+				'condition'  => array(
 					'layout' => 'vertical',
 				),
 			)
@@ -304,11 +306,11 @@ class Techt_Nav_Menu extends Techt_Base {
 		$this->add_responsive_control(
 			'nav_vertical_menu_align',
 			array(
-				'label'       => esc_html__( 'Vertical Menu Alignment', 'petrona' ),
-				'label_block' => true,
-				'type'        => Controls_Manager::CHOOSE,
-				'options' => array(
-					'left' => array(
+				'label'                => esc_html__( 'Vertical Menu Alignment', 'petrona' ),
+				'label_block'          => true,
+				'type'                 => Controls_Manager::CHOOSE,
+				'options'              => array(
+					'left'   => array(
 						'title' => esc_html__( 'Left', 'petrona' ),
 						'icon'  => 'eicon-h-align-left',
 					),
@@ -316,7 +318,7 @@ class Techt_Nav_Menu extends Techt_Base {
 						'title' => esc_html__( 'Center', 'petrona' ),
 						'icon'  => 'eicon-h-align-center',
 					),
-					'right' => array(
+					'right'  => array(
 						'title' => esc_html__( 'Right', 'petrona' ),
 						'icon'  => 'eicon-h-align-right',
 					),
@@ -326,10 +328,10 @@ class Techt_Nav_Menu extends Techt_Base {
 					'center' => 'margin-left: auto; margin-right: auto;',
 					'right'  => 'margin-left: auto; margin-right: 0;',
 				),
-				'selectors' => array(
+				'selectors'            => array(
 					'{{WRAPPER}} .techt-nav-wrap' => '{{VALUE}}',
 				),
-				'condition'  => array(
+				'condition'            => array(
 					'layout' => 'vertical',
 				),
 			)
@@ -347,8 +349,8 @@ class Techt_Nav_Menu extends Techt_Base {
 		$this->add_control(
 			'nav_items_bg_color',
 			array(
-				'label'  => esc_html__( 'Background Color', 'petrona' ),
-				'type'   => Controls_Manager::COLOR,
+				'label'     => esc_html__( 'Background Color', 'petrona' ),
+				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
 					'{{WRAPPER}} .menu-item-link-top' => 'background-color: {{VALUE}}',
 				),
@@ -358,8 +360,8 @@ class Techt_Nav_Menu extends Techt_Base {
 		$this->add_control(
 			'nav_items_color',
 			array(
-				'label'  => esc_html__( 'Text Color', 'petrona' ),
-				'type'   => Controls_Manager::COLOR,
+				'label'     => esc_html__( 'Text Color', 'petrona' ),
+				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
 					'{{WRAPPER}} .menu-item-link-top' => 'color: {{VALUE}}',
 				),
@@ -369,8 +371,8 @@ class Techt_Nav_Menu extends Techt_Base {
 		$this->add_control(
 			'nav_items_text_bg_color',
 			array(
-				'label'  => esc_html__( 'Text Background Color', 'petrona' ),
-				'type'   => Controls_Manager::COLOR,
+				'label'     => esc_html__( 'Text Background Color', 'petrona' ),
+				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
 					'{{WRAPPER}} .menu-item-link-top .techt-nav-link-text' => 'background-color: {{VALUE}}',
 				),
@@ -402,8 +404,8 @@ class Techt_Nav_Menu extends Techt_Base {
 		$this->add_control(
 			'nav_items_text_icon_color',
 			array(
-				'label'  => esc_html__( 'Dropdown Icon Color', 'petrona' ),
-				'type'   => Controls_Manager::COLOR,
+				'label'     => esc_html__( 'Dropdown Icon Color', 'petrona' ),
+				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
 					'{{WRAPPER}} .menu-item-link-top .techt-nav-arrow' => 'color: {{VALUE}}',
 				),
@@ -430,8 +432,8 @@ class Techt_Nav_Menu extends Techt_Base {
 		$this->add_control(
 			'nav_items_bg_color_hover',
 			array(
-				'label'  => esc_html__( 'Background Color', 'petrona' ),
-				'type'   => Controls_Manager::COLOR,
+				'label'     => esc_html__( 'Background Color', 'petrona' ),
+				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
 					'{{WRAPPER}} .menu-item:hover > .menu-item-link-top' => 'background-color: {{VALUE}}',
 				),
@@ -441,8 +443,8 @@ class Techt_Nav_Menu extends Techt_Base {
 		$this->add_control(
 			'nav_items_color_hover',
 			array(
-				'label'  => esc_html__( 'Text Color', 'petrona' ),
-				'type'   => Controls_Manager::COLOR,
+				'label'     => esc_html__( 'Text Color', 'petrona' ),
+				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
 					'{{WRAPPER}} .menu-item:hover > .menu-item-link-top' => 'color: {{VALUE}}',
 				),
@@ -452,8 +454,8 @@ class Techt_Nav_Menu extends Techt_Base {
 		$this->add_control(
 			'nav_items_text_bg_color_hover',
 			array(
-				'label'  => esc_html__( 'Text Background Color', 'petrona' ),
-				'type'   => Controls_Manager::COLOR,
+				'label'     => esc_html__( 'Text Background Color', 'petrona' ),
+				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
 					'{{WRAPPER}} .menu-item:hover > .menu-item-link-top .techt-nav-link-text' => 'background-color: {{VALUE}}',
 				),
@@ -485,8 +487,8 @@ class Techt_Nav_Menu extends Techt_Base {
 		$this->add_control(
 			'nav_items_text_icon_color_hover',
 			array(
-				'label'  => esc_html__( 'Dropdown Icon Color', 'petrona' ),
-				'type'   => Controls_Manager::COLOR,
+				'label'     => esc_html__( 'Dropdown Icon Color', 'petrona' ),
+				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
 					'{{WRAPPER}} .menu-item:hover > .menu-item-link-top .techt-nav-arrow' => 'color: {{VALUE}}',
 				),
@@ -504,32 +506,32 @@ class Techt_Nav_Menu extends Techt_Base {
 		$this->add_control(
 			'nav_items_indicator_hover',
 			array(
-				'label'   => esc_html__('Show Indicator', 'petrona'),
-				'type'    => Controls_Manager::SWITCHER,
-				'default' => 'yes',
-				'condition' => [
+				'label'     => esc_html__( 'Show Indicator', 'petrona' ),
+				'type'      => Controls_Manager::SWITCHER,
+				'default'   => 'yes',
+				'condition' => array(
 					'nav_items_indicator' => 'yes',
-				],
+				),
 			)
 		);
 
 		$this->add_control(
 			'nav_items_indicator_color',
-			[
-				'label'     => esc_html__('Indicator Color', 'petrona'),
-				'default' => '#fe651f',
-				'type' => Controls_Manager::COLOR,
-				'global' => [
+			array(
+				'label'     => esc_html__( 'Indicator Color', 'petrona' ),
+				'default'   => '#fe651f',
+				'type'      => Controls_Manager::COLOR,
+				'global'    => array(
 					'default' => Global_Colors::COLOR_SECONDARY,
-				],
-				'selectors' => [
+				),
+				'selectors' => array(
 					'{{WRAPPER}} .menu-item-link-top:hover::after' => 'background-color: {{VALUE}};',
 
-				],
-				'condition' => [
+				),
+				'condition' => array(
 					'nav_items_indicator_hover' => 'yes',
-				],
-			]
+				),
+			)
 		);
 
 		$this->end_controls_tab();
@@ -544,8 +546,8 @@ class Techt_Nav_Menu extends Techt_Base {
 		$this->add_control(
 			'nav_items_bg_color_active',
 			array(
-				'label'  => esc_html__( 'Background Color', 'petrona' ),
-				'type'   => Controls_Manager::COLOR,
+				'label'     => esc_html__( 'Background Color', 'petrona' ),
+				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
 					'{{WRAPPER}} .menu-item.current-menu-item .menu-item-link-top' => 'background-color: {{VALUE}}',
 				),
@@ -555,8 +557,8 @@ class Techt_Nav_Menu extends Techt_Base {
 		$this->add_control(
 			'nav_items_color_active',
 			array(
-				'label'  => esc_html__( 'Text Color', 'petrona' ),
-				'type'   => Controls_Manager::COLOR,
+				'label'     => esc_html__( 'Text Color', 'petrona' ),
+				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
 					'{{WRAPPER}} .menu-item.current-menu-item .menu-item-link-top' => 'color: {{VALUE}}',
 				),
@@ -566,8 +568,8 @@ class Techt_Nav_Menu extends Techt_Base {
 		$this->add_control(
 			'nav_items_text_bg_color_active',
 			array(
-				'label'  => esc_html__( 'Text Background Color', 'petrona' ),
-				'type'   => Controls_Manager::COLOR,
+				'label'     => esc_html__( 'Text Background Color', 'petrona' ),
+				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
 					'{{WRAPPER}} .menu-item.current-menu-item .menu-item-link-top .techt-nav-link-text' => 'background-color: {{VALUE}}',
 				),
@@ -599,8 +601,8 @@ class Techt_Nav_Menu extends Techt_Base {
 		$this->add_control(
 			'nav_items_text_icon_color_active',
 			array(
-				'label'  => esc_html__( 'Dropdown Icon Color', 'petrona' ),
-				'type'   => Controls_Manager::COLOR,
+				'label'     => esc_html__( 'Dropdown Icon Color', 'petrona' ),
+				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
 					'{{WRAPPER}} .menu-item.current-menu-item .menu-item-link-top .techt-nav-arrow' => 'color: {{VALUE}}',
 				),
@@ -618,31 +620,31 @@ class Techt_Nav_Menu extends Techt_Base {
 		$this->add_control(
 			'nav_items_indicator_active',
 			array(
-				'label'   => esc_html__('Show Indicator', 'petrona'),
-				'type'    => Controls_Manager::SWITCHER,
-				'default' => 'no',
-				'condition' => [
+				'label'     => esc_html__( 'Show Indicator', 'petrona' ),
+				'type'      => Controls_Manager::SWITCHER,
+				'default'   => 'no',
+				'condition' => array(
 					'nav_items_indicator' => 'yes',
-				],
+				),
 			)
 		);
 
 		$this->add_control(
 			'nav_items_indicator_color_active',
-			[
-				'label'     => esc_html__('Indicator Color', 'petrona'),
-				'default' => '#fe651f',
-				'type' => Controls_Manager::COLOR,
-				'global' => [
+			array(
+				'label'     => esc_html__( 'Indicator Color', 'petrona' ),
+				'default'   => '#fe651f',
+				'type'      => Controls_Manager::COLOR,
+				'global'    => array(
 					'default' => Global_Colors::COLOR_SECONDARY,
-				],
-				'selectors' => [
+				),
+				'selectors' => array(
 					'{{WRAPPER}} .menu-item.current-menu-item .menu-item-link-top::after' => 'background-color: {{VALUE}}; ',
-				],
-				'condition' => [
+				),
+				'condition' => array(
 					'nav_items_indicator_active' => 'yes',
-				],
-			]
+				),
+			)
 		);
 
 		$this->end_controls_tab();
@@ -658,7 +660,7 @@ class Techt_Nav_Menu extends Techt_Base {
 				'selectors'  => array(
 					'{{WRAPPER}} .menu-item-link-top' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
-				'separator' => 'before',
+				'separator'  => 'before',
 			)
 		);
 
@@ -686,10 +688,10 @@ class Techt_Nav_Menu extends Techt_Base {
 						'max' => 100,
 					),
 				),
-				'condition' => array(
+				'condition'  => array(
 					'dropdown_icon!' => '',
 				),
-				'selectors' => array(
+				'selectors'  => array(
 					'{{WRAPPER}} .menu-item-link-top .techt-nav-arrow' => 'font-size: {{SIZE}}{{UNIT}};',
 				),
 			)
@@ -707,12 +709,12 @@ class Techt_Nav_Menu extends Techt_Base {
 						'max' => 20,
 					),
 				),
-				'condition' => array(
+				'condition'  => array(
 					'dropdown_icon!' => '',
 				),
 				'selectors'  => array(
 					'{{WRAPPER}} .menu-item-link-top .techt-nav-arrow' => is_rtl() ? 'margin-right: {{SIZE}}{{UNIT}};' : 'margin-left: {{SIZE}}{{UNIT}};',
-					'{{WRAPPER}} .techt-nav--vertical-sub-left-side .menu-item-link-top .techt-nav-arrow' =>  is_rtl() ? 'margin-left: {{SIZE}}{{UNIT}}; margin-right: 0;' : 'margin-right: {{SIZE}}{{UNIT}}; margin-left: 0;',
+					'{{WRAPPER}} .techt-nav--vertical-sub-left-side .menu-item-link-top .techt-nav-arrow' => is_rtl() ? 'margin-left: {{SIZE}}{{UNIT}}; margin-right: 0;' : 'margin-right: {{SIZE}}{{UNIT}}; margin-left: 0;',
 
 					'(mobile){{WRAPPER}} .techt-mobile-menu .techt-nav--vertical-sub-left-side .menu-item-link-top .techt-nav-arrow' => is_rtl() ? 'margin-right: {{SIZE}}{{UNIT}}; margin-left: 0;' : 'margin-left: {{SIZE}}{{UNIT}}; margin-right: 0;',
 				),
@@ -756,110 +758,109 @@ class Techt_Nav_Menu extends Techt_Base {
 
 		$this->add_responsive_control(
 			'nav_items_indicator_width',
-			[
-				'label' => __('Indicator Width', 'petrona'),
-				'type'  => Controls_Manager::SLIDER,
-				'range' => [
-					'px' => [
-						'min'  => 1,
-						'max'  => 200,
-					],
-				],
-				'selectors' => [
+			array(
+				'label'     => __( 'Indicator Width', 'petrona' ),
+				'type'      => Controls_Manager::SLIDER,
+				'range'     => array(
+					'px' => array(
+						'min' => 1,
+						'max' => 200,
+					),
+				),
+				'selectors' => array(
 					'{{WRAPPER}} .menu-item-link-top:hover::after' => 'width: {{SIZE}}{{UNIT}};',
 					'{{WRAPPER}} .menu-item.current-menu-item .menu-item-link-top::after' => 'width: {{SIZE}}{{UNIT}};',
-				],
-				'condition' => [
+				),
+				'condition' => array(
 					'nav_items_indicator' => 'yes',
-				],
-			]
+				),
+			)
 		);
 
 		$this->add_responsive_control(
 			'nav_items_indicator_height',
-			[
-				'label' => __('Indicator Height', 'petrona'),
-				'type'  => Controls_Manager::SLIDER,
-				'range' => [
-					'px' => [
-						'min'  => 1,
-						'max'  => 48,
-					],
-				],
-				
-				'selectors' => [
+			array(
+				'label'     => __( 'Indicator Height', 'petrona' ),
+				'type'      => Controls_Manager::SLIDER,
+				'range'     => array(
+					'px' => array(
+						'min' => 1,
+						'max' => 48,
+					),
+				),
+
+				'selectors' => array(
 					'{{WRAPPER}} .menu-item-link-top:hover::after' => 'height: {{SIZE}}{{UNIT}};',
 					'{{WRAPPER}} .menu-item.current-menu-item .menu-item-link-top::after' => 'height: {{SIZE}}{{UNIT}};',
-					
-				],
-				'condition' => [
+
+				),
+				'condition' => array(
 					'nav_items_indicator' => 'yes',
-				],
-			]
+				),
+			)
 		);
 
 		$this->add_control(
 			'nav_items_indicator_transition',
 			array(
-				'label'   => esc_html__( 'Select Indicator Transition', 'petrona' ),
-				'type'    => Controls_Manager::SELECT,
-				'default' => 'opacity 0.6 ease',
-				'options' => [
-					'opacity 0.6s ease' => esc_html__('Opacity', 'petrona'),
-					'width 0.6s ease'   => esc_html__('Width', 'petrona'),
-					'height 0.6s ease'  => esc_html__('Height', 'petrona'),
-					'all 0.6s ease'  => esc_html__('All', 'petrona'),
-				],
-				'condition' => [
+				'label'     => esc_html__( 'Select Indicator Transition', 'petrona' ),
+				'type'      => Controls_Manager::SELECT,
+				'default'   => 'opacity 0.6 ease',
+				'options'   => array(
+					'opacity 0.6s ease' => esc_html__( 'Opacity', 'petrona' ),
+					'width 0.6s ease'   => esc_html__( 'Width', 'petrona' ),
+					'height 0.6s ease'  => esc_html__( 'Height', 'petrona' ),
+					'all 0.6s ease'     => esc_html__( 'All', 'petrona' ),
+				),
+				'condition' => array(
 					'nav_items_indicator' => 'yes',
-				],
-				'selectors' => [
+				),
+				'selectors' => array(
 					'{{WRAPPER}} .menu-item-link-top::after' => 'transition: {{VALUE}};',
-				],
+				),
 			)
 		);
 
 		$this->add_control(
 			'nav_items_indicator_align',
-			[
-				'label'   => esc_html__('Indicator Position', 'petrona'),
-				'type'    => Controls_Manager::SELECT,
-				'default' => 'bottom',
-				'options' => [
-					'bottom'      => esc_html__('Up', 'petrona'),
-					'top'     => esc_html__('Bottom', 'petrona'),
-				],
-				'condition' => [
+			array(
+				'label'     => esc_html__( 'Indicator Position', 'petrona' ),
+				'type'      => Controls_Manager::SELECT,
+				'default'   => 'bottom',
+				'options'   => array(
+					'bottom' => esc_html__( 'Up', 'petrona' ),
+					'top'    => esc_html__( 'Bottom', 'petrona' ),
+				),
+				'condition' => array(
 					'nav_items_indicator' => 'yes',
-				],
-			]
+				),
+			)
 		);
 
 		$this->add_responsive_control(
 			'nav_items_indicator_space',
-			[
-				'label'   => esc_html__('Indicator Spacing', 'petrona'),
-				'type'    => Controls_Manager::SLIDER,
-				'size_units' => ['%'],
-				'default' => [
+			array(
+				'label'      => esc_html__( 'Indicator Spacing', 'petrona' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => array( '%' ),
+				'default'    => array(
 					'unit' => '%',
 					'size' => 1,
-				],
-				'range' => [
-					'%' => [
+				),
+				'range'      => array(
+					'%' => array(
 						'min' => 0,
 						'max' => 100,
-					],
-				],
-				'condition' => [
+					),
+				),
+				'condition'  => array(
 					'nav_items_indicator' => 'yes',
-				],
-				'selectors' => [
+				),
+				'selectors'  => array(
 					'{{WRAPPER}} .menu-item-link-top::after' => '{{nav_items_indicator_align.VALUE}}: calc({{SIZE}}{{UNIT}} + 50{{UNIT}});',
-				],
-			]
+				),
+			)
 		);
-
 
 		$this->end_controls_section();
 
@@ -891,17 +892,17 @@ class Techt_Nav_Menu extends Techt_Base {
 						'min' => 100,
 						'max' => 500,
 					),
-					'%' => array(
+					'%'  => array(
 						'min' => 0,
 						'max' => 100,
 					),
 				),
-				'selectors' => array(
+				'selectors'  => array(
 					'{{WRAPPER}} .techt-nav__sub' => 'width: {{SIZE}}{{UNIT}};',
 				),
 				'conditions' => array(
 					'relation' => 'or',
-					'terms' => array(
+					'terms'    => array(
 						array(
 							'name'     => 'layout',
 							'operator' => '===',
@@ -909,7 +910,7 @@ class Techt_Nav_Menu extends Techt_Base {
 						),
 						array(
 							'relation' => 'and',
-							'terms' => array(
+							'terms'    => array(
 								array(
 									'name'     => 'layout',
 									'operator' => '===',
@@ -919,7 +920,7 @@ class Techt_Nav_Menu extends Techt_Base {
 									'name'     => 'dropdown_position',
 									'operator' => '!==',
 									'value'    => 'bottom',
-								)
+								),
 							),
 						),
 					),
@@ -930,8 +931,8 @@ class Techt_Nav_Menu extends Techt_Base {
 		$this->add_control(
 			'sub_items_container_bg_color',
 			array(
-				'label'  => esc_html__( 'Background Color', 'petrona' ),
-				'type'   => Controls_Manager::COLOR,
+				'label'     => esc_html__( 'Background Color', 'petrona' ),
+				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
 					'{{WRAPPER}} .techt-nav__sub' => 'background-color: {{VALUE}}',
 				),
@@ -970,7 +971,6 @@ class Techt_Nav_Menu extends Techt_Base {
 			)
 		);
 
-
 		$this->add_responsive_control(
 			'sub_items_container_padding',
 			array(
@@ -1002,7 +1002,7 @@ class Techt_Nav_Menu extends Techt_Base {
 				),
 				'conditions' => array(
 					'relation' => 'or',
-					'terms' => array(
+					'terms'    => array(
 						array(
 							'name'     => 'layout',
 							'operator' => '===',
@@ -1010,7 +1010,7 @@ class Techt_Nav_Menu extends Techt_Base {
 						),
 						array(
 							'relation' => 'and',
-							'terms' => array(
+							'terms'    => array(
 								array(
 									'name'     => 'layout',
 									'operator' => '===',
@@ -1020,7 +1020,7 @@ class Techt_Nav_Menu extends Techt_Base {
 									'name'     => 'dropdown_position',
 									'operator' => '!==',
 									'value'    => 'bottom',
-								)
+								),
 							),
 						),
 					),
@@ -1046,7 +1046,7 @@ class Techt_Nav_Menu extends Techt_Base {
 				),
 				'conditions' => array(
 					'relation' => 'or',
-					'terms' => array(
+					'terms'    => array(
 						array(
 							'name'     => 'layout',
 							'operator' => '===',
@@ -1054,7 +1054,7 @@ class Techt_Nav_Menu extends Techt_Base {
 						),
 						array(
 							'relation' => 'and',
-							'terms' => array(
+							'terms'    => array(
 								array(
 									'name'     => 'layout',
 									'operator' => '===',
@@ -1064,7 +1064,7 @@ class Techt_Nav_Menu extends Techt_Base {
 									'name'     => 'dropdown_position',
 									'operator' => '!==',
 									'value'    => 'bottom',
-								)
+								),
 							),
 						),
 					),
@@ -1101,8 +1101,8 @@ class Techt_Nav_Menu extends Techt_Base {
 		$this->add_control(
 			'sub_items_bg_color',
 			array(
-				'label'  => esc_html__( 'Background Color', 'petrona' ),
-				'type'   => Controls_Manager::COLOR,
+				'label'     => esc_html__( 'Background Color', 'petrona' ),
+				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
 					'{{WRAPPER}} .menu-item-link-sub' => 'background-color: {{VALUE}}',
 				),
@@ -1112,8 +1112,8 @@ class Techt_Nav_Menu extends Techt_Base {
 		$this->add_control(
 			'sub_items_color',
 			array(
-				'label'  => esc_html__( 'Text Color', 'petrona' ),
-				'type'   => Controls_Manager::COLOR,
+				'label'     => esc_html__( 'Text Color', 'petrona' ),
+				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
 					'{{WRAPPER}} .menu-item-link-sub' => 'color: {{VALUE}}',
 				),
@@ -1132,8 +1132,8 @@ class Techt_Nav_Menu extends Techt_Base {
 		$this->add_control(
 			'sub_items_bg_color_hover',
 			array(
-				'label'  => esc_html__( 'Background Color', 'petrona' ),
-				'type'   => Controls_Manager::COLOR,
+				'label'     => esc_html__( 'Background Color', 'petrona' ),
+				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
 					'{{WRAPPER}} .menu-item:hover > .menu-item-link-sub' => 'background-color: {{VALUE}}',
 				),
@@ -1143,8 +1143,8 @@ class Techt_Nav_Menu extends Techt_Base {
 		$this->add_control(
 			'sub_items_color_hover',
 			array(
-				'label'  => esc_html__( 'Text Color', 'petrona' ),
-				'type'   => Controls_Manager::COLOR,
+				'label'     => esc_html__( 'Text Color', 'petrona' ),
+				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
 					'{{WRAPPER}} .menu-item:hover > .menu-item-link-sub' => 'color: {{VALUE}}',
 				),
@@ -1163,8 +1163,8 @@ class Techt_Nav_Menu extends Techt_Base {
 		$this->add_control(
 			'sub_items_bg_color_active',
 			array(
-				'label'  => esc_html__( 'Background Color', 'petrona' ),
-				'type'   => Controls_Manager::COLOR,
+				'label'     => esc_html__( 'Background Color', 'petrona' ),
+				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
 					'{{WRAPPER}} .menu-item.current-menu-item > .menu-item-link-sub' => 'background-color: {{VALUE}}',
 				),
@@ -1174,8 +1174,8 @@ class Techt_Nav_Menu extends Techt_Base {
 		$this->add_control(
 			'sub_items_color_active',
 			array(
-				'label'  => esc_html__( 'Text Color', 'petrona' ),
-				'type'   => Controls_Manager::COLOR,
+				'label'     => esc_html__( 'Text Color', 'petrona' ),
+				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
 					'{{WRAPPER}} .menu-item.current-menu-item > .menu-item-link-sub' => 'color: {{VALUE}}',
 				),
@@ -1195,7 +1195,7 @@ class Techt_Nav_Menu extends Techt_Base {
 				'selectors'  => array(
 					'{{WRAPPER}} .menu-item-link-sub' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
-				'separator' => 'before',
+				'separator'  => 'before',
 			)
 		);
 
@@ -1211,10 +1211,10 @@ class Techt_Nav_Menu extends Techt_Base {
 						'max' => 100,
 					),
 				),
-				'condition' => array(
+				'condition'  => array(
 					'dropdown_icon!' => '',
 				),
-				'selectors' => array(
+				'selectors'  => array(
 					'{{WRAPPER}} .menu-item-link-sub .techt-nav-arrow' => 'font-size: {{SIZE}}{{UNIT}};',
 				),
 			)
@@ -1232,14 +1232,14 @@ class Techt_Nav_Menu extends Techt_Base {
 						'max' => 20,
 					),
 				),
-				'condition' => array(
+				'condition'  => array(
 					'dropdown_icon!' => '',
 				),
 				'selectors'  => array(
 					'{{WRAPPER}} .menu-item-link-sub .techt-nav-arrow' => is_rtl() ? 'margin-right: {{SIZE}}{{UNIT}};' : 'margin-left: {{SIZE}}{{UNIT}};',
 					'{{WRAPPER}} .techt-nav--vertical-sub-left-side .menu-item-link-sub .techt-nav-arrow' => is_rtl() ? 'margin-left: {{SIZE}}{{UNIT}}; margin-right: 0;' : 'margin-right: {{SIZE}}{{UNIT}}; margin-left: 0;',
 
-					'(mobile){{WRAPPER}} .techt-mobile-menu .techt-nav--vertical-sub-left-side .menu-item-link-sub .techt-nav-arrow' => is_rtl() ?  'margin-right: {{SIZE}}{{UNIT}}; margin-left: 0;' : 'margin-left: {{SIZE}}{{UNIT}}; margin-right: 0;',
+					'(mobile){{WRAPPER}} .techt-mobile-menu .techt-nav--vertical-sub-left-side .menu-item-link-sub .techt-nav-arrow' => is_rtl() ? 'margin-right: {{SIZE}}{{UNIT}}; margin-left: 0;' : 'margin-left: {{SIZE}}{{UNIT}}; margin-right: 0;',
 				),
 			)
 		);
@@ -1265,14 +1265,14 @@ class Techt_Nav_Menu extends Techt_Base {
 		$this->add_control(
 			'sub_items_divider_width',
 			array(
-				'label' => esc_html__( 'Divider Width', 'petrona' ),
-				'type'  => Controls_Manager::SLIDER,
-				'range' => array(
+				'label'     => esc_html__( 'Divider Width', 'petrona' ),
+				'type'      => Controls_Manager::SLIDER,
+				'range'     => array(
 					'px' => array(
 						'max' => 50,
 					),
 				),
-				'default' => array(
+				'default'   => array(
 					'size' => 1,
 				),
 				'selectors' => array(
@@ -1330,8 +1330,8 @@ class Techt_Nav_Menu extends Techt_Base {
 		$this->add_control(
 			'mobile_trigger_bg_color',
 			array(
-				'label'  => esc_html__( 'Background Color', 'petrona' ),
-				'type'   => Controls_Manager::COLOR,
+				'label'     => esc_html__( 'Background Color', 'petrona' ),
+				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
 					'{{WRAPPER}} .techt-nav__mobile-trigger' => 'background-color: {{VALUE}}',
 				),
@@ -1341,8 +1341,8 @@ class Techt_Nav_Menu extends Techt_Base {
 		$this->add_control(
 			'mobile_trigger_color',
 			array(
-				'label'  => esc_html__( 'Text Color', 'petrona' ),
-				'type'   => Controls_Manager::COLOR,
+				'label'     => esc_html__( 'Text Color', 'petrona' ),
+				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
 					'{{WRAPPER}} .techt-nav__mobile-trigger' => 'color: {{VALUE}}',
 				),
@@ -1361,8 +1361,8 @@ class Techt_Nav_Menu extends Techt_Base {
 		$this->add_control(
 			'mobile_trigger_bg_color_hover',
 			array(
-				'label'  => esc_html__( 'Background Color', 'petrona' ),
-				'type'   => Controls_Manager::COLOR,
+				'label'     => esc_html__( 'Background Color', 'petrona' ),
+				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
 					'{{WRAPPER}} .techt-nav__mobile-trigger:hover' => 'background-color: {{VALUE}}',
 				),
@@ -1372,8 +1372,8 @@ class Techt_Nav_Menu extends Techt_Base {
 		$this->add_control(
 			'mobile_trigger_color_hover',
 			array(
-				'label'  => esc_html__( 'Text Color', 'petrona' ),
-				'type'   => Controls_Manager::COLOR,
+				'label'     => esc_html__( 'Text Color', 'petrona' ),
+				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
 					'{{WRAPPER}} .techt-nav__mobile-trigger:hover' => 'color: {{VALUE}}',
 				),
@@ -1383,8 +1383,8 @@ class Techt_Nav_Menu extends Techt_Base {
 		$this->add_control(
 			'mobile_trigger_hover_border_color',
 			array(
-				'label' => esc_html__( 'Border Color', 'petrona' ),
-				'type' => Controls_Manager::COLOR,
+				'label'     => esc_html__( 'Border Color', 'petrona' ),
+				'type'      => Controls_Manager::COLOR,
 				'condition' => array(
 					'mobile_trigger_border_border!' => '',
 				),
@@ -1432,7 +1432,7 @@ class Techt_Nav_Menu extends Techt_Base {
 						'min' => 20,
 						'max' => 200,
 					),
-					'%' => array(
+					'%'  => array(
 						'min' => 10,
 						'max' => 100,
 					),
@@ -1440,7 +1440,7 @@ class Techt_Nav_Menu extends Techt_Base {
 				'selectors'  => array(
 					'{{WRAPPER}} .techt-nav__mobile-trigger' => 'width: {{SIZE}}{{UNIT}};',
 				),
-				'separator' => 'before',
+				'separator'  => 'before',
 			)
 		);
 
@@ -1493,23 +1493,23 @@ class Techt_Nav_Menu extends Techt_Base {
 		$this->add_control(
 			'mobile_menu_width',
 			array(
-				'label' => esc_html__( 'Width', 'petrona' ),
-				'type'  => Controls_Manager::SLIDER,
+				'label'      => esc_html__( 'Width', 'petrona' ),
+				'type'       => Controls_Manager::SLIDER,
 				'size_units' => array( 'px', '%' ),
-				'range' => array(
+				'range'      => array(
 					'px' => array(
 						'min' => 150,
 						'max' => 400,
 					),
-					'%' => array(
+					'%'  => array(
 						'min' => 30,
 						'max' => 100,
 					),
 				),
-				'selectors' => array(
+				'selectors'  => array(
 					'(mobile){{WRAPPER}} .techt-nav' => 'width: {{SIZE}}{{UNIT}};',
 				),
-				'condition' => array(
+				'condition'  => array(
 					'mobile_menu_layout' => array(
 						'left-side',
 						'right-side',
@@ -1521,10 +1521,10 @@ class Techt_Nav_Menu extends Techt_Base {
 		$this->add_control(
 			'mobile_menu_max_height',
 			array(
-				'label' => esc_html__( 'Max Height', 'petrona' ),
-				'type'  => Controls_Manager::SLIDER,
+				'label'      => esc_html__( 'Max Height', 'petrona' ),
+				'type'       => Controls_Manager::SLIDER,
 				'size_units' => array( 'px', 'vh' ),
-				'range' => array(
+				'range'      => array(
 					'px' => array(
 						'min' => 100,
 						'max' => 500,
@@ -1534,10 +1534,10 @@ class Techt_Nav_Menu extends Techt_Base {
 						'max' => 100,
 					),
 				),
-				'selectors' => array(
+				'selectors'  => array(
 					'(mobile){{WRAPPER}} .techt-nav' => 'max-height: {{SIZE}}{{UNIT}};',
 				),
-				'condition' => array(
+				'condition'  => array(
 					'mobile_menu_layout' => 'full-width',
 				),
 			)
@@ -1546,8 +1546,8 @@ class Techt_Nav_Menu extends Techt_Base {
 		$this->add_control(
 			'mobile_menu_bg_color',
 			array(
-				'label' => esc_html__( 'Background color', 'petrona' ),
-				'type'  => Controls_Manager::COLOR,
+				'label'     => esc_html__( 'Background color', 'petrona' ),
+				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
 					'(mobile){{WRAPPER}} .techt-nav' => 'background-color: {{VALUE}};',
 				),
@@ -1568,8 +1568,8 @@ class Techt_Nav_Menu extends Techt_Base {
 		$this->add_control(
 			'mobile_menu_text_color',
 			array(
-				'label' => esc_html__( 'Text Color', 'petrona' ),
-				'type' => Controls_Manager::COLOR,
+				'label'     => esc_html__( 'Text Color', 'petrona' ),
+				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
 					'(mobile){{WRAPPER}} .techt-mobile-menu .menu-item-link' => 'color: {{VALUE}}',
 				),
@@ -1586,8 +1586,8 @@ class Techt_Nav_Menu extends Techt_Base {
 		$this->add_control(
 			'mobile_close_icon_heading',
 			array(
-				'label' => esc_html__( 'Close icon', 'petrona' ),
-				'type'  => Controls_Manager::HEADING,
+				'label'     => esc_html__( 'Close icon', 'petrona' ),
+				'type'      => Controls_Manager::HEADING,
 				'separator' => 'before',
 				'condition' => array(
 					'mobile_menu_layout' => array(
@@ -1601,8 +1601,8 @@ class Techt_Nav_Menu extends Techt_Base {
 		$this->add_control(
 			'mobile_close_icon_color',
 			array(
-				'label' => esc_html__( 'Color', 'petrona' ),
-				'type'  => Controls_Manager::COLOR,
+				'label'     => esc_html__( 'Color', 'petrona' ),
+				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
 					'{{WRAPPER}} .techt-nav__mobile-close-btn' => 'color: {{VALUE}};',
 				),
@@ -1618,19 +1618,19 @@ class Techt_Nav_Menu extends Techt_Base {
 		$this->add_control(
 			'mobile_close_icon_font_size',
 			array(
-				'label' => esc_html__( 'Font size', 'petrona' ),
-				'type'  => Controls_Manager::SLIDER,
+				'label'      => esc_html__( 'Font size', 'petrona' ),
+				'type'       => Controls_Manager::SLIDER,
 				'size_units' => array( 'px' ),
-				'range' => array(
+				'range'      => array(
 					'px' => array(
 						'min' => 10,
 						'max' => 100,
 					),
 				),
-				'selectors' => array(
+				'selectors'  => array(
 					'{{WRAPPER}} .techt-nav__mobile-close-btn' => 'font-size: {{SIZE}}{{UNIT}};',
 				),
-				'condition' => array(
+				'condition'  => array(
 					'mobile_menu_layout' => array(
 						'left-side',
 						'right-side',
@@ -1649,18 +1649,20 @@ class Techt_Nav_Menu extends Techt_Base {
 	 */
 	public function dropdown_arrow_icons_list() {
 
-		return apply_filters( 'techt-elements/nav-menu/dropdown-icons', array(
-			'fa fa-angle-down'          => esc_html__( 'Angle', 'petrona' ),
-			'fa fa-angle-double-down'   => esc_html__( 'Angle Double', 'petrona' ),
-			'fa fa-chevron-down'        => esc_html__( 'Chevron', 'petrona' ),
-			'fa fa-chevron-circle-down' => esc_html__( 'Chevron Circle', 'petrona' ),
-			'fa fa-caret-down'          => esc_html__( 'Caret', 'petrona' ),
-			'fa fa-plus'                => esc_html__( 'Plus', 'petrona' ),
-			'fa fa-plus-square-o'       => esc_html__( 'Plus Square', 'petrona' ),
-			'fa fa-plus-circle'         => esc_html__( 'Plus Circle', 'petrona' ),
-			''                          => esc_html__( 'None', 'petrona' ),
-		) );
-
+		return apply_filters(
+			'techt-elements/nav-menu/dropdown-icons',
+			array(
+				'fa fa-angle-down'          => esc_html__( 'Angle', 'petrona' ),
+				'fa fa-angle-double-down'   => esc_html__( 'Angle Double', 'petrona' ),
+				'fa fa-chevron-down'        => esc_html__( 'Chevron', 'petrona' ),
+				'fa fa-chevron-circle-down' => esc_html__( 'Chevron Circle', 'petrona' ),
+				'fa fa-caret-down'          => esc_html__( 'Caret', 'petrona' ),
+				'fa fa-plus'                => esc_html__( 'Plus', 'petrona' ),
+				'fa fa-plus-square-o'       => esc_html__( 'Plus Square', 'petrona' ),
+				'fa fa-plus-circle'         => esc_html__( 'Plus Circle', 'petrona' ),
+				''                          => esc_html__( 'None', 'petrona' ),
+			)
+		);
 	}
 
 	/**
@@ -1676,7 +1678,7 @@ class Techt_Nav_Menu extends Techt_Base {
 		return $menus;
 	}
 
-	 /**
+	/**
 	 * Add icon control
 	 *
 	 * @param string $id
@@ -1690,7 +1692,7 @@ class Techt_Nav_Menu extends Techt_Base {
 			$_id = $id; // old control id
 			$id  = $this->__new_icon_prefix . $id;
 
-			$args['type'] = Controls_Manager::ICONS;
+			$args['type']             = Controls_Manager::ICONS;
 			$args['fa4compatibility'] = $_id;
 
 			unset( $args['file'] );
@@ -1751,8 +1753,7 @@ class Techt_Nav_Menu extends Techt_Base {
 
 				$icon_html = ob_get_clean();
 			}
-
-		} else if ( ! empty( $settings[ $setting ] ) ) {
+		} elseif ( ! empty( $settings[ $setting ] ) ) {
 
 			if ( empty( $icon_class ) ) {
 				$icon_class = $settings[ $setting ];
@@ -1806,7 +1807,7 @@ class Techt_Nav_Menu extends Techt_Base {
 		if ( ! $settings['nav_menu'] ) {
 			return;
 		}
-		
+
 		$trigger_visible = filter_var( $settings['mobile_trigger_visible'], FILTER_VALIDATE_BOOLEAN );
 		$trigger_align   = $settings['mobile_trigger_alignment'];
 
@@ -1832,7 +1833,7 @@ class Techt_Nav_Menu extends Techt_Base {
 				$this->add_render_attribute( 'nav-menu', 'class', 'techt-nav--vertical-sub-' . esc_attr( $settings['dropdown_position'] ) );
 			}
 		}
-		
+
 		$menu_html = '<div ' . $this->get_render_attribute_string( 'nav-menu' ) . '>%3$s</div>';
 
 		if ( $trigger_visible && in_array( $settings['mobile_menu_layout'], array( 'left-side', 'right-side' ) ) ) {
@@ -1841,10 +1842,10 @@ class Techt_Nav_Menu extends Techt_Base {
 			$menu_html = '<div ' . $this->get_render_attribute_string( 'nav-menu' ) . '>%3$s' . $close_btn . '</div>';
 		}
 
-		if( is_singular( array('page', 'attachment', 'post') ) ){
+		if ( is_singular( array( 'page', 'attachment', 'post' ) ) ) {
 			$current_obj = get_queried_object();
-			$menu = \Techt_Utility::meta_options(['header_page_menu', $current_obj->ID]) ? \Techt_Utility::meta_options(['header_page_menu', $current_obj->ID]) : $settings['nav_menu'];
-		}else{
+			$menu        = \Techt_Utility::meta_options( array( 'header_page_menu', $current_obj->ID ) ) ? \Techt_Utility::meta_options( array( 'header_page_menu', $current_obj->ID ) ) : $settings['nav_menu'];
+		} else {
 			$menu = $settings['nav_menu'];
 		}
 
@@ -1852,19 +1853,19 @@ class Techt_Nav_Menu extends Techt_Base {
 			'menu'            => $menu,
 			'fallback_cb'     => '',
 			'items_wrap'      => $menu_html,
-			'walker'          => new \Techt_Nav_Walker,
+			'walker'          => new \Techt_Nav_Walker(),
 			'widget_settings' => array(
 				'dropdown_icon'   => $settings['dropdown_icon'],
 				'show_items_desc' => $settings['show_items_desc'],
 			),
 		);
-		
+
 		echo '<div ' . $this->get_render_attribute_string( 'nav-wrapper' ) . '>';
-			if ( $trigger_visible ) {
-				include untrailingslashit( TECHT_MADULES_PATH ) . '/public/elementor/templates/nav-menu/mobile-trigger.php';
-			}
+		if ( $trigger_visible ) {
+			include untrailingslashit( TECHT_MADULES_PATH ) . '/public/elementor/templates/nav-menu/mobile-trigger.php';
+		}
 			wp_nav_menu( $args );
-		echo '</div>';	
+		echo '</div>';
 	}
 }
 Plugin::instance()->widgets_manager->register( new Techt_Nav_Menu() );

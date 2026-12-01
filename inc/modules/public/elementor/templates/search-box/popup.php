@@ -15,9 +15,11 @@ if ( isset( $settings['popup_show_effect'] ) ) {
 }
 ?>
 <div <?php $this->print_render_attribute_string( 'techt-search-popup' ); ?>>
-	<div class="techt-search__popup-content"><?php
+	<div class="techt-search__popup-content">
+	<?php
 		require $this->get_widget_template( 'form' );
 		require $this->get_widget_template( 'popup-close' );
-	?></div>
+	?>
+	</div>
 </div>
 <?php require $this->get_widget_template( 'popup-trigger' ); ?>

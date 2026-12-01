@@ -35,6 +35,5 @@ function run_techt_core() {
 
 	$plugin = new Techt_Core();
 	$plugin->run();
-
 }
 run_techt_core();

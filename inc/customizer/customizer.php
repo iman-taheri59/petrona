@@ -8,19 +8,19 @@
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
-if(! class_exists( 'Techt_Customizer' ) ) {
+if ( ! class_exists( 'Techt_Customizer' ) ) {
 	/**
 	 * The Petrona Customizer Settings
 	 */
-	class Techt_Customizer  {
+	class Techt_Customizer {
 
 		private static $_instance = null;
 
 		public static function instance() {
-		    if ( is_null( self::$_instance ) ) {
-		        self::$_instance = new self();
-		    }
-		    return self::$_instance;
+			if ( is_null( self::$_instance ) ) {
+				self::$_instance = new self();
+			}
+			return self::$_instance;
 		}
 
 		/**
@@ -30,19 +30,19 @@ if(! class_exists( 'Techt_Customizer' ) ) {
 		 */
 		public function __construct() {
 			//add customizer settings control
-			add_filter( 'techt_filter_features', array( $this, 'techt_filter_features') );
+			add_filter( 'techt_filter_features', array( $this, 'techt_filter_features' ) );
 
 			//includes all files of controls
-			add_action( 'after_setup_theme', array($this, 'techt_include_features'), 0 );
+			add_action( 'after_setup_theme', array( $this, 'techt_include_features' ), 0 );
 
 			//Include JS Controls Types
-			add_action( 'customize_register', array($this, 'techt_register_control_types'), 0 );
+			add_action( 'customize_register', array( $this, 'techt_register_control_types' ), 0 );
 
 			//Include Preview Unit JS
-			add_action( 'customize_preview_init', array($this, 'techt_customize_preview_js') );
+			add_action( 'customize_preview_init', array( $this, 'techt_customize_preview_js' ) );
 
 			//Include Controls Scripts
-			add_action( 'customize_controls_enqueue_scripts', array($this, 'techt_panels_js') );
+			add_action( 'customize_controls_enqueue_scripts', array( $this, 'techt_panels_js' ) );
 		}
 
 		/**
@@ -58,9 +58,10 @@ if(! class_exists( 'Techt_Customizer' ) ) {
 				'customizer-repeater/class/class-customizer-repeater-control',
 				'customizer-column-range/class-columns-customize-control-range',
 			);
-			
+
 			return array_merge(
-				$array, $files_to_load
+				$array,
+				$files_to_load
 			);
 		}
 
@@ -73,7 +74,7 @@ if(! class_exists( 'Techt_Customizer' ) ) {
 			$techt_allowed_phps = array();
 			$techt_allowed_phps = apply_filters( 'techt_filter_features', $techt_allowed_phps );
 			foreach ( $techt_allowed_phps as $file ) {
-				$techt_file_to_include = get_template_part('/inc/customizer/'. $file );
+				$techt_file_to_include = get_template_part( '/inc/customizer/' . $file );
 			}
 		}
 
@@ -85,11 +86,11 @@ if(! class_exists( 'Techt_Customizer' ) ) {
 		 * @return void
 		 */
 		public function techt_register_control_types( $wp_customize ) {
-			get_template_part('inc/customizer/customizer-range-value/class/class-customizer-range-value-control');
-			get_template_part('inc/customizer/customizer-select-multiple/class/class-select-multiple');
-			get_template_part('inc/customizer/customizer-dimensions/class-control-dimensions');
-			get_template_part('inc/customizer/heading/class-control-heading');
-			get_template_part('inc/customizer/customizer-sortable/class-control-sortable');
+			get_template_part( 'inc/customizer/customizer-range-value/class/class-customizer-range-value-control' );
+			get_template_part( 'inc/customizer/customizer-select-multiple/class/class-select-multiple' );
+			get_template_part( 'inc/customizer/customizer-dimensions/class-control-dimensions' );
+			get_template_part( 'inc/customizer/heading/class-control-heading' );
+			get_template_part( 'inc/customizer/customizer-sortable/class-control-sortable' );
 
 			// Register JS control types.
 			$wp_customize->register_control_type( 'Techt_Select_Multiple' );
@@ -107,7 +108,7 @@ if(! class_exists( 'Techt_Customizer' ) ) {
 		 * @return void
 		 */
 		public function techt_customize_preview_js() {
-		    wp_enqueue_script('customize-preview', get_theme_file_uri( '/assets/custom/customize-preview.js' ), array("jquery"), '1.0', true);
+			wp_enqueue_script( 'customize-preview', get_theme_file_uri( '/assets/custom/customize-preview.js' ), array( 'jquery' ), '1.0', true );
 		}
 
 		/**
@@ -118,8 +119,8 @@ if(! class_exists( 'Techt_Customizer' ) ) {
 		 * @return void
 		 */
 		public function techt_panels_js() {
-		    wp_enqueue_script('techt-customize-controls', get_theme_file_uri( '/assets/custom/customize-controls.js' ), array("jquery"), '1.0', true);
-		    wp_enqueue_style('techt-customize-controls', get_theme_file_uri( '/assets/custom/customize-control.css' ), null );
+			wp_enqueue_script( 'techt-customize-controls', get_theme_file_uri( '/assets/custom/customize-controls.js' ), array( 'jquery' ), '1.0', true );
+			wp_enqueue_style( 'techt-customize-controls', get_theme_file_uri( '/assets/custom/customize-control.css' ), null );
 		}
 	}
 }

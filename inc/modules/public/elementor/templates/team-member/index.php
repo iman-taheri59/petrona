@@ -2,8 +2,8 @@
 /**
  * Team Member main template
  */
-$cover_hint = $this->get_settings_for_display( 'cover_like_hint' );
-$hint_corner = $this->get_settings_for_display( 'use_hint_corner' );
+$cover_hint    = $this->get_settings_for_display( 'cover_like_hint' );
+$hint_corner   = $this->get_settings_for_display( 'use_hint_corner' );
 $show_on_hover = $this->get_settings_for_display( 'show_on_hover' );
 
 $classes_list[] = 'techt-team-member';
@@ -26,19 +26,25 @@ $classes = implode( ' ', $classes_list );
 <div class="<?php echo $classes; ?>">
 	<div class="techt-team-member__inner">
 		<div class="techt-team-member__image">
-			<div class="techt-team-member__cover"><?php
+			<div class="techt-team-member__cover">
+			<?php
 				echo $this->_generate_name( true );
 				echo $this->_generate_position( true );
 				echo $this->_generate_description( true );
 				echo $this->_generate_social_icon_list( true );
-				echo $this->_generate_action_button( true ); ?></div>
+				echo $this->_generate_action_button( true );
+			?>
+				</div>
 			<?php echo $this->_get_member_image(); ?>
 		</div>
-		<div class="techt-team-member__content"><?php
+		<div class="techt-team-member__content">
+		<?php
 			echo $this->_generate_name();
 			echo $this->_generate_position();
 			echo $this->_generate_description();
 			echo $this->_generate_social_icon_list();
-			echo $this->_generate_action_button(); ?></div>
+			echo $this->_generate_action_button();
+		?>
+			</div>
 	</div>
 </div>

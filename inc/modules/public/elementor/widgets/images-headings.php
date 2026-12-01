@@ -4,7 +4,9 @@ namespace Elementor;
 
 use Elementor\Core\Kits\Documents\Tabs\Global_Typography;
 
-if (!defined('ABSPATH')) exit; // Exit if accessed directly
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly
+}
 
 /**
  * Techt Bubble Header
@@ -13,27 +15,23 @@ if (!defined('ABSPATH')) exit; // Exit if accessed directly
  *
  * @since 1.0
  */
-class Techt_Image_heading_Widget extends Widget_Base
-{
+class Techt_Image_heading_Widget extends Widget_Base {
 
-	public function get_name()
-	{
+
+	public function get_name() {
 		return 'techt-image-headings';
 	}
 
-	public function get_title()
-	{
-		return esc_html__('Image Headings', 'petrona');
+	public function get_title() {
+		return esc_html__( 'Image Headings', 'petrona' );
 	}
 
-	public function get_icon()
-	{
+	public function get_icon() {
 		return 'eicon-heading';
 	}
 
-	public function get_categories()
-	{
-		return ['techt-category'];
+	public function get_categories() {
+		return array( 'techt-category' );
 	}
 
 	/**
@@ -41,98 +39,97 @@ class Techt_Image_heading_Widget extends Widget_Base
 	 *
 	 * @since 1.0
 	 */
-	protected function register_controls()
-	{
+	protected function register_controls() {
 
 		$this->start_controls_section(
 			'social_info_section',
-			[
-				'label' => esc_html__('Headings', 'petrona'),
-				'tab' => Controls_Manager::TAB_CONTENT,
-			]
+			array(
+				'label' => esc_html__( 'Headings', 'petrona' ),
+				'tab'   => Controls_Manager::TAB_CONTENT,
+			)
 		);
 
 		$this->add_control(
 			'main_heading',
-			[
-				'label'       => esc_html__('Heading', 'petrona'),
+			array(
+				'label'       => esc_html__( 'Heading', 'petrona' ),
 				'type'        => Controls_Manager::TEXTAREA,
-				'dynamic'     => ['active' => true],
-				'placeholder' => esc_html__('Enter your main heading here', 'petrona'),
-				'default'     => esc_html__('Heading', 'petrona'),
-			]
+				'dynamic'     => array( 'active' => true ),
+				'placeholder' => esc_html__( 'Enter your main heading here', 'petrona' ),
+				'default'     => esc_html__( 'Heading', 'petrona' ),
+			)
 		);
 
 		$this->add_control(
 			'heading_backgrounds',
-			[
-				'label'       => esc_html__('Heading Background', 'petrona'),
-				'type' => Controls_Manager::MEDIA,
-				'dynamic' => [
+			array(
+				'label'   => esc_html__( 'Heading Background', 'petrona' ),
+				'type'    => Controls_Manager::MEDIA,
+				'dynamic' => array(
 					'active' => true,
-				],
-				'default' => [
+				),
+				'default' => array(
 					'url' => Utils::get_placeholder_image_src(),
-				],
-			]
+				),
+			)
 		);
 
 		$this->end_controls_section();
 
 		$this->start_controls_section(
 			'section_style_main_heading',
-			[
-				'label'     => esc_html__('Main Heading', 'petrona'),
+			array(
+				'label'     => esc_html__( 'Main Heading', 'petrona' ),
 				'tab'       => Controls_Manager::TAB_STYLE,
-				'condition' => [
+				'condition' => array(
 					'main_heading!' => '',
-				],
-			]
+				),
+			)
 		);
 
 		$this->add_group_control(
 			Group_Control_Typography::get_type(),
-			[
+			array(
 				'name'     => 'main_heading_typography',
-				'global' => [
+				'global'   => array(
 					'default' => Global_Typography::TYPOGRAPHY_ACCENT,
-				],
+				),
 				'selector' => '{{WRAPPER}} .techt-image-headings',
-			]
+			)
 		);
 		$this->add_control(
 			'mouse_effects',
-			[
-				'label' => esc_html__('Mouse Effects', 'petrona'),
-				'type' => Controls_Manager::SWITCHER,
-				'label_on' => esc_html__('Yes', 'petrona'),
-				'label_off' => esc_html__('No', 'petrona'),
+			array(
+				'label'        => esc_html__( 'Mouse Effects', 'petrona' ),
+				'type'         => Controls_Manager::SWITCHER,
+				'label_on'     => esc_html__( 'Yes', 'petrona' ),
+				'label_off'    => esc_html__( 'No', 'petrona' ),
 				'return_value' => 'yes',
-				'default' => 'no',
-			]
+				'default'      => 'no',
+			)
 		);
 
 		$this->add_responsive_control(
 			'align',
-			[
-				'label'   => esc_html__('Alignment', 'petrona'),
+			array(
+				'label'   => esc_html__( 'Alignment', 'petrona' ),
 				'type'    => Controls_Manager::CHOOSE,
-				'options' => [
-					'left' => [
-						'title' => esc_html__('Left', 'petrona'),
+				'options' => array(
+					'left'   => array(
+						'title' => esc_html__( 'Left', 'petrona' ),
 						'icon'  => 'fa fa-align-left',
-					],
-					'center' => [
-						'title' => esc_html__('Center', 'petrona'),
+					),
+					'center' => array(
+						'title' => esc_html__( 'Center', 'petrona' ),
 						'icon'  => 'fa fa-align-center',
-					],
-					'right' => [
-						'title' => esc_html__('Right', 'petrona'),
+					),
+					'right'  => array(
+						'title' => esc_html__( 'Right', 'petrona' ),
 						'icon'  => 'fa fa-align-right',
-					],
-				],
+					),
+				),
 				'default' => 'center',
-			]
+			)
 		);
 
 		$this->end_controls_section();
@@ -144,25 +141,24 @@ class Techt_Image_heading_Widget extends Widget_Base
 	 *
 	 * @since 1.0
 	 */
-	protected function render()
-	{
-		$settings = $this->get_settings_for_display();
+	protected function render() {
+		$settings      = $this->get_settings_for_display();
 		$alignHeadings = $settings['align'];
 
-		if ($alignHeadings == 'left') {
+		if ( $alignHeadings == 'left' ) {
 			$alignClass = 'text-left';
-		} elseif ($alignHeadings == 'center') {
+		} elseif ( $alignHeadings == 'center' ) {
 			$alignClass = 'text-center';
-		} elseif ($alignHeadings == 'right') {
+		} elseif ( $alignHeadings == 'right' ) {
 			$alignClass = 'text-right';
 		} else {
 			$alignClass = 'text-center';
 		} ?>
-		<div class="techt-image-title techt-title-heading <?php echo esc_attr($alignClass); ?>" data-mouse="<?php echo esc_attr($settings['mouse_effects']); ?>">
-			<h2 class="techt-image-headings techt-title" style="background-image: url(<?php echo esc_url($settings['heading_backgrounds']['url']); ?>)"><?php echo esc_html($settings['main_heading']); ?></h2>
+		<div class="techt-image-title techt-title-heading <?php echo esc_attr( $alignClass ); ?>" data-mouse="<?php echo esc_attr( $settings['mouse_effects'] ); ?>">
+			<h2 class="techt-image-headings techt-title" style="background-image: url(<?php echo esc_url( $settings['heading_backgrounds']['url'] ); ?>)"><?php echo esc_html( $settings['main_heading'] ); ?></h2>
 		</div>
-<?php
+		<?php
 	}
 }
 
-Plugin::instance()->widgets_manager->register(new Techt_Image_heading_Widget());
+Plugin::instance()->widgets_manager->register( new Techt_Image_heading_Widget() );

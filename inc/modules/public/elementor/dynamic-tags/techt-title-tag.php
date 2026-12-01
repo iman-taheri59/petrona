@@ -1,5 +1,5 @@
 <?php
-Class Techt_Title_Tag extends \Elementor\Core\DynamicTags\Tag {
+class Techt_Title_Tag extends \Elementor\Core\DynamicTags\Tag {
 
 	/**
 	* Get Name
@@ -28,7 +28,7 @@ Class Techt_Title_Tag extends \Elementor\Core\DynamicTags\Tag {
 	public function get_title() {
 		return esc_html__( 'Post Title', 'petrona' );
 	}
-   
+
 	/**
 	* Get Group
 	*
@@ -54,7 +54,7 @@ Class Techt_Title_Tag extends \Elementor\Core\DynamicTags\Tag {
 	* @return array
 	*/
 	public function get_categories() {
-		return [ \Elementor\Modules\DynamicTags\Module::TEXT_CATEGORY ];
+		return array( \Elementor\Modules\DynamicTags\Module::TEXT_CATEGORY );
 	}
 
 	/**

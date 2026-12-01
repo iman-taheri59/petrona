@@ -11,7 +11,9 @@ use Elementor\Core\Kits\Documents\Tabs\Global_Colors;
 use Elementor\Widget_Base;
 use Elementor\Modules\DynamicTags\Module as TagsModule;
 
-if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly
+}
 
 class Techt_Service_Pricing extends Techt_Base {
 
@@ -46,7 +48,7 @@ class Techt_Service_Pricing extends Techt_Base {
 		return $scripts;
 	}
 
-	
+
 	public function get_categories() {
 		return array( 'techt-category' );
 	}
@@ -171,9 +173,9 @@ class Techt_Service_Pricing extends Techt_Base {
 		$this->add_control(
 			'featured_badge',
 			array(
-				'label'   => esc_html__( 'Featured Badge', 'petrona' ),
-				'type'    => Controls_Manager::MEDIA,
-				'default' => array(
+				'label'     => esc_html__( 'Featured Badge', 'petrona' ),
+				'type'      => Controls_Manager::MEDIA,
+				'default'   => array(
 					'url' => TECHT_MADULES_URL . '/public/assets/images/placeholder-badge.svg',
 				),
 				'condition' => array(
@@ -185,10 +187,10 @@ class Techt_Service_Pricing extends Techt_Base {
 		$this->add_control(
 			'featured_position',
 			array(
-				'label'   => esc_html__( 'Featured Position', 'petrona' ),
-				'type'    => Controls_Manager::SELECT,
-				'default' => 'right',
-				'options' => array(
+				'label'     => esc_html__( 'Featured Position', 'petrona' ),
+				'type'      => Controls_Manager::SELECT,
+				'default'   => 'right',
+				'options'   => array(
 					'left'  => esc_html__( 'Left', 'petrona' ),
 					'right' => esc_html__( 'Right', 'petrona' ),
 				),
@@ -209,7 +211,7 @@ class Techt_Service_Pricing extends Techt_Base {
 						'min' => -200,
 						'max' => 200,
 					),
-					'%' => array(
+					'%'  => array(
 						'min' => -50,
 						'max' => 50,
 					),
@@ -218,9 +220,9 @@ class Techt_Service_Pricing extends Techt_Base {
 						'max' => 50,
 					),
 				),
-				'condition' => array(
+				'condition'  => array(
 					'featured_position' => 'left',
-					'featured' => 'yes',
+					'featured'          => 'yes',
 				),
 				'selectors'  => array(
 					'{{WRAPPER}} .service-pricing__badge' => 'left: {{SIZE}}{{UNIT}}; right: auto;',
@@ -239,7 +241,7 @@ class Techt_Service_Pricing extends Techt_Base {
 						'min' => -200,
 						'max' => 200,
 					),
-					'%' => array(
+					'%'  => array(
 						'min' => -50,
 						'max' => 50,
 					),
@@ -248,9 +250,9 @@ class Techt_Service_Pricing extends Techt_Base {
 						'max' => 50,
 					),
 				),
-				'condition' => array(
+				'condition'  => array(
 					'featured_position' => 'right',
-					'featured' => 'yes',
+					'featured'          => 'yes',
 				),
 				'selectors'  => array(
 					'{{WRAPPER}} .service-pricing__badge' => 'right: {{SIZE}}{{UNIT}}; left: auto;',
@@ -269,7 +271,7 @@ class Techt_Service_Pricing extends Techt_Base {
 						'min' => -200,
 						'max' => 200,
 					),
-					'%' => array(
+					'%'  => array(
 						'min' => -50,
 						'max' => 50,
 					),
@@ -281,7 +283,7 @@ class Techt_Service_Pricing extends Techt_Base {
 				'selectors'  => array(
 					'{{WRAPPER}} .service-pricing__badge' => 'top: {{SIZE}}{{UNIT}};',
 				),
-				'condition' => array(
+				'condition'  => array(
 					'featured' => 'yes',
 				),
 			)
@@ -382,9 +384,9 @@ class Techt_Service_Pricing extends Techt_Base {
 		$this->add_control(
 			'features_list',
 			array(
-				'type'    => Controls_Manager::REPEATER,
-				'fields'  => $repeater->get_controls(),
-				'default' => array(
+				'type'        => Controls_Manager::REPEATER,
+				'fields'      => $repeater->get_controls(),
+				'default'     => array(
 					array(
 						'item_text'     => esc_html__( 'Feature #1', 'petrona' ),
 						'item_included' => 'item-included',
@@ -535,9 +537,9 @@ class Techt_Service_Pricing extends Techt_Base {
 		$this->add_control(
 			'button_icon_position',
 			array(
-				'label'   => esc_html__( 'Icon Position', 'petrona' ),
-				'type'    => Controls_Manager::SELECT,
-				'options' => array(
+				'label'       => esc_html__( 'Icon Position', 'petrona' ),
+				'type'        => Controls_Manager::SELECT,
+				'options'     => array(
 					'left'  => esc_html__( 'Before Text', 'petrona' ),
 					'right' => esc_html__( 'After Text', 'petrona' ),
 				),
@@ -626,10 +628,10 @@ class Techt_Service_Pricing extends Techt_Base {
 		$this->add_control(
 			'tooltip_arrow_type',
 			array(
-				'label'   => esc_html__( 'Arrow Type', 'petrona' ),
-				'type'    => Controls_Manager::SELECT,
-				'default' => 'sharp',
-				'options' => array(
+				'label'     => esc_html__( 'Arrow Type', 'petrona' ),
+				'type'      => Controls_Manager::SELECT,
+				'default'   => 'sharp',
+				'options'   => array(
 					'sharp' => esc_html__( 'Sharp', 'petrona' ),
 					'round' => esc_html__( 'Round', 'petrona' ),
 				),
@@ -642,10 +644,10 @@ class Techt_Service_Pricing extends Techt_Base {
 		$this->add_control(
 			'tooltip_arrow_size',
 			array(
-				'label'   => esc_html__( 'Arrow Size', 'petrona' ),
-				'type'    => Controls_Manager::SELECT,
-				'default' => 'scale(1)',
-				'options' => array(
+				'label'     => esc_html__( 'Arrow Size', 'petrona' ),
+				'type'      => Controls_Manager::SELECT,
+				'default'   => 'scale(1)',
+				'options'   => array(
 					'scale(1)'     => esc_html__( 'Normal', 'petrona' ),
 					'scale(0.75)'  => esc_html__( 'Small', 'petrona' ),
 					'scaleX(0.75)' => esc_html__( 'Skinny', 'petrona' ),
@@ -666,14 +668,14 @@ class Techt_Service_Pricing extends Techt_Base {
 				'size_units' => array(
 					'ms',
 				),
-				'range' => array(
+				'range'      => array(
 					'ms' => array(
 						'min'  => 100,
 						'max'  => 1000,
 						'step' => 100,
 					),
 				),
-				'default' => array(
+				'default'    => array(
 					'size' => 500,
 					'unit' => 'ms',
 				),
@@ -688,14 +690,14 @@ class Techt_Service_Pricing extends Techt_Base {
 				'size_units' => array(
 					'ms',
 				),
-				'range' => array(
+				'range'      => array(
 					'ms' => array(
 						'min'  => 100,
 						'max'  => 1000,
 						'step' => 100,
 					),
 				),
-				'default' => array(
+				'default'    => array(
 					'size' => 300,
 					'unit' => 'ms',
 				),
@@ -710,14 +712,14 @@ class Techt_Service_Pricing extends Techt_Base {
 				'size_units' => array(
 					'ms',
 				),
-				'range' => array(
+				'range'      => array(
 					'ms' => array(
 						'min'  => 0,
 						'max'  => 1000,
 						'step' => 100,
 					),
 				),
-				'default' => array(
+				'default'    => array(
 					'size' => 0,
 					'unit' => 'ms',
 				),
@@ -732,13 +734,13 @@ class Techt_Service_Pricing extends Techt_Base {
 				'size_units' => array(
 					'px',
 				),
-				'range' => array(
+				'range'      => array(
 					'px' => array(
-						'min'  => 0,
-						'max'  => 100,
+						'min' => 0,
+						'max' => 100,
 					),
 				),
-				'default' => array(
+				'default'    => array(
 					'size' => 15,
 					'unit' => 'px',
 				),
@@ -818,11 +820,11 @@ class Techt_Service_Pricing extends Techt_Base {
 						'step' => 100,
 					),
 				),
-				'default' => array(
+				'default'    => array(
 					'size' => 500,
 					'unit' => 'ms',
 				),
-				'condition' => array(
+				'condition'  => array(
 					'fold_enabled' => 'true',
 				),
 			)
@@ -831,10 +833,10 @@ class Techt_Service_Pricing extends Techt_Base {
 		$this->add_control(
 			'unfold_easing',
 			array(
-				'label'       => esc_html__( 'Easing', 'petrona' ),
-				'type'        => Controls_Manager::SELECT,
-				'default'     => 'easeOutBack',
-				'options'     => array(
+				'label'     => esc_html__( 'Easing', 'petrona' ),
+				'type'      => Controls_Manager::SELECT,
+				'default'   => 'easeOutBack',
+				'options'   => array(
 					'linear'        => 'Linear',
 					'easeOutSine'   => 'Sine',
 					'easeOutExpo'   => 'Expo',
@@ -876,11 +878,11 @@ class Techt_Service_Pricing extends Techt_Base {
 						'step' => 100,
 					),
 				),
-				'default' => array(
+				'default'    => array(
 					'size' => 300,
 					'unit' => 'ms',
 				),
-				'condition' => array(
+				'condition'  => array(
 					'fold_enabled' => 'true',
 				),
 			)
@@ -889,10 +891,10 @@ class Techt_Service_Pricing extends Techt_Base {
 		$this->add_control(
 			'fold_easing',
 			array(
-				'label'       => esc_html__( 'Easing', 'petrona' ),
-				'type'        => Controls_Manager::SELECT,
-				'default'     => 'easeOutSine',
-				'options'     => array(
+				'label'     => esc_html__( 'Easing', 'petrona' ),
+				'type'      => Controls_Manager::SELECT,
+				'default'   => 'easeOutSine',
+				'options'   => array(
 					'linear'        => 'Linear',
 					'easeOutSine'   => 'Sine',
 					'easeOutExpo'   => 'Expo',
@@ -928,24 +930,24 @@ class Techt_Service_Pricing extends Techt_Base {
 		$this->add_responsive_control(
 			'fold_button_alignment',
 			array(
-				'label'   => esc_html__( 'Alignment', 'petrona' ),
-				'type'    => Controls_Manager::CHOOSE,
-				'default' => 'center',
-				'options' => array(
-					'flex-start'    => array(
+				'label'     => esc_html__( 'Alignment', 'petrona' ),
+				'type'      => Controls_Manager::CHOOSE,
+				'default'   => 'center',
+				'options'   => array(
+					'flex-start' => array(
 						'title' => esc_html__( 'Start', 'petrona' ),
 						'icon'  => ! is_rtl() ? 'eicon-h-align-left' : 'eicon-h-align-right',
 					),
-					'center' => array(
+					'center'     => array(
 						'title' => esc_html__( 'Center', 'petrona' ),
 						'icon'  => 'eicon-h-align-center',
 					),
-					'flex-end' => array(
+					'flex-end'   => array(
 						'title' => esc_html__( 'End', 'petrona' ),
 						'icon'  => ! is_rtl() ? 'eicon-h-align-right' : 'eicon-h-align-left',
 					),
 				),
-				'selectors'  => array(
+				'selectors' => array(
 					'{{WRAPPER}} ' . $css_scheme['fold_trigger'] => 'justify-content: {{VALUE}};',
 				),
 			)
@@ -1076,9 +1078,9 @@ class Techt_Service_Pricing extends Techt_Base {
 						),
 					),
 					'color'  => array(
-						'global' => [
+						'global' => array(
 							'default' => Global_Colors::COLOR_TEXT,
-						],
+						),
 					),
 				),
 			)
@@ -1103,7 +1105,7 @@ class Techt_Service_Pricing extends Techt_Base {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', '%', 'em' ),
 				'selectors'  => array(
-					'{{WRAPPER}} '  . $css_scheme['table'] => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} ' . $css_scheme['table'] => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
 			)
 		);
@@ -1232,11 +1234,11 @@ class Techt_Service_Pricing extends Techt_Base {
 		$this->add_control(
 			'title_color',
 			array(
-				'label'  => esc_html__( 'Title Color', 'petrona' ),
-				'type'   => Controls_Manager::COLOR,
-				'global' => [
+				'label'     => esc_html__( 'Title Color', 'petrona' ),
+				'type'      => Controls_Manager::COLOR,
+				'global'    => array(
 					'default' => Global_Colors::COLOR_SECONDARY,
-				],
+				),
 				'selectors' => array(
 					'{{WRAPPER}} ' . $css_scheme['title'] => 'color: {{VALUE}}',
 				),
@@ -1247,9 +1249,9 @@ class Techt_Service_Pricing extends Techt_Base {
 			Group_Control_Typography::get_type(),
 			array(
 				'name'     => 'title_typography',
-				'global' => [
+				'global'   => array(
 					'default' => Global_Typography::TYPOGRAPHY_TEXT,
-				],
+				),
 				'selector' => '{{WRAPPER}} ' . $css_scheme['title'],
 			)
 		);
@@ -1266,11 +1268,11 @@ class Techt_Service_Pricing extends Techt_Base {
 		$this->add_control(
 			'subtitle_color',
 			array(
-				'label'  => esc_html__( 'Subtitle Color', 'petrona' ),
-				'type'   => Controls_Manager::COLOR,
-				'global' => [
+				'label'     => esc_html__( 'Subtitle Color', 'petrona' ),
+				'type'      => Controls_Manager::COLOR,
+				'global'    => array(
 					'default' => Global_Colors::COLOR_SECONDARY,
-				],
+				),
 				'selectors' => array(
 					'{{WRAPPER}} ' . $css_scheme['subtitle'] => 'color: {{VALUE}}',
 				),
@@ -1281,9 +1283,9 @@ class Techt_Service_Pricing extends Techt_Base {
 			Group_Control_Typography::get_type(),
 			array(
 				'name'     => 'subtitle_typography',
-				'global' => [
+				'global'   => array(
 					'default' => Global_Typography::TYPOGRAPHY_TEXT,
-				],
+				),
 				'selector' => '{{WRAPPER}}  ' . $css_scheme['subtitle'],
 			)
 		);
@@ -1295,20 +1297,20 @@ class Techt_Service_Pricing extends Techt_Base {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', '%', 'em' ),
 				'selectors'  => array(
-					'{{WRAPPER}} '  . $css_scheme['header'] => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} ' . $css_scheme['header'] => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
-				'separator' => 'before',
+				'separator'  => 'before',
 			)
 		);
 
 		$this->add_responsive_control(
 			'header_alignment',
 			array(
-				'label'   => esc_html__( 'Alignment', 'petrona' ),
-				'type'    => Controls_Manager::CHOOSE,
-				'default' => 'center',
-				'options' => array(
-					'left'    => array(
+				'label'     => esc_html__( 'Alignment', 'petrona' ),
+				'type'      => Controls_Manager::CHOOSE,
+				'default'   => 'center',
+				'options'   => array(
+					'left'   => array(
 						'title' => esc_html__( 'Left', 'petrona' ),
 						'icon'  => 'fa fa-align-left',
 					),
@@ -1316,12 +1318,12 @@ class Techt_Service_Pricing extends Techt_Base {
 						'title' => esc_html__( 'Center', 'petrona' ),
 						'icon'  => 'fa fa-align-center',
 					),
-					'right' => array(
+					'right'  => array(
 						'title' => esc_html__( 'Right', 'petrona' ),
 						'icon'  => 'fa fa-align-right',
 					),
 				),
-				'selectors'  => array(
+				'selectors' => array(
 					'{{WRAPPER}} ' . $css_scheme['header'] => 'text-align: {{VALUE}};',
 				),
 			)
@@ -1330,10 +1332,10 @@ class Techt_Service_Pricing extends Techt_Base {
 		$this->add_group_control(
 			Group_Control_Border::get_type(),
 			array(
-				'name'           => 'header_border',
-				'label'          => esc_html__( 'Border', 'petrona' ),
-				'placeholder'    => '1px',
-				'selector'       => '{{WRAPPER}} ' . $css_scheme['header'],
+				'name'        => 'header_border',
+				'label'       => esc_html__( 'Border', 'petrona' ),
+				'placeholder' => '1px',
+				'selector'    => '{{WRAPPER}} ' . $css_scheme['header'],
 			)
 		);
 
@@ -1368,9 +1370,9 @@ class Techt_Service_Pricing extends Techt_Base {
 				'selector'       => '{{WRAPPER}} ' . $css_scheme['icon'],
 				'fields_options' => array(
 					'box_font_color' => array(
-						'global' => [
+						'global' => array(
 							'default' => Global_Colors::COLOR_PRIMARY,
-						],
+						),
 					),
 				),
 			)
@@ -1399,18 +1401,18 @@ class Techt_Service_Pricing extends Techt_Base {
 				'selectors'  => array(
 					'{{WRAPPER}} ' . $css_scheme['icon_wrap'] => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
-				'separator' => 'before',
+				'separator'  => 'before',
 			)
 		);
 
 		$this->add_responsive_control(
 			'icon_box_alignment',
 			array(
-				'label'   => esc_html__( 'Alignment', 'petrona' ),
-				'type'    => Controls_Manager::CHOOSE,
-				'default' => 'center',
-				'options' => array(
-					'left'    => array(
+				'label'     => esc_html__( 'Alignment', 'petrona' ),
+				'type'      => Controls_Manager::CHOOSE,
+				'default'   => 'center',
+				'options'   => array(
+					'left'   => array(
 						'title' => esc_html__( 'Left', 'petrona' ),
 						'icon'  => 'fa fa-align-left',
 					),
@@ -1418,12 +1420,12 @@ class Techt_Service_Pricing extends Techt_Base {
 						'title' => esc_html__( 'Center', 'petrona' ),
 						'icon'  => 'fa fa-align-center',
 					),
-					'right' => array(
+					'right'  => array(
 						'title' => esc_html__( 'Right', 'petrona' ),
 						'icon'  => 'fa fa-align-right',
 					),
 				),
-				'selectors'  => array(
+				'selectors' => array(
 					'{{WRAPPER}} ' . $css_scheme['icon_wrap'] => 'text-align: {{VALUE}};',
 				),
 			)
@@ -1463,11 +1465,11 @@ class Techt_Service_Pricing extends Techt_Base {
 		$this->add_control(
 			'price_prefix_color',
 			array(
-				'label'  => esc_html__( 'Price Prefix Color', 'petrona' ),
-				'type'   => Controls_Manager::COLOR,
-				'global' => [
+				'label'     => esc_html__( 'Price Prefix Color', 'petrona' ),
+				'type'      => Controls_Manager::COLOR,
+				'global'    => array(
 					'default' => Global_Colors::COLOR_PRIMARY,
-				],
+				),
 				'selectors' => array(
 					'{{WRAPPER}} ' . $css_scheme['price_prefix'] => 'color: {{VALUE}}',
 				),
@@ -1478,9 +1480,9 @@ class Techt_Service_Pricing extends Techt_Base {
 			Group_Control_Typography::get_type(),
 			array(
 				'name'     => 'price_prefix_typography',
-				'global' => [
+				'global'   => array(
 					'default' => Global_Typography::TYPOGRAPHY_PRIMARY,
-				],
+				),
 				'selector' => '{{WRAPPER}}  ' . $css_scheme['price_prefix'],
 			)
 		);
@@ -1488,10 +1490,10 @@ class Techt_Service_Pricing extends Techt_Base {
 		$this->add_control(
 			'price_prefix_vertical_align',
 			array(
-				'label'   => esc_html__( 'Vertical Alignment', 'petrona' ),
-				'type'    => Controls_Manager::SELECT,
-				'options' => $this->verrtical_align_attr(),
-				'default' => 'baseline',
+				'label'     => esc_html__( 'Vertical Alignment', 'petrona' ),
+				'type'      => Controls_Manager::SELECT,
+				'options'   => $this->verrtical_align_attr(),
+				'default'   => 'baseline',
 				'selectors' => array(
 					'{{WRAPPER}} ' . $css_scheme['price_prefix'] => 'vertical-align: {{VALUE}};',
 				),
@@ -1501,13 +1503,13 @@ class Techt_Service_Pricing extends Techt_Base {
 		$this->add_control(
 			'price_prefix_dispaly',
 			array(
-				'label'   => esc_html__( 'Prefix Display', 'petrona' ),
-				'type'    => Controls_Manager::SELECT,
-				'options' => array(
+				'label'     => esc_html__( 'Prefix Display', 'petrona' ),
+				'type'      => Controls_Manager::SELECT,
+				'options'   => array(
 					'inline-block' => esc_html__( 'Inline', 'petrona' ),
 					'block'        => esc_html__( 'Block', 'petrona' ),
 				),
-				'default' => 'inline-block',
+				'default'   => 'inline-block',
 				'selectors' => array(
 					'{{WRAPPER}} ' . $css_scheme['price_prefix'] => 'display: {{VALUE}};',
 				),
@@ -1526,11 +1528,11 @@ class Techt_Service_Pricing extends Techt_Base {
 		$this->add_control(
 			'price_color',
 			array(
-				'label'  => esc_html__( 'Price Color', 'petrona' ),
-				'type'   => Controls_Manager::COLOR,
-				'global' => [
+				'label'     => esc_html__( 'Price Color', 'petrona' ),
+				'type'      => Controls_Manager::COLOR,
+				'global'    => array(
 					'default' => Global_Colors::COLOR_PRIMARY,
-				],
+				),
 				'selectors' => array(
 					'{{WRAPPER}} ' . $css_scheme['price_value'] => 'color: {{VALUE}}',
 				),
@@ -1540,11 +1542,11 @@ class Techt_Service_Pricing extends Techt_Base {
 		$this->add_group_control(
 			Group_Control_Typography::get_type(),
 			array(
-				'name'      => 'price_typography',
-				'global' => [
+				'name'     => 'price_typography',
+				'global'   => array(
 					'default' => Global_Colors::COLOR_PRIMARY,
-				],
-				'selector'  => '{{WRAPPER}}  ' . $css_scheme['price_value'],
+				),
+				'selector' => '{{WRAPPER}}  ' . $css_scheme['price_value'],
 			)
 		);
 
@@ -1560,11 +1562,11 @@ class Techt_Service_Pricing extends Techt_Base {
 		$this->add_control(
 			'price_suffix_color',
 			array(
-				'label'  => esc_html__( 'Price Suffix Color', 'petrona' ),
-				'type'   => Controls_Manager::COLOR,
-				'global' => [
+				'label'     => esc_html__( 'Price Suffix Color', 'petrona' ),
+				'type'      => Controls_Manager::COLOR,
+				'global'    => array(
 					'default' => Global_Colors::COLOR_PRIMARY,
-				],
+				),
 				'selectors' => array(
 					'{{WRAPPER}} ' . $css_scheme['price_suffix'] => 'color: {{VALUE}}',
 				),
@@ -1575,9 +1577,9 @@ class Techt_Service_Pricing extends Techt_Base {
 			Group_Control_Typography::get_type(),
 			array(
 				'name'     => 'price_suffix_typography',
-				'global' => [
+				'global'   => array(
 					'default' => Global_Typography::TYPOGRAPHY_TEXT,
-				],
+				),
 				'selector' => '{{WRAPPER}}  ' . $css_scheme['price_suffix'],
 			)
 		);
@@ -1585,10 +1587,10 @@ class Techt_Service_Pricing extends Techt_Base {
 		$this->add_control(
 			'price_suffix_vertical_align',
 			array(
-				'label'   => esc_html__( 'Vertical Alignment', 'petrona' ),
-				'type'    => Controls_Manager::SELECT,
-				'options' => $this->verrtical_align_attr(),
-				'default' => 'baseline',
+				'label'     => esc_html__( 'Vertical Alignment', 'petrona' ),
+				'type'      => Controls_Manager::SELECT,
+				'options'   => $this->verrtical_align_attr(),
+				'default'   => 'baseline',
 				'selectors' => array(
 					'{{WRAPPER}} ' . $css_scheme['price_suffix'] => 'vertical-align: {{VALUE}};',
 				),
@@ -1598,9 +1600,9 @@ class Techt_Service_Pricing extends Techt_Base {
 		$this->add_control(
 			'price_suffix_dispaly',
 			array(
-				'label'   => esc_html__( 'Suffix Display', 'petrona' ),
-				'type'    => Controls_Manager::SELECT,
-				'options' => array(
+				'label'     => esc_html__( 'Suffix Display', 'petrona' ),
+				'type'      => Controls_Manager::SELECT,
+				'options'   => array(
 					'inline-block' => esc_html__( 'Inline', 'petrona' ),
 					'block'        => esc_html__( 'Block', 'petrona' ),
 				),
@@ -1623,8 +1625,8 @@ class Techt_Service_Pricing extends Techt_Base {
 		$this->add_control(
 			'price_desc_color',
 			array(
-				'label' => esc_html__( 'Price Description Color', 'petrona' ),
-				'type'  => Controls_Manager::COLOR,
+				'label'     => esc_html__( 'Price Description Color', 'petrona' ),
+				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
 					'{{WRAPPER}} ' . $css_scheme['price_desc'] => 'color: {{VALUE}}',
 				),
@@ -1635,9 +1637,9 @@ class Techt_Service_Pricing extends Techt_Base {
 			Group_Control_Typography::get_type(),
 			array(
 				'name'     => 'price_desc_typography',
-				'global' => [
+				'global'   => array(
 					'default' => Global_Typography::TYPOGRAPHY_TEXT,
-				],
+				),
 				'selector' => '{{WRAPPER}}  ' . $css_scheme['price_desc'],
 			)
 		);
@@ -1645,9 +1647,9 @@ class Techt_Service_Pricing extends Techt_Base {
 		$this->add_control(
 			'price_desc_gap',
 			array(
-				'label' => esc_html__( 'Gap', 'petrona' ),
-				'type'  => Controls_Manager::SLIDER,
-				'range' => array(
+				'label'     => esc_html__( 'Gap', 'petrona' ),
+				'type'      => Controls_Manager::SLIDER,
+				'range'     => array(
 					'px' => array(
 						'min' => 0,
 						'max' => 30,
@@ -1668,7 +1670,7 @@ class Techt_Service_Pricing extends Techt_Base {
 				'selectors'  => array(
 					'{{WRAPPER}} ' . $css_scheme['price'] => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
-				'separator' => 'before',
+				'separator'  => 'before',
 			)
 		);
 
@@ -1697,11 +1699,11 @@ class Techt_Service_Pricing extends Techt_Base {
 		$this->add_responsive_control(
 			'price_alignment',
 			array(
-				'label'   => esc_html__( 'Alignment', 'petrona' ),
-				'type'    => Controls_Manager::CHOOSE,
-				'default' => 'center',
-				'options' => array(
-					'left'    => array(
+				'label'     => esc_html__( 'Alignment', 'petrona' ),
+				'type'      => Controls_Manager::CHOOSE,
+				'default'   => 'center',
+				'options'   => array(
+					'left'   => array(
 						'title' => esc_html__( 'Left', 'petrona' ),
 						'icon'  => 'fa fa-align-left',
 					),
@@ -1709,12 +1711,12 @@ class Techt_Service_Pricing extends Techt_Base {
 						'title' => esc_html__( 'Center', 'petrona' ),
 						'icon'  => 'fa fa-align-center',
 					),
-					'right' => array(
+					'right'  => array(
 						'title' => esc_html__( 'Right', 'petrona' ),
 						'icon'  => 'fa fa-align-right',
 					),
 				),
-				'selectors'  => array(
+				'selectors' => array(
 					'{{WRAPPER}} ' . $css_scheme['price'] => 'text-align: {{VALUE}};',
 				),
 			)
@@ -1780,9 +1782,9 @@ class Techt_Service_Pricing extends Techt_Base {
 			Group_Control_Typography::get_type(),
 			array(
 				'name'     => 'features_typography',
-				'global' => [
+				'global'   => array(
 					'default' => Global_Typography::TYPOGRAPHY_TEXT,
-				],
+				),
 				'selector' => '{{WRAPPER}}  ' . $css_scheme['features_item'],
 			)
 		);
@@ -1790,11 +1792,11 @@ class Techt_Service_Pricing extends Techt_Base {
 		$this->add_responsive_control(
 			'features_alignment',
 			array(
-				'label'   => esc_html__( 'Alignment', 'petrona' ),
-				'type'    => Controls_Manager::CHOOSE,
-				'default' => 'center',
-				'options' => array(
-					'left'    => array(
+				'label'     => esc_html__( 'Alignment', 'petrona' ),
+				'type'      => Controls_Manager::CHOOSE,
+				'default'   => 'center',
+				'options'   => array(
+					'left'   => array(
 						'title' => esc_html__( 'Left', 'petrona' ),
 						'icon'  => 'fa fa-align-left',
 					),
@@ -1802,12 +1804,12 @@ class Techt_Service_Pricing extends Techt_Base {
 						'title' => esc_html__( 'Center', 'petrona' ),
 						'icon'  => 'fa fa-align-center',
 					),
-					'right' => array(
+					'right'  => array(
 						'title' => esc_html__( 'Right', 'petrona' ),
 						'icon'  => 'fa fa-align-right',
 					),
 				),
-				'selectors'  => array(
+				'selectors' => array(
 					'{{WRAPPER}} ' . $css_scheme['features'] => 'text-align: {{VALUE}};',
 				),
 			)
@@ -1825,11 +1827,11 @@ class Techt_Service_Pricing extends Techt_Base {
 		$this->add_control(
 			'inc_features_color',
 			array(
-				'label'  => esc_html__( 'Color', 'petrona' ),
-				'type'   => Controls_Manager::COLOR,
-				'global' => [
+				'label'     => esc_html__( 'Color', 'petrona' ),
+				'type'      => Controls_Manager::COLOR,
+				'global'    => array(
 					'default' => Global_Colors::COLOR_SECONDARY,
-				],
+				),
 				'selectors' => array(
 					'{{WRAPPER}} ' . $css_scheme['included_item'] => 'color: {{VALUE}}',
 				),
@@ -1839,13 +1841,13 @@ class Techt_Service_Pricing extends Techt_Base {
 		$this->add_control(
 			'inc_bullet_icon_size',
 			array(
-				'label'   => esc_html__( 'Icon Size', 'petrona' ),
-				'type'    => Controls_Manager::SLIDER,
-				'default' => array(
+				'label'     => esc_html__( 'Icon Size', 'petrona' ),
+				'type'      => Controls_Manager::SLIDER,
+				'default'   => array(
 					'size' => 14,
 					'unit' => 'px',
 				),
-				'range' => array(
+				'range'     => array(
 					'px' => array(
 						'min' => 6,
 						'max' => 90,
@@ -1860,11 +1862,11 @@ class Techt_Service_Pricing extends Techt_Base {
 		$this->add_control(
 			'inc_bullet_color',
 			array(
-				'label'  => esc_html__( 'Bullet Color', 'petrona' ),
-				'type'   => Controls_Manager::COLOR,
-				'global' => [
+				'label'     => esc_html__( 'Bullet Color', 'petrona' ),
+				'type'      => Controls_Manager::COLOR,
+				'global'    => array(
 					'default' => Global_Colors::COLOR_ACCENT,
-				],
+				),
 				'selectors' => array(
 					'{{WRAPPER}} ' . $css_scheme['included_item'] . ' .item-bullet' => 'color: {{VALUE}}',
 				),
@@ -1883,11 +1885,11 @@ class Techt_Service_Pricing extends Techt_Base {
 		$this->add_control(
 			'exc_features_color',
 			array(
-				'label'  => esc_html__( 'Color', 'petrona' ),
-				'type'   => Controls_Manager::COLOR,
-				'global' => [
+				'label'     => esc_html__( 'Color', 'petrona' ),
+				'type'      => Controls_Manager::COLOR,
+				'global'    => array(
 					'default' => Global_Colors::COLOR_TEXT,
-				],
+				),
 				'selectors' => array(
 					'{{WRAPPER}} ' . $css_scheme['excluded_item'] => 'color: {{VALUE}}',
 				),
@@ -1897,13 +1899,13 @@ class Techt_Service_Pricing extends Techt_Base {
 		$this->add_control(
 			'exc_bullet_icon_size',
 			array(
-				'label'   => esc_html__( 'Icon Size', 'petrona' ),
-				'type'    => Controls_Manager::SLIDER,
-				'default' => array(
+				'label'     => esc_html__( 'Icon Size', 'petrona' ),
+				'type'      => Controls_Manager::SLIDER,
+				'default'   => array(
 					'size' => 14,
 					'unit' => 'px',
 				),
-				'range' => array(
+				'range'     => array(
 					'px' => array(
 						'min' => 6,
 						'max' => 90,
@@ -1918,11 +1920,11 @@ class Techt_Service_Pricing extends Techt_Base {
 		$this->add_control(
 			'exc_bullet_color',
 			array(
-				'label'  => esc_html__( 'Bullet Color', 'petrona' ),
-				'type'   => Controls_Manager::COLOR,
-				'global' => [
+				'label'     => esc_html__( 'Bullet Color', 'petrona' ),
+				'type'      => Controls_Manager::COLOR,
+				'global'    => array(
 					'default' => Global_Colors::COLOR_TEXT,
-				],
+				),
 				'selectors' => array(
 					'{{WRAPPER}} ' . $css_scheme['excluded_item'] . ' .item-bullet' => 'color: {{VALUE}}',
 				),
@@ -1932,10 +1934,10 @@ class Techt_Service_Pricing extends Techt_Base {
 		$this->add_control(
 			'exc_text_decoration',
 			array(
-				'label'   => esc_html__( 'Text Decoration', 'petrona' ),
-				'type'    => Controls_Manager::SELECT,
-				'default' => 'none',
-				'options' => array(
+				'label'     => esc_html__( 'Text Decoration', 'petrona' ),
+				'type'      => Controls_Manager::SELECT,
+				'default'   => 'none',
+				'options'   => array(
 					'none'         => esc_html__( 'None', 'petrona' ),
 					'line-through' => esc_html__( 'Line Through', 'petrona' ),
 				),
@@ -1969,15 +1971,15 @@ class Techt_Service_Pricing extends Techt_Base {
 		$this->add_control(
 			'features_divider_line',
 			array(
-				'label'   => esc_html__( 'Style', 'petrona' ),
-				'type'    => Controls_Manager::SELECT,
-				'options' => array(
+				'label'     => esc_html__( 'Style', 'petrona' ),
+				'type'      => Controls_Manager::SELECT,
+				'options'   => array(
 					'solid'  => esc_html__( 'Solid', 'petrona' ),
 					'double' => esc_html__( 'Double', 'petrona' ),
 					'dotted' => esc_html__( 'Dotted', 'petrona' ),
 					'dashed' => esc_html__( 'Dashed', 'petrona' ),
 				),
-				'default' => 'solid',
+				'default'   => 'solid',
 				'condition' => array(
 					'features_divider' => 'yes',
 				),
@@ -1990,11 +1992,11 @@ class Techt_Service_Pricing extends Techt_Base {
 		$this->add_control(
 			'features_divider_color',
 			array(
-				'label'  => esc_html__( 'Color', 'petrona' ),
-				'type'   => Controls_Manager::COLOR,
-				'global' => [
+				'label'     => esc_html__( 'Color', 'petrona' ),
+				'type'      => Controls_Manager::COLOR,
+				'global'    => array(
 					'default' => Global_Colors::COLOR_TEXT,
-				],
+				),
 				'condition' => array(
 					'features_divider' => 'yes',
 				),
@@ -2007,13 +2009,13 @@ class Techt_Service_Pricing extends Techt_Base {
 		$this->add_control(
 			'features_divider_weight',
 			array(
-				'label'   => esc_html__( 'Weight', 'petrona' ),
-				'type'    => Controls_Manager::SLIDER,
-				'default' => array(
+				'label'     => esc_html__( 'Weight', 'petrona' ),
+				'type'      => Controls_Manager::SLIDER,
+				'default'   => array(
 					'size' => 1,
 					'unit' => 'px',
 				),
-				'range' => array(
+				'range'     => array(
 					'px' => array(
 						'min' => 1,
 						'max' => 10,
@@ -2045,13 +2047,13 @@ class Techt_Service_Pricing extends Techt_Base {
 		$this->add_control(
 			'features_divider_gap',
 			array(
-				'label'   => esc_html__( 'Gap', 'petrona' ),
-				'type'    => Controls_Manager::SLIDER,
-				'default' => array(
+				'label'     => esc_html__( 'Gap', 'petrona' ),
+				'type'      => Controls_Manager::SLIDER,
+				'default'   => array(
 					'size' => 15,
 					'unit' => 'px',
 				),
-				'range' => array(
+				'range'     => array(
 					'px' => array(
 						'min' => 1,
 						'max' => 50,
@@ -2139,9 +2141,9 @@ class Techt_Service_Pricing extends Techt_Base {
 			Group_Control_Typography::get_type(),
 			array(
 				'name'     => 'action_typography',
-				'global' => [
+				'global'   => array(
 					'default' => Global_Typography::TYPOGRAPHY_TEXT,
-				],
+				),
 				'selector' => '{{WRAPPER}}  ' . $css_scheme['action'],
 			)
 		);
@@ -2149,11 +2151,11 @@ class Techt_Service_Pricing extends Techt_Base {
 		$this->add_responsive_control(
 			'action_alignment',
 			array(
-				'label'   => esc_html__( 'Alignment', 'petrona' ),
-				'type'    => Controls_Manager::CHOOSE,
-				'default' => 'center',
-				'options' => array(
-					'left'    => array(
+				'label'     => esc_html__( 'Alignment', 'petrona' ),
+				'type'      => Controls_Manager::CHOOSE,
+				'default'   => 'center',
+				'options'   => array(
+					'left'   => array(
 						'title' => esc_html__( 'Left', 'petrona' ),
 						'icon'  => 'fa fa-align-left',
 					),
@@ -2161,12 +2163,12 @@ class Techt_Service_Pricing extends Techt_Base {
 						'title' => esc_html__( 'Center', 'petrona' ),
 						'icon'  => 'fa fa-align-center',
 					),
-					'right' => array(
+					'right'  => array(
 						'title' => esc_html__( 'Right', 'petrona' ),
 						'icon'  => 'fa fa-align-right',
 					),
 				),
-				'selectors'  => array(
+				'selectors' => array(
 					'{{WRAPPER}} ' . $css_scheme['action'] => 'text-align: {{VALUE}};',
 				),
 			)
@@ -2211,9 +2213,9 @@ class Techt_Service_Pricing extends Techt_Base {
 		$this->add_control(
 			'button_icon_size',
 			array(
-				'label' => esc_html__( 'Icon Size', 'petrona' ),
-				'type'  => Controls_Manager::SLIDER,
-				'range' => array(
+				'label'     => esc_html__( 'Icon Size', 'petrona' ),
+				'type'      => Controls_Manager::SLIDER,
+				'range'     => array(
 					'px' => array(
 						'min' => 7,
 						'max' => 90,
@@ -2254,7 +2256,7 @@ class Techt_Service_Pricing extends Techt_Base {
 				'selectors'  => array(
 					'{{WRAPPER}} ' . $css_scheme['button_icon'] => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
-				'separator' => 'after',
+				'separator'  => 'after',
 			)
 		);
 
@@ -2270,23 +2272,23 @@ class Techt_Service_Pricing extends Techt_Base {
 		$this->add_group_control(
 			Group_Control_Background::get_type(),
 			array(
-				'name'     => 'button_bg',
-				'selector' => '{{WRAPPER}} ' . $css_scheme['button'],
+				'name'           => 'button_bg',
+				'selector'       => '{{WRAPPER}} ' . $css_scheme['button'],
 				'fields_options' => array(
 					'background' => array(
 						'default' => 'classic',
 					),
-					'color' => array(
+					'color'      => array(
 						'label'  => _x( 'Background Color', 'Background Control', 'petrona' ),
-						'global' => [
+						'global' => array(
 							'default' => Global_Colors::COLOR_PRIMARY,
-						],
+						),
 					),
-					'color_b' => array(
+					'color_b'    => array(
 						'label' => _x( 'Second Background Color', 'Background Control', 'petrona' ),
 					),
 				),
-				'exclude' => array(
+				'exclude'        => array(
 					'image',
 					'position',
 					'attachment',
@@ -2312,9 +2314,9 @@ class Techt_Service_Pricing extends Techt_Base {
 			Group_Control_Typography::get_type(),
 			array(
 				'name'     => 'button_typography',
-				'global' => [
+				'global'   => array(
 					'default' => Global_Typography::TYPOGRAPHY_ACCENT,
-				],
+				),
 				'selector' => '{{WRAPPER}}  ' . $css_scheme['button'],
 			)
 		);
@@ -2374,20 +2376,20 @@ class Techt_Service_Pricing extends Techt_Base {
 		$this->add_group_control(
 			Group_Control_Background::get_type(),
 			array(
-				'name'     => 'button_hover_bg',
-				'selector' => '{{WRAPPER}} ' . $css_scheme['button'] . ':hover',
+				'name'           => 'button_hover_bg',
+				'selector'       => '{{WRAPPER}} ' . $css_scheme['button'] . ':hover',
 				'fields_options' => array(
 					'background' => array(
 						'default' => 'classic',
 					),
-					'color' => array(
+					'color'      => array(
 						'label' => _x( 'Background Color', 'Background Control', 'petrona' ),
 					),
-					'color_b' => array(
+					'color_b'    => array(
 						'label' => _x( 'Second Background Color', 'Background Control', 'petrona' ),
 					),
 				),
-				'exclude' => array(
+				'exclude'        => array(
 					'image',
 					'position',
 					'attachment',
@@ -2492,9 +2494,9 @@ class Techt_Service_Pricing extends Techt_Base {
 			Group_Control_Typography::get_type(),
 			array(
 				'name'     => 'tooltip_typography',
-				'global' => [
+				'global'   => array(
 					'default' => Global_Typography::TYPOGRAPHY_TEXT,
-				],
+				),
 				'selector' => '{{WRAPPER}} ' . $css_scheme['table'] . ' ' . $css_scheme['tooltip'],
 			)
 		);
@@ -2502,18 +2504,18 @@ class Techt_Service_Pricing extends Techt_Base {
 		$this->add_control(
 			'tooltip_text_align',
 			array(
-				'label'   => esc_html__( 'Text Alignment', 'petrona' ),
-				'type'    => Controls_Manager::CHOOSE,
-				'options' => array(
-					'left' => array(
+				'label'     => esc_html__( 'Text Alignment', 'petrona' ),
+				'type'      => Controls_Manager::CHOOSE,
+				'options'   => array(
+					'left'    => array(
 						'title' => esc_html__( 'Left', 'petrona' ),
 						'icon'  => 'eicon-text-align-left',
 					),
-					'center' => array(
+					'center'  => array(
 						'title' => esc_html__( 'Center', 'petrona' ),
 						'icon'  => 'eicon-text-align-center',
 					),
-					'right' => array(
+					'right'   => array(
 						'title' => esc_html__( 'Right', 'petrona' ),
 						'icon'  => 'eicon-text-align-right',
 					),
@@ -2534,10 +2536,10 @@ class Techt_Service_Pricing extends Techt_Base {
 				'label'     => esc_html__( 'Arrow Color', 'petrona' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} ' . $css_scheme['table'] . ' .tippy-popper[x-placement^=left] ' . $css_scheme['tooltip'] . ' .tippy-arrow'=> 'border-left-color: {{VALUE}}',
-					'{{WRAPPER}} ' . $css_scheme['table'] . ' .tippy-popper[x-placement^=right] ' . $css_scheme['tooltip'] . ' .tippy-arrow'=> 'border-right-color: {{VALUE}}',
-					'{{WRAPPER}} ' . $css_scheme['table'] . ' .tippy-popper[x-placement^=top] ' . $css_scheme['tooltip'] . ' .tippy-arrow'=> 'border-top-color: {{VALUE}}',
-					'{{WRAPPER}} ' . $css_scheme['table'] . ' .tippy-popper[x-placement^=bottom] ' . $css_scheme['tooltip'] . ' .tippy-arrow'=> 'border-bottom-color: {{VALUE}}',
+					'{{WRAPPER}} ' . $css_scheme['table'] . ' .tippy-popper[x-placement^=left] ' . $css_scheme['tooltip'] . ' .tippy-arrow' => 'border-left-color: {{VALUE}}',
+					'{{WRAPPER}} ' . $css_scheme['table'] . ' .tippy-popper[x-placement^=right] ' . $css_scheme['tooltip'] . ' .tippy-arrow' => 'border-right-color: {{VALUE}}',
+					'{{WRAPPER}} ' . $css_scheme['table'] . ' .tippy-popper[x-placement^=top] ' . $css_scheme['tooltip'] . ' .tippy-arrow' => 'border-top-color: {{VALUE}}',
+					'{{WRAPPER}} ' . $css_scheme['table'] . ' .tippy-popper[x-placement^=bottom] ' . $css_scheme['tooltip'] . ' .tippy-arrow' => 'border-bottom-color: {{VALUE}}',
 				),
 			)
 		);
@@ -2557,7 +2559,8 @@ class Techt_Service_Pricing extends Techt_Base {
 				'label'      => esc_html__( 'Width', 'petrona' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => array(
-					'px', 'em',
+					'px',
+					'em',
 				),
 				'range'      => array(
 					'px' => array(
@@ -2786,13 +2789,13 @@ class Techt_Service_Pricing extends Techt_Base {
 		$this->add_control(
 			'fold_button_icon_size',
 			array(
-				'label'   => esc_html__( 'Icon Size', 'petrona' ),
-				'type'    => Controls_Manager::SLIDER,
-				'default' => array(
+				'label'     => esc_html__( 'Icon Size', 'petrona' ),
+				'type'      => Controls_Manager::SLIDER,
+				'default'   => array(
 					'size' => 14,
 					'unit' => 'px',
 				),
-				'range' => array(
+				'range'     => array(
 					'px' => array(
 						'min' => 6,
 						'max' => 90,
@@ -2847,7 +2850,6 @@ class Techt_Service_Pricing extends Techt_Base {
 		);
 
 		$this->end_controls_section();
-
 	}
 
 	protected function render() {
@@ -2934,18 +2936,24 @@ class Techt_Service_Pricing extends Techt_Base {
 		<# } #>
 		<?php
 	}
-	
+
 	public function _get_badge_image() {
 		$badge = $this->get_settings_for_display( 'featured_badge' );
-		
+
 		if ( ! isset( $badge['url'] ) ) {
 			return;
 		}
-		
-		return $this->get_image_by_url( $badge['url'], array( 'class' => 'service-pricing__badge', 'alt' => esc_attr( Control_Media::get_image_alt( $badge ) ) ) );
+
+		return $this->get_image_by_url(
+			$badge['url'],
+			array(
+				'class' => 'service-pricing__badge',
+				'alt'   => esc_attr( Control_Media::get_image_alt( $badge ) ),
+			)
+		);
 	}
 
-   
+
 	public function get_image_by_url( $url = null, $attr = array() ) {
 		$url = esc_url( $url );
 		if ( empty( $url ) ) {
@@ -2970,7 +2978,7 @@ class Techt_Service_Pricing extends Techt_Base {
 		unset( $attr['alt'] );
 		return sprintf( '<div%2$s>%1$s</div>', $svg, $this->get_attr_string( $attr ) );
 	}
-	
+
 	public function get_attr_string( $attr = array() ) {
 		if ( empty( $attr ) || ! is_array( $attr ) ) {
 			return;
@@ -2982,7 +2990,7 @@ class Techt_Service_Pricing extends Techt_Base {
 		return $result;
 	}
 
-	
+
 	public function _get_looped_template( $name = null, $setting = null, $callback = null ) {
 
 		$templates = array(
@@ -2992,9 +3000,11 @@ class Techt_Service_Pricing extends Techt_Base {
 		);
 
 		call_user_func(
-			array( $this, sprintf( '_get_%s_looped_template', $this->_context ) ), $templates, $setting, $callback
+			array( $this, sprintf( '_get_%s_looped_template', $this->_context ) ),
+			$templates,
+			$setting,
+			$callback
 		);
-
 	}
 
 	public function _get_render_looped_template( $templates = array(), $setting = null, $callback = null ) {
@@ -3021,16 +3031,15 @@ class Techt_Service_Pricing extends Techt_Base {
 			if ( ! empty( $templates['loop'] ) ) {
 				include $templates['loop'];
 			}
-			$this->_processed_index++;
+			++$this->_processed_index;
 		}
 
-		$this->_processed_item = false;
+		$this->_processed_item  = false;
 		$this->_processed_index = 0;
 
 		if ( ! empty( $templates['end'] ) ) {
 			include $templates['end'];
 		}
-
 	}
 }
 Plugin::instance()->widgets_manager->register( new Techt_Service_Pricing() );

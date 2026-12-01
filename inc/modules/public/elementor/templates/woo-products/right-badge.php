@@ -11,12 +11,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 global $post, $product;
 
-$sale_badge_position = $settings['sale_badge_position'];
-$featured_badge_position = $settings['featured_badge_position'];
-$top_rating_badge_position = $settings['top_rating_badge_position'];
+$sale_badge_position         = $settings['sale_badge_position'];
+$featured_badge_position     = $settings['featured_badge_position'];
+$top_rating_badge_position   = $settings['top_rating_badge_position'];
 $best_selling_badge_position = $settings['best_selling_badge_position'];
-$badge_text = esc_html__( 'Sale!', 'petrona' );
-$badge_text = apply_filters( 'woocommerce_sale_flash', $badge_text, $post, $product );
+$badge_text                  = esc_html__( 'Sale!', 'petrona' );
+$badge_text                  = apply_filters( 'woocommerce_sale_flash', $badge_text, $post, $product );
 
 if ( 'right' === $sale_badge_position ) {
 
@@ -46,7 +46,7 @@ if ( 'right' === $sale_badge_position ) {
 				$badge_text = $settings['sale_badge_custom_text'];
 			}
 		}
-	};
+	}
 
 	if ( $product->is_on_sale() ) :
 
@@ -68,7 +68,8 @@ if ( 'right' === $featured_badge_position ) {
 
 		<?php echo wp_kses_post( apply_filters( 'pp_woo_products_featured_flash', '<div class="pp-right-badge-wrap"><span class="pp-right-badge pp-featured-badge">' . wp_kses_post( $badge_text ) . '</span></div>', $post, $product ) ); ?>
 
-	<?php endif;
+		<?php
+	endif;
 }
 
 if ( 'right' === $top_rating_badge_position ) {

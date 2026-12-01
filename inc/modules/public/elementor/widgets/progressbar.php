@@ -1,5 +1,6 @@
 <?php
 namespace Elementor;
+
 use Elementor\Core\Kits\Documents\Tabs\Global_Typography;
 use Elementor\Core\Kits\Documents\Tabs\Global_Colors;
 
@@ -59,7 +60,7 @@ class Techt_Progressbar extends Widget_Base {
 	}
 
 	public function get_categories() {
-		return [ 'techt-category' ];
+		return array( 'techt-category' );
 	}
 
 	/**
@@ -73,197 +74,197 @@ class Techt_Progressbar extends Widget_Base {
 	protected function register_controls() {
 		$this->start_controls_section(
 			'section_progressbar',
-			[
+			array(
 				'label' => esc_html__( 'Progress Bar', 'petrona' ),
-			]
+			)
 		);
 
 		$this->add_control(
 			'title',
-			[
-				'label' => esc_html__( 'Title', 'petrona' ),
-				'type' => Controls_Manager::TEXT,
+			array(
+				'label'       => esc_html__( 'Title', 'petrona' ),
+				'type'        => Controls_Manager::TEXT,
 				'placeholder' => esc_html__( 'Enter your title', 'petrona' ),
-				'default' => esc_html__( 'Design', 'petrona' ),
+				'default'     => esc_html__( 'Design', 'petrona' ),
 				'label_block' => true,
-			]
+			)
 		);
 
 		$this->add_control(
 			'percent',
-			[
-				'label' => esc_html__( 'Percentage', 'petrona' ),
-				'type' => Controls_Manager::SLIDER,
-				'default' => [
+			array(
+				'label'       => esc_html__( 'Percentage', 'petrona' ),
+				'type'        => Controls_Manager::SLIDER,
+				'default'     => array(
 					'size' => 50,
 					'unit' => '%',
-				],
+				),
 				'label_block' => true,
-			]
+			)
 		);
 
 		$this->add_control(
 			'show_percent',
-			[
-				'label' => __( 'Show Percent Sign', 'petrona' ),
-				'type' => \Elementor\Controls_Manager::SWITCHER,
-				'label_on' => __( 'Show', 'petrona' ),
-				'label_off' => __( 'Hide', 'petrona' ),
+			array(
+				'label'        => __( 'Show Percent Sign', 'petrona' ),
+				'type'         => \Elementor\Controls_Manager::SWITCHER,
+				'label_on'     => __( 'Show', 'petrona' ),
+				'label_off'    => __( 'Hide', 'petrona' ),
 				'return_value' => 'true',
-				'default' => 'true',
-			]
+				'default'      => 'true',
+			)
 		);
 
 		$this->end_controls_section();
 
 		$this->start_controls_section(
 			'progress_style',
-			[
+			array(
 				'label' => esc_html__( 'Progress Bar', 'petrona' ),
-				'tab' => Controls_Manager::TAB_STYLE,
-			]
+				'tab'   => Controls_Manager::TAB_STYLE,
+			)
 		);
 
 		$this->add_control(
 			'bar_height',
-			[
-				'label' => __( 'Height', 'petrona' ),
-				'type' => \Elementor\Controls_Manager::NUMBER,
-				'min' => 1,
-				'max' => 20,
-				'step' => 1,
-				'default' => 5,
-				'selectors' => [
+			array(
+				'label'     => __( 'Height', 'petrona' ),
+				'type'      => \Elementor\Controls_Manager::NUMBER,
+				'min'       => 1,
+				'max'       => 20,
+				'step'      => 1,
+				'default'   => 5,
+				'selectors' => array(
 					'{{WRAPPER}} .progress .progress-bar' => 'height: {{VALUE}}px;',
-				],
-			]
+				),
+			)
 		);
 
 		$this->add_control(
 			'bar_bg_color',
-			[
-				'label' => esc_html__( 'Color', 'petrona' ),
-				'type' => Controls_Manager::COLOR,
+			array(
+				'label'     => esc_html__( 'Color', 'petrona' ),
+				'type'      => Controls_Manager::COLOR,
 				'default'   => '#fe651f',
-				'selectors' => [
+				'selectors' => array(
 					'{{WRAPPER}} .progress .progress-bar' => 'background-color: {{VALUE}};',
-				],
-			]
+				),
+			)
 		);
 
 		$this->end_controls_section();
 
 		$this->start_controls_section(
 			'progress_value_style',
-			[
+			array(
 				'label' => esc_html__( 'Value', 'petrona' ),
-				'tab' => Controls_Manager::TAB_STYLE,
-			]
+				'tab'   => Controls_Manager::TAB_STYLE,
+			)
 		);
 		$this->add_responsive_control(
 			'value_margin',
-			[
-				'label' => esc_html__( 'Margin', 'petrona' ),
-				'type' => Controls_Manager::DIMENSIONS,
-				'size_units' => [ 'px', '%' ],
-				'selectors' => [
+			array(
+				'label'      => esc_html__( 'Margin', 'petrona' ),
+				'type'       => Controls_Manager::DIMENSIONS,
+				'size_units' => array( 'px', '%' ),
+				'selectors'  => array(
 					'{{WRAPPER}} .progress .techt-progress-value' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-				],
-			]
+				),
+			)
 		);
-		
+
 		$this->add_responsive_control(
 			'value_padding',
-			[
-				'label' => esc_html__( 'Padding', 'petrona' ),
-				'type' => Controls_Manager::DIMENSIONS,
-				'size_units' => [ 'px', '%' ],
-				'selectors' => [
+			array(
+				'label'      => esc_html__( 'Padding', 'petrona' ),
+				'type'       => Controls_Manager::DIMENSIONS,
+				'size_units' => array( 'px', '%' ),
+				'selectors'  => array(
 					'{{WRAPPER}} .progress .techt-progress-value' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-				],
-			]
+				),
+			)
 		);
 
 		$this->add_control(
 			'value_color',
-			[
-				'label' => esc_html__( 'Color', 'petrona' ),
-				'type' => Controls_Manager::COLOR,
-				'selectors' => [
+			array(
+				'label'     => esc_html__( 'Color', 'petrona' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => array(
 					'{{WRAPPER}} .progress .techt-progress-value' => 'color: {{VALUE}};',
-				],
-			]
+				),
+			)
 		);
 
 		$this->add_group_control(
 			Group_Control_Typography::get_type(),
-			[
-				'name' => 'value_typography',
+			array(
+				'name'     => 'value_typography',
 				'selector' => '{{WRAPPER}} .progress .techt-progress-value',
-				'global' => [
+				'global'   => array(
 					'default' => Global_Typography::TYPOGRAPHY_TEXT,
-				],
-			]
+				),
+			)
 		);
 
 		$this->end_controls_section();
 
 		$this->start_controls_section(
 			'progress_var_title',
-			[
+			array(
 				'label' => esc_html__( 'Title', 'petrona' ),
-				'tab' => Controls_Manager::TAB_STYLE,
-			]
+				'tab'   => Controls_Manager::TAB_STYLE,
+			)
 		);
 		$this->add_responsive_control(
 			'title_margin',
-			[
-				'label' => esc_html__( 'Margin', 'petrona' ),
-				'type' => Controls_Manager::DIMENSIONS,
-				'size_units' => [ 'px', '%' ],
-				'selectors' => [
+			array(
+				'label'      => esc_html__( 'Margin', 'petrona' ),
+				'type'       => Controls_Manager::DIMENSIONS,
+				'size_units' => array( 'px', '%' ),
+				'selectors'  => array(
 					'{{WRAPPER}} .progress .techt-progress-title' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-				],
-			]
+				),
+			)
 		);
-		
+
 		$this->add_responsive_control(
 			'title_padding',
-			[
-				'label' => esc_html__( 'Padding', 'petrona' ),
-				'type' => Controls_Manager::DIMENSIONS,
-				'size_units' => [ 'px', '%' ],
-				'selectors' => [
+			array(
+				'label'      => esc_html__( 'Padding', 'petrona' ),
+				'type'       => Controls_Manager::DIMENSIONS,
+				'size_units' => array( 'px', '%' ),
+				'selectors'  => array(
 					'{{WRAPPER}} .progress .techt-progress-title' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-				],
-			]
+				),
+			)
 		);
 		$this->add_control(
 			'progress_bar_title_color',
-			[
-				'label' => esc_html__( 'Text Color', 'petrona' ),
-				'type' => Controls_Manager::COLOR,
+			array(
+				'label'     => esc_html__( 'Text Color', 'petrona' ),
+				'type'      => Controls_Manager::COLOR,
 				'default'   => '#000',
-				'selectors' => [
+				'selectors' => array(
 					'{{WRAPPER}} .techt-progress-title' => 'color: {{VALUE}};',
-				],
-				'global' => [
+				),
+				'global'    => array(
 					'default' => Global_Colors::COLOR_PRIMARY,
-				],
-			]
+				),
+			)
 		);
 
 		$this->add_group_control(
 			Group_Control_Typography::get_type(),
-			[
-				'name' => 'typography',
+			array(
+				'name'     => 'typography',
 				'selector' => '{{WRAPPER}} .techt-progress-title',
-				'global' => [
+				'global'   => array(
 					'default' => Global_Typography::TYPOGRAPHY_TEXT,
-				],
-			]
+				),
+			)
 		);
-		
+
 		$this->end_controls_section();
 	}
 
@@ -276,20 +277,25 @@ class Techt_Progressbar extends Widget_Base {
 	 * @access protected
 	 */
 	protected function render() {
-		$settings = $this->get_settings_for_display(); 
-		$sign = '%';
-		if($settings['show_percent'] != 'true'){
+		$settings = $this->get_settings_for_display();
+		$sign     = '%';
+		if ( $settings['show_percent'] != 'true' ) {
 			$sign = '';
 		}
 		?>
-		<div class="progress" data-progress-value=<?php echo esc_attr( $settings['percent']['size'] ); echo $sign;?> data-progress-width="<?php echo esc_attr( $settings['percent']['size'] );?>%">
+		<div class="progress" data-progress-value=
+		<?php
+		echo esc_attr( $settings['percent']['size'] );
+		echo $sign;
+		?>
+		data-progress-width="<?php echo esc_attr( $settings['percent']['size'] ); ?>%">
 			<?php if ( ! empty( $settings['title'] ) ) { ?>
-            <h3 class="techt-progress-title"><?php echo esc_html($settings['title']); ?></h3>
-            <?php } ?>
-            <figure class="techt-progress-value"></figure>
-            <div class="progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="<?php echo esc_attr( $settings['percent']['size'] ); ?>"></div>
-        </div>
-	<?php
+			<h3 class="techt-progress-title"><?php echo esc_html( $settings['title'] ); ?></h3>
+			<?php } ?>
+			<figure class="techt-progress-value"></figure>
+			<div class="progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="<?php echo esc_attr( $settings['percent']['size'] ); ?>"></div>
+		</div>
+		<?php
 	}
 
 	/**
@@ -309,15 +315,14 @@ class Techt_Progressbar extends Widget_Base {
 			#>
 			<div class="progress" data-progress-value="{{settings.percent.size}}{{sign}}" data-progress-width="{{ settings.percent.size }}%">
 				<# if( settings.title ) { #>
-	            <h3 class="techt-progress-title">{{{ settings.title }}}</h3>
-	            <# } #>
-	            <figure class="techt-progress-value"></figure>
-	            <div class="progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="{{ settings.percent.size }}%"></div>
-	        </div>
+				<h3 class="techt-progress-title">{{{ settings.title }}}</h3>
+				<# } #>
+				<figure class="techt-progress-value"></figure>
+				<div class="progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="{{ settings.percent.size }}%"></div>
+			</div>
 
 		<?php
 	}
-
 } // end class
 
 Plugin::instance()->widgets_manager->register( new Techt_Progressbar() );

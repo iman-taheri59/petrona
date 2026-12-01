@@ -4,7 +4,7 @@
  *
  * @package Petrona WordPress theme
  * @subpackage  Controls
- * @see   		https://github.com/aristath/kirki
+ * @see         https://github.com/aristath/kirki
  * @license     http://opensource.org/licenses/https://opensource.org/licenses/MIT
  * @since       1.0
  */
@@ -33,8 +33,8 @@ class Techt_Customizer_Sortable_Control extends WP_Customize_Control {
 	 * @access public
 	 */
 	public function enqueue() {
-		wp_enqueue_script( 'techt-sortable', get_theme_file_uri('/inc/customizer/customizer-sortable/sortable.min.js'), array( 'jquery', 'customize-base', 'jquery-ui-core', 'jquery-ui-sortable' ), false, true );		
-		wp_enqueue_style( 'techt-sortable', get_theme_file_uri('/inc/customizer/customizer-sortable/sortable.min.css'), null );
+		wp_enqueue_script( 'techt-sortable', get_theme_file_uri( '/inc/customizer/customizer-sortable/sortable.min.js' ), array( 'jquery', 'customize-base', 'jquery-ui-core', 'jquery-ui-sortable' ), false, true );
+		wp_enqueue_style( 'techt-sortable', get_theme_file_uri( '/inc/customizer/customizer-sortable/sortable.min.css' ), null );
 	}
 
 	/**
@@ -49,10 +49,10 @@ class Techt_Customizer_Sortable_Control extends WP_Customize_Control {
 		if ( isset( $this->default ) ) {
 			$this->json['default'] = $this->default;
 		}
-		$this->json['value']       = maybe_unserialize( $this->value() );
-		$this->json['choices']     = $this->choices;
-		$this->json['link']        = $this->get_link();
-		$this->json['id']          = $this->id;
+		$this->json['value']   = maybe_unserialize( $this->value() );
+		$this->json['choices'] = $this->choices;
+		$this->json['link']    = $this->get_link();
+		$this->json['id']      = $this->id;
 
 		$this->json['inputAttrs'] = '';
 		foreach ( $this->input_attrs as $attr => $value ) {
@@ -60,7 +60,6 @@ class Techt_Customizer_Sortable_Control extends WP_Customize_Control {
 		}
 
 		$this->json['inputAttrs'] = maybe_serialize( $this->input_attrs() );
-
 	}
 
 	/**

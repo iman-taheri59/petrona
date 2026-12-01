@@ -169,11 +169,11 @@ if ( ! class_exists( 'Techt_Download_Handler' ) ) {
 			}
 
 			if ( ini_get( 'zlib.output_compression' ) ) {
-				ini_set('zlib.output_compression', 'Off');
+				ini_set( 'zlib.output_compression', 'Off' );
 			}
 
 			// get the file mime type using the file extension
-			switch( strtolower( substr( strrchr( $file_path, '.' ), 1 ) ) ) {
+			switch ( strtolower( substr( strrchr( $file_path, '.' ), 1 ) ) ) {
 				case 'pdf':
 					$mime = 'application/pdf';
 					break;
@@ -230,7 +230,6 @@ if ( ! class_exists( 'Techt_Download_Handler' ) ) {
 			$this->readfile_chunked( $file_path );
 
 			die();
-
 		}
 
 		/**
@@ -261,7 +260,7 @@ if ( ! class_exists( 'Techt_Download_Handler' ) ) {
 				}
 			}
 
-			$status = fclose($handle);
+			$status = fclose( $handle );
 
 			if ( $retbytes && $status ) {
 				return $cnt; // return num. bytes delivered like readfile() does.
@@ -279,12 +278,11 @@ if ( ! class_exists( 'Techt_Download_Handler' ) ) {
 		public static function get_instance() {
 
 			// If the single instance hasn't been set, set it now.
-			
+
 			if ( null == self::$instance ) {
-				self::$instance = new self;
+				self::$instance = new self();
 			}
 			return self::$instance;
-
 		}
 	}
 

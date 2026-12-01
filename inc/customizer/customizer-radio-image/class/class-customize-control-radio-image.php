@@ -35,7 +35,7 @@ class Techt_Customize_Control_Radio_Image extends WP_Customize_Control {
 		<?php endif; ?>
 
 		<?php if ( ! empty( $this->description ) ) : ?>
-			<span class="description customize-control-description"><?php echo wp_kses_post($this->description); ?></span>
+			<span class="description customize-control-description"><?php echo wp_kses_post( $this->description ); ?></span>
 		<?php endif; ?>
 
 		<div id="<?php echo esc_attr( "input_{$this->id}" ); ?>" class="radio-image-area" style="display: flex;">
@@ -47,7 +47,11 @@ class Techt_Customize_Control_Radio_Image extends WP_Customize_Control {
 						<span class="screen-reader-text"><?php echo esc_html( $args['label'] ); ?></span>
 					<?php } ?>
 					<img src="<?php echo esc_url( sprintf( $args['url'], get_template_directory_uri(), get_stylesheet_directory_uri() ) ); ?>" 
-						<?php if ( ! empty( $args['label'] ) ) { echo 'alt="' . esc_attr( $args['label'] ) . '"'; }?> />
+						<?php
+						if ( ! empty( $args['label'] ) ) {
+							echo 'alt="' . esc_attr( $args['label'] ) . '"'; }
+						?>
+						/>
 				</label>
 			<?php endforeach; ?>
 
@@ -59,7 +63,7 @@ class Techt_Customize_Control_Radio_Image extends WP_Customize_Control {
 				jQuery( '.radio-image-area' ).buttonset();
 			} );
 		</script>
-	<?php
+		<?php
 	}
 	/**
 	 * Loads the jQuery UI Button script and hooks our custom styles in.
@@ -80,7 +84,7 @@ class Techt_Customize_Control_Radio_Image extends WP_Customize_Control {
 	 * @return void
 	 */
 	public function print_styles() {
-	?>
+		?>
 		<style id="allo-customize-radio-image-css">
 			.customize-control-radio-image .ui-buttonset {
 				text-align: center;
@@ -140,6 +144,6 @@ class Techt_Customize_Control_Radio_Image extends WP_Customize_Control {
 			}
 
 		</style>
-	<?php
+		<?php
 	}
 }

@@ -14,7 +14,7 @@ if ( $has_tooltips ) {
 		'tooltipPlacement'    => isset( $settings['tooltip_placement'] ) ? $settings['tooltip_placement'] : 'top',
 		'tooltipArrow'        => filter_var( $settings['tooltip_arrow'], FILTER_VALIDATE_BOOLEAN ),
 		'tooltipArrowType'    => isset( $settings['tooltip_arrow_type'] ) ? $settings['tooltip_arrow_type'] : 'sharp',
-		'tooltipArrowSize'    => isset ( $settings['tooltip_arrow_size'] ) ? $settings['tooltip_arrow_size'] : 'scale(1)',
+		'tooltipArrowSize'    => isset( $settings['tooltip_arrow_size'] ) ? $settings['tooltip_arrow_size'] : 'scale(1)',
 		'tooltipTrigger'      => isset( $settings['tooltip_trigger'] ) ? $settings['tooltip_trigger'] : 'mouseenter',
 		'tooltipShowDuration' => isset( $settings['tooltip_show_duration'] ) ? $settings['tooltip_show_duration'] : '500ms',
 		'tooltipHideDuration' => isset( $settings['tooltip_hide_duration'] ) ? $settings['tooltip_hide_duration'] : '300ms',
@@ -28,12 +28,14 @@ if ( $has_tooltips ) {
 
 ?>
 <div class="service-pricing <?php $this->_html( 'featured', 'featured-table' ); ?>"<?php echo $tooltips_attr; ?>>
-	<?php if ( 'inside' === $icon_position ) {
+	<?php
+	if ( 'inside' === $icon_position ) {
 		$this->_glob_inc_if( 'heading', array( $this->_new_icon_prefix . 'icon', 'icon', 'title', 'subtitle' ) );
 	} else {
 		$this->_icon( 'icon', '<div class="service-pricing__icon"><div class="service-pricing__icon-box"><span class="techt-icon">%s</span></div></div>' );
 		$this->_glob_inc_if( 'heading', array( 'title', 'subtitle' ) );
-	} ?>
+	}
+	?>
 	<?php $this->_glob_inc_if( 'price', array( 'price_prefix', 'price', 'price_suffix' ) ); ?>
 	<?php $this->get_looped_template( 'features', 'features_list' ); ?>
 	<?php $this->_glob_inc_if( 'action', array( 'button_before', 'button_url', 'button_text', 'button_after' ) ); ?>

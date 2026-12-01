@@ -11,7 +11,9 @@ use Elementor\Core\Kits\Documents\Tabs\Global_Colors;
 use Elementor\Widget_Base;
 use Elementor\Modules\DynamicTags\Module as TagsModule;
 
-if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly
+}
 
 class Techt_Team_Member extends Techt_Base {
 
@@ -28,7 +30,7 @@ class Techt_Team_Member extends Techt_Base {
 	}
 
 	public function get_categories() {
-		return [ 'techt-category' ];
+		return array( 'techt-category' );
 	}
 	protected function register_controls() {
 		$css_scheme = apply_filters(
@@ -138,8 +140,8 @@ class Techt_Team_Member extends Techt_Base {
 		$repeater->add_control(
 			'social_label',
 			array(
-				'label' => esc_html__( 'Label', 'petrona' ),
-				'type' => Controls_Manager::TEXT,
+				'label'   => esc_html__( 'Label', 'petrona' ),
+				'type'    => Controls_Manager::TEXT,
 				'default' => esc_html__( 'Label', 'petrona' ),
 			)
 		);
@@ -159,11 +161,11 @@ class Techt_Team_Member extends Techt_Base {
 		$repeater->add_control(
 			'social_link',
 			array(
-				'label' => esc_html__( 'Link', 'petrona' ),
-				'type' => Controls_Manager::TEXT,
+				'label'   => esc_html__( 'Link', 'petrona' ),
+				'type'    => Controls_Manager::TEXT,
 				'default' => esc_html__( '#', 'petrona' ),
 				'dynamic' => array(
-					'active' => true,
+					'active'     => true,
 					'categories' => array(
 						TagsModule::POST_META_CATEGORY,
 						TagsModule::URL_CATEGORY,
@@ -197,9 +199,9 @@ class Techt_Team_Member extends Techt_Base {
 		$this->add_control(
 			'social_list',
 			array(
-				'type'    => Controls_Manager::REPEATER,
-				'fields'  => $repeater->get_controls(),
-				'default' => array(
+				'type'        => Controls_Manager::REPEATER,
+				'fields'      => $repeater->get_controls(),
+				'default'     => array(
 					array(
 						'social_icon'   => 'fa fa-facebook',
 						'social_label'  => esc_html__( 'Facebook', 'petrona' ),
@@ -238,10 +240,10 @@ class Techt_Team_Member extends Techt_Base {
 				'label'       => esc_html__( 'Button Link', 'petrona' ),
 				'type'        => Controls_Manager::URL,
 				'placeholder' => 'http://your-link.com',
-				'default' => array(
+				'default'     => array(
 					'url' => '',
 				),
-				'dynamic' => array( 'active' => true ),
+				'dynamic'     => array( 'active' => true ),
 			)
 		);
 
@@ -256,33 +258,33 @@ class Techt_Team_Member extends Techt_Base {
 
 		$this->add_responsive_control(
 			'content_align',
-			[
-				'label'   => esc_html__('Content Alignment', 'petrona'),
-				'type'    => Controls_Manager::CHOOSE,
-				'options' => [
-					'left' => [
-						'title' => esc_html__('Left', 'petrona'),
+			array(
+				'label'                => esc_html__( 'Content Alignment', 'petrona' ),
+				'type'                 => Controls_Manager::CHOOSE,
+				'options'              => array(
+					'left'   => array(
+						'title' => esc_html__( 'Left', 'petrona' ),
 						'icon'  => 'fa fa-align-left',
-					],
-					'center' => [
-						'title' => esc_html__('Center', 'petrona'),
+					),
+					'center' => array(
+						'title' => esc_html__( 'Center', 'petrona' ),
 						'icon'  => 'fa fa-align-center',
-					],
-					'right' => [
-						'title' => esc_html__('Right', 'petrona'),
+					),
+					'right'  => array(
+						'title' => esc_html__( 'Right', 'petrona' ),
 						'icon'  => 'fa fa-align-right',
-					],
-				],
-				'default' => 'center',
-				'selectors_dictionary' => [
-					'left' 		=> 'row',
-					'center' 	=> 'column',
-					'right' 	=> 'row-reverse',
-				],
-				'selectors' => [
+					),
+				),
+				'default'              => 'center',
+				'selectors_dictionary' => array(
+					'left'   => 'row',
+					'center' => 'column',
+					'right'  => 'row-reverse',
+				),
+				'selectors'            => array(
 					'{{WRAPPER}} .techt-team-member__inner' => 'flex-direction: {{VALUE}};',
-				],
-			]
+				),
+			)
 		);
 
 		$this->add_control(
@@ -318,7 +320,7 @@ class Techt_Team_Member extends Techt_Base {
 				'label_off'    => esc_html__( 'No', 'petrona' ),
 				'return_value' => 'yes',
 				'default'      => 'false',
-				'condition' => array(
+				'condition'    => array(
 					'cover_like_hint' => 'yes',
 				),
 			)
@@ -404,14 +406,16 @@ class Techt_Team_Member extends Techt_Base {
 				'label'      => esc_html__( 'Overlay Height', 'petrona' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => array(
-					'px', 'em', '%',
+					'px',
+					'em',
+					'%',
 				),
 				'range'      => array(
 					'px' => array(
 						'min' => 50,
 						'max' => 800,
 					),
-					'%' => array(
+					'%'  => array(
 						'min' => 0,
 						'max' => 100,
 					),
@@ -419,7 +423,7 @@ class Techt_Team_Member extends Techt_Base {
 				'selectors'  => array(
 					'{{WRAPPER}} ' . $css_scheme['cover'] => 'height: {{SIZE}}{{UNIT}};',
 				),
-				'condition' => array(
+				'condition'  => array(
 					'cover_like_hint' => 'yes',
 				),
 			)
@@ -428,8 +432,8 @@ class Techt_Team_Member extends Techt_Base {
 		$this->add_control(
 			'hint_corner_color',
 			array(
-				'label'   => esc_html__( 'Overlay Corner Color', 'petrona' ),
-				'type'    => Controls_Manager::COLOR,
+				'label'     => esc_html__( 'Overlay Corner Color', 'petrona' ),
+				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
 					'{{WRAPPER}} ' . $css_scheme['cover'] . ':after' => 'border-color: transparent {{VALUE}} transparent transparent;',
 				),
@@ -455,7 +459,7 @@ class Techt_Team_Member extends Techt_Base {
 				'label'       => esc_html__( 'Border', 'petrona' ),
 				'placeholder' => '1px',
 				'default'     => '1px',
-				'selector'  => '{{WRAPPER}} ' . $css_scheme['instance_inner'],
+				'selector'    => '{{WRAPPER}} ' . $css_scheme['instance_inner'],
 			)
 		);
 
@@ -498,8 +502,8 @@ class Techt_Team_Member extends Techt_Base {
 		$this->add_group_control(
 			Group_Control_Box_Shadow::get_type(),
 			array(
-				'name' => 'container_box_shadow',
-				'exclude' => array(
+				'name'     => 'container_box_shadow',
+				'exclude'  => array(
 					'box_shadow_position',
 				),
 				'selector' => '{{WRAPPER}} ' . $css_scheme['instance_inner'],
@@ -521,12 +525,12 @@ class Techt_Team_Member extends Techt_Base {
 		);
 		$this->add_group_control(
 			Group_Control_Background::get_type(),
-			[
-				'name' => 'image_background_color',
-				'types' => ['classic', 'gradient'],
-				'exclude' => ['image'],
+			array(
+				'name'     => 'image_background_color',
+				'types'    => array( 'classic', 'gradient' ),
+				'exclude'  => array( 'image' ),
 				'selector' => '{{WRAPPER}} ' . $css_scheme['image'],
-			]
+			)
 		);
 
 		$this->add_control(
@@ -547,23 +551,25 @@ class Techt_Team_Member extends Techt_Base {
 				'label'      => esc_html__( 'Width', 'petrona' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => array(
-					'px', 'em', '%',
+					'px',
+					'em',
+					'%',
 				),
 				'range'      => array(
 					'px' => array(
 						'min' => 50,
 						'max' => 800,
 					),
-					'%' => array(
+					'%'  => array(
 						'min' => 0,
 						'max' => 100,
 					),
 				),
 				'selectors'  => array(
-					'{{WRAPPER}} ' . $css_scheme['image'] => 'width: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} ' . $css_scheme['image']  => 'width: {{SIZE}}{{UNIT}};',
 					'{{WRAPPER}} ' . $css_scheme['figure'] => 'width: {{SIZE}}{{UNIT}};',
 				),
-				'condition' => array(
+				'condition'  => array(
 					'custom_image_size' => 'yes',
 				),
 			)
@@ -575,23 +581,25 @@ class Techt_Team_Member extends Techt_Base {
 				'label'      => esc_html__( 'Height', 'petrona' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => array(
-					'px', 'em', '%',
+					'px',
+					'em',
+					'%',
 				),
 				'range'      => array(
 					'px' => array(
 						'min' => 50,
 						'max' => 800,
 					),
-					'%' => array(
+					'%'  => array(
 						'min' => 0,
 						'max' => 100,
 					),
 				),
 				'selectors'  => array(
-					'{{WRAPPER}} ' . $css_scheme['image'] => 'height: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} ' . $css_scheme['image']  => 'height: {{SIZE}}{{UNIT}};',
 					'{{WRAPPER}} ' . $css_scheme['figure'] => 'height: {{SIZE}}{{UNIT}};',
 				),
-				'condition' => array(
+				'condition'  => array(
 					'custom_image_size' => 'yes',
 				),
 			)
@@ -604,7 +612,7 @@ class Techt_Team_Member extends Techt_Base {
 				'label'       => esc_html__( 'Border', 'petrona' ),
 				'placeholder' => '1px',
 				'default'     => '1px',
-				'selector'  => '{{WRAPPER}} ' . $css_scheme['image'],
+				'selector'    => '{{WRAPPER}} ' . $css_scheme['image'],
 			)
 		);
 
@@ -615,7 +623,7 @@ class Techt_Team_Member extends Techt_Base {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', '%' ),
 				'selectors'  => array(
-					'{{WRAPPER}} ' . $css_scheme['image'] => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} ' . $css_scheme['image']  => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 					'{{WRAPPER}} ' . $css_scheme['figure'] => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
 			)
@@ -648,8 +656,8 @@ class Techt_Team_Member extends Techt_Base {
 		$this->add_group_control(
 			Group_Control_Box_Shadow::get_type(),
 			array(
-				'name' => 'image_box_shadow',
-				'exclude' => array(
+				'name'     => 'image_box_shadow',
+				'exclude'  => array(
 					'box_shadow_position',
 				),
 				'selector' => '{{WRAPPER}} ' . $css_scheme['image'],
@@ -699,14 +707,16 @@ class Techt_Team_Member extends Techt_Base {
 				'label'      => esc_html__( 'Width', 'petrona' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => array(
-					'px', 'em', '%',
+					'px',
+					'em',
+					'%',
 				),
 				'range'      => array(
 					'px' => array(
 						'min' => 50,
 						'max' => 800,
 					),
-					'%' => array(
+					'%'  => array(
 						'min' => 0,
 						'max' => 100,
 					),
@@ -719,12 +729,12 @@ class Techt_Team_Member extends Techt_Base {
 
 		$this->add_group_control(
 			Group_Control_Background::get_type(),
-			[
-				'name' => 'content_area_background_color',
-				'types' => ['classic', 'gradient'],
-				'exclude' => ['image'],
+			array(
+				'name'     => 'content_area_background_color',
+				'types'    => array( 'classic', 'gradient' ),
+				'exclude'  => array( 'image' ),
 				'selector' => '{{WRAPPER}} ' . $css_scheme['content'],
-			]
+			)
 		);
 
 		$this->add_group_control(
@@ -734,7 +744,7 @@ class Techt_Team_Member extends Techt_Base {
 				'label'       => esc_html__( 'Border', 'petrona' ),
 				'placeholder' => '1px',
 				'default'     => '1px',
-				'selector'  => '{{WRAPPER}} ' . $css_scheme['content'],
+				'selector'    => '{{WRAPPER}} ' . $css_scheme['content'],
 			)
 		);
 
@@ -745,15 +755,15 @@ class Techt_Team_Member extends Techt_Base {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', '%' ),
 				'selectors'  => array(
-					'{{WRAPPER}} ' . $css_scheme['content'] => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};'
+					'{{WRAPPER}} ' . $css_scheme['content'] => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
 			)
 		);
 		$this->add_group_control(
 			Group_Control_Box_Shadow::get_type(),
 			array(
-				'name' => 'content_area_box_shadow',
-				'exclude' => array(
+				'name'     => 'content_area_box_shadow',
+				'exclude'  => array(
 					'box_shadow_position',
 				),
 				'selector' => '{{WRAPPER}} ' . $css_scheme['content'],
@@ -785,8 +795,8 @@ class Techt_Team_Member extends Techt_Base {
 		$this->add_control(
 			'first_name_color',
 			array(
-				'label'  => esc_html__( 'Color', 'petrona' ),
-				'type'   => Controls_Manager::COLOR,
+				'label'     => esc_html__( 'Color', 'petrona' ),
+				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
 					'{{WRAPPER}} ' . $css_scheme['name'] . ' .techt-team-member__name-first' => 'color: {{VALUE}}',
 				),
@@ -797,9 +807,9 @@ class Techt_Team_Member extends Techt_Base {
 			Group_Control_Typography::get_type(),
 			array(
 				'name'     => 'first_name_typography',
-				'global' => [
+				'global'   => array(
 					'default' => Global_Typography::TYPOGRAPHY_TEXT,
-				],
+				),
 				'selector' => '{{WRAPPER}} ' . $css_scheme['name'] . ' .techt-team-member__name-first',
 			)
 		);
@@ -816,8 +826,8 @@ class Techt_Team_Member extends Techt_Base {
 		$this->add_control(
 			'last_name_color',
 			array(
-				'label'  => esc_html__( 'Color', 'petrona' ),
-				'type'   => Controls_Manager::COLOR,
+				'label'     => esc_html__( 'Color', 'petrona' ),
+				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
 					'{{WRAPPER}} ' . $css_scheme['name'] . ' .techt-team-member__name-last' => 'color: {{VALUE}}',
 				),
@@ -828,9 +838,9 @@ class Techt_Team_Member extends Techt_Base {
 			Group_Control_Typography::get_type(),
 			array(
 				'name'     => 'last_name_typography',
-				'global' => [
+				'global'   => array(
 					'default' => Global_Typography::TYPOGRAPHY_TEXT,
-				],
+				),
 				'selector' => '{{WRAPPER}} ' . $css_scheme['name'] . ' .techt-team-member__name-last',
 			)
 		);
@@ -848,7 +858,7 @@ class Techt_Team_Member extends Techt_Base {
 				'selectors'  => array(
 					'{{WRAPPER}} ' . $css_scheme['name'] => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
-				'separator' => 'before',
+				'separator'  => 'before',
 			)
 		);
 
@@ -867,11 +877,11 @@ class Techt_Team_Member extends Techt_Base {
 		$this->add_responsive_control(
 			'name_text_alignment',
 			array(
-				'label'   => esc_html__( 'Text Alignment', 'petrona' ),
-				'type'    => Controls_Manager::CHOOSE,
-				'default' => 'center',
-				'options' => array(
-					'left'    => array(
+				'label'     => esc_html__( 'Text Alignment', 'petrona' ),
+				'type'      => Controls_Manager::CHOOSE,
+				'default'   => 'center',
+				'options'   => array(
+					'left'   => array(
 						'title' => esc_html__( 'Left', 'petrona' ),
 						'icon'  => 'fa fa-align-left',
 					),
@@ -879,12 +889,12 @@ class Techt_Team_Member extends Techt_Base {
 						'title' => esc_html__( 'Center', 'petrona' ),
 						'icon'  => 'fa fa-align-center',
 					),
-					'right' => array(
+					'right'  => array(
 						'title' => esc_html__( 'Right', 'petrona' ),
 						'icon'  => 'fa fa-align-right',
 					),
 				),
-				'selectors'  => array(
+				'selectors' => array(
 					'{{WRAPPER}} ' . $css_scheme['name'] => 'text-align: {{VALUE}};',
 				),
 			)
@@ -907,8 +917,8 @@ class Techt_Team_Member extends Techt_Base {
 		$this->add_control(
 			'position_color',
 			array(
-				'label'  => esc_html__( 'Color', 'petrona' ),
-				'type'   => Controls_Manager::COLOR,
+				'label'     => esc_html__( 'Color', 'petrona' ),
+				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
 					'{{WRAPPER}} ' . $css_scheme['position'] => 'color: {{VALUE}}',
 				),
@@ -919,9 +929,9 @@ class Techt_Team_Member extends Techt_Base {
 			Group_Control_Typography::get_type(),
 			array(
 				'name'     => 'position_typography',
-				'global' => [
+				'global'   => array(
 					'default' => Global_Typography::TYPOGRAPHY_TEXT,
-				],
+				),
 				'selector' => '{{WRAPPER}} ' . $css_scheme['position'],
 			)
 		);
@@ -953,24 +963,24 @@ class Techt_Team_Member extends Techt_Base {
 		$this->add_responsive_control(
 			'position_alignment',
 			array(
-				'label'   => esc_html__( 'Alignment', 'petrona' ),
-				'type'    => Controls_Manager::CHOOSE,
-				'default' => 'center',
-				'options' => array(
+				'label'     => esc_html__( 'Alignment', 'petrona' ),
+				'type'      => Controls_Manager::CHOOSE,
+				'default'   => 'center',
+				'options'   => array(
 					'flex-start' => array(
 						'title' => esc_html__( 'Start', 'petrona' ),
 						'icon'  => ! is_rtl() ? 'eicon-h-align-left' : 'eicon-h-align-right',
 					),
-					'center' => array(
+					'center'     => array(
 						'title' => esc_html__( 'Center', 'petrona' ),
 						'icon'  => 'eicon-h-align-center',
 					),
-					'flex-end' => array(
+					'flex-end'   => array(
 						'title' => esc_html__( 'End', 'petrona' ),
 						'icon'  => ! is_rtl() ? 'eicon-h-align-right' : 'eicon-h-align-left',
 					),
 				),
-				'selectors'  => array(
+				'selectors' => array(
 					'{{WRAPPER}} ' . $css_scheme['position'] => 'align-self: {{VALUE}};',
 				),
 			)
@@ -979,11 +989,11 @@ class Techt_Team_Member extends Techt_Base {
 		$this->add_responsive_control(
 			'position_text_alignment',
 			array(
-				'label'   => esc_html__( 'Text Alignment', 'petrona' ),
-				'type'    => Controls_Manager::CHOOSE,
-				'default' => 'center',
-				'options' => array(
-					'left'    => array(
+				'label'     => esc_html__( 'Text Alignment', 'petrona' ),
+				'type'      => Controls_Manager::CHOOSE,
+				'default'   => 'center',
+				'options'   => array(
+					'left'   => array(
 						'title' => esc_html__( 'Left', 'petrona' ),
 						'icon'  => 'fa fa-align-left',
 					),
@@ -991,12 +1001,12 @@ class Techt_Team_Member extends Techt_Base {
 						'title' => esc_html__( 'Center', 'petrona' ),
 						'icon'  => 'fa fa-align-center',
 					),
-					'right' => array(
+					'right'  => array(
 						'title' => esc_html__( 'Right', 'petrona' ),
 						'icon'  => 'fa fa-align-right',
 					),
 				),
-				'selectors'  => array(
+				'selectors' => array(
 					'{{WRAPPER}} ' . $css_scheme['position'] => 'text-align: {{VALUE}};',
 				),
 			)
@@ -1019,8 +1029,8 @@ class Techt_Team_Member extends Techt_Base {
 		$this->add_control(
 			'desc_color',
 			array(
-				'label'  => esc_html__( 'Color', 'petrona' ),
-				'type'   => Controls_Manager::COLOR,
+				'label'     => esc_html__( 'Color', 'petrona' ),
+				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
 					'{{WRAPPER}} ' . $css_scheme['desc'] => 'color: {{VALUE}}',
 				),
@@ -1031,9 +1041,9 @@ class Techt_Team_Member extends Techt_Base {
 			Group_Control_Typography::get_type(),
 			array(
 				'name'     => 'desc_typography',
-				'global' => [
+				'global'   => array(
 					'default' => Global_Typography::TYPOGRAPHY_PRIMARY,
-				],
+				),
 				'selector' => '{{WRAPPER}} ' . $css_scheme['desc'],
 			)
 		);
@@ -1065,24 +1075,24 @@ class Techt_Team_Member extends Techt_Base {
 		$this->add_responsive_control(
 			'desc_alignment',
 			array(
-				'label'   => esc_html__( 'Alignment', 'petrona' ),
-				'type'    => Controls_Manager::CHOOSE,
-				'default' => 'center',
-				'options' => array(
+				'label'     => esc_html__( 'Alignment', 'petrona' ),
+				'type'      => Controls_Manager::CHOOSE,
+				'default'   => 'center',
+				'options'   => array(
 					'flex-start' => array(
 						'title' => esc_html__( 'Start', 'petrona' ),
 						'icon'  => ! is_rtl() ? 'eicon-h-align-left' : 'eicon-h-align-right',
 					),
-					'center' => array(
+					'center'     => array(
 						'title' => esc_html__( 'Center', 'petrona' ),
 						'icon'  => 'eicon-h-align-center',
 					),
-					'flex-end' => array(
+					'flex-end'   => array(
 						'title' => esc_html__( 'End', 'petrona' ),
 						'icon'  => ! is_rtl() ? 'eicon-h-align-right' : 'eicon-h-align-left',
 					),
 				),
-				'selectors'  => array(
+				'selectors' => array(
 					'{{WRAPPER}} ' . $css_scheme['desc'] => 'align-self: {{VALUE}};',
 				),
 			)
@@ -1091,11 +1101,11 @@ class Techt_Team_Member extends Techt_Base {
 		$this->add_responsive_control(
 			'desc_text_alignment',
 			array(
-				'label'   => esc_html__( 'Text Alignment', 'petrona' ),
-				'type'    => Controls_Manager::CHOOSE,
-				'default' => 'center',
-				'options' => array(
-					'left'    => array(
+				'label'     => esc_html__( 'Text Alignment', 'petrona' ),
+				'type'      => Controls_Manager::CHOOSE,
+				'default'   => 'center',
+				'options'   => array(
+					'left'   => array(
 						'title' => esc_html__( 'Left', 'petrona' ),
 						'icon'  => 'fa fa-align-left',
 					),
@@ -1103,12 +1113,12 @@ class Techt_Team_Member extends Techt_Base {
 						'title' => esc_html__( 'Center', 'petrona' ),
 						'icon'  => 'fa fa-align-center',
 					),
-					'right' => array(
+					'right'  => array(
 						'title' => esc_html__( 'Right', 'petrona' ),
 						'icon'  => 'fa fa-align-right',
 					),
 				),
-				'selectors'  => array(
+				'selectors' => array(
 					'{{WRAPPER}} ' . $css_scheme['desc'] => 'text-align: {{VALUE}};',
 				),
 			)
@@ -1130,8 +1140,8 @@ class Techt_Team_Member extends Techt_Base {
 		$this->add_control(
 			'social_area_heading',
 			array(
-				'label'     => esc_html__( 'Social Box', 'petrona' ),
-				'type'      => Controls_Manager::HEADING,
+				'label' => esc_html__( 'Social Box', 'petrona' ),
+				'type'  => Controls_Manager::HEADING,
 			)
 		);
 		$this->add_responsive_control(
@@ -1163,14 +1173,16 @@ class Techt_Team_Member extends Techt_Base {
 				'label'      => esc_html__( 'Width', 'petrona' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => array(
-					'px', 'em', '%',
+					'px',
+					'em',
+					'%',
 				),
 				'range'      => array(
 					'px' => array(
 						'min' => 50,
 						'max' => 800,
 					),
-					'%' => array(
+					'%'  => array(
 						'min' => 0,
 						'max' => 100,
 					),
@@ -1183,12 +1195,12 @@ class Techt_Team_Member extends Techt_Base {
 
 		$this->add_group_control(
 			Group_Control_Background::get_type(),
-			[
-				'name' => 'socials_area_background_color',
-				'types' => ['classic', 'gradient'],
-				'exclude' => ['image'],
+			array(
+				'name'     => 'socials_area_background_color',
+				'types'    => array( 'classic', 'gradient' ),
+				'exclude'  => array( 'image' ),
 				'selector' => '{{WRAPPER}} ' . $css_scheme['socials'],
-			]
+			)
 		);
 
 		$this->add_group_control(
@@ -1198,7 +1210,7 @@ class Techt_Team_Member extends Techt_Base {
 				'label'       => esc_html__( 'Border', 'petrona' ),
 				'placeholder' => '1px',
 				'default'     => '1px',
-				'selector'  => '{{WRAPPER}} ' . $css_scheme['socials'],
+				'selector'    => '{{WRAPPER}} ' . $css_scheme['socials'],
 			)
 		);
 
@@ -1209,15 +1221,15 @@ class Techt_Team_Member extends Techt_Base {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', '%' ),
 				'selectors'  => array(
-					'{{WRAPPER}} ' . $css_scheme['socials'] => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};'
+					'{{WRAPPER}} ' . $css_scheme['socials'] => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
 			)
 		);
 		$this->add_group_control(
 			Group_Control_Box_Shadow::get_type(),
 			array(
-				'name' => 'social_area_box_shadow',
-				'exclude' => array(
+				'name'     => 'social_area_box_shadow',
+				'exclude'  => array(
 					'box_shadow_position',
 				),
 				'selector' => '{{WRAPPER}} ' . $css_scheme['socials'],
@@ -1227,24 +1239,24 @@ class Techt_Team_Member extends Techt_Base {
 		$this->add_responsive_control(
 			'social_alignment',
 			array(
-				'label'   => esc_html__( 'Alignment', 'petrona' ),
-				'type'    => Controls_Manager::CHOOSE,
-				'default' => 'center',
-				'options' => array(
+				'label'     => esc_html__( 'Alignment', 'petrona' ),
+				'type'      => Controls_Manager::CHOOSE,
+				'default'   => 'center',
+				'options'   => array(
 					'flex-start' => array(
 						'title' => esc_html__( 'Start', 'petrona' ),
 						'icon'  => ! is_rtl() ? 'eicon-h-align-left' : 'eicon-h-align-right',
 					),
-					'center' => array(
+					'center'     => array(
 						'title' => esc_html__( 'Center', 'petrona' ),
 						'icon'  => 'eicon-h-align-center',
 					),
-					'flex-end' => array(
+					'flex-end'   => array(
 						'title' => esc_html__( 'End', 'petrona' ),
 						'icon'  => ! is_rtl() ? 'eicon-h-align-right' : 'eicon-h-align-left',
 					),
 				),
-				'selectors'  => array(
+				'selectors' => array(
 					'{{WRAPPER}} ' . $css_scheme['socials'] => 'align-self: {{VALUE}};',
 				),
 			)
@@ -1253,9 +1265,9 @@ class Techt_Team_Member extends Techt_Base {
 		$this->add_control(
 			'social_items_spacing',
 			array(
-				'label' => esc_html__( 'Items Spacing', 'petrona' ),
-				'type'  => Controls_Manager::SLIDER,
-				'range' => array(
+				'label'     => esc_html__( 'Items Spacing', 'petrona' ),
+				'type'      => Controls_Manager::SLIDER,
+				'range'     => array(
 					'px' => array(
 						'min' => 0,
 						'max' => 50,
@@ -1276,23 +1288,23 @@ class Techt_Team_Member extends Techt_Base {
 				'label_off'    => esc_html__( 'No', 'petrona' ),
 				'return_value' => 'yes',
 				'default'      => 'true',
-				'condition'  => array(
-					'social_list_cover_location'  => 'yes',
+				'condition'    => array(
+					'social_list_cover_location' => 'yes',
 				),
 			)
 		);
 		$this->add_control(
 			'socials_effect_direction',
 			array(
-				'label'   => esc_html__( 'Socials Effect Direction', 'petrona' ),
-				'type'    => Controls_Manager::SELECT,
-				'default' => 'flex-end',
-				'options' => array(
-					'top-bottom'    => esc_html__( 'Top Bottom', 'petrona' ),
-					'bottom-top'      => esc_html__( 'Bottom Top', 'petrona' ),
+				'label'     => esc_html__( 'Socials Effect Direction', 'petrona' ),
+				'type'      => Controls_Manager::SELECT,
+				'default'   => 'flex-end',
+				'options'   => array(
+					'top-bottom' => esc_html__( 'Top Bottom', 'petrona' ),
+					'bottom-top' => esc_html__( 'Bottom Top', 'petrona' ),
 				),
-				'condition'  => array(
-					'socials_effect'  => 'yes',
+				'condition' => array(
+					'socials_effect' => 'yes',
 				),
 			)
 		);
@@ -1317,8 +1329,8 @@ class Techt_Team_Member extends Techt_Base {
 		$this->add_control(
 			'social_icon_color',
 			array(
-				'label' => esc_html__( 'Icon Color', 'petrona' ),
-				'type' => Controls_Manager::COLOR,
+				'label'     => esc_html__( 'Icon Color', 'petrona' ),
+				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
 					'{{WRAPPER}} ' . $css_scheme['socials_icon'] => 'color: {{VALUE}}',
 					'{{WRAPPER}} ' . $css_scheme['socials_icon'] . ' svg' => 'fill: {{VALUE}}',
@@ -1329,8 +1341,8 @@ class Techt_Team_Member extends Techt_Base {
 		$this->add_control(
 			'social_icon_bg_color',
 			array(
-				'label' => esc_html__( 'Icon Background Color', 'petrona' ),
-				'type' => Controls_Manager::COLOR,
+				'label'     => esc_html__( 'Icon Background Color', 'petrona' ),
+				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
 					'{{WRAPPER}} ' . $css_scheme['socials_icon'] . ' .inner' => 'background-color: {{VALUE}}',
 				),
@@ -1343,7 +1355,9 @@ class Techt_Team_Member extends Techt_Base {
 				'label'      => esc_html__( 'Icon Font Size', 'petrona' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => array(
-					'px', 'em', 'rem',
+					'px',
+					'em',
+					'rem',
 				),
 				'range'      => array(
 					'px' => array(
@@ -1364,7 +1378,9 @@ class Techt_Team_Member extends Techt_Base {
 				'label'      => esc_html__( 'Icon Box Size', 'petrona' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => array(
-					'px', 'em', '%',
+					'px',
+					'em',
+					'%',
 				),
 				'range'      => array(
 					'px' => array(
@@ -1433,11 +1449,11 @@ class Techt_Team_Member extends Techt_Base {
 		$this->add_control(
 			'social_icon_color_hover',
 			array(
-				'label' => esc_html__( 'Icon Color', 'petrona' ),
-				'type' => Controls_Manager::COLOR,
+				'label'     => esc_html__( 'Icon Color', 'petrona' ),
+				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
 					'{{WRAPPER}} ' . $css_scheme['socials_icon'] . ':hover' => 'color: {{VALUE}}',
-					'{{WRAPPER}} ' . $css_scheme['socials_icon'] . ':hover svg' => 'fill: {{VALUE}}'
+					'{{WRAPPER}} ' . $css_scheme['socials_icon'] . ':hover svg' => 'fill: {{VALUE}}',
 				),
 			)
 		);
@@ -1445,8 +1461,8 @@ class Techt_Team_Member extends Techt_Base {
 		$this->add_control(
 			'social_icon_bg_color_hover',
 			array(
-				'label' => esc_html__( 'Icon Background Color', 'petrona' ),
-				'type' => Controls_Manager::COLOR,
+				'label'     => esc_html__( 'Icon Background Color', 'petrona' ),
+				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
 					'{{WRAPPER}} ' . $css_scheme['socials_icon'] . ':hover .inner' => 'background-color: {{VALUE}}',
 				),
@@ -1459,7 +1475,9 @@ class Techt_Team_Member extends Techt_Base {
 				'label'      => esc_html__( 'Icon Font Size', 'petrona' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => array(
-					'px', 'em', 'rem',
+					'px',
+					'em',
+					'rem',
 				),
 				'range'      => array(
 					'px' => array(
@@ -1479,7 +1497,9 @@ class Techt_Team_Member extends Techt_Base {
 				'label'      => esc_html__( 'Icon Box Size', 'petrona' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => array(
-					'px', 'em', '%',
+					'px',
+					'em',
+					'%',
 				),
 				'range'      => array(
 					'px' => array(
@@ -1560,8 +1580,8 @@ class Techt_Team_Member extends Techt_Base {
 		$this->add_control(
 			'social_label_color',
 			array(
-				'label' => esc_html__( 'Color', 'petrona' ),
-				'type'  => Controls_Manager::COLOR,
+				'label'     => esc_html__( 'Color', 'petrona' ),
+				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
 					'{{WRAPPER}} ' . $css_scheme['socials_label']  => 'color: {{VALUE}};',
 				),
@@ -1571,8 +1591,8 @@ class Techt_Team_Member extends Techt_Base {
 		$this->add_control(
 			'social_label_hover_color',
 			array(
-				'label' => esc_html__( 'Hover Color', 'petrona' ),
-				'type'  => Controls_Manager::COLOR,
+				'label'     => esc_html__( 'Hover Color', 'petrona' ),
+				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
 					'{{WRAPPER}} ' . $css_scheme['socials_item'] . ' a:hover ' . $css_scheme['socials_label']  => 'color: {{VALUE}};',
 				),
@@ -1596,24 +1616,24 @@ class Techt_Team_Member extends Techt_Base {
 		$this->add_responsive_control(
 			'button_alignment',
 			array(
-				'label'   => esc_html__( 'Alignment', 'petrona' ),
-				'type'    => Controls_Manager::CHOOSE,
-				'default' => 'center',
-				'options' => array(
+				'label'     => esc_html__( 'Alignment', 'petrona' ),
+				'type'      => Controls_Manager::CHOOSE,
+				'default'   => 'center',
+				'options'   => array(
 					'flex-start' => array(
 						'title' => esc_html__( 'Start', 'petrona' ),
 						'icon'  => ! is_rtl() ? 'eicon-h-align-left' : 'eicon-h-align-right',
 					),
-					'center' => array(
+					'center'     => array(
 						'title' => esc_html__( 'Center', 'petrona' ),
 						'icon'  => 'eicon-h-align-center',
 					),
-					'flex-end' => array(
+					'flex-end'   => array(
 						'title' => esc_html__( 'End', 'petrona' ),
 						'icon'  => ! is_rtl() ? 'eicon-h-align-right' : 'eicon-h-align-left',
 					),
 				),
-				'selectors'  => array(
+				'selectors' => array(
 					'{{WRAPPER}} ' . $css_scheme['button_container'] => 'justify-content: {{VALUE}};',
 				),
 			)
@@ -1631,11 +1651,11 @@ class Techt_Team_Member extends Techt_Base {
 		$this->add_control(
 			'button_bg_color',
 			array(
-				'label' => esc_html__( 'Background Color', 'petrona' ),
-				'type' => Controls_Manager::COLOR,
-				'global' => [
+				'label'     => esc_html__( 'Background Color', 'petrona' ),
+				'type'      => Controls_Manager::COLOR,
+				'global'    => array(
 					'default' => Global_Colors::COLOR_PRIMARY,
-				],
+				),
 				'selectors' => array(
 					'{{WRAPPER}} ' . $css_scheme['button'] => 'background-color: {{VALUE}}',
 				),
@@ -1657,9 +1677,9 @@ class Techt_Team_Member extends Techt_Base {
 			Group_Control_Typography::get_type(),
 			array(
 				'name'     => 'button_typography',
-				'global' => [
+				'global'   => array(
 					'default' => Global_Typography::TYPOGRAPHY_ACCENT,
-				],
+				),
 				'selector' => '{{WRAPPER}}  ' . $css_scheme['button'],
 			)
 		);
@@ -1881,14 +1901,14 @@ class Techt_Team_Member extends Techt_Base {
 		$this->add_control(
 			'name_order',
 			array(
-				'label'   => esc_html__( 'Name Order', 'petrona' ),
-				'type'    => Controls_Manager::NUMBER,
-				'default' => 1,
-				'min'     => 1,
-				'max'     => 5,
-				'step'    => 1,
+				'label'     => esc_html__( 'Name Order', 'petrona' ),
+				'type'      => Controls_Manager::NUMBER,
+				'default'   => 1,
+				'min'       => 1,
+				'max'       => 5,
+				'step'      => 1,
 				'selectors' => array(
-					'{{WRAPPER}} '. $css_scheme['name'] => 'order: {{VALUE}};',
+					'{{WRAPPER}} ' . $css_scheme['name'] => 'order: {{VALUE}};',
 				),
 			)
 		);
@@ -1896,14 +1916,14 @@ class Techt_Team_Member extends Techt_Base {
 		$this->add_control(
 			'position_order',
 			array(
-				'label'   => esc_html__( 'Position Order', 'petrona' ),
-				'type'    => Controls_Manager::NUMBER,
-				'default' => 2,
-				'min'     => 1,
-				'max'     => 5,
-				'step'    => 1,
+				'label'     => esc_html__( 'Position Order', 'petrona' ),
+				'type'      => Controls_Manager::NUMBER,
+				'default'   => 2,
+				'min'       => 1,
+				'max'       => 5,
+				'step'      => 1,
 				'selectors' => array(
-					'{{WRAPPER}} '. $css_scheme['position'] => 'order: {{VALUE}};',
+					'{{WRAPPER}} ' . $css_scheme['position'] => 'order: {{VALUE}};',
 				),
 			)
 		);
@@ -1911,14 +1931,14 @@ class Techt_Team_Member extends Techt_Base {
 		$this->add_control(
 			'desc_order',
 			array(
-				'label'   => esc_html__( 'Description Order', 'petrona' ),
-				'type'    => Controls_Manager::NUMBER,
-				'default' => 3,
-				'min'     => 1,
-				'max'     => 5,
-				'step'    => 1,
+				'label'     => esc_html__( 'Description Order', 'petrona' ),
+				'type'      => Controls_Manager::NUMBER,
+				'default'   => 3,
+				'min'       => 1,
+				'max'       => 5,
+				'step'      => 1,
 				'selectors' => array(
-					'{{WRAPPER}} '. $css_scheme['desc'] => 'order: {{VALUE}};',
+					'{{WRAPPER}} ' . $css_scheme['desc'] => 'order: {{VALUE}};',
 				),
 			)
 		);
@@ -1926,14 +1946,14 @@ class Techt_Team_Member extends Techt_Base {
 		$this->add_control(
 			'social_order',
 			array(
-				'label'   => esc_html__( 'Social Order', 'petrona' ),
-				'type'    => Controls_Manager::NUMBER,
-				'default' => 4,
-				'min'     => 1,
-				'max'     => 5,
-				'step'    => 1,
+				'label'     => esc_html__( 'Social Order', 'petrona' ),
+				'type'      => Controls_Manager::NUMBER,
+				'default'   => 4,
+				'min'       => 1,
+				'max'       => 5,
+				'step'      => 1,
 				'selectors' => array(
-					'{{WRAPPER}} '. $css_scheme['socials'] => 'order: {{VALUE}};',
+					'{{WRAPPER}} ' . $css_scheme['socials'] => 'order: {{VALUE}};',
 				),
 			)
 		);
@@ -1941,14 +1961,14 @@ class Techt_Team_Member extends Techt_Base {
 		$this->add_control(
 			'button_order',
 			array(
-				'label'   => esc_html__( 'Button Order', 'petrona' ),
-				'type'    => Controls_Manager::NUMBER,
-				'default' => 5,
-				'min'     => 1,
-				'max'     => 5,
-				'step'    => 1,
+				'label'     => esc_html__( 'Button Order', 'petrona' ),
+				'type'      => Controls_Manager::NUMBER,
+				'default'   => 5,
+				'min'       => 1,
+				'max'       => 5,
+				'step'      => 1,
 				'selectors' => array(
-					'{{WRAPPER}} '. $css_scheme['button_container'] => 'order: {{VALUE}};',
+					'{{WRAPPER}} ' . $css_scheme['button_container'] => 'order: {{VALUE}};',
 				),
 			)
 		);
@@ -1956,22 +1976,21 @@ class Techt_Team_Member extends Techt_Base {
 		$this->add_control(
 			'cover_alignment',
 			array(
-				'label'   => esc_html__( 'Cover Content Vertical Alignment', 'petrona' ),
-				'type'    => Controls_Manager::SELECT,
-				'default' => 'flex-end',
-				'options' => array(
-					'flex-start'    => esc_html__( 'Top', 'petrona' ),
-					'center'        => esc_html__( 'Center', 'petrona' ),
-					'flex-end'      => esc_html__( 'Bottom', 'petrona' ),
+				'label'     => esc_html__( 'Cover Content Vertical Alignment', 'petrona' ),
+				'type'      => Controls_Manager::SELECT,
+				'default'   => 'flex-end',
+				'options'   => array(
+					'flex-start' => esc_html__( 'Top', 'petrona' ),
+					'center'     => esc_html__( 'Center', 'petrona' ),
+					'flex-end'   => esc_html__( 'Bottom', 'petrona' ),
 				),
-				'selectors'  => array(
-					'{{WRAPPER}} '. $css_scheme['cover']  => 'justify-content: {{VALUE}};',
+				'selectors' => array(
+					'{{WRAPPER}} ' . $css_scheme['cover'] => 'justify-content: {{VALUE}};',
 				),
 			)
 		);
 
 		$this->end_controls_section();
-
 	}
 
 	protected function render() {
@@ -2003,7 +2022,7 @@ class Techt_Team_Member extends Techt_Base {
 		$is_cover   = filter_var( $this->get_settings_for_display( 'name_cover_location' ), FILTER_VALIDATE_BOOLEAN );
 
 		$first_name_html = '';
-		$last_name_html = '';
+		$last_name_html  = '';
 
 		if ( ( $cover_location && ! $is_cover ) || ( ! $cover_location && $is_cover ) ) {
 			return;
@@ -2027,7 +2046,6 @@ class Techt_Team_Member extends Techt_Base {
 		$format = apply_filters( 'techt/team-member/name-format', '<%3$s class="techt-team-member__name">%1$s%2$s</%3$s>' );
 
 		return sprintf( $format, $first_name_html, $last_name_html, $name_tag );
-
 	}
 
 	public function _generate_position( $cover_location = false ) {
@@ -2048,7 +2066,7 @@ class Techt_Team_Member extends Techt_Base {
 	}
 
 	public function _generate_description( $cover_location = false ) {
-		$desc = $this->get_settings_for_display( 'member_description' );
+		$desc     = $this->get_settings_for_display( 'member_description' );
 		$is_cover = filter_var( $this->get_settings_for_display( 'desc_cover_location' ), FILTER_VALIDATE_BOOLEAN );
 
 		if ( ( $cover_location && ! $is_cover ) || ( ! $cover_location && $is_cover ) ) {
@@ -2065,9 +2083,9 @@ class Techt_Team_Member extends Techt_Base {
 	}
 
 	public function _generate_action_button( $cover_location = false ) {
-		$button_url = $this->get_settings_for_display( 'button_url' );
+		$button_url  = $this->get_settings_for_display( 'button_url' );
 		$button_text = $this->get_settings_for_display( 'button_text' );
-		$is_cover = filter_var( $this->get_settings_for_display( 'button_cover_location' ), FILTER_VALIDATE_BOOLEAN );
+		$is_cover    = filter_var( $this->get_settings_for_display( 'button_cover_location' ), FILTER_VALIDATE_BOOLEAN );
 
 		if ( ( $cover_location && ! $is_cover ) || ( ! $cover_location && $is_cover ) ) {
 			return;
@@ -2081,11 +2099,15 @@ class Techt_Team_Member extends Techt_Base {
 			return false;
 		}
 
-		$this->add_render_attribute( 'url', 'class', array(
-			'elementor-button',
-			'elementor-size-md',
-			'techt-team-member__button',
-		) );
+		$this->add_render_attribute(
+			'url',
+			'class',
+			array(
+				'elementor-button',
+				'elementor-size-md',
+				'techt-team-member__button',
+			)
+		);
 
 		if ( is_array( $button_url ) ) {
 			if ( method_exists( $this, 'add_link_attributes' ) ) {
@@ -2111,10 +2133,10 @@ class Techt_Team_Member extends Techt_Base {
 	}
 
 	public function _generate_social_icon_list( $cover_location = false ) {
-		$is_socials_effect = $this->get_settings_for_display( 'socials_effect' ) == 'yes' ? true : false;
+		$is_socials_effect    = $this->get_settings_for_display( 'socials_effect' ) == 'yes' ? true : false;
 		$socials_effect_class = $is_socials_effect ? $this->get_settings_for_display( 'socials_effect_direction' ) : '';
-		$social_icon_list = $this->get_settings_for_display( 'social_list' );
-		$is_cover = filter_var( $this->get_settings_for_display( 'social_list_cover_location' ), FILTER_VALIDATE_BOOLEAN );
+		$social_icon_list     = $this->get_settings_for_display( 'social_list' );
+		$is_cover             = filter_var( $this->get_settings_for_display( 'social_list_cover_location' ), FILTER_VALIDATE_BOOLEAN );
 
 		if ( ( $cover_location && ! $is_cover ) || ( ! $cover_location && $is_cover ) ) {
 			return;
@@ -2132,27 +2154,29 @@ class Techt_Team_Member extends Techt_Base {
 
 			$label = '';
 
-			if ( ! empty( $icon_data[ 'social_link' ] ) ) {
+			if ( ! empty( $icon_data['social_link'] ) ) {
 
-				$this->add_render_attribute( 'social-link-' . $icon_data['_id'], 'href', esc_url( $icon_data[ 'social_link' ] ) );
+				$this->add_render_attribute( 'social-link-' . $icon_data['_id'], 'href', esc_url( $icon_data['social_link'] ) );
 
-				if ( ! empty( $icon_data[ 'social_link_target' ] ) ) {
+				if ( ! empty( $icon_data['social_link_target'] ) ) {
 					$this->add_render_attribute( 'social-link-' . $icon_data['_id'], 'target', '_blank' );
 				}
 
-				if ( ! empty( $icon_data[ 'social_link_rel' ] ) ) {
+				if ( ! empty( $icon_data['social_link_rel'] ) ) {
 					$this->add_render_attribute( 'social-link-' . $icon_data['_id'], 'rel', 'nofollow' );
 				}
 
-				$icon = $this->_get_icon( 'social_icon', '<div class="techt-team-member__socials-icon"><div class="inner"><span class="techt-elements-icon">%s</span></div></div>','',false );
+				$icon = $this->_get_icon( 'social_icon', '<div class="techt-team-member__socials-icon"><div class="inner"><span class="techt-elements-icon">%s</span></div></div>', '', false );
 
 				if ( filter_var( $icon_data['label_visible'], FILTER_VALIDATE_BOOLEAN ) ) {
-					$label = sprintf( '<span class="techt-team-member__socials-label">%s</span>', $icon_data[ 'social_label' ] );
+					$label = sprintf( '<span class="techt-team-member__socials-label">%s</span>', $icon_data['social_label'] );
 				}
 
 				$icon_list .= sprintf(
 					'<div class="techt-team-member__socials-item"><a %1$s>%2$s%3$s</a></div>',
-					$this->get_render_attribute_string( 'social-link-' . $icon_data['_id'] ), $icon, $label
+					$this->get_render_attribute_string( 'social-link-' . $icon_data['_id'] ),
+					$icon,
+					$label
 				);
 			}
 		}
@@ -2163,6 +2187,5 @@ class Techt_Team_Member extends Techt_Base {
 
 		return sprintf( $format, $icon_list );
 	}
-
 }
-Plugin::instance()->widgets_manager->register(new Techt_Team_Member());
+Plugin::instance()->widgets_manager->register( new Techt_Team_Member() );

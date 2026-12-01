@@ -37,13 +37,13 @@ require get_parent_theme_file_path( '/inc/functions/template-functions.php' );
  */
 require get_parent_theme_file_path( '/inc/functions/template-tags.php' );
 
-require get_parent_theme_file_path('/inc/functions/font-functions.php');
+require get_parent_theme_file_path( '/inc/functions/font-functions.php' );
 
 /**
  * Include Custom Setting Options
  */
 require get_parent_theme_file_path( '/inc/admin/settings.php' );
-    
+
 /**
  * Load Jetpack compatibility file.
  */
@@ -55,7 +55,7 @@ require get_parent_theme_file_path( '/inc/functions/jetpack.php' );
 require get_parent_theme_file_path( '/inc/libs/tgm-plugin-activation/tgm-admin-config.php' );
 
 /**
- * WordPress comment seciton override 
+ * WordPress comment seciton override
  */
 require get_parent_theme_file_path( '/inc/functions/wp-comment-section-override.php' );
 
