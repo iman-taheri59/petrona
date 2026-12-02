@@ -7,6 +7,75 @@
  */
 if ( class_exists( 'WooCommerce' ) ) {
 
+	/**
+	 * My Account styles.
+	 *
+	 * Loaded only on the My Account endpoints so the rest of the site does not
+	 * pay for it. The file is versioned with filemtime(), so a cache-busting
+	 * query string follows every edit without touching the theme version.
+	 */
+	add_action( 'wp_enqueue_scripts', 'techt_my_account_styles' );
+	function techt_my_account_styles() {
+		if ( ! function_exists( 'is_account_page' ) || ! is_account_page() ) {
+			return;
+		}
+
+		$relative = '/assets/css/my-account.css';
+		$absolute = get_theme_file_path( $relative );
+
+		wp_enqueue_style(
+			'petrona-my-account',
+			get_theme_file_uri( $relative ),
+			array( 'petrona-style' ),
+			file_exists( $absolute ) ? (string) filemtime( $absolute ) : null
+		);
+	}
+
+	/**
+	 * Render the street-address lines as textareas on the My Account address forms.
+	 *
+	 * WooCommerce prints billing_address_1 / billing_address_2 as single-line
+	 * inputs. A full address rarely fits on one line, so the value scrolls out of
+	 * view. The field type is changed at render time only — the field *name* is
+	 * untouched, so `WC_Countries` validation and `WC_Customer::set_billing_address_1()`
+	 * keep working, and nothing is migrated.
+	 *
+	 * Scoped to the account area on purpose: the checkout has its own layout and
+	 * is not part of this change.
+	 */
+	add_filter( 'woocommerce_form_field_args', 'techt_my_account_address_textarea', 10, 3 );
+	function techt_my_account_address_textarea( $args, $key, $value ) {
+		if ( ! function_exists( 'is_account_page' ) || ! is_account_page() ) {
+			return $args;
+		}
+
+		$targets = array(
+			'billing_address_1',
+			'billing_address_2',
+			'shipping_address_1',
+			'shipping_address_2',
+		);
+
+		if ( ! in_array( $key, $targets, true ) ) {
+			return $args;
+		}
+
+		$args['type'] = 'textarea';
+
+		$attributes = isset( $args['custom_attributes'] ) && is_array( $args['custom_attributes'] )
+			? $args['custom_attributes']
+			: array();
+
+		// Three visible lines: enough for street + building + unit.
+		$attributes['rows'] = 3;
+		// A single-line `size` attribute is meaningless on a textarea.
+		unset( $attributes['size'] );
+
+		$args['custom_attributes'] = $attributes;
+
+		return $args;
+	}
+
 	// remove_action( 'woocommerce_after_shop_loop_item', 'woocommerce_template_loop_add_to_cart');
 
 	// remove_action( 'woocommerce_single_product_summary', 'woocommerce_template_single_add_to_cart');
