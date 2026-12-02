@@ -76,6 +76,46 @@ if ( class_exists( 'WooCommerce' ) ) {
 		return $args;
 	}
 
+	/**
+	 * Cart & checkout styles.
+	 *
+	 * Covers both engines: the classic shortcode templates and the block
+	 * cart/checkout that WooCommerce 8.3+ uses by default, plus the cart page.
+	 */
+	add_action( 'wp_enqueue_scripts', 'techt_cart_checkout_styles' );
+	function techt_cart_checkout_styles() {
+		$is_cart     = function_exists( 'is_cart' ) && is_cart();
+		$is_checkout = function_exists( 'is_checkout' ) && is_checkout();
+
+		// Block cart/checkout pages are regular pages containing the block.
+		if ( ! $is_cart && ! $is_checkout && function_exists( 'has_block' ) && is_singular() ) {
+			$post = get_post();
+			if ( $post instanceof WP_Post ) {
+				$is_cart     = has_block( 'woocommerce/cart', $post );
+				$is_checkout = has_block( 'woocommerce/checkout', $post );
+			}
+		}
+
+		// Thank-you and order-pay pages reuse the checkout markup.
+		if ( ! $is_checkout && function_exists( 'is_checkout_pay_page' ) && is_checkout_pay_page() ) {
+			$is_checkout = true;
+		}
+
+		if ( ! $is_cart && ! $is_checkout ) {
+			return;
+		}
+
+		$relative = '/assets/css/cart-checkout.css';
+		$absolute = get_theme_file_path( $relative );
+
+		wp_enqueue_style(
+			'petrona-cart-checkout',
+			get_theme_file_uri( $relative ),
+			array( 'petrona-style' ),
+			file_exists( $absolute ) ? (string) filemtime( $absolute ) : null
+		);
+	}
+
 	// remove_action( 'woocommerce_after_shop_loop_item', 'woocommerce_template_loop_add_to_cart');
 
 	// remove_action( 'woocommerce_single_product_summary', 'woocommerce_template_single_add_to_cart');
