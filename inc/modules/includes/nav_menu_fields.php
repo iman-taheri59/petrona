@@ -96,7 +96,7 @@ function techt_add_custom_nav_fields( $item_id, $item ) {
 			}
 			?>
 			<p class="description description-wide">
-				<a href="edit.php?post_type=petrona_templates"><?php echo __( 'Create / Edit Mega Menu' ); ?></a>
+				<a href="edit.php?post_type=petrona_templates"><?php echo __( 'Create / Edit Mega Menu', 'petrona' ); ?></a>
 				<?php techt_select_menu_field( $field_id, $field_name, $field_class, $label, $options, $value ); ?>
 			</p>
 			<?php

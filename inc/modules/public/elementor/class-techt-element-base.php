@@ -882,15 +882,15 @@ abstract class Techt_Base extends Widget_Base {
 	//          'type'    => Controls_Manager::CHOOSE,
 	//          'options' => [
 	//              'left' => [
-	//                  'title' => esc_html__( 'Left', 'textdomain' ),
+	//                  'title' => esc_html__( 'Left', 'petrona' ),
 	//                  'icon' => 'eicon-text-align-left',
 	//              ],
 	//              'center' => [
-	//                  'title' => esc_html__( 'Center', 'textdomain' ),
+	//                  'title' => esc_html__( 'Center', 'petrona' ),
 	//                  'icon' => 'eicon-text-align-center',
 	//              ],
 	//              'right' => [
-	//                  'title' => esc_html__( 'Right', 'textdomain' ),
+	//                  'title' => esc_html__( 'Right', 'petrona' ),
 	//                  'icon' => 'eicon-text-align-right',
 	//              ],
 	//          ],

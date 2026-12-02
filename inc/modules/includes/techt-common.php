@@ -197,12 +197,12 @@ if ( is_admin() ) {
 			'wp-color-picker',
 			'wpColorPickerL10n',
 			array(
-				'clear'            => __( 'Clear' ),
-				'clearAriaLabel'   => __( 'Clear color' ),
-				'defaultString'    => __( 'Default' ),
-				'defaultAriaLabel' => __( 'Select default color' ),
-				'pick'             => __( 'Select Color' ),
-				'defaultLabel'     => __( 'Color value' ),
+				'clear'            => __( 'Clear', 'petrona' ),
+				'clearAriaLabel'   => __( 'Clear color', 'petrona' ),
+				'defaultString'    => __( 'Default', 'petrona' ),
+				'defaultAriaLabel' => __( 'Select default color', 'petrona' ),
+				'pick'             => __( 'Select Color', 'petrona' ),
+				'defaultLabel'     => __( 'Color value', 'petrona' ),
 			)
 		);
 	}

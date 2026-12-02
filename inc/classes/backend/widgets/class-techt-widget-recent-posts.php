@@ -17,11 +17,11 @@ class Techt_Widget_Recent_Posts extends WP_Widget {
 	public function __construct() {
 		$widget_ops = array(
 			'classname'                   => 'techt_widget_recent_entries',
-			'description'                 => __( 'Your site&#8217;s most recent Posts.' ),
+			'description'                 => __( 'Your site&#8217;s most recent Posts.', 'petrona' ),
 			'customize_selective_refresh' => true,
 			'show_instance_in_rest'       => true,
 		);
-		parent::__construct( 'techt-recent-posts', __( 'Petrona Recent Posts' ), $widget_ops );
+		parent::__construct( 'techt-recent-posts', __( 'Petrona Recent Posts', 'petrona' ), $widget_ops );
 		$this->alt_option_name = 'techt_widget_recent_entries';
 	}
 
@@ -107,7 +107,7 @@ class Techt_Widget_Recent_Posts extends WP_Widget {
 			<?php foreach ( $r->posts as $recent_post ) : ?>
 				<?php
 				$post_title   = get_the_title( $recent_post->ID );
-				$title        = ( ! empty( $post_title ) ) ? $post_title : __( '(no title)' );
+				$title        = ( ! empty( $post_title ) ) ? $post_title : __( '(no title)', 'petrona' );
 				$aria_current = '';
 
 				if ( get_queried_object_id() === $recent_post->ID ) {
@@ -172,23 +172,23 @@ class Techt_Widget_Recent_Posts extends WP_Widget {
 		$show_date          = isset( $instance['show_date'] ) ? (bool) $instance['show_date'] : true;
 		?>
 		<p>
-			<label for="<?php echo esc_attr( $this->get_field_id( 'title' ) ); ?>"><?php _e( 'Title:' ); ?></label>
+			<label for="<?php echo esc_attr( $this->get_field_id( 'title' ) ); ?>"><?php _e( 'Title:', 'petrona' ); ?></label>
 			<input class="widefat" id="<?php echo esc_attr( $this->get_field_id( 'title' ) ); ?>" name="<?php echo esc_attr( $this->get_field_name( 'title' ) ); ?>" type="text" value="<?php echo esc_attr( $title ); ?>" />
 		</p>
 
 		<p>
-			<label for="<?php echo esc_attr( $this->get_field_id( 'number' ) ); ?>"><?php _e( 'Number of posts to show:' ); ?></label>
+			<label for="<?php echo esc_attr( $this->get_field_id( 'number' ) ); ?>"><?php _e( 'Number of posts to show:', 'petrona' ); ?></label>
 			<input class="tiny-text" id="<?php echo esc_attr( $this->get_field_id( 'number' ) ); ?>" name="<?php echo esc_attr( $this->get_field_name( 'number' ) ); ?>" type="number" step="1" min="1" value="<?php echo esc_attr( $number ); ?>" size="3" />
 		</p>
 
 		<p>
 			<input class="checkbox" type="checkbox"<?php checked( $show_feature_image ); ?> id="<?php echo esc_attr( $this->get_field_id( 'show_feature_image' ) ); ?>" name="<?php echo esc_attr( $this->get_field_name( 'show_feature_image' ) ); ?>" />
-			<label for="<?php echo esc_attr( $this->get_field_id( 'show_feature_image' ) ); ?>"><?php _e( 'Display post feature image?' ); ?></label>
+			<label for="<?php echo esc_attr( $this->get_field_id( 'show_feature_image' ) ); ?>"><?php _e( 'Display post feature image?', 'petrona' ); ?></label>
 		</p>
 
 		<p>
 			<input class="checkbox" type="checkbox"<?php checked( $show_date ); ?> id="<?php echo esc_attr( $this->get_field_id( 'show_date' ) ); ?>" name="<?php echo esc_attr( $this->get_field_name( 'show_date' ) ); ?>" />
-			<label for="<?php echo esc_attr( $this->get_field_id( 'show_date' ) ); ?>"><?php _e( 'Display post date?' ); ?></label>
+			<label for="<?php echo esc_attr( $this->get_field_id( 'show_date' ) ); ?>"><?php _e( 'Display post date?', 'petrona' ); ?></label>
 		</p>
 		<?php
 	}

@@ -8,7 +8,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "POT-Creation-Date: 2026-11-30 11:58+0000\n"
-"PO-Revision-Date: 2026-12-02T06:47:00+00:00\n"
+"PO-Revision-Date: 2026-12-02T08:53:18+00:00\n"
 "Language: fa_IR\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "X-Generator: WP-CLI 2.12.0\n"
@@ -171,9 +171,37 @@ msgstr "پاورقی"
 msgid "Footer area works best with %d widgets. This number can be changed in the Appearance &rarr; Customize &rarr; Footer Settings &rarr; Widget Settings."
 msgstr ""
 
+#: inc/classes/backend/widgets/class-techt-widget-recent-posts.php:20
+msgid "Your site&#8217;s most recent Posts."
+msgstr ""
+
+#: inc/classes/backend/widgets/class-techt-widget-recent-posts.php:24
+msgid "Petrona Recent Posts"
+msgstr ""
+
 #: inc/classes/backend/widgets/class-techt-widget-recent-posts.php:42
 msgid "Recent Posts"
 msgstr "مقالات جدید"
+
+#: inc/classes/backend/widgets/class-techt-widget-recent-posts.php:110
+msgid "(no title)"
+msgstr ""
+
+#: inc/classes/backend/widgets/class-techt-widget-recent-posts.php:175
+msgid "Title:"
+msgstr ""
+
+#: inc/classes/backend/widgets/class-techt-widget-recent-posts.php:180
+msgid "Number of posts to show:"
+msgstr ""
+
+#: inc/classes/backend/widgets/class-techt-widget-recent-posts.php:186
+msgid "Display post feature image?"
+msgstr ""
+
+#: inc/classes/backend/widgets/class-techt-widget-recent-posts.php:191
+msgid "Display post date?"
+msgstr ""
 
 #. translators: %s: Page Number
 #. translators: %s: page number.
@@ -401,6 +429,7 @@ msgstr "رنگ پیش بارگذار"
 #: inc/modules/admin/metaboxes/views/post_options.php:94
 #: inc/modules/admin/metaboxes/views/post_options.php:258
 #: inc/modules/admin/metaboxes/views/post_options.php:262
+#: inc/modules/includes/techt-common.php:202
 #: inc/modules/public/elementor/class-techt-element-base.php:432
 #: inc/modules/public/elementor/class-techt-element-base.php:436
 #: inc/modules/public/elementor/widgets/advance-headings.php:252
@@ -1123,13 +1152,18 @@ msgstr "بالا"
 #: inc/modules/public/elementor/widgets/animated-box.php:1648
 #: inc/modules/public/elementor/widgets/animated-box.php:1737
 #: inc/modules/public/elementor/widgets/animated-header.php:147
+#: inc/modules/public/elementor/widgets/blog-grids.php:817
+#: inc/modules/public/elementor/widgets/blog-grids.php:1229
 #: inc/modules/public/elementor/widgets/blog-grids.php:1555
+#: inc/modules/public/elementor/widgets/blog-grids.php:2151
 #: inc/modules/public/elementor/widgets/breadcrumbs.php:60
 #: inc/modules/public/elementor/widgets/buble-headings.php:76
 #: inc/modules/public/elementor/widgets/coming-soon-counter.php:110
 #: inc/modules/public/elementor/widgets/contact-form.php:149
 #: inc/modules/public/elementor/widgets/contact-form.php:1228
+#: inc/modules/public/elementor/widgets/custom-menu.php:253
 #: inc/modules/public/elementor/widgets/custom-menu.php:289
+#: inc/modules/public/elementor/widgets/custom-menu.php:715
 #: inc/modules/public/elementor/widgets/download-button.php:138
 #: inc/modules/public/elementor/widgets/download-button.php:166
 #: inc/modules/public/elementor/widgets/download-button.php:210
@@ -1243,13 +1277,18 @@ msgstr "پایین"
 #: inc/modules/public/elementor/widgets/animated-box.php:1640
 #: inc/modules/public/elementor/widgets/animated-box.php:1729
 #: inc/modules/public/elementor/widgets/animated-header.php:139
+#: inc/modules/public/elementor/widgets/blog-grids.php:809
+#: inc/modules/public/elementor/widgets/blog-grids.php:1221
 #: inc/modules/public/elementor/widgets/blog-grids.php:1554
+#: inc/modules/public/elementor/widgets/blog-grids.php:2143
 #: inc/modules/public/elementor/widgets/breadcrumbs.php:52
 #: inc/modules/public/elementor/widgets/buble-headings.php:68
 #: inc/modules/public/elementor/widgets/coming-soon-counter.php:102
 #: inc/modules/public/elementor/widgets/contact-form.php:141
 #: inc/modules/public/elementor/widgets/contact-form.php:1220
+#: inc/modules/public/elementor/widgets/custom-menu.php:245
 #: inc/modules/public/elementor/widgets/custom-menu.php:281
+#: inc/modules/public/elementor/widgets/custom-menu.php:707
 #: inc/modules/public/elementor/widgets/download-button.php:130
 #: inc/modules/public/elementor/widgets/download-button.php:158
 #: inc/modules/public/elementor/widgets/download-button.php:209
@@ -4195,6 +4234,10 @@ msgstr "انتخاب الگوی مگا منو"
 msgid "Select"
 msgstr "انتخاب کنید"
 
+#: inc/modules/includes/nav_menu_fields.php:99
+msgid "Create / Edit Mega Menu"
+msgstr ""
+
 #: inc/modules/includes/nav_menu_fields.php:104
 msgid "Select Width"
 msgstr "انتخاب عرض"
@@ -4249,6 +4292,26 @@ msgstr "اشتراک گذاری در لینکدین"
 #: inc/modules/includes/techt-common.php:39
 msgid "Share on Pinterest"
 msgstr "اشتراک گذاری در پینترست"
+
+#: inc/modules/includes/techt-common.php:200
+msgid "Clear"
+msgstr ""
+
+#: inc/modules/includes/techt-common.php:201
+msgid "Clear color"
+msgstr ""
+
+#: inc/modules/includes/techt-common.php:203
+msgid "Select default color"
+msgstr ""
+
+#: inc/modules/includes/techt-common.php:204
+msgid "Select Color"
+msgstr ""
+
+#: inc/modules/includes/techt-common.php:205
+msgid "Color value"
+msgstr ""
 
 #: inc/modules/public/elementor/class-techt-element-base.php:451
 #: inc/modules/public/elementor/widgets/hamburger-panel.php:841
@@ -5014,6 +5077,9 @@ msgstr "چیدمان متن"
 #: inc/modules/public/elementor/widgets/animated-box.php:1733
 #: inc/modules/public/elementor/widgets/animated-box.php:1831
 #: inc/modules/public/elementor/widgets/animated-header.php:143
+#: inc/modules/public/elementor/widgets/blog-grids.php:813
+#: inc/modules/public/elementor/widgets/blog-grids.php:1225
+#: inc/modules/public/elementor/widgets/blog-grids.php:2147
 #: inc/modules/public/elementor/widgets/breadcrumbs.php:56
 #: inc/modules/public/elementor/widgets/buble-headings.php:72
 #: inc/modules/public/elementor/widgets/circle-progress.php:601
@@ -5021,7 +5087,9 @@ msgstr "چیدمان متن"
 #: inc/modules/public/elementor/widgets/coming-soon-counter.php:106
 #: inc/modules/public/elementor/widgets/contact-form.php:145
 #: inc/modules/public/elementor/widgets/contact-form.php:1224
+#: inc/modules/public/elementor/widgets/custom-menu.php:249
 #: inc/modules/public/elementor/widgets/custom-menu.php:285
+#: inc/modules/public/elementor/widgets/custom-menu.php:711
 #: inc/modules/public/elementor/widgets/download-button.php:134
 #: inc/modules/public/elementor/widgets/download-button.php:162
 #: inc/modules/public/elementor/widgets/hamburger-panel.php:172
