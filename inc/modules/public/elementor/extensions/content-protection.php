@@ -681,7 +681,7 @@ class Techt_Content_Protection {
             </form>';
 
 		if ( isset( $_POST['techt_content_protection_password'] ) ) {
-			if ( $settings['techt_content_protection_password'] != $_POST['techt_content_protection_password'] ) {
+			if ( $settings['techt_content_protection_password'] != ($_POST['techt_content_protection_password'] ?? '') ) {
 				$html .= sprintf( __( '<p class="protected-content-error-msg">Password does not match.</p>', 'petrona' ) );
 			}
 		}
@@ -730,7 +730,7 @@ class Techt_Content_Protection {
 					$unlocked = false;
 
 					if ( isset( $_POST['techt_content_protection_password'] ) ) {
-						if ( $settings['techt_content_protection_password'] == $_POST['techt_content_protection_password'] ) {
+						if ( $settings['techt_content_protection_password'] == ($_POST['techt_content_protection_password'] ?? '') ) {
 							$unlocked = true;
 
 							$html .= "<script>

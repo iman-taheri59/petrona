@@ -4443,10 +4443,10 @@ class Woo_Products extends Techt_Base {
 
 						$paged = ( get_query_var( 'paged' ) ) ? get_query_var( 'paged' ) : '1';
 
-						if ( isset( $_POST['nonce'] ) && wp_verify_nonce( $_POST['nonce'], 'pp-product-nonce' ) ) {
+						if ( isset( $_POST['nonce'] ) && wp_verify_nonce( ($_POST['nonce'] ?? ''), 'pp-product-nonce' ) ) {
 
-							if ( isset( $_POST['page_number'] ) && '' !== $_POST['page_number'] ) {
-								$paged = $_POST['page_number'];
+							if ( isset( $_POST['page_number'] ) && '' !== ($_POST['page_number'] ?? '') ) {
+								$paged = ($_POST['page_number'] ?? '');
 							}
 						}
 
@@ -4536,9 +4536,9 @@ class Woo_Products extends Techt_Base {
 		} elseif ( 'upsells' === $settings['source'] ) {
 			global $product;
 
-			if ( isset( $_POST['nonce'] ) && wp_verify_nonce( $_POST['nonce'], 'pp-product-nonce' ) ) {
+			if ( isset( $_POST['nonce'] ) && wp_verify_nonce( ($_POST['nonce'] ?? ''), 'pp-product-nonce' ) ) {
 				if ( isset( $_POST['product_id'] ) && ! empty( $_POST['product_id'] ) ) {
-					$product_id = $_POST['product_id'];
+					$product_id = ($_POST['product_id'] ?? '');
 				}
 				$product = new \WC_Product( $product_id );
 			}
@@ -4569,9 +4569,9 @@ class Woo_Products extends Techt_Base {
 
 						if ( '' !== $settings['pagination_type'] ) {
 							$paged = ( get_query_var( 'paged' ) ) ? get_query_var( 'paged' ) : '1';
-							if ( isset( $_POST['nonce'] ) && wp_verify_nonce( $_POST['nonce'], 'pp-product-nonce' ) ) {
-								if ( isset( $_POST['page_number'] ) && '' !== $_POST['page_number'] ) {
-									$paged = $_POST['page_number'];
+							if ( isset( $_POST['nonce'] ) && wp_verify_nonce( ($_POST['nonce'] ?? ''), 'pp-product-nonce' ) ) {
+								if ( isset( $_POST['page_number'] ) && '' !== ($_POST['page_number'] ?? '') ) {
+									$paged = ($_POST['page_number'] ?? '');
 								}
 							}
 							$query_args['paged'] = $paged;
@@ -4644,9 +4644,9 @@ class Woo_Products extends Techt_Base {
 
 						if ( '' !== $settings['pagination_type'] ) {
 							$paged = ( get_query_var( 'paged' ) ) ? get_query_var( 'paged' ) : '1';
-							if ( isset( $_POST['nonce'] ) && wp_verify_nonce( $_POST['nonce'], 'pp-product-nonce' ) ) {
-								if ( isset( $_POST['page_number'] ) && '' !== $_POST['page_number'] ) {
-									$paged = $_POST['page_number'];
+							if ( isset( $_POST['nonce'] ) && wp_verify_nonce( ($_POST['nonce'] ?? ''), 'pp-product-nonce' ) ) {
+								if ( isset( $_POST['page_number'] ) && '' !== ($_POST['page_number'] ?? '') ) {
+									$paged = ($_POST['page_number'] ?? '');
 								}
 							}
 							$query_args['paged'] = $paged;
@@ -4703,10 +4703,10 @@ class Woo_Products extends Techt_Base {
 
 					$paged = max( 1, get_query_var( 'paged' ), get_query_var( 'page' ) );
 
-					if ( isset( $_POST['nonce'] ) && wp_verify_nonce( $_POST['nonce'], 'pp-product-nonce' ) ) {
+					if ( isset( $_POST['nonce'] ) && wp_verify_nonce( ($_POST['nonce'] ?? ''), 'pp-product-nonce' ) ) {
 
-						if ( isset( $_POST['page_number'] ) && '' !== $_POST['page_number'] ) {
-							$paged = $_POST['page_number'];
+						if ( isset( $_POST['page_number'] ) && '' !== ($_POST['page_number'] ?? '') ) {
+							$paged = ($_POST['page_number'] ?? '');
 						}
 					}
 
@@ -5070,9 +5070,9 @@ class Woo_Products extends Techt_Base {
 					/* Pagination */
 					$paged = ( get_query_var( 'paged' ) ) ? get_query_var( 'paged' ) : 1;
 
-					if ( isset( $_POST['nonce'] ) && wp_verify_nonce( $_POST['nonce'], 'pp-product-nonce' ) ) {
-						if ( isset( $_POST['page_number'] ) && '' !== $_POST['page_number'] ) {
-							$paged = $_POST['page_number'];
+					if ( isset( $_POST['nonce'] ) && wp_verify_nonce( ($_POST['nonce'] ?? ''), 'pp-product-nonce' ) ) {
+						if ( isset( $_POST['page_number'] ) && '' !== ($_POST['page_number'] ?? '') ) {
+							$paged = ($_POST['page_number'] ?? '');
 						}
 					}
 					$woocommerce_loop['paged']        = $paged;

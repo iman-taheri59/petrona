@@ -13,16 +13,16 @@ add_action( 'wp_ajax_techt_process_simple_like', 'techt_process_simple_like' );
 if ( ! function_exists( 'techt_process_simple_like' ) ) :
 	function techt_process_simple_like() {
 		// Security
-		$nonce = isset( $_REQUEST['nonce'] ) ? sanitize_text_field( $_REQUEST['nonce'] ) : 0;
+		$nonce = isset( $_REQUEST['nonce'] ) ? sanitize_text_field( ($_REQUEST['nonce'] ?? '') ) : 0;
 		if ( ! wp_verify_nonce( $nonce, 'simple-likes-nonce' ) ) {
 			exit( esc_html__( 'Not permitted', 'petrona' ) );
 		}
 		// Test if javascript is disabled
-		$disabled = ( isset( $_REQUEST['disabled'] ) && $_REQUEST['disabled'] == true ) ? true : false;
+		$disabled = ( isset( $_REQUEST['disabled'] ) && ($_REQUEST['disabled'] ?? '') == true ) ? true : false;
 		// Test if this is a comment
-		$is_comment = ( isset( $_REQUEST['is_comment'] ) && $_REQUEST['is_comment'] == 1 ) ? 1 : 0;
+		$is_comment = ( isset( $_REQUEST['is_comment'] ) && ($_REQUEST['is_comment'] ?? '') == 1 ) ? 1 : 0;
 		// Base variables
-		$post_id    = ( isset( $_REQUEST['post_id'] ) && is_numeric( $_REQUEST['post_id'] ) ) ? $_REQUEST['post_id'] : '';
+		$post_id    = ( isset( $_REQUEST['post_id'] ) && is_numeric( ($_REQUEST['post_id'] ?? '') ) ) ? ($_REQUEST['post_id'] ?? '') : '';
 		$result     = array();
 		$post_users = null;
 		$like_count = 0;

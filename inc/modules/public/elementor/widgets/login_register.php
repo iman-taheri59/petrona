@@ -6734,9 +6734,9 @@ class Techt_Login_Register extends Techt_Base {
 		if ( is_user_logged_in() ) {
 			echo __( 'You are already signed in.', 'petrona' );
 		} elseif ( isset( $_REQUEST['login'] ) && isset( $_REQUEST['key'] ) ) {
-				$attributes['login']     = $_REQUEST['login'];
-				$attributes['key']       = $_REQUEST['key'];
-				$attributes['forgoturl'] = $_REQUEST['forgoturl'];
+				$attributes['login']     = ($_REQUEST['login'] ?? '');
+				$attributes['key']       = ($_REQUEST['key'] ?? '');
+				$attributes['forgoturl'] = ($_REQUEST['forgoturl'] ?? '');
 		}
 		if ( ! empty( $attributes ) ) {
 			$pattern_pass_reset       = '';
@@ -6789,7 +6789,7 @@ class Techt_Login_Register extends Techt_Base {
 										'user_pass': $(reset_pass_form + ' #user_reset_pass<?php echo esc_attr( $id ); ?>').val(),
 										'user_pass_conf': $(reset_pass_form + ' #user_reset_pass_conf<?php echo esc_attr( $id ); ?>').val(),
 										//'redirecturl': '<?php echo get_the_permalink(); ?>',
-										'nonce': $(reset_pass_form + ' #ox_reset_pass_nonce').val()
+										'nonce': $(reset_pass_form + ' #ox_reset_pass').val()
 									},
 									beforeSend: function() {
 										$("#ox-user-reset-password<?php echo esc_attr( $id ); ?> .techt-notification").addClass("active");

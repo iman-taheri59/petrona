@@ -266,7 +266,7 @@ class Techt_Custom_post {
 		);
 
 		if ( ! empty( $_REQUEST['template_type'] ) ) {
-			$current_type = sanitize_key( wp_unslash( $_REQUEST['template_type'] ) );
+			$current_type = sanitize_key( wp_unslash( ($_REQUEST['template_type'] ?? '') ) );
 			$active_class = '';
 		}
 

@@ -590,7 +590,7 @@ abstract class Techt_Base extends Widget_Base {
 	 */
 	public function get_posts_title_by_id() {
 
-		$ids = isset( $_POST['id'] ) ? $_POST['id'] : array();
+		$ids = isset( $_POST['id'] ) ? ($_POST['id'] ?? '') : array();
 
 		$results = array();
 
@@ -617,8 +617,8 @@ abstract class Techt_Base extends Widget_Base {
 	 */
 	public function get_posts_by_query() {
 
-		$search_string = isset( $_POST['q'] ) ? sanitize_text_field( $_POST['q'] ) : '';
-		$req_post_type = isset( $_POST['post_type'] ) ? sanitize_text_field( $_POST['post_type'] ) : 'all';
+		$search_string = isset( $_POST['q'] ) ? sanitize_text_field( ($_POST['q'] ?? '') ) : '';
+		$req_post_type = isset( $_POST['post_type'] ) ? sanitize_text_field( ($_POST['post_type'] ?? '') ) : 'all';
 
 		$data   = array();
 		$result = array();
@@ -735,7 +735,7 @@ abstract class Techt_Base extends Widget_Base {
 	public function in_elementor() {
 		$result = false;
 		if ( wp_doing_ajax() ) {
-			$result = ( isset( $_REQUEST['action'] ) && 'elementor_ajax' === $_REQUEST['action'] );
+			$result = ( isset( $_REQUEST['action'] ) && 'elementor_ajax' === ($_REQUEST['action'] ?? '') );
 		} elseif ( Plugin::instance()->editor->is_edit_mode()
 			&& 'wp_enqueue_scripts' === current_filter() ) {
 			$result = true;

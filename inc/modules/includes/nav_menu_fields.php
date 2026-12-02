@@ -7,7 +7,7 @@ function techt_update_custom_nav_fields( $menu_id, $menu_item_db_id, $args ) {
 	$check = array( 'enable_mega_menu', 'mega_menu_template', 'mega_menu_width', 'mega_menu_position', 'badge' );
 
 	if ( ! array_key_exists( '_techt_menu_meta_nonce_name', $_POST )
-		|| ! wp_verify_nonce( $_POST['_techt_menu_meta_nonce_name'], 'techt_menu_meta_nonce' )
+		|| ! wp_verify_nonce( ($_POST['_techt_menu_meta_nonce_name'] ?? ''), 'techt_menu_meta_nonce' )
 	) {
 		return $menu_id;
 	}

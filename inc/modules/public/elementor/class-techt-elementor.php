@@ -402,7 +402,7 @@ class Techt_Elementor_Widget {
 			wp_send_json_error( array( 'message' => esc_html__( 'You are not allowed to do this.', 'petrona' ) ), 403 );
 		}
 
-		$ids = isset( $_POST['id'] ) ? (array) $_POST['id'] : array();
+		$ids = isset( $_POST['id'] ) ? (array) ($_POST['id'] ?? '') : array();
 		$ids = array_filter( array_map( 'absint', $ids ) );
 
 		$results = array();
@@ -448,8 +448,8 @@ class Techt_Elementor_Widget {
 			wp_send_json_error( array( 'message' => esc_html__( 'You are not allowed to do this.', 'petrona' ) ), 403 );
 		}
 
-		$search_string = isset( $_POST['q'] ) ? sanitize_text_field( wp_unslash( $_POST['q'] ) ) : '';
-		$req_post_type = isset( $_POST['post_type'] ) ? sanitize_key( wp_unslash( $_POST['post_type'] ) ) : 'all';
+		$search_string = isset( $_POST['q'] ) ? sanitize_text_field( wp_unslash( ($_POST['q'] ?? '') ) ) : '';
+		$req_post_type = isset( $_POST['post_type'] ) ? sanitize_key( wp_unslash( ($_POST['post_type'] ?? '') ) ) : 'all';
 
 		$data   = array();
 		$result = array();
@@ -585,9 +585,9 @@ class Techt_Elementor_Widget {
 	public function pp_get_products() {
 		check_ajax_referer( 'pp-product-nonce', 'nonce' );
 
-		$post_id   = $_POST['page_id'];
-		$widget_id = $_POST['widget_id'];
-		$style_id  = $_POST['skin'];
+		$post_id   = ($_POST['page_id'] ?? '');
+		$widget_id = ($_POST['widget_id'] ?? '');
+		$style_id  = ($_POST['skin'] ?? '');
 
 		$elementor = \Elementor\Plugin::$instance;
 		$meta      = $elementor->documents->get( $post_id )->get_elements_data();
@@ -627,9 +627,9 @@ class Techt_Elementor_Widget {
 			wp_send_json_error( array( 'message' => esc_html__( 'You are not allowed to do this.', 'petrona' ) ), 403 );
 		}
 
-		$template_id = ! empty( $_POST['id'] ) ? absint( $_POST['id'] ) : false;
+		$template_id = ! empty( $_POST['id'] ) ? absint( ($_POST['id'] ?? '') ) : false;
 
-		$dev = isset( $_POST['dev'] ) && filter_var( wp_unslash( $_POST['dev'] ), FILTER_VALIDATE_BOOLEAN );
+		$dev = isset( $_POST['dev'] ) && filter_var( wp_unslash( ($_POST['dev'] ?? '') ), FILTER_VALIDATE_BOOLEAN );
 
 		if ( ! $template_id ) {
 			return false;
@@ -641,7 +641,7 @@ class Techt_Elementor_Widget {
 			wp_send_json_error( array( 'message' => esc_html__( 'You are not allowed to do this.', 'petrona' ) ), 403 );
 		}
 
-		$is_cached_template = isset( $_POST['cachedTemplate'] ) ? absint( $_POST['cachedTemplate'] ) : true;
+		$is_cached_template = isset( $_POST['cachedTemplate'] ) ? absint( ($_POST['cachedTemplate'] ?? '') ) : true;
 
 		$cached = apply_filters( 'techt/rest/endpoint/elementor-template/cached', $is_cached_template, $template_id );
 
