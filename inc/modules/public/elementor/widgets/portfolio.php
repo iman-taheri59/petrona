@@ -2029,7 +2029,7 @@ class Techt_Portfolio_Widget extends Techt_Base {
 			'centeredSlides' => ( $settings['center_slides'] === 'yes' ),
 		);
 
-		if ( $settings['autoplay'] == 'yes' && ! empty( $settings['autoplay_speed'] ) ) {
+		if ( $settings['autoplay'] === 'yes' && ! empty( $settings['autoplay_speed'] ) ) {
 			$autoplay_speed = $settings['autoplay_speed'];
 		} else {
 			$autoplay_speed = 999999;
@@ -2046,7 +2046,7 @@ class Techt_Portfolio_Widget extends Techt_Base {
 			'delay' => $autoplay_speed,
 		);
 
-		if ( $settings['dots'] == 'yes' ) {
+		if ( $settings['dots'] === 'yes' ) {
 			$slider_options['pagination'] = array(
 				'el'        => '.swiper-pagination-' . esc_attr( $this->get_id() ),
 				'type'      => $settings['pagination_type'],
@@ -2054,7 +2054,7 @@ class Techt_Portfolio_Widget extends Techt_Base {
 			);
 		}
 
-		if ( $settings['arrows'] == 'yes' ) {
+		if ( $settings['arrows'] === 'yes' ) {
 			$slider_options['navigation'] = array(
 				'nextEl' => '.swiper-button-next-' . esc_attr( $this->get_id() ),
 				'prevEl' => '.swiper-button-prev-' . esc_attr( $this->get_id() ),
@@ -2090,7 +2090,7 @@ class Techt_Portfolio_Widget extends Techt_Base {
 	protected function render_dots() {
 		$settings = $this->get_settings();
 
-		if ( $settings['dots'] == 'yes' ) { ?>
+		if ( $settings['dots'] === 'yes' ) { ?>
 			<!-- Add Pagination -->
 			<div class="swiper-pagination swiper-pagination-<?php echo esc_attr( $this->get_id() ); ?>"></div>
 			<?php
@@ -2107,7 +2107,7 @@ class Techt_Portfolio_Widget extends Techt_Base {
 	protected function render_arrows() {
 		$settings = $this->get_settings();
 
-		if ( $settings['arrows'] == 'yes' ) {
+		if ( $settings['arrows'] === 'yes' ) {
 			?>
 			<?php
 			if ( $settings['arrow'] ) {
@@ -2217,7 +2217,7 @@ class Techt_Portfolio_Widget extends Techt_Base {
 		$query_args      = \Techt_Core_Utility::query_args( $settings );
 		$portfolio_query = new \WP_Query( $query_args );
 
-		if ( $settings['portfolio_layout'] == 'grid' ) {
+		if ( $settings['portfolio_layout'] === 'grid' ) {
 			require $this->get_widget_template( 'image-content' );
 			require $this->get_widget_template( 'portfolio-load-more' );
 		} else {
@@ -2233,7 +2233,7 @@ class Techt_Portfolio_Widget extends Techt_Base {
 		if ( Plugin::$instance->editor->is_edit_mode() ) :
 			$origin_left = is_rtl() ? 'false' : 'true';
 
-			if ( $settings['portfolio_layout'] == 'grid' ) :
+			if ( $settings['portfolio_layout'] === 'grid' ) :
 				printf( '<script>jQuery(".portfolio-grid-%s").isotope({originLeft: %s});</script>', $this->get_id(), $origin_left );
 			endif;
 		endif;

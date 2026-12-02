@@ -37,9 +37,9 @@ $sidebar_content_class = array();
 $right                 = 'order-lg-first';
 $left                  = 'order-lg-last';
 
-if ( ! is_active_sidebar( 'woo_sidebar' ) || Techt_Utility::theme_options( 'woo_sidebar_display' ) == 'full' ) {
+if ( ! is_active_sidebar( 'woo_sidebar' ) || Techt_Utility::theme_options( 'woo_sidebar_display' ) === 'full' ) {
 	$post_content_class[] = 'col-lg-12 full-content';
-} elseif ( Techt_Utility::theme_options( 'woo_sidebar_display' ) == 'left' ) {
+} elseif ( Techt_Utility::theme_options( 'woo_sidebar_display' ) === 'left' ) {
 	$post_content_class[]    = sprintf( 'col-lg-9 %s layout-content', $right );
 	$sidebar_content_class[] = sprintf( 'col-lg-3 %1$s layout-sidebar', $left );
 } else {

@@ -1085,7 +1085,7 @@ class Techt_Service_Widget extends Techt_Base {
 		}
 		$this->add_render_attribute( 'title', 'class', 'service-title' );
 		$title_html = sprintf( '<%1$s %2$s>%3$s</%1$s>', Utils::validate_html_tag( $settings['service_title_heading'] ), $this->get_render_attribute_string( 'title' ), $settings['service_title'] );
-		if ( $settings['service_layout'] == 'layout-1' ) {
+		if ( $settings['service_layout'] === 'layout-1' ) {
 			?>
 			<div class="techt-service layout-1" data-animate="hg-zoomIn">
 				<div class="service-content" <?php //echo $background; ?>>
@@ -1120,7 +1120,7 @@ class Techt_Service_Widget extends Techt_Base {
 				</div>
 			</div>
 			<?php
-		} elseif ( $settings['service_layout'] == 'layout-2' ) {
+		} elseif ( $settings['service_layout'] === 'layout-2' ) {
 			?>
 			<div class="techt-service layout-2" data-animate="hg-zoomIn">
 				<a href="<?php echo esc_url( $settings['service_link']['url'] ); ?>" data-rel="">

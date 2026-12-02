@@ -33,11 +33,11 @@ if ( ! is_active_sidebar( $sidebar_id ) ) {
 	$sidebar_columns_class = $post_layouts['sidebar_col_classes'];
 }
 
-if ( $sidebar_position == 'full' ) {
+if ( $sidebar_position === 'full' ) {
 	$content_grid_class    = 'col-lg-4';
 	$featured_image_width  = 540;
 	$featured_image_height = 405;
-} elseif ( $sidebar_position == 'left' || $sidebar_position == 'right' ) {
+} elseif ( $sidebar_position === 'left' || $sidebar_position === 'right' ) {
 	$content_grid_class    = 'col-lg-6';
 	$featured_image_width  = 415;
 	$featured_image_height = 245;
@@ -106,7 +106,7 @@ $args = array(
 				<div class="row">
 					<div class="col-md-12 text-center">
 						<?php
-						if ( Techt_Utility::theme_options( 'pagination_types' ) == 'load_more' ) {
+						if ( Techt_Utility::theme_options( 'pagination_types' ) === 'load_more' ) {
 							if ( function_exists( 'techt_theme_load_more_post' ) ) {
 								echo techt_theme_load_more_post();
 							}

@@ -279,7 +279,7 @@ class Techt_Progressbar extends Widget_Base {
 	protected function render() {
 		$settings = $this->get_settings_for_display();
 		$sign     = '%';
-		if ( $settings['show_percent'] != 'true' ) {
+		if ( $settings['show_percent'] !== 'true' ) {
 			$sign = '';
 		}
 		?>

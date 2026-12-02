@@ -456,10 +456,10 @@ class Techt_Animated_Header_Widget extends Techt_Base {
 			$final_heading .= '<span class="techt-pre-heading">' . esc_attr( $settings['pre_heading'] ) . '</span> ';
 		endif;
 
-		if ( $settings['animated_heading'] and 'animated' == $settings['heading_layout'] ) {
+		if ( $settings['animated_heading'] and 'animated' === $settings['heading_layout'] ) {
 			$heading_animation_duration = ( $settings['heading_animation_duration'] ) ? ' techt-animated-' . $settings['heading_animation_duration'] : '';
 			$final_heading             .= '<span class="techt-animated-heading' . $heading_animation_duration . '">' . rtrim( esc_attr( $settings['animated_heading'] ), ',' ) . '</span> ';
-		} elseif ( $settings['animated_heading'] and 'typed' == $settings['heading_layout'] ) {
+		} elseif ( $settings['animated_heading'] and 'typed' === $settings['heading_layout'] ) {
 			$final_heading .= '<span class="techt-animated-heading"></span> ';
 		}
 
@@ -496,19 +496,19 @@ class Techt_Animated_Header_Widget extends Techt_Base {
 		<script>
 			jQuery(document).ready(function($) {
 				"use strict";
-				<?php if ( 'animated' == $settings['heading_layout'] ) : ?>
+				<?php if ( 'animated' === $settings['heading_layout'] ) : ?>
 					$("#techtah-<?php echo esc_attr( $id ); ?> .techt-animated-heading").Morphext({
 						animation: "<?php echo esc_attr( $settings['heading_animation'] ); ?>", // Overrides default "bounceIn"
 						speed: <?php echo esc_attr( $settings['heading_animation_delay'] ); ?>, // Overrides default 2000
 					});
-				<?php elseif ( 'typed' == $settings['heading_layout'] ) : ?>
+				<?php elseif ( 'typed' === $settings['heading_layout'] ) : ?>
 					var typed = new Typed('#techtah-<?php echo esc_attr( $id ); ?> .techt-animated-heading', {
 						strings: <?php echo esc_html( json_encode( $type_heading ) ); ?>,
 						typeSpeed: <?php echo esc_attr( $settings['type_speed'] ); ?>,
 						startDelay: <?php echo esc_attr( $settings['start_delay'] ); ?>,
 						backSpeed: <?php echo esc_attr( $settings['back_speed'] ); ?>,
 						backDelay: <?php echo esc_attr( $settings['back_delay'] ); ?>,
-						loop: <?php echo esc_html( ( 'yes' == $settings['loop'] ) ? 'true' : 'false' ); ?>,
+						loop: <?php echo esc_html( ( 'yes' === $settings['loop'] ) ? 'true' : 'false' ); ?>,
 						loopCount: <?php echo ( $settings['loop_count'] ) ? esc_attr( $settings['loop_count'] ) : 0; ?>,
 					});
 				<?php endif; ?>

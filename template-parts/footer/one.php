@@ -11,7 +11,7 @@
  *
  * @since 1.0
  */
-if ( Techt_Utility::meta_options( 'footer_show_footer' ) == 'no' ) {
+if ( Techt_Utility::meta_options( 'footer_show_footer' ) === 'no' ) {
 	return;
 }
 /**
@@ -21,7 +21,7 @@ if ( Techt_Utility::meta_options( 'footer_show_footer' ) == 'no' ) {
  */
 $footer_fixed = '';
 
-if ( techt_fixed_footer() == 'yes' ) {
+if ( techt_fixed_footer() === 'yes' ) {
 	$footer_fixed = 'footer-fixed';
 } else {
 	$footer_fixed = '';
@@ -39,7 +39,7 @@ if ( Techt_Utility::theme_options( 'enable_scroll_top' ) == true ) {
 ================================================== --> 
 <?php
 echo $scrool_top;
-if ( Techt_Utility::theme_options( 'footer_type' ) == 'custom_footer' && Techt_Utility::theme_options( 'footer_templates' ) !== 'default' || Techt_Utility::meta_options( 'footer_type' ) == 'custom_template' && Techt_Utility::meta_options( 'footer_template' ) ) :
+if ( Techt_Utility::theme_options( 'footer_type' ) === 'custom_footer' && Techt_Utility::theme_options( 'footer_templates' ) !== 'default' || Techt_Utility::meta_options( 'footer_type' ) === 'custom_template' && Techt_Utility::meta_options( 'footer_template' ) ) :
 	?>
 <footer class="techt-custom-footer <?php echo esc_attr( $footer_fixed ); ?>" <?php techt_schema_markup( 'footer' ); ?>>
 	<?php

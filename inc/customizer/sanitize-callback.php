@@ -192,7 +192,7 @@ function techt_sanitize_dropdown_pages( $page_id, $setting ) {
 	$page_id = absint( $page_id );
 
 	// If $page_id is an ID of a published page, return it; otherwise, return the default.
-	return ( 'publish' == get_post_status( $page_id ) ? $page_id : $setting->default );
+	return ( 'publish' === get_post_status( $page_id ) ? $page_id : $setting->default );
 }
 
 /**
@@ -472,28 +472,28 @@ function techt_sanitize_multi_choices( $input, $setting ) {
 
 //Active Callback
 function techt_hamburger_menu_callback() {
-	if ( 'normal_menu' == Techt_Utility::theme_options( 'header_menu_types' ) ) {
+	if ( 'normal_menu' === Techt_Utility::theme_options( 'header_menu_types' ) ) {
 		return true;
 	} else {
 		return false;
 	}
 }
 function techt_blog_layout_callback() {
-	if ( 'grid_features' == Techt_Utility::theme_options( 'blog_layout_display' ) ) {
+	if ( 'grid_features' === Techt_Utility::theme_options( 'blog_layout_display' ) ) {
 		return false;
 	} else {
 		return true;
 	}
 }
 function techt_blog_layout_sidebar_callback() {
-	if ( 'full' == Techt_Utility::theme_options( 'blog_sidebar_display' ) ) {
+	if ( 'full' === Techt_Utility::theme_options( 'blog_sidebar_display' ) ) {
 		return false;
 	} else {
 		return true;
 	}
 }
 function techt_blog_single_featured_image_callback() {
-	if ( 'full' == Techt_Utility::theme_options( 'blog_single_sidebar_display' ) ) {
+	if ( 'full' === Techt_Utility::theme_options( 'blog_single_sidebar_display' ) ) {
 		return true;
 	} else {
 		return false;
@@ -509,7 +509,7 @@ function techt_blog_single_sidebar_stauts_callback() {
 }
 
 function techt_header_type_callback() {
-	if ( 'custom_header' == Techt_Utility::theme_options( 'header_type' ) ) {
+	if ( 'custom_header' === Techt_Utility::theme_options( 'header_type' ) ) {
 		return true;
 	} else {
 		return false;
@@ -518,7 +518,7 @@ function techt_header_type_callback() {
 
 function techt_sticky_header_type_callback() {
 	if ( true == Techt_Utility::theme_options( 'enable_sticky_headers' ) &&
-		'custom_header' == Techt_Utility::theme_options( 'header_type' ) ) {
+		'custom_header' === Techt_Utility::theme_options( 'header_type' ) ) {
 		return true;
 	} else {
 		return false;
@@ -526,7 +526,7 @@ function techt_sticky_header_type_callback() {
 }
 
 function techt_footer_type_callback() {
-	if ( 'custom_footer' == Techt_Utility::theme_options( 'footer_type' ) ) {
+	if ( 'custom_footer' === Techt_Utility::theme_options( 'footer_type' ) ) {
 		return true;
 	} else {
 		return false;
@@ -541,14 +541,14 @@ function techt_preloader_type_callback() {
 }
 
 function techt_preloader_predefine_type_callback() {
-	if ( 'predefine_preloader' == Techt_Utility::theme_options( 'preloader_type' ) && true == Techt_Utility::theme_options( 'preloader' ) ) {
+	if ( 'predefine_preloader' === Techt_Utility::theme_options( 'preloader_type' ) && true == Techt_Utility::theme_options( 'preloader' ) ) {
 		return true;
 	} else {
 		return false;
 	}
 }
 function techt_preloader_customs_type_callback() {
-	if ( 'custom_preloader' == Techt_Utility::theme_options( 'preloader_type' ) && true == Techt_Utility::theme_options( 'preloader' ) ) {
+	if ( 'custom_preloader' === Techt_Utility::theme_options( 'preloader_type' ) && true == Techt_Utility::theme_options( 'preloader' ) ) {
 		return true;
 	} else {
 		return false;

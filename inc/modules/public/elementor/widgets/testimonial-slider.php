@@ -1478,7 +1478,7 @@ class Techt_Testimonials_Slider_Widget extends Techt_Base {
 			'centeredSlides' => ( $settings['center_slides'] === 'yes' ),
 		);
 
-		if ( $settings['autoplay'] == 'yes' && ! empty( $settings['autoplay_speed'] ) ) {
+		if ( $settings['autoplay'] === 'yes' && ! empty( $settings['autoplay_speed'] ) ) {
 			$autoplay_speed = $settings['autoplay_speed'];
 		} else {
 			$autoplay_speed = 999999;
@@ -1495,7 +1495,7 @@ class Techt_Testimonials_Slider_Widget extends Techt_Base {
 			$slider_options['handleElementorBreakpoints'] = true;
 		}
 
-		if ( $settings['dots'] == 'yes' ) {
+		if ( $settings['dots'] === 'yes' ) {
 			$slider_options['pagination'] = array(
 				'el'        => '.swiper-pagination-' . esc_attr( $this->get_id() ),
 				'type'      => $settings['pagination_type'],
@@ -1503,7 +1503,7 @@ class Techt_Testimonials_Slider_Widget extends Techt_Base {
 			);
 		}
 
-		if ( $settings['arrows'] == 'yes' ) {
+		if ( $settings['arrows'] === 'yes' ) {
 			$slider_options['navigation'] = array(
 				'nextEl' => '.swiper-button-next-' . esc_attr( $this->get_id() ),
 				'prevEl' => '.swiper-button-prev-' . esc_attr( $this->get_id() ),
@@ -1607,9 +1607,9 @@ class Techt_Testimonials_Slider_Widget extends Techt_Base {
 					?>
 
 					<div class="testimonial-carousel-item swiper-slide">
-						<?php if ( $settings['testimonial_layouts'] == 'layout_1' ) { ?>
+						<?php if ( $settings['testimonial_layouts'] === 'layout_1' ) { ?>
 							<div class="testimonial-one-block">							
-								<?php if ( $settings['testimonial_image_positions'] == 'top_content' ) { ?>
+								<?php if ( $settings['testimonial_image_positions'] === 'top_content' ) { ?>
 									<?php if ( $has_image ) : ?>
 									<div class="techt-testimonial-image-wrap">
 										<div class="techt-testimonial-image">
@@ -1641,7 +1641,7 @@ class Techt_Testimonials_Slider_Widget extends Techt_Base {
 								<?php if ( $has_image || $has_name || $has_job ) : ?>
 								<div <?php echo $this->get_render_attribute_string( 'meta' ); ?>>
 									<div class="techt-testimonial-meta-inner">
-										<?php if ( $settings['testimonial_image_positions'] == 'after_content' ) { ?>
+										<?php if ( $settings['testimonial_image_positions'] === 'after_content' ) { ?>
 											<?php if ( $has_image ) : ?>
 											<div class="techt-testimonial-image">
 												<?php
@@ -1686,7 +1686,7 @@ class Techt_Testimonials_Slider_Widget extends Techt_Base {
 										</div>
 										<?php endif; ?>
 
-										<?php if ( $settings['testimonial_image_positions'] == 'after_author' ) { ?>
+										<?php if ( $settings['testimonial_image_positions'] === 'after_author' ) { ?>
 											<?php if ( $has_image ) : ?>
 											<div class="techt-testimonial-image mrt-30">
 												<?php
@@ -1788,7 +1788,7 @@ class Techt_Testimonials_Slider_Widget extends Techt_Base {
 	protected function render_dots() {
 		$settings = $this->get_settings();
 
-		if ( $settings['dots'] == 'yes' ) {
+		if ( $settings['dots'] === 'yes' ) {
 			?>
 			<!-- Add Pagination -->
 			<div class="swiper-pagination swiper-pagination-<?php echo esc_attr( $this->get_id() ); ?>"></div>
@@ -1806,7 +1806,7 @@ class Techt_Testimonials_Slider_Widget extends Techt_Base {
 	protected function render_arrows() {
 		$settings = $this->get_settings();
 
-		if ( $settings['arrows'] == 'yes' ) {
+		if ( $settings['arrows'] === 'yes' ) {
 			?>
 			<?php
 			if ( $settings['arrow'] ) {

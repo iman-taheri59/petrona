@@ -37,13 +37,13 @@ class Techt_Metaboxes {
 	public function add_custom_meta_boxes() {
 		$post_types = get_post_types( array( 'public' => true ) );
 		foreach ( $post_types as $post_type ) {
-			if ( $post_type == 'post' ) {
+			if ( $post_type === 'post' ) {
 				add_meta_box( 'petrona_post_options', esc_html__( 'Post Options', 'petrona' ), array( $this, 'post_options' ), $post_type );
-			} elseif ( $post_type == 'page' ) {
+			} elseif ( $post_type === 'page' ) {
 				add_meta_box( 'petrona_page_options', esc_html__( 'Page Options', 'petrona' ), array( $this, 'page_options' ), $post_type );
-			} elseif ( $post_type == 'portfolio' ) {
+			} elseif ( $post_type === 'portfolio' ) {
 				add_meta_box( 'petrona_portfolio_options', esc_html__( 'Portfolio Options', 'petrona' ), array( $this, 'portfolio_options' ), $post_type );
-			} elseif ( $post_type == 'petrona_templates' ) {
+			} elseif ( $post_type === 'petrona_templates' ) {
 				add_meta_box( 'petrona_template_options', esc_html__( 'Template Options', 'petrona' ), array( $this, 'template_options' ), $post_type );
 			}
 		}

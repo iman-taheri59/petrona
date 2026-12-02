@@ -11,10 +11,10 @@
 get_header();
 
 $elemetor     = get_post_meta( get_the_ID(), '_elementor_edit_mode' );
-$page_builder = ( get_post_meta( $post->ID, '_wpb_vc_js_status', true ) == 'true' ) ? true : false;
+$page_builder = ( get_post_meta( $post->ID, '_wpb_vc_js_status', true ) === 'true' ) ? true : false;
 
 $page_class = array( 'blog-block pd-b-45 page-content-main' );
-if ( techt_header_sticky() == 'yes' ) {
+if ( techt_header_sticky() === 'yes' ) {
 	$page_class[] = 'sticky-page-content';
 }
 
@@ -57,9 +57,9 @@ else :
 								<figure class="post-thumb" <?php techt_schema_markup( 'image' ); ?>>
 									<a class="post-link" href="<?php the_permalink(); ?>">
 									<?php
-									if ( $sidebar_position == 'right' ) {
+									if ( $sidebar_position === 'right' ) {
 										Techt_Utility::featured_image( 870, 500, true, false );
-									} elseif ( $sidebar_position == 'left' ) {
+									} elseif ( $sidebar_position === 'left' ) {
 										Techt_Utility::featured_image( 870, 500, true, false );
 									} else {
 										Techt_Utility::featured_image( 1140, 650, true, false );

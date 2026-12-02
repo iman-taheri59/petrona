@@ -67,7 +67,7 @@ if ( class_exists( 'WooCommerce' ) ) {
 	function custom_add_to_cart_message() {
 		$return_to = get_permalink( wc_get_page_id( 'shop' ) );
 
-		if ( get_option( 'woocommerce_cart_redirect_after_add' ) == 'yes' ) {
+		if ( get_option( 'woocommerce_cart_redirect_after_add' ) === 'yes' ) {
 			$message = sprintf( '<a href="%s" class="button">%s</a> %s', get_permalink( wc_get_page_id( 'cart' ) ), __( 'View Cart &rarr;', 'woocommerce' ), __( 'Product successfully added to your cart.', 'woocommerce' ) );
 		} else {
 			$message = sprintf( '<a href="%s" class="button">%s</a> %s', $return_to, __( 'Continue Shopping &rarr;', 'woocommerce' ), __( 'Product successfully <h5>added</h5>to your cart.', 'woocommerce' ) );

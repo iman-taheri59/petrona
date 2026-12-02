@@ -382,7 +382,7 @@ class Techt_Custom_post {
 
 	public function portfolio_single_template( $template ) {
 		global $post;
-		if ( $post->post_type == 'portfolio' ) {
+		if ( $post->post_type === 'portfolio' ) {
 			if ( file_exists( untrailingslashit( TECHT_MADULES_PATH ) . '/public/templates/single-portfolio.php' ) ) {
 				return untrailingslashit( TECHT_MADULES_PATH ) . '/public/templates/single-portfolio.php';
 			}
@@ -393,7 +393,7 @@ class Techt_Custom_post {
 	public function portfolio_category_template( $template ) {
 		$term = get_queried_object();
 
-		if ( $term->taxonomy == 'portfolio-category' ) {
+		if ( $term->taxonomy === 'portfolio-category' ) {
 			if ( file_exists( untrailingslashit( TECHT_MADULES_PATH ) . '/public/templates/portfolio-cat.php' ) ) {
 				return untrailingslashit( TECHT_MADULES_PATH ) . '/public/templates/portfolio-cat.php';
 			}

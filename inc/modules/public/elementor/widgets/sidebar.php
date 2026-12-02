@@ -218,7 +218,7 @@ class Techt_Widget_Sidebar extends Widget_Base {
 			return;
 		}
 
-		if ( $sidebar == 'footer-widgets' ) { ?>
+		if ( $sidebar === 'footer-widgets' ) { ?>
 		<div class="footer-top-block">
 			<div class="row">
 				<?php dynamic_sidebar( $sidebar ); ?>

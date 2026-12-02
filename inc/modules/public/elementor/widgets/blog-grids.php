@@ -2179,7 +2179,7 @@ class Techt_Blog_Grids_Widget extends Techt_Base {
 			'centeredSlides' => ( $settings['center_slides'] === 'yes' ),
 		);
 
-		if ( $settings['autoplay'] == 'yes' && ! empty( $settings['autoplay_speed'] ) ) {
+		if ( $settings['autoplay'] === 'yes' && ! empty( $settings['autoplay_speed'] ) ) {
 			$autoplay_speed = $settings['autoplay_speed'];
 		} else {
 			$autoplay_speed = 999999;
@@ -2196,7 +2196,7 @@ class Techt_Blog_Grids_Widget extends Techt_Base {
 			'delay' => $autoplay_speed,
 		);
 
-		if ( $settings['dots'] == 'yes' ) {
+		if ( $settings['dots'] === 'yes' ) {
 			$slider_options['pagination'] = array(
 				'el'        => '.swiper-pagination-' . esc_attr( $this->get_id() ),
 				'type'      => $settings['pagination_type'],
@@ -2204,7 +2204,7 @@ class Techt_Blog_Grids_Widget extends Techt_Base {
 			);
 		}
 
-		if ( $settings['arrows'] == 'yes' ) {
+		if ( $settings['arrows'] === 'yes' ) {
 			$slider_options['navigation'] = array(
 				'nextEl' => '.swiper-button-next-' . esc_attr( $this->get_id() ),
 				'prevEl' => '.swiper-button-prev-' . esc_attr( $this->get_id() ),
@@ -2240,7 +2240,7 @@ class Techt_Blog_Grids_Widget extends Techt_Base {
 	protected function render_dots() {
 		$settings = $this->get_settings();
 
-		if ( $settings['dots'] == 'yes' ) { ?>
+		if ( $settings['dots'] === 'yes' ) { ?>
 			<!-- Add Pagination -->
 			<div class="swiper-pagination swiper-pagination-<?php echo esc_attr( $this->get_id() ); ?>"></div>
 			<?php
@@ -2257,7 +2257,7 @@ class Techt_Blog_Grids_Widget extends Techt_Base {
 	protected function render_arrows() {
 		$settings = $this->get_settings();
 
-		if ( $settings['arrows'] == 'yes' ) {
+		if ( $settings['arrows'] === 'yes' ) {
 			?>
 			<?php
 			if ( $settings['arrow'] ) {
@@ -2280,14 +2280,14 @@ class Techt_Blog_Grids_Widget extends Techt_Base {
 	}
 	protected function render_mata() {
 		$settings = $this->get_settings_for_display();
-		if ( $settings['show_post_meta'] == 'yes' ) {
+		if ( $settings['show_post_meta'] === 'yes' ) {
 			?>
 			<div class="post-meta">
 				<div class="entry-author">
 					<?php \Elementor\Icons_Manager::render_icon( $settings['author_icon'], array( 'aria-hidden' => 'true' ) ); ?>
 					<span><?php the_author_meta( 'display_name' ); ?></span>
 				</div>
-				<?php if ( $settings['show_meta_spacer'] == 'yes' ) { ?>
+				<?php if ( $settings['show_meta_spacer'] === 'yes' ) { ?>
 					<span class="meta-spacer"></span>
 				<?php } ?>
 				<div class="entry-date">
@@ -2308,11 +2308,11 @@ class Techt_Blog_Grids_Widget extends Techt_Base {
 	protected function render() {
 		$settings = $this->get_settings_for_display();
 
-		if ( $settings['number_grids'] == 'one' ) {
+		if ( $settings['number_grids'] === 'one' ) {
 			$grid_no = 'col-md-12';
-		} elseif ( $settings['number_grids'] == 'two' ) {
+		} elseif ( $settings['number_grids'] === 'two' ) {
 			$grid_no = 'col-md-6';
-		} elseif ( $settings['number_grids'] == 'three' ) {
+		} elseif ( $settings['number_grids'] === 'three' ) {
 			$grid_no = 'col-lg-4 col-md-6';
 		} else {
 			$grid_no = 'col-lg-3 col-md-6';
@@ -2321,7 +2321,7 @@ class Techt_Blog_Grids_Widget extends Techt_Base {
 		$query_args = \Techt_Core_Utility::query_args( $settings );
 		$blog_query = new \WP_Query( $query_args );
 		if ( $blog_query->have_posts() ) {
-			if ( $settings['post_display_type'] == 'grid' ) {
+			if ( $settings['post_display_type'] === 'grid' ) {
 				require $this->get_widget_template( 'blog-normal' );
 			} else {
 				require $this->get_widget_template( 'blog-slider' );

@@ -2133,7 +2133,7 @@ class Techt_Team_Member extends Techt_Base {
 	}
 
 	public function _generate_social_icon_list( $cover_location = false ) {
-		$is_socials_effect    = $this->get_settings_for_display( 'socials_effect' ) == 'yes' ? true : false;
+		$is_socials_effect    = $this->get_settings_for_display( 'socials_effect' ) === 'yes' ? true : false;
 		$socials_effect_class = $is_socials_effect ? $this->get_settings_for_display( 'socials_effect_direction' ) : '';
 		$social_icon_list     = $this->get_settings_for_display( 'social_list' );
 		$is_cover             = filter_var( $this->get_settings_for_display( 'social_list_cover_location' ), FILTER_VALIDATE_BOOLEAN );

@@ -3834,7 +3834,7 @@ class Techt_Slider extends Techt_Base {
 			'hover'             => (bool) $module_settings['pause_on_hover'],
 			'pagination'        => (bool) $module_settings['slider_pagination'],
 			'paginationInOut'   => $module_settings['pagination_position'],
-			'pagDirection'      => $module_settings['pagination_orientation'] == 'row' ? 'horizontal' : 'vertical',
+			'pagDirection'      => $module_settings['pagination_orientation'] === 'row' ? 'horizontal' : 'vertical',
 			'navigation'        => (bool) $module_settings['slider_navigation'],
 			'navPrevElem'       => $this->render_arrows()['prev_arrow'] ? $this->render_arrows()['prev_arrow'] : '',
 			'navNextElem'       => $this->render_arrows()['next_arrow'] ? $this->render_arrows()['next_arrow'] : '',
@@ -3893,15 +3893,15 @@ class Techt_Slider extends Techt_Base {
 		$item      = $this->_processed_item;
 		$ken_burns = $item['item_bg_ken_burns'] == true ? sprintf( 'techt-ken-burns techt-ken-burns--%1$s', $item['item_zoom_direction'] ) : '';
 
-		if ( $item['item_content_type'] == 'template' ) {
+		if ( $item['item_content_type'] === 'template' ) {
 			$template = $this->_loop_item_template_content();
 			$format   = '<div class="slider-image-container techt-template %1$s">';
 			$bg_tag   = sprintf( $format, $ken_burns );
 			$bg_tag  .= $template;
 			$bg_tag  .= '</div>';
 
-		} elseif ( $item['item_content_type'] == 'default' ) {
-			if ( $item['item_bg_background'] == 'video' ) {
+		} elseif ( $item['item_content_type'] === 'default' ) {
+			if ( $item['item_bg_background'] === 'video' ) {
 				$format         = '<video class="slider-video-container %1$s" preload="none" muted playsinline poster="%2$s"><source src="%3$s" type="video/mp4"></video>';
 				$play_on_mobile = $item['item_bg_play_on_mobile'] ? 'play-on-mobile' : '';
 				$poster_image   = $item['item_bg_video_fallback']['url'];

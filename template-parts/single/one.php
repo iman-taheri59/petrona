@@ -39,19 +39,19 @@ if ( ! is_active_sidebar( $sidebar_id ) ) {
 	$sidebar_classes[]      = $post_layouts['sidebar_col_classes'];
 }
 
-if ( $sidebar_position == 'full' ) {
+if ( $sidebar_position === 'full' ) {
 	$feature_image_status = Techt_Utility::theme_options( array( 'blog_single_feature_image_status', 'normal' ) );
-	if ( $feature_image_status == 'wide' ) {
+	if ( $feature_image_status === 'wide' ) {
 		$featured_image_width  = 1140;
 		$featured_image_height = 600;
-	} elseif ( $feature_image_status == 'full' ) {
+	} elseif ( $feature_image_status === 'full' ) {
 		$featured_image_width  = 1200;
 		$featured_image_height = 800;
 	} else {
 		$featured_image_width  = 1920;
 		$featured_image_height = 800;
 	}
-} elseif ( $sidebar_position == 'left' || $sidebar_position == 'right' ) {
+} elseif ( $sidebar_position === 'left' || $sidebar_position === 'right' ) {
 	$featured_image_width  = 870;
 	$featured_image_height = 550;
 }
@@ -65,10 +65,10 @@ $args = array(
 );
 
 $post_thumb = array( 'post-thumb' );
-if ( Techt_Utility::theme_options( 'blog_single_sidebar_display' ) == 'full' || ! is_active_sidebar( 'sidebar-single' ) ) {
-	if ( Techt_Utility::theme_options( 'blog_single_feature_image_status' ) == 'wide' ) {
+if ( Techt_Utility::theme_options( 'blog_single_sidebar_display' ) === 'full' || ! is_active_sidebar( 'sidebar-single' ) ) {
+	if ( Techt_Utility::theme_options( 'blog_single_feature_image_status' ) === 'wide' ) {
 		$post_thumb[] = 'alignwide';
-	} elseif ( Techt_Utility::theme_options( 'blog_single_feature_image_status' ) == 'full' ) {
+	} elseif ( Techt_Utility::theme_options( 'blog_single_feature_image_status' ) === 'full' ) {
 		$post_thumb[] = 'alignfull';
 	}
 } ?>
@@ -97,7 +97,7 @@ if ( Techt_Utility::theme_options( 'blog_single_sidebar_display' ) == 'full' || 
 		<div class="row">
 			<div class="<?php echo esc_attr( join( ' ', $post_content_classes ) ); ?>">
 				<?php foreach ( $section_elements as $index => $element ) { ?>
-					<?php if ( 'blog_content' == $element ) { ?>             
+					<?php if ( 'blog_content' === $element ) { ?>             
 						<!-- Blog Items -->
 						<?php
 						while ( have_posts() ) :
@@ -107,12 +107,12 @@ if ( Techt_Utility::theme_options( 'blog_single_sidebar_display' ) == 'full' || 
 						<?php endwhile; ?>
 					<?php } ?>
 
-					<?php if ( 'related_posts' == $element ) { ?>    
+					<?php if ( 'related_posts' === $element ) { ?>    
 						<?php get_template_part( 'template-parts/post/related-post' ); ?>
 					<?php } ?>
 
 					<?php
-					if ( 'comments' == $element ) {
+					if ( 'comments' === $element ) {
 						// If comments are open or we have at least one comment, load up the comment template
 						if ( comments_open() || get_comments_number() ) :
 							comments_template();
@@ -120,7 +120,7 @@ if ( Techt_Utility::theme_options( 'blog_single_sidebar_display' ) == 'full' || 
 					}
 					?>
 					
-					<?php if ( 'post_pagination' == $element ) { ?>
+					<?php if ( 'post_pagination' === $element ) { ?>
 						<?php if ( get_previous_post() || get_next_post() ) : ?>
 							<div class="single-post-pagination post">
 								<div class="row">

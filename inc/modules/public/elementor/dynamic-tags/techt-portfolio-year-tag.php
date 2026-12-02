@@ -68,7 +68,7 @@ class Techt_Portfolio_Year_Tag extends \Elementor\Core\DynamicTags\Tag {
 	* @return void
 	*/
 	public function render() {
-		if ( get_post_type() != 'portfolio' ) {
+		if ( get_post_type() !== 'portfolio' ) {
 			return;
 		}
 		echo wp_kses_post( \Techt_Utility::meta_options( 'portfolio_year' ) );

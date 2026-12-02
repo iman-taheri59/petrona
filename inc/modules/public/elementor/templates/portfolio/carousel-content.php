@@ -38,41 +38,41 @@
 					<div class="portfolio-carousel-item swiper-slide">
 							<?php
 							$post_status = Techt_Utility::meta_options( 'portfolio_sources' );
-							if ( $post_status == 'image' ) {
+							if ( $post_status === 'image' ) {
 								$icon_code = 'techt-icon-image';
-							} elseif ( $post_status == 'video' ) {
+							} elseif ( $post_status === 'video' ) {
 								$icon_code = 'techt-icon-control-play';
-							} elseif ( $post_status == 'audio' ) {
+							} elseif ( $post_status === 'audio' ) {
 								$icon_code = 'techt-icon-music-alt';
-							} elseif ( $post_status == 'gallery' ) {
+							} elseif ( $post_status === 'gallery' ) {
 								$icon_code = 'techt-icon-gallery';
-							} elseif ( $post_status == 'links' ) {
+							} elseif ( $post_status === 'links' ) {
 								$icon_code = 'techt-icon-link';
 							} else {
 								$icon_code = 'techt-icon-new-window';
 							}
 
-							if ( $post_status == 'links' ) {
+							if ( $post_status === 'links' ) {
 								$item_url    = Techt_Utility::meta_options( 'custom_urls' );
 								$target      = ( Techt_Utility::meta_options( 'open_links' ) ? 'target="' . Techt_Utility::meta_options( 'open_links' ) . '" ' : '' );
 								$nofollow    = ( Techt_Utility::meta_options( 'nofollow_links' ) ? ' rel="' . Techt_Utility::meta_options( 'nofollow_links' ) . '" ' : '' );
 								$popup_class = 'custom-url';
-							} elseif ( $post_status == 'video' ) {
+							} elseif ( $post_status === 'video' ) {
 								$item_url    = Techt_Utility::meta_options( 'video_url' );
 								$target      = '';
 								$nofollow    = ( Techt_Utility::meta_options( 'nofollow_links' ) ? ' rel="' . Techt_Utility::meta_options( 'nofollow_links' ) . '" ' : '' );
 								$popup_class = 'techt-js-video-popup';
-							} elseif ( $post_status == 'audio' ) {
+							} elseif ( $post_status === 'audio' ) {
 								$item_url    = Techt_Utility::meta_options( 'audio_embed_code' );
 								$target      = '';
 								$nofollow    = ( Techt_Utility::meta_options( 'nofollow_links' ) ? ' rel="' . Techt_Utility::meta_options( 'nofollow_links' ) . '" ' : '' );
 								$popup_class = 'techt-js-video-popup';
-							} elseif ( $post_status == 'image' ) {
+							} elseif ( $post_status === 'image' ) {
 								$item_url = get_the_post_thumbnail_url( get_the_ID(), 'full' );
 
 								$target      = '';
 								$popup_class = 'techt-js-popup';
-							} elseif ( $post_status == 'gallery' ) {
+							} elseif ( $post_status === 'gallery' ) {
 								$item_url    = get_the_post_thumbnail_url( get_the_ID(), 'full' );
 								$target      = '';
 								$popup_class = 'techt-js-gallery-popup';
@@ -96,14 +96,14 @@
 								
 									<?php $this->get_overlay_contents( $settings ); ?>  
 
-									<?php if ( $settings['show_icons'] == 'yes' && ! empty( $icon_code ) ) { ?>
+									<?php if ( $settings['show_icons'] === 'yes' && ! empty( $icon_code ) ) { ?>
 									<div class="icon">
 										<i class="<?php echo esc_attr( $icon_code ); ?>"></i>
 									</div><!--  /.icon -->
 								<?php } ?>
 							</div><!--  /.portfolio-box -->
 						</a>
-							<?php if ( $post_status == 'gallery' ) { ?>
+							<?php if ( $post_status === 'gallery' ) { ?>
 						<div class="portfolio-gallery-content">
 							<a href="<?php echo esc_url( get_the_post_thumbnail_url( get_the_ID(), 'full' ) ); ?>"></a>
 								<?php foreach ( Techt_Utility::meta_options( 'portfolio_gallery_images' ) as $key => $value ) { ?>

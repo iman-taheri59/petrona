@@ -42,7 +42,7 @@ function techt_add_custom_nav_fields( $item_id, $item ) {
 		$value      = get_post_meta( $item_id, '_menu_item_' . $key, true ) ? get_post_meta( $item_id, '_menu_item_' . $key, true ) : '';
 		$field_id   = sprintf( 'edit-menu-item-attr-%s-%s', $key, $item_id );
 		$field_name = sprintf( 'menu-item-%s[%s]', $key, $item_id );
-		if ( $key == 'icon_class' ) {
+		if ( $key === 'icon_class' ) {
 			$label       = __( 'Icon Class', 'petrona' );
 			$field_class = sprintf( 'edit-menu-item-attr-%s depend-field', $key );
 			?>
@@ -50,7 +50,7 @@ function techt_add_custom_nav_fields( $item_id, $item ) {
 				<?php techt_input_menu_field( 'text', $field_id, $field_name, $field_class, $label, $value, $is_hidden = false ); ?>
 			</p>
 			<?php
-		} elseif ( $key == 'enable_mega_menu' ) {
+		} elseif ( $key === 'enable_mega_menu' ) {
 			$label       = __( 'Enable Mega Menu', 'petrona' );
 			$field_class = sprintf( 'edit-menu-item-attr-%s depend-field', $key );
 
@@ -63,7 +63,7 @@ function techt_add_custom_nav_fields( $item_id, $item ) {
 				</label>
 			</p>
 			<?php
-		} elseif ( $key == 'mega_menu_template' ) {
+		} elseif ( $key === 'mega_menu_template' ) {
 			$label       = __( 'Select Mega Menu', 'petrona' );
 			$field_class = sprintf( 'edit-menu-item-attr-1%s widefat', $key );
 			$args        = array(
@@ -100,7 +100,7 @@ function techt_add_custom_nav_fields( $item_id, $item ) {
 				<?php techt_select_menu_field( $field_id, $field_name, $field_class, $label, $options, $value ); ?>
 			</p>
 			<?php
-		} elseif ( $key == 'mega_menu_width' ) {
+		} elseif ( $key === 'mega_menu_width' ) {
 			$label       = __( 'Select Width', 'petrona' );
 			$field_class = sprintf( 'edit-menu-item-attr-1%s widefat', $key );
 
@@ -143,7 +143,7 @@ function techt_select_menu_field( $field_id, $field_name, $field_class, $label, 
 			<?php
 			foreach ( $options as $id => $title ) {
 				$selected = '';
-				if ( ! $value && $title == 'Select' ) {
+				if ( ! $value && $title === 'Select' ) {
 					$selected = 'selected';
 				}
 				if ( $value && $id == $value ) {

@@ -24,8 +24,8 @@
 	if ( function_exists( 'wp_body_open' ) ) {
 		wp_body_open();
 	}
-		$theme_color_version = ( Techt_Utility::meta_options( 'enable_dark_background' ) == 'yes' ) ? 'dark' : Techt_Utility::theme_options( 'theme_background_status' );
-	if ( $theme_color_version == 'dark' ) {
+		$theme_color_version = ( Techt_Utility::meta_options( 'enable_dark_background' ) === 'yes' ) ? 'dark' : Techt_Utility::theme_options( 'theme_background_status' );
+	if ( $theme_color_version === 'dark' ) {
 		$version_color = 'dark-version';
 	} else {
 		$version_color = 'light-version';

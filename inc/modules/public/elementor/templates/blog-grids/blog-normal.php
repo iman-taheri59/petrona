@@ -5,16 +5,16 @@
 		while ( $blog_query->have_posts() ) :
 			$blog_query->the_post();
 			?>
-			<?php if ( $settings['post_layout'] == 'one' ) { ?>
+			<?php if ( $settings['post_layout'] === 'one' ) { ?>
 				<div class="<?php echo esc_attr( $grid_no ); ?> blog-item">
 					<article id="post-<?php the_ID(); ?>" class="post">
 						<div class="grid-layout">
 							<?php
-							if ( $meta_location == 'before_image' ) {
+							if ( $meta_location === 'before_image' ) {
 								$this->render_mata();
 							}
 							?>
-							<?php if ( $settings['show_featured_image'] == 'yes' && has_post_thumbnail() ) { ?>
+							<?php if ( $settings['show_featured_image'] === 'yes' && has_post_thumbnail() ) { ?>
 								<div class="post-thumb">
 									<a class="post-link techt-shutter-effect" href="<?php the_permalink(); ?>">
 										<?php
@@ -33,31 +33,31 @@
 								</div><!-- /.post-thumb -->
 							<?php } ?>
 							<div class="post-content">
-								<?php if ( $settings['show_cate'] == 'yes' ) { ?>
+								<?php if ( $settings['show_cate'] === 'yes' ) { ?>
 									<div class="post-category">
 										<?php the_category( ' ' ); ?>
 									</div><!--  /.post-category -->
 									<?php
 								}
-								if ( $meta_location == 'before_title' ) {
+								if ( $meta_location === 'before_title' ) {
 									$this->render_mata();
 								}
-								if ( $settings['show_title'] == 'yes' ) {
+								if ( $settings['show_title'] === 'yes' ) {
 									/* translators: %s: Permalinks of Posts */
 									the_title( sprintf( '<h2 class="entry-title"><a href="%s" rel="bookmark">', esc_url( get_permalink() ) ), '</a></h2>' );
 								}
-								if ( $meta_location == 'before_excerpt' ) {
+								if ( $meta_location === 'before_excerpt' ) {
 									$this->render_mata();
 								}
-								if ( $settings['show_content'] == 'yes' ) {
+								if ( $settings['show_content'] === 'yes' ) {
 									?>
 									<div class="entry-content"><?php echo esc_html( Techt_Utility::postexcerpt( $settings['content_words'] ) ); ?></div><!--  /.entry-content -->
 									<?php
 								}
-								if ( $meta_location == 'after_excerpt' ) {
+								if ( $meta_location === 'after_excerpt' ) {
 									$this->render_mata();
 								}
-								if ( $settings['show_read_more'] == 'yes' ) {
+								if ( $settings['show_read_more'] === 'yes' ) {
 									?>
 									<div class="read-more-wrap">
 										<a class="btn-read-more" href="<?php the_permalink(); ?>"><?php echo esc_html( $settings['read_more_text'] ); ?></a>
@@ -68,13 +68,13 @@
 						</div>
 					</article>
 				</div><!--  /.col-lg-4 -->
-			<?php } elseif ( $settings['post_layout'] == 'two' ) { ?>
+			<?php } elseif ( $settings['post_layout'] === 'two' ) { ?>
 				<div class="blog-item">
 					<article id="post-<?php the_ID(); ?>" class="post post-layout-2">
 						<div class="grid-layout">
 							<div class="row align-items-center">
 								<div class="col-lg-6">
-									<?php if ( $settings['show_featured_image'] == 'yes' && has_post_thumbnail() ) { ?>
+									<?php if ( $settings['show_featured_image'] === 'yes' && has_post_thumbnail() ) { ?>
 										<div class="post-thumb">
 											<a class="post-link" href="<?php the_permalink(); ?>">
 												<?php Techt_Utility::featured_image( 300, 300, true, false ); ?>
@@ -84,25 +84,25 @@
 								</div>
 
 								<div class="col-lg-6">
-									<?php if ( $settings['show_cate'] == 'yes' ) { ?>
+									<?php if ( $settings['show_cate'] === 'yes' ) { ?>
 										<div class="post-category">
 											<?php the_category( ' ' ); ?>
 										</div><!--  /.post-category -->
 									<?php } ?>
 
 									<?php
-									if ( $settings['show_title'] == 'yes' ) {
+									if ( $settings['show_title'] === 'yes' ) {
 										/* translators: %s: Permalinks of Posts */
 										the_title( sprintf( '<h2 class="entry-title"><a href="%s" rel="bookmark">', esc_url( get_permalink() ) ), '</a></h2>' );
 									}
 									?>
 
-									<?php if ( $settings['show_content'] == 'yes' ) { ?>
+									<?php if ( $settings['show_content'] === 'yes' ) { ?>
 										<div class="entry-content"><?php echo esc_html( Techt_Utility::postexcerpt( $settings['content_words'] ) ); ?></div><!--  /.entry-content -->
 									<?php } ?>
 
 									<?php
-									if ( $settings['show_post_meta'] == 'yes' ) {
+									if ( $settings['show_post_meta'] === 'yes' ) {
 										get_template_part( 'template-parts/post/meta' );
 									}
 									?>

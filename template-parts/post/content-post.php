@@ -15,11 +15,11 @@ $featured_image_height = $args['image_height'];
 $elements              = $args['content_elements'];
 
 $thumb_classes = array( 'post-thumb' );
-if ( $page_type == 'single' ) {
-	if ( $sidebar_position == 'full' ) {
-		if ( Techt_Utility::theme_options( 'blog_single_feature_image_status' ) == 'wide' ) {
+if ( $page_type === 'single' ) {
+	if ( $sidebar_position === 'full' ) {
+		if ( Techt_Utility::theme_options( 'blog_single_feature_image_status' ) === 'wide' ) {
 			$thumb_classes[] = 'alignwide';
-		} elseif ( Techt_Utility::theme_options( 'blog_single_feature_image_status' ) == 'full' ) {
+		} elseif ( Techt_Utility::theme_options( 'blog_single_feature_image_status' ) === 'full' ) {
 			$thumb_classes[] = 'alignfull';
 		}
 	}
@@ -31,14 +31,14 @@ if ( is_sticky() && ! is_paged() && $page_type === 'archive' ) { ?>
 				<div class="col-md-12">
 					<?php
 					foreach ( $elements as $index => $element ) {
-						if ( has_post_thumbnail() && 'featured_image' == $element ) {
+						if ( has_post_thumbnail() && 'featured_image' === $element ) {
 							?>
 							<div class="<?php echo esc_attr( join( ' ', $thumb_classes ) ); ?>" <?php techt_schema_markup( 'image' ); ?>>          
 								<a class="post-link" href="<?php the_permalink(); ?>">
 									<?php
-									if ( $sidebar_position == 'full' ) {
+									if ( $sidebar_position === 'full' ) {
 										Techt_Utility::featured_image( 540, 320, true, false );
-									} elseif ( $sidebar_position == 'left' ) {
+									} elseif ( $sidebar_position === 'left' ) {
 										Techt_Utility::featured_image( 800, 600, true, false );
 									} else {
 										Techt_Utility::featured_image( 800, 600, true, false );
@@ -53,7 +53,7 @@ if ( is_sticky() && ! is_paged() && $page_type === 'archive' ) { ?>
 							<div class="post-content">
 							<?php
 						}
-						if ( 'category' == $element ) {
+						if ( 'category' === $element ) {
 							?>
 								<div class="post-category">
 									<?php the_category( ' ' ); ?>
@@ -61,7 +61,7 @@ if ( is_sticky() && ! is_paged() && $page_type === 'archive' ) { ?>
 							<?php } ?>
 		
 							<?php
-							if ( 'title' == $element ) {
+							if ( 'title' === $element ) {
 								if ( $page_type === 'archive' ) {
 									/* translators: %s: Permalinks of Posts */
 									the_title( sprintf( '<h2 class="entry-title"><a href="%s" rel="bookmark">', esc_url( get_permalink() ) ), '</a></h2>' );
@@ -74,7 +74,7 @@ if ( is_sticky() && ! is_paged() && $page_type === 'archive' ) { ?>
 							?>
 							
 							<?php
-							if ( 'content' == $element ) {
+							if ( 'content' === $element ) {
 								if ( $page_type === 'archive' ) {
 									?>
 										<div class="entry-content"<?php techt_schema_markup( 'entry_content' ); ?>>
@@ -97,7 +97,7 @@ if ( is_sticky() && ! is_paged() && $page_type === 'archive' ) { ?>
 								<?php } ?>
 							<?php } ?>
 
-							<?php if ( 'tag' == $element ) { ?>
+							<?php if ( 'tag' === $element ) { ?>
 								<?php if ( has_tag() ) : ?>
 								<div class="blog-tag">
 									<div class="tagcloud">
@@ -109,7 +109,7 @@ if ( is_sticky() && ! is_paged() && $page_type === 'archive' ) { ?>
 								<?php
 							}
 
-							if ( 'post_meta' == $element ) {
+							if ( 'post_meta' === $element ) {
 								get_template_part( 'template-parts/post/meta' );
 							}
 
@@ -130,7 +130,7 @@ if ( is_sticky() && ! is_paged() && $page_type === 'archive' ) { ?>
 			<?php
 			$post_link_class        = 'post-link';
 					$post_link_icon = '';
-			if ( $page_type == 'archive' ) {
+			if ( $page_type === 'archive' ) {
 				$post_link_class .= ' techt-shutter-effect';
 				$post_link_icon  .= '<figure class="icon"><i class="techt-icon-new-window"></i></figure>';
 				?>
@@ -140,7 +140,7 @@ if ( is_sticky() && ! is_paged() && $page_type === 'archive' ) { ?>
 			<?php } ?>
 			<?php
 			foreach ( $elements as $index => $element ) {
-				if ( has_post_thumbnail() && 'featured_image' == $element ) {
+				if ( has_post_thumbnail() && 'featured_image' === $element ) {
 					?>
 					<div class="<?php echo esc_attr( join( ' ', $thumb_classes ) ); ?>" <?php techt_schema_markup( 'image' ); ?>>          
 						<a class="<?php echo esc_attr( $post_link_class ); ?>" href="<?php the_permalink(); ?>">
@@ -157,7 +157,7 @@ if ( is_sticky() && ! is_paged() && $page_type === 'archive' ) { ?>
 					<div class="post-content">
 					<?php
 				}
-				if ( 'category' == $element ) {
+				if ( 'category' === $element ) {
 					?>
 						<div class="post-category">
 							<?php the_category( ' ' ); ?>
@@ -165,8 +165,8 @@ if ( is_sticky() && ! is_paged() && $page_type === 'archive' ) { ?>
 					<?php } ?>
 
 					<?php
-					if ( 'title' == $element ) {
-						if ( $page_type == 'archive' ) {
+					if ( 'title' === $element ) {
+						if ( $page_type === 'archive' ) {
 							/* translators: %s: Permalinks of Posts */
 							the_title( sprintf( '<h2 class="entry-title"><a href="%s" rel="bookmark">', esc_url( get_permalink() ) ), '</a></h2>' );
 						} else {
@@ -178,8 +178,8 @@ if ( is_sticky() && ! is_paged() && $page_type === 'archive' ) { ?>
 					?>
 							
 					<?php
-					if ( 'content' == $element ) {
-						if ( $page_type == 'archive' ) {
+					if ( 'content' === $element ) {
+						if ( $page_type === 'archive' ) {
 							?>
 								<div class="entry-content"<?php techt_schema_markup( 'entry_content' ); ?>>
 									<?php echo Techt_Utility::postexcerpt( Techt_Utility::theme_options( array( 'excerpt_length', 25 ) ) ); ?>
@@ -201,7 +201,7 @@ if ( is_sticky() && ! is_paged() && $page_type === 'archive' ) { ?>
 						<?php } ?>
 					<?php } ?>
 
-					<?php if ( 'tag' == $element ) { ?>
+					<?php if ( 'tag' === $element ) { ?>
 						<?php if ( has_tag() ) : ?>
 						<div class="blog-tag">
 							<div class="tagcloud">
@@ -213,11 +213,11 @@ if ( is_sticky() && ! is_paged() && $page_type === 'archive' ) { ?>
 						<?php
 					}
 
-					if ( 'post_meta' == $element ) {
+					if ( 'post_meta' === $element ) {
 						get_template_part( 'template-parts/post/meta' );
 					}
 
-					if ( 'social_share' == $element ) {
+					if ( 'social_share' === $element ) {
 						?>
 						<div class="social-share">
 							<span class="techt-share-title"><?php echo esc_html__( 'Share Content', 'petrona' ); ?></span>

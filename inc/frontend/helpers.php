@@ -385,9 +385,9 @@ if ( ! class_exists( 'Techt_CSS_Helpers' ) ) {
 			$menu_color = Techt_Utility::meta_options( 'menu_colors' );
 			if ( isset( $menu_color ) && '' != $menu_color ) {
 				$css .= '@media only screen and (min-width: 992px) { .navigation .mainmenu > li > a { color: ' . $menu_color . ' !important;  } }';
-			} elseif ( Techt_Utility::theme_options( 'theme_background_status' ) == 'light' ) {
+			} elseif ( Techt_Utility::theme_options( 'theme_background_status' ) === 'light' ) {
 					$css .= '@media only screen and (min-width: 992px) { .navigation .mainmenu > li > a { color: ' . Techt_Utility::theme_options( array( 'menu_color', '#252424' ) ) . '!important;  } }';
-			} elseif ( Techt_Utility::theme_options( 'theme_background_status' ) == 'dark' ) {
+			} elseif ( Techt_Utility::theme_options( 'theme_background_status' ) === 'dark' ) {
 				$css .= '@media only screen and (min-width: 992px) { .navigation .mainmenu > li > a { color: #dedede !important; } }';
 			}
 
@@ -448,7 +448,7 @@ if ( ! class_exists( 'Techt_CSS_Helpers' ) ) {
 				$css .= 'body:not(.custom-background) .techt-body { background: ' . $theme_light_bg . '; }';
 			}
 
-			if ( Techt_Utility::meta_options( 'fixed_footer' ) == 'yes' ) {
+			if ( Techt_Utility::meta_options( 'fixed_footer' ) === 'yes' ) {
 				$css .= 'body:not(.custom-background) .light-version .portfolio-main, body:not(.custom-background) .light-version .blog-block, body:not(.custom-background) .light-version .error-page-block, body:not(.custom-background) .light-version .blog-block-single, body:not(.custom-background) .light-version .techt-page-builder-elementor{ background: ' . Techt_Utility::theme_options( array( 'theme_background_light_color', '#ffffff' ) ) . '; }';
 			} elseif ( Techt_Utility::theme_options( 'fixed_footer' ) == true ) {
 				$css .= 'body:not(.custom-background) .light-version .portfolio-main, body:not(.custom-background) .light-version .blog-block, body:not(.custom-background) .light-version .error-page-block, body:not(.custom-background) .light-version .blog-block-single, body:not(.custom-background) .light-version .techt-page-builder-elementor{ background: ' . Techt_Utility::theme_options( array( 'theme_background_light_color', '#ffffff' ) ) . '; }';
@@ -468,7 +468,7 @@ if ( ! class_exists( 'Techt_CSS_Helpers' ) ) {
 				$css .= '.dark-version { color: ' . Techt_Utility::theme_options( array( 'theme_text_dark_color', '#b0b0b0' ) ) . '; }';
 			}
 
-			if ( Techt_Utility::meta_options( 'fixed_footer' ) == 'yes' ) {
+			if ( Techt_Utility::meta_options( 'fixed_footer' ) === 'yes' ) {
 				$css .= 'body:not(.custom-background) .dark-version .portfolio-main, body:not(.custom-background) .dark-version .shop-main-content, body:not(.custom-background) .dark-version .blog-block,body:not(.custom-background) .dark-version .error-page-block,body:not(.custom-background) .dark-version .blog-block-single, body:not(.custom-background) .dark-version .techt-page-builder-elementor{ background: ' . Techt_Utility::theme_options( array( 'theme_background_dark_color', '#333333' ) ) . '; }';
 			} elseif ( Techt_Utility::theme_options( 'fixed_footer' ) == true ) {
 				$css .= 'body:not(.custom-background) .dark-version .portfolio-main, body:not(.custom-background) .dark-version .shop-main-content, body:not(.custom-background) .dark-version .blog-block,body:not(.custom-background) .dark-version .error-page-block,body:not(.custom-background) .dark-version .blog-block-single, body:not(.custom-background) .dark-version .techt-page-builder-elementor{ background: ' . Techt_Utility::theme_options( array( 'theme_background_dark_color', '#333333' ) ) . '; }';

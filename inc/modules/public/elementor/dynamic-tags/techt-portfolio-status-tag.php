@@ -68,15 +68,15 @@ class Techt_Portfolio_Status_Tag extends \Elementor\Core\DynamicTags\Tag {
 	* @return void
 	*/
 	public function render() {
-		if ( get_post_type() != 'portfolio' ) {
+		if ( get_post_type() !== 'portfolio' ) {
 			return;
 		}
 		$value = \Techt_Utility::meta_options( 'portfolio_status' );
-		if ( $value == 'complated' ) {
+		if ( $value === 'complated' ) {
 			echo esc_html__( 'Complated', 'petrona' );
-		} elseif ( $value == 'doing' ) {
+		} elseif ( $value === 'doing' ) {
 			echo esc_html__( 'Doing', 'petrona' );
-		} elseif ( $value == 'canceled' ) {
+		} elseif ( $value === 'canceled' ) {
 			echo esc_html__( 'Canceled', 'petrona' );
 		}
 	}

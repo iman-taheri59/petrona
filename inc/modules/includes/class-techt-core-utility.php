@@ -130,7 +130,7 @@ class Techt_Core_Utility {
 			$paged = 1;
 		}
 
-		if ( $settings['pagination_types'] == 'pagi_numbers' ) {
+		if ( $settings['pagination_types'] === 'pagi_numbers' ) {
 			if ( $query->max_num_pages > 1 ) {
 				echo '<div class="custom-pagination">';
 					echo paginate_links(
@@ -330,11 +330,11 @@ class Techt_Core_Utility {
 					echo $sep;
 				}
 			} elseif ( is_single() && ! is_attachment() ) {
-				if ( get_post_type() != 'post' ) {
+				if ( get_post_type() !== 'post' ) {
 					$position += 1;
 					$post_type = get_post_type_object( get_post_type() );
 					$title     = $post_type->labels->name;
-					if ( $post_type->name == 'product' ) {
+					if ( $post_type->name === 'product' ) {
 						if ( class_exists( 'WooCommerce' ) ) {
 							$title = get_the_title( get_option( 'woocommerce_shop_page_id' ) );
 						}
@@ -394,7 +394,7 @@ class Techt_Core_Utility {
 			} elseif ( is_post_type_archive() ) {
 				$post_type = get_post_type_object( get_post_type() );
 				$title     = $post_type->label;
-				if ( $post_type->name == 'product' ) {
+				if ( $post_type->name === 'product' ) {
 					if ( class_exists( 'WooCommerce' ) ) {
 						if ( is_shop() ) {
 							$title = get_the_title( get_option( 'woocommerce_shop_page_id' ) );

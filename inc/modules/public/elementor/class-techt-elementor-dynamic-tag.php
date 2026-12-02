@@ -22,7 +22,7 @@ class Techt_Engine_Dynamic_Tags_Module extends Elementor\Modules\DynamicTags\Mod
 			'Techt_Portfolio_Client_Tag',
 		);
 
-		if ( get_post_type() != 'portfolio' ) {
+		if ( get_post_type() !== 'portfolio' ) {
 			return $common_tags;
 		} else {
 			return array_merge( $common_tags, $portfolio_tags );

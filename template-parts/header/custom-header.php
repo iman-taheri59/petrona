@@ -6,13 +6,13 @@
  * @since 1.0
  */
 $header_class = array( 'techt-custom-header' );
-if ( techt_header_transparent() == 'yes' ) {
+if ( techt_header_transparent() === 'yes' ) {
 	$header_class[] = 'header-transparent';
 }
 
-if ( techt_header_sticky() == 'yes' ) {
+if ( techt_header_sticky() === 'yes' ) {
 	$header_class[] = 'sticky-header';
-	if ( techt_sticky_header_template_id() != 'default' ) {
+	if ( techt_sticky_header_template_id() !== 'default' ) {
 		$header_class[] = 'has-sticky-template';
 	}
 } ?>

@@ -145,11 +145,11 @@ class Techt_Image_heading_Widget extends Widget_Base {
 		$settings      = $this->get_settings_for_display();
 		$alignHeadings = $settings['align'];
 
-		if ( $alignHeadings == 'left' ) {
+		if ( $alignHeadings === 'left' ) {
 			$alignClass = 'text-left';
-		} elseif ( $alignHeadings == 'center' ) {
+		} elseif ( $alignHeadings === 'center' ) {
 			$alignClass = 'text-center';
-		} elseif ( $alignHeadings == 'right' ) {
+		} elseif ( $alignHeadings === 'right' ) {
 			$alignClass = 'text-right';
 		} else {
 			$alignClass = 'text-center';

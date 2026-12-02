@@ -657,9 +657,9 @@ class Techt_Content_Protection {
 	protected function render_message( $settings ) {
 		$html = '<div class="techt-protected-content-message">';
 
-		if ( $settings['techt_content_protection_message_type'] == 'text' ) {
+		if ( $settings['techt_content_protection_message_type'] === 'text' ) {
 			$html .= '<div class="techt-protected-content-message-text">' . $settings['techt_content_protection_message_text'] . '</div>';
-		} elseif ( $settings['techt_content_protection_message_type'] == 'template' ) {
+		} elseif ( $settings['techt_content_protection_message_type'] === 'template' ) {
 			if ( ! empty( $settings['techt_content_protection_message_template'] ) ) {
 				$template_id = $settings['techt_content_protection_message_template'];
 				$frontend    = new Frontend();
@@ -716,14 +716,14 @@ class Techt_Content_Protection {
 			}
 		);
 
-		if ( $settings['techt_content_protection'] == 'yes' ) {
-			if ( $settings['techt_content_protection_type'] == 'role' ) {
+		if ( $settings['techt_content_protection'] === 'yes' ) {
+			if ( $settings['techt_content_protection_type'] === 'role' ) {
 				if ( $this->current_user_privileges( $settings ) === true ) {
 					$html .= $content;
 				} else {
 					$html .= '<div class="techt-protected-content">' . $this->render_message( $settings ) . '</div>';
 				}
-			} elseif ( $settings['techt_content_protection_type'] == 'password' ) {
+			} elseif ( $settings['techt_content_protection_type'] === 'password' ) {
 				if ( empty( $settings['techt_content_protection_password'] ) ) {
 					$html .= $content;
 				} else {

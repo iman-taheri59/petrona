@@ -89,11 +89,11 @@ if ( Techt_Utility::meta_options( 'show_hero_image' ) !== 'no' ) { ?>
 																		</span>
 																		<span class="portfolio-details-value">
 																			<?php
-																			if ( $value == 'complated' ) {
+																			if ( $value === 'complated' ) {
 																				echo esc_html__( 'Complated', 'petrona' );
-																			} elseif ( $value == 'doing' ) {
+																			} elseif ( $value === 'doing' ) {
 																				echo esc_html__( 'Doing', 'petrona' );
-																			} elseif ( $value == 'canceled' ) {
+																			} elseif ( $value === 'canceled' ) {
 																				echo esc_html__( 'Canceled', 'petrona' );
 																			}
 																			?>

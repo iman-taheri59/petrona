@@ -82,7 +82,7 @@ if ( ! function_exists( 'techt_footer_widgets_params' ) ) {
  * @package Petrona
  * @since 1.0
  */
-if ( Techt_Utility::theme_options( 'header_type' ) == 'custom_header' ) {
+if ( Techt_Utility::theme_options( 'header_type' ) === 'custom_header' ) {
 	function techt_header_builder_style() {
 		$techt_stheader_template = Techt_Utility::theme_options( 'header_templates' );
 		$css_file                = null;
@@ -116,27 +116,27 @@ if ( ! function_exists( 'techt_get_schema_markup' ) ) {
 		$schema = $itemprop = $itemtype = '';
 
 		// HTML
-		if ( 'html' == $location ) {
+		if ( 'html' === $location ) {
 			$schema = 'itemscope itemtype="http://schema.org/WebPage"';
 		}
 
 		// Header
-		elseif ( 'header' == $location ) {
+		elseif ( 'header' === $location ) {
 			$schema = 'itemscope="itemscope" itemtype="http://schema.org/WPHeader"';
 		}
 
 		// Logo
-		elseif ( 'logo' == $location ) {
+		elseif ( 'logo' === $location ) {
 			$schema = 'itemscope itemtype="http://schema.org/Brand"';
 		}
 
 		// Navigation
-		elseif ( 'site_navigation' == $location ) {
+		elseif ( 'site_navigation' === $location ) {
 			$schema = 'itemscope="itemscope" itemtype="http://schema.org/SiteNavigationElement"';
 		}
 
 		// Main
-		elseif ( 'main' == $location ) {
+		elseif ( 'main' === $location ) {
 			$itemtype = 'http://schema.org/WebPageElement';
 			$itemprop = 'mainContentOfPage';
 			if ( is_singular( 'post' ) ) {
@@ -148,67 +148,67 @@ if ( ! function_exists( 'techt_get_schema_markup' ) ) {
 		}
 
 		// Creative Works
-		elseif ( 'portfolio' == $location ) {
+		elseif ( 'portfolio' === $location ) {
 			$schema = 'itemtype="http://schema.org/CreativeWork"';
 		}
 
 		// Sidebar
-		elseif ( 'sidebar' == $location ) {
+		elseif ( 'sidebar' === $location ) {
 			$schema = 'itemscope="itemscope" itemtype="http://schema.org/WPSideBar"';
 		}
 
 		// Footer widgets
-		elseif ( 'footer' == $location ) {
+		elseif ( 'footer' === $location ) {
 			$schema = 'itemscope="itemscope" itemtype="http://schema.org/WPFooter"';
 		}
 
 		// Headings
-		elseif ( 'headline' == $location ) {
+		elseif ( 'headline' === $location ) {
 			$schema = 'itemprop="headline"';
 		}
 
 		// Author name
-		elseif ( 'name' == $location ) {
+		elseif ( 'name' === $location ) {
 			$schema = 'itemprop="name"';
 		}
 
 		// Posts
-		elseif ( 'entry_content' == $location ) {
+		elseif ( 'entry_content' === $location ) {
 			$schema = 'itemprop="text"';
 		}
 
 		// Publish date
-		elseif ( 'publish_date' == $location ) {
+		elseif ( 'publish_date' === $location ) {
 			$schema = 'itemprop="datePublished"';
 		}
 
 		// Author name
-		elseif ( 'author_name' == $location ) {
+		elseif ( 'author_name' === $location ) {
 			$schema = 'itemprop="name"';
 		}
 
 		// Author link
-		elseif ( 'author_link' == $location ) {
+		elseif ( 'author_link' === $location ) {
 			$schema = 'itemprop="author" itemscope="itemscope" itemtype="http://schema.org/Person"';
 		}
 
 		// Item
-		elseif ( 'item' == $location ) {
+		elseif ( 'item' === $location ) {
 			$schema = 'itemprop="item"';
 		}
 
 		// Url
-		elseif ( 'url' == $location ) {
+		elseif ( 'url' === $location ) {
 			$schema = 'itemprop="url"';
 		}
 
 		// Position
-		elseif ( 'position' == $location ) {
+		elseif ( 'position' === $location ) {
 			$schema = 'itemprop="position"';
 		}
 
 		// Image
-		elseif ( 'image' == $location ) {
+		elseif ( 'image' === $location ) {
 			$schema = 'itemprop="image"';
 		}
 
@@ -234,17 +234,17 @@ if ( ! function_exists( 'techt_post_columns_functions' ) ) :
 	function techt_post_columns_functions( $post_meta, $theme_option, $sidebar_id ) {
 		$right = 'order-lg-first';
 		$left  = 'order-lg-last';
-		if ( Techt_Utility::meta_options( 'sidebar_status' ) == 'sticky' || Techt_Utility::theme_options( 'sidebar_status' ) == 'sticky' ) {
+		if ( Techt_Utility::meta_options( 'sidebar_status' ) === 'sticky' || Techt_Utility::theme_options( 'sidebar_status' ) === 'sticky' ) {
 			$sidebar_sticky = 'sticky-content';
 		} else {
 			$sidebar_sticky = '';
 		}
 		if ( Techt_Utility::meta_options( $post_meta ) ) {
 			$sidebar_position = Techt_Utility::meta_options( $post_meta );
-			if ( $sidebar_position == 'full' ) {
-				$post_columns_class    = Techt_Utility::theme_options( array( 'blog_single_content_width_status', 'wide' ) ) == 'wide' ? 'col-lg-12 full-content' : 'col-lg-9 full-content';
+			if ( $sidebar_position === 'full' ) {
+				$post_columns_class    = Techt_Utility::theme_options( array( 'blog_single_content_width_status', 'wide' ) ) === 'wide' ? 'col-lg-12 full-content' : 'col-lg-9 full-content';
 				$sidebar_columns_class = '';
-			} elseif ( $sidebar_position == 'left' ) {
+			} elseif ( $sidebar_position === 'left' ) {
 				$post_columns_class    = sprintf( 'col-lg-9 %s layout-content', $right );
 				$sidebar_columns_class = sprintf( 'col-lg-3 %1$s layout-sidebar %2$s', $left, $sidebar_sticky );
 			} else {
@@ -252,15 +252,15 @@ if ( ! function_exists( 'techt_post_columns_functions' ) ) :
 				$sidebar_columns_class = sprintf( 'col-lg-3 %1$s layout-sidebar %2$s', $right, $sidebar_sticky );
 			}
 		} elseif ( ! is_active_sidebar( $sidebar_id ) ) {
-				$post_columns_class    = Techt_Utility::theme_options( array( 'blog_single_content_width_status', 'wide' ) ) == 'wide' ? 'col-lg-12 full-content' : 'col-lg-9 full-content';
+				$post_columns_class    = Techt_Utility::theme_options( array( 'blog_single_content_width_status', 'wide' ) ) === 'wide' ? 'col-lg-12 full-content' : 'col-lg-9 full-content';
 				$sidebar_columns_class = '';
 				$sidebar_position      = 'full';
 		} else {
 			$sidebar_position = Techt_Utility::theme_options( array( $theme_option, 'left' ) );
-			if ( $sidebar_position == 'full' ) {
-				$post_columns_class    = Techt_Utility::theme_options( array( 'blog_single_content_width_status', 'wide' ) ) == 'wide' ? 'col-lg-12 full-content' : 'col-lg-9 full-content';
+			if ( $sidebar_position === 'full' ) {
+				$post_columns_class    = Techt_Utility::theme_options( array( 'blog_single_content_width_status', 'wide' ) ) === 'wide' ? 'col-lg-12 full-content' : 'col-lg-9 full-content';
 				$sidebar_columns_class = '';
-			} elseif ( $sidebar_position == 'left' ) {
+			} elseif ( $sidebar_position === 'left' ) {
 				$post_columns_class    = sprintf( 'col-lg-9 %s layout-content', $right );
 				$sidebar_columns_class = sprintf( 'col-lg-3 %1$s layout-sidebar %2$s', $left, $sidebar_sticky );
 			} else {
@@ -450,7 +450,7 @@ if ( ! function_exists( 'techt_preloader' ) ) :
 		}
 		if ( Techt_Utility::theme_options( 'preloader' ) == true ) {
 			?>
-			<?php if ( Techt_Utility::theme_options( 'preloader_type' ) == 'custom_preloader' && Techt_Utility::theme_options( 'preloader_templates' ) !== 'default' ) { ?>
+			<?php if ( Techt_Utility::theme_options( 'preloader_type' ) === 'custom_preloader' && Techt_Utility::theme_options( 'preloader_templates' ) !== 'default' ) { ?>
 			<div class="preloader">
 				<div class="preloader-inner">
 				<?php
@@ -520,7 +520,7 @@ if ( ! function_exists( 'techt_menu_type' ) ) :
 		if ( $meta && 'default' !== $meta ) {
 			return $meta;
 		}
-		if ( Techt_Utility::theme_options( array( 'header_menu_types', 'normal_menu' ) ) == 'normal_menu' ) {
+		if ( Techt_Utility::theme_options( array( 'header_menu_types', 'normal_menu' ) ) === 'normal_menu' ) {
 			$menu = 'normal';
 		} else {
 			$menu = 'hamburger';
@@ -626,7 +626,7 @@ endif;
 if ( ! function_exists( 'techt_header_width' ) ) :
 	function techt_header_width() {
 		$meta = Techt_Utility::meta_options( 'full_width_header' );
-		if ( $meta && 'yes' == $meta ) {
+		if ( $meta && 'yes' === $meta ) {
 			return $meta;
 		}
 

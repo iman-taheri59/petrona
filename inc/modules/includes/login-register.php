@@ -484,15 +484,15 @@ function techt_ajax_forgot_password_ajax() {
 	}
 
 	/*forgot password mail*/
-	if ( ! empty( $_POST['tceol'] ) && ( ! empty( $_POST['tceol']['tp_cst_email_lost_opt'] ) && ($_POST['tceol'] ?? '')['tp_cst_email_lost_opt'] == 'yes' ) ) {
+	if ( ! empty( $_POST['tceol'] ) && ( ! empty( $_POST['tceol']['tp_cst_email_lost_opt'] ) && ($_POST['tceol'] ?? '')['tp_cst_email_lost_opt'] === 'yes' ) ) {
 
 		$elsub      = html_entity_decode( ($_POST['tceol'] ?? '')['tp_cst_email_lost_subject'] );
 		$elmsg      = html_entity_decode( ($_POST['tceol'] ?? '')['tp_cst_email_lost_message'] );
 		$reset_url  = ($_POST['resetpageurl'] ?? '');
 		$forgot_url = ($_POST['forgotpageurl'] ?? '');
-		if ( ! empty( $_POST['f_p_opt'] ) && ($_POST['f_p_opt'] ?? '') == 'default' ) {
+		if ( ! empty( $_POST['f_p_opt'] ) && ($_POST['f_p_opt'] ?? '') === 'default' ) {
 			$tplr_link = network_site_url( "wp-login.php?action=rp&key=$key&login=" . rawurlencode( $user_login ), 'login' );
-		} elseif ( ! empty( $_POST['f_p_opt'] ) && ($_POST['f_p_opt'] ?? '') == 'f_p_frontend' ) {
+		} elseif ( ! empty( $_POST['f_p_opt'] ) && ($_POST['f_p_opt'] ?? '') === 'f_p_frontend' ) {
 			$tplr_link = network_site_url( "wp-login.php?action=techtrp&key=$key&redirecturl=$reset_url&forgoturl=$forgot_url&login=" . rawurlencode( $user_login ), 'login' );
 		}
 
@@ -517,9 +517,9 @@ function techt_ajax_forgot_password_ajax() {
 
 		$reset_url  = ($_POST['resetpageurl'] ?? '');
 		$forgot_url = ($_POST['forgotpageurl'] ?? '');
-		if ( ! empty( $_POST['f_p_opt'] ) && ($_POST['f_p_opt'] ?? '') == 'default' ) {
+		if ( ! empty( $_POST['f_p_opt'] ) && ($_POST['f_p_opt'] ?? '') === 'default' ) {
 			$message .= '<' . network_site_url( "wp-login.php?action=rp&key=$key&login=" . rawurlencode( $user_login ), 'login' ) . ">\r\n";
-		} elseif ( ! empty( $_POST['f_p_opt'] ) && ($_POST['f_p_opt'] ?? '') == 'f_p_frontend' ) {
+		} elseif ( ! empty( $_POST['f_p_opt'] ) && ($_POST['f_p_opt'] ?? '') === 'f_p_frontend' ) {
 			$message .= '<' . network_site_url( "wp-login.php?action=techtrp&key=$key&redirecturl=$reset_url&forgoturl=$forgot_url&login=" . rawurlencode( $user_login ), 'login' ) . ">\r\n";
 		}
 	}
@@ -531,7 +531,7 @@ function techt_ajax_forgot_password_ajax() {
 
 	$message = apply_filters( 'retrieve_password_message', $message, $key, $user_login, $user_data );
 
-	if ( ! empty( $_POST['tceol'] ) && ( ! empty( $_POST['tceol']['tp_cst_email_lost_opt'] ) && ($_POST['tceol'] ?? '')['tp_cst_email_lost_opt'] == 'yes' ) ) {
+	if ( ! empty( $_POST['tceol'] ) && ( ! empty( $_POST['tceol']['tp_cst_email_lost_opt'] ) && ($_POST['tceol'] ?? '')['tp_cst_email_lost_opt'] === 'yes' ) ) {
 		echo wp_json_encode(
 			array(
 				'lost_pass' => 'confirm',
@@ -563,7 +563,7 @@ add_action( 'wp_ajax_techt_ajax_forgot_password', 'techt_ajax_forgot_password_aj
 add_action( 'wp_ajax_nopriv_techt_ajax_reset_password', 'techt_ajax_reset_password_ajax' );
 add_action( 'wp_ajax_techt_ajax_reset_password', 'techt_ajax_reset_password_ajax' );
 function techt_ajax_reset_password_ajax() {
-	if ( 'POST' == $_SERVER['REQUEST_METHOD'] ) {
+	if ( 'POST' === $_SERVER['REQUEST_METHOD'] ) {
 
 		/*
 		 * SECURITY: the nonce is checked before the reset key is looked at, so a
@@ -663,7 +663,7 @@ if ( ! empty( $_REQUEST['forgoturl'] ) ) {
 
 function techt_redirect_to_custom_password_reset() {
 
-	if ( 'GET' == $_SERVER['REQUEST_METHOD'] ) {
+	if ( 'GET' === $_SERVER['REQUEST_METHOD'] ) {
 
 		$key   = isset( $_REQUEST['key'] ) ? sanitize_text_field( wp_unslash( ($_REQUEST['key'] ?? '') ) ) : '';
 		$login = isset( $_REQUEST['login'] ) ? sanitize_text_field( wp_unslash( ($_REQUEST['login'] ?? '') ) ) : '';
@@ -816,8 +816,8 @@ function techt_ajax_register_user( $email = '', $first_name = '', $last_name = '
 		return $errors;
 	}
 
-	if ( ! empty( $_POST['dis_password'] ) && ($_POST['dis_password'] ?? '') == 'yes' ) {
-		if ( ! empty( $_POST['dis_password_conf'] ) && ($_POST['dis_password_conf'] ?? '') != 'yes' && ($_POST['password'] ?? '') ) {
+	if ( ! empty( $_POST['dis_password'] ) && ($_POST['dis_password'] ?? '') === 'yes' ) {
+		if ( ! empty( $_POST['dis_password_conf'] ) && ($_POST['dis_password_conf'] ?? '') !== 'yes' && ($_POST['password'] ?? '') ) {
 			$password = ($_POST['password'] ?? '');
 		} elseif ( ($_POST['password'] ?? '') == ($_POST['conf_password'] ?? '') ) {
 				$password = ($_POST['password'] ?? '');
@@ -906,7 +906,7 @@ function techt_ajax_register() {
 		exit;
 	}
 
-	if ( 'POST' == $_SERVER['REQUEST_METHOD'] ) {
+	if ( 'POST' === $_SERVER['REQUEST_METHOD'] ) {
 		if ( ! get_option( 'users_can_register' ) ) {
 			echo wp_json_encode(
 				array(
@@ -925,7 +925,7 @@ function techt_ajax_register() {
 			$dis_cap       = ($_POST['dis_cap'] ?? '');
 			$auto_loggedin = ($_POST['auto_loggedin'] ?? '');
 
-			if ( ! empty( $dis_cap ) && $dis_cap == 'yes' ) {
+			if ( ! empty( $dis_cap ) && $dis_cap === 'yes' ) {
 				if ( ! $captcha ) {
 					$message = sprintf( __( 'Please check the captcha form.', 'petrona' ), get_bloginfo( 'name' ) );
 					echo esc_html( wp_json_encode(
@@ -940,7 +940,7 @@ function techt_ajax_register() {
 			$options       = get_option( 'petrona_options' );
 			$resscore      = '';
 			$check_captcha = false;
-			if ( ! empty( $dis_cap ) && $dis_cap == 'yes' && ! empty( $options['secret_key_recaptcha'] ) && ! empty( $captcha ) ) {
+			if ( ! empty( $dis_cap ) && $dis_cap === 'yes' && ! empty( $options['secret_key_recaptcha'] ) && ! empty( $captcha ) ) {
 
 				$secretKey = $options['secret_key_recaptcha'];
 
@@ -1006,7 +1006,7 @@ function techt_ajax_register() {
 			} else {
 				// Success
 
-				if ( ! empty( $_POST['tceo'] ) && ( ! empty( $_POST['tceo']['tp_cst_email_opt'] ) && ($_POST['tceo'] ?? '')['tp_cst_email_opt'] == 'yes' ) ) {
+				if ( ! empty( $_POST['tceo'] ) && ( ! empty( $_POST['tceo']['tp_cst_email_opt'] ) && ($_POST['tceo'] ?? '')['tp_cst_email_opt'] === 'yes' ) ) {
 
 					$esub        = html_entity_decode( ($_POST['tceo'] ?? '')['tp_cst_email_subject'] );
 					$emsg        = html_entity_decode( ($_POST['tceo'] ?? '')['tp_cst_email_message'] );

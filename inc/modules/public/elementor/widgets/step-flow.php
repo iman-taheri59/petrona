@@ -818,7 +818,7 @@ class Techt_Step_Flow extends Widget_Base {
 		?>
 		<div class="techt-step-flow-wrapper <?php echo esc_attr( $layout ); ?>" data-animate="hg-fadeInUp">
 		<?php
-		if ( $layout == 'techt-step-layout-1' ) {
+		if ( $layout === 'techt-step-layout-1' ) {
 			?>
 			<div class="techt-step-flow">
 				<?php if ( $settings['badge'] ) : ?>
@@ -851,7 +851,7 @@ class Techt_Step_Flow extends Widget_Base {
 			</div>
 				
 			<?php
-		} elseif ( $layout == 'techt-step-layout-2' ) {
+		} elseif ( $layout === 'techt-step-layout-2' ) {
 			?>
 				<div class="techt-steps-icon">
 					<?php if ( $settings['show_indicator'] === 'yes' ) : ?>

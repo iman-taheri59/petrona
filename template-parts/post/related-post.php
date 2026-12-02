@@ -34,12 +34,12 @@ $args = array(
 );
 
 // If category
-if ( 'category' == $term_tax ) {
+if ( 'category' === $term_tax ) {
 	$args['category__in'] = $terms_ids;
 }
 
 // If tags
-if ( 'post_tag' == $term_tax ) {
+if ( 'post_tag' === $term_tax ) {
 	$args['tag__in'] = $terms_ids;
 }
 
@@ -60,7 +60,7 @@ if ( $techt_related_query->have_posts() ) {
 					<article id="post-<?php the_ID(); ?>" <?php post_class(); ?>>
 						<div class="grid-layout">
 						<?php foreach ( techt_blog_entries_positioning() as $elements ) { ?>
-							<?php if ( has_post_thumbnail() && 'featured_image' == $elements ) { ?>
+							<?php if ( has_post_thumbnail() && 'featured_image' === $elements ) { ?>
 								<figure class="post-thumb" <?php techt_schema_markup( 'image' ); ?>>          
 									<a class="post-link techt-shutter-effect" href="<?php the_permalink(); ?>">
 										<?php Techt_Utility::featured_image( 540, 405, true, false ); ?>
@@ -71,25 +71,25 @@ if ( $techt_related_query->have_posts() ) {
 								</figure><!-- /.post-thumb -->
 							<?php } ?>
 				
-							<?php if ( 'category' == $elements ) { ?>
+							<?php if ( 'category' === $elements ) { ?>
 								<div class="post-category">
 									<?php the_category( ' ' ); ?>
 								</div><!--  /.post-category -->
 							<?php } ?>
 				
 							<?php
-							if ( 'title' == $elements ) {
+							if ( 'title' === $elements ) {
 								/* translators: %s: Permalinks of Posts */
 								the_title( sprintf( '<h2 class="entry-title"><a href="%s" rel="bookmark">', esc_url( get_permalink() ) ), '</a></h2>' );
 							}
 							?>
 							
-							<?php if ( 'content' == $elements ) { ?>
+							<?php if ( 'content' === $elements ) { ?>
 								<div class="entry-content" <?php techt_schema_markup( 'entry_content' ); ?>><?php echo Techt_Utility::postexcerpt( Techt_Utility::theme_options( array( 'excerpt_length', 25 ) ) ); ?></div><!--  /.entry-content -->
 								<?php
 							}
 
-							if ( 'post_meta' == $elements ) {
+							if ( 'post_meta' === $elements ) {
 								get_template_part( 'template-parts/post/meta' );
 							}
 						}

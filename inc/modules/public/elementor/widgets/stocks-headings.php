@@ -206,23 +206,23 @@ class Techt_Stocks_heading_Widget extends Widget_Base {
 		$settings      = $this->get_settings_for_display();
 		$alignHeadings = $settings['align'];
 
-		if ( $alignHeadings == 'left' ) {
+		if ( $alignHeadings === 'left' ) {
 			$alignClass = 'text-left';
-		} elseif ( $alignHeadings == 'center' ) {
+		} elseif ( $alignHeadings === 'center' ) {
 			$alignClass = 'text-center';
-		} elseif ( $alignHeadings == 'right' ) {
+		} elseif ( $alignHeadings === 'right' ) {
 			$alignClass = 'text-right';
 		} else {
 			$alignClass = 'text-center';
 		}
 
-		if ( $settings['heading_type'] == 'stock_shadow' ) {
+		if ( $settings['heading_type'] === 'stock_shadow' ) {
 			$heading_class = 'stroke-shadow';
 			$data_content  = '';
-		} elseif ( $settings['heading_type'] == 'halftone_normal' ) {
+		} elseif ( $settings['heading_type'] === 'halftone_normal' ) {
 			$heading_class = 'heading-halftone';
 			$data_content  = $settings['main_heading'];
-		} elseif ( $settings['heading_type'] == 'halftone_color' ) {
+		} elseif ( $settings['heading_type'] === 'halftone_color' ) {
 			$heading_class = 'heading-halftone heading-halftone-color';
 			$data_content  = $settings['main_heading'];
 		} else {

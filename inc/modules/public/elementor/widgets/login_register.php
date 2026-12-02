@@ -6152,7 +6152,7 @@ class Techt_Login_Register extends Techt_Base {
 			$redirect_url = $current_url;
 		}
 
-		if ( $settings['form_selection'] == 'ox_login_register' ) {
+		if ( $settings['form_selection'] === 'ox_login_register' ) {
 
 			$ox_login_registe_script  = '<script>';
 			$ox_login_registe_script .= 'jQuery(document).ready(function(){
@@ -6212,22 +6212,22 @@ class Techt_Login_Register extends Techt_Base {
 		$pre_user_name     = '';
 		$user_name         = '';
 		$suf_user_name     = '';
-		$hide_on_mobile    = empty( $settings['user_text_switch'] ) && $settings['user_text_switch'] != 'yes' ? 'd-none d-lg-block' : '';
+		$hide_on_mobile    = empty( $settings['user_text_switch'] ) && $settings['user_text_switch'] !== 'yes' ? 'd-none d-lg-block' : '';
 		$after_login_panel = '<div class="after_login_btn_wrapper">';
-		if ( ( ! empty( $settings['hide_u_avtar'] ) && $settings['hide_u_avtar'] == 'yes' ) || ( ! empty( $settings['hide_u_name'] ) && $settings['hide_u_name'] == 'yes' ) ) {
+		if ( ( ! empty( $settings['hide_u_avtar'] ) && $settings['hide_u_avtar'] === 'yes' ) || ( ! empty( $settings['hide_u_name'] ) && $settings['hide_u_name'] === 'yes' ) ) {
 			$after_login_panel .= '<a class="after_login_btn_main"  aria-expanded="true">
 								<span class="elementor-button-text">';
-			if ( ! empty( $settings['hide_u_avtar'] ) && $settings['hide_u_avtar'] == 'yes' ) {
+			if ( ! empty( $settings['hide_u_avtar'] ) && $settings['hide_u_avtar'] === 'yes' ) {
 				$after_login_panel .= get_avatar( $current_user->user_email, 128 );
 			}
 
-			if ( ! empty( $settings['pre_u_name_text'] ) && $settings['pre_u_name'] == 'yes' ) {
+			if ( ! empty( $settings['pre_u_name_text'] ) && $settings['pre_u_name'] === 'yes' ) {
 				$pre_user_name = sprintf( '<span class="pre-u-name %1$s">%2$s</span> ', $hide_on_mobile, $settings['pre_u_name_text'] );
 			}
-			if ( ! empty( $settings['hide_u_name'] ) && $settings['hide_u_name'] == 'yes' ) {
+			if ( ! empty( $settings['hide_u_name'] ) && $settings['hide_u_name'] === 'yes' ) {
 				$user_name = sprintf( '<span class="u-name %1$s">%2$s</span> ', $hide_on_mobile, $current_user->display_name );
 			}
-			if ( ! empty( $settings['suf_u_name_text'] ) && $settings['suf_u_name'] == 'yes' ) {
+			if ( ! empty( $settings['suf_u_name_text'] ) && $settings['suf_u_name'] === 'yes' ) {
 				$suf_user_name = sprintf( '<span class="suf-u-name %1$s">%2$s</span>', $hide_on_mobile, $settings['suf_u_name_text'] );
 			}
 			$after_login_panel .= sprintf( '%1$s %2$s %3$s', $pre_user_name, $user_name, $suf_user_name );
@@ -6235,20 +6235,20 @@ class Techt_Login_Register extends Techt_Base {
 								</a>';
 		}
 
-		if ( ( ! empty( $settings['show_logged_in_message'] ) && $settings['show_logged_in_message'] == 'yes' ) &&
-			( ( ! empty( $settings['edit_profile_text_switch'] ) && $settings['edit_profile_text_switch'] == 'yes' ) ||
-				( ! empty( $settings['button_text_logout_switch'] ) && $settings['button_text_logout_switch'] == 'yes' ) ||
+		if ( ( ! empty( $settings['show_logged_in_message'] ) && $settings['show_logged_in_message'] === 'yes' ) &&
+			( ( ! empty( $settings['edit_profile_text_switch'] ) && $settings['edit_profile_text_switch'] === 'yes' ) ||
+				( ! empty( $settings['button_text_logout_switch'] ) && $settings['button_text_logout_switch'] === 'yes' ) ||
 				( ! empty( $settings['loop_content'] ) ) )
 		) {
 			$after_login_panel .= '<div class="ox-user-login ' . $settings['layout_start_from'] . '"';
-			if ( ( ! empty( $settings['standard_layout'] ) && $settings['standard_layout'] == 'yes' ) ) {
+			if ( ( ! empty( $settings['standard_layout'] ) && $settings['standard_layout'] === 'yes' ) ) {
 				$after_login_panel .= ' style="display: block"';
 			}
 
 			$after_login_panel .= ' >
 							<ul class="ox-list">';
 		}
-		if ( ! empty( $settings['edit_profile_text_switch'] ) && $settings['edit_profile_text_switch'] == 'yes' ) {
+		if ( ! empty( $settings['edit_profile_text_switch'] ) && $settings['edit_profile_text_switch'] === 'yes' ) {
 			$after_login_panel .= '<li class="ox-user-name"><a href="' . get_edit_user_link() . '" class="ox-text-bold">' . esc_html__( $settings['edit_profile_text'], 'petrona' ) . '</a>
 								</li>';
 		}
@@ -6276,15 +6276,15 @@ class Techt_Login_Register extends Techt_Base {
 				++$i;
 			}
 		}
-		if ( ! empty( $settings['button_text_logout_switch'] ) && $settings['button_text_logout_switch'] == 'yes' ) {
+		if ( ! empty( $settings['button_text_logout_switch'] ) && $settings['button_text_logout_switch'] === 'yes' ) {
 			$after_login_panel .= '<li class="ox-user-logged-out">
 													<a href="' . wp_logout_url( $current_url ) . '" class="ox-button ox-button-primary">
 													' . esc_html__( $settings['button_text_logout'], 'petrona' ) . '</a>
 											   </li>';
 		}
-		if ( ( ! empty( $settings['show_logged_in_message'] ) && $settings['show_logged_in_message'] == 'yes' ) &&
-			( ( ! empty( $settings['edit_profile_text_switch'] ) && $settings['edit_profile_text_switch'] == 'yes' ) ||
-				( ! empty( $settings['button_text_logout_switch'] ) && $settings['button_text_logout_switch'] == 'yes' ) ||
+		if ( ( ! empty( $settings['show_logged_in_message'] ) && $settings['show_logged_in_message'] === 'yes' ) &&
+			( ( ! empty( $settings['edit_profile_text_switch'] ) && $settings['edit_profile_text_switch'] === 'yes' ) ||
+				( ! empty( $settings['button_text_logout_switch'] ) && $settings['button_text_logout_switch'] === 'yes' ) ||
 				( ! empty( $settings['loop_content'] ) ) )
 		) {
 			$after_login_panel .= '</ul>
@@ -6292,8 +6292,8 @@ class Techt_Login_Register extends Techt_Base {
 		}
 		$after_login_panel .= '</div></div>';
 
-		if ( ( empty( $_GET['action'] ) ) || ( ! empty( $_GET['action'] ) && $_GET['action'] != 'techtrpf' ) ) {
-			if ( ! empty( $settings['form_selection'] ) && ( $settings['form_selection'] == 'ox_login' || $settings['form_selection'] == 'ox_login_register' ) ) {
+		if ( ( empty( $_GET['action'] ) ) || ( ! empty( $_GET['action'] ) && $_GET['action'] !== 'techtrpf' ) ) {
+			if ( ! empty( $settings['form_selection'] ) && ( $settings['form_selection'] === 'ox_login' || $settings['form_selection'] === 'ox_login_register' ) ) {
 
 				if ( is_user_logged_in() && ! \Elementor\Plugin::$instance->editor->is_edit_mode() ) {
 					if ( $settings['show_logged_in_message'] ) {
@@ -6304,12 +6304,12 @@ class Techt_Login_Register extends Techt_Base {
 
 				$this->form_fields_render_attributes();
 
-				if ( $settings['_skin'] == 'default' && $settings['form_selection'] == 'ox_login' ) {
+				if ( $settings['_skin'] === 'default' && $settings['form_selection'] === 'ox_login' ) {
 					?>
 
 					<div id="<?php echo esc_attr( $id ); ?>" class="ox-user-login ox-user-login-skin-default">
 						<div class="elementor-form-fields-wrapper">
-							<?php if ( $settings['modal_header'] == 'yes' && ( ! empty( $settings['hide_form'] ) && $settings['hide_form'] == 'no' ) ) : ?>
+							<?php if ( $settings['modal_header'] === 'yes' && ( ! empty( $settings['hide_form'] ) && $settings['hide_form'] === 'no' ) ) : ?>
 								<div class="ox-modal-header">
 									<h2 class="ox-modal-title"><span ox-icon="user"></span> <?php echo esc_html( $settings['modal_header_description_log'] ); ?></h2>
 								</div>
@@ -6317,7 +6317,7 @@ class Techt_Login_Register extends Techt_Base {
 							<?php $this->user_login_form(); ?>
 						</div>
 					</div>
-				<?php } elseif ( $settings['_skin'] == 'ox-dropdown' && $settings['form_selection'] == 'ox_login' ) { ?>
+				<?php } elseif ( $settings['_skin'] === 'ox-dropdown' && $settings['form_selection'] === 'ox_login' ) { ?>
 					<div id="<?php echo esc_attr( $id ); ?>" class="ox-user-login ox-user-login-skin-dropdown">
 						<a <?php echo $this->get_render_attribute_string( 'dropdown-button-settings' ); ?>>
 							<?php $this->render_icon_text(); ?>
@@ -6325,7 +6325,7 @@ class Techt_Login_Register extends Techt_Base {
 						<div <?php echo $this->get_render_attribute_string( 'dropdown-settings' ); ?>>
 							<div class="elementor-form-fields-wrapper">
 								<div class="lr-extra-div <?php echo esc_attr( $settings['layout_start_from'] ); ?>">
-									<?php if ( $settings['modal_header'] == 'yes' ) : ?>
+									<?php if ( $settings['modal_header'] === 'yes' ) : ?>
 										<div class="ox-modal-header">
 											<h2 class="ox-modal-title"><span ox-icon="user"></span> <?php echo esc_html( $settings['modal_header_description_log'] ); ?></h2>
 										</div>
@@ -6337,7 +6337,7 @@ class Techt_Login_Register extends Techt_Base {
 						</div>
 					</div>
 
-				<?php } elseif ( $settings['_skin'] == 'ox-modal' && $settings['form_selection'] == 'ox_login' ) { ?>
+				<?php } elseif ( $settings['_skin'] === 'ox-modal' && $settings['form_selection'] === 'ox_login' ) { ?>
 
 					<div id="<?php echo esc_attr( $id ); ?>" class="ox-user-login ox-user-login-skin-modal">
 						<a class="ox-lr-model-btn" <?php echo $this->get_render_attribute_string( 'modal-button-settings' ); ?>>
@@ -6346,12 +6346,12 @@ class Techt_Login_Register extends Techt_Base {
 
 						<div id="<?php echo esc_attr( $id ); ?>" class="ox-user-login-modal">
 							<div class="ox-modal-dialog <?php echo esc_attr( $settings['layout_start_from'] ); ?>">
-								<?php if ( $settings['modal_close_button'] == 'yes' ) : ?>
+								<?php if ( $settings['modal_close_button'] === 'yes' ) : ?>
 									<span class="lr-close-custom_img"><?php Icons_Manager::render_icon( $settings['modal_close_button_icon'], array( 'aria-hidden' => 'true' ) ); ?></span>
 								<?php endif; ?>
 
 								<div class="elementor-form-fields-wrapper ox-modal-body">
-									<?php if ( $settings['modal_header'] == 'yes' ) : ?>
+									<?php if ( $settings['modal_header'] === 'yes' ) : ?>
 										<div class="ox-modal-header">
 											<h2 class="ox-modal-title"><span ox-icon="user"></span> <?php echo esc_html( $settings['modal_header_description_log'] ); ?></h2>
 										</div>
@@ -6362,7 +6362,7 @@ class Techt_Login_Register extends Techt_Base {
 						</div>
 					</div>
 
-				<?php } elseif ( $settings['_skin'] == 'ox-popup' && $settings['form_selection'] == 'ox_login' ) { ?>
+				<?php } elseif ( $settings['_skin'] === 'ox-popup' && $settings['form_selection'] === 'ox_login' ) { ?>
 
 					<div id="<?php echo esc_attr( $id ); ?>" class="ox-user-login ox-user-login-skin-popup">
 						<div class="ox-ulsp-page-wrapper">
@@ -6376,7 +6376,7 @@ class Techt_Login_Register extends Techt_Base {
 								<a class="ox-ulsp-btn-close ox-ulsp-trigger" href="javascript:;"><span class="lr-close-custom_img"><?php Icons_Manager::render_icon( $settings['modal_close_button_icon'], array( 'aria-hidden' => 'true' ) ); ?></span></a>
 								<div class="ox-ulsp-content">
 									<div class="elementor-form-fields-wrapper ox-popup-body">
-										<?php if ( $settings['modal_header'] == 'yes' ) : ?>
+										<?php if ( $settings['modal_header'] === 'yes' ) : ?>
 											<div class="ox-popup-header">
 												<h2 class="ox-popup-title"><span ox-icon="user"></span> <?php echo esc_html( $settings['modal_header_description_log'] ); ?></h2>
 											</div>
@@ -6391,12 +6391,12 @@ class Techt_Login_Register extends Techt_Base {
 					<?php
 				}
 			}
-		} elseif ( ( isset( $_GET['action'] ) && ! empty( $_GET['action'] ) && $_GET['action'] == 'techtrpf' ) && ( ! empty( $settings['ox_convert_rest_form'] ) && $settings['ox_convert_rest_form'] == 'yes' ) ) {
+		} elseif ( ( isset( $_GET['action'] ) && ! empty( $_GET['action'] ) && $_GET['action'] === 'techtrpf' ) && ( ! empty( $settings['ox_convert_rest_form'] ) && $settings['ox_convert_rest_form'] === 'yes' ) ) {
 			$this->user_reset_password_form();
 		}
 
-		if ( ! empty( $settings['form_selection'] ) && ( $settings['form_selection'] == 'ox_forgot_password' ) ) {
-			if ( ( empty( $_GET['action'] ) ) || ( ! empty( $_GET['action'] ) && $_GET['action'] != 'techtrpf' ) ) {
+		if ( ! empty( $settings['form_selection'] ) && ( $settings['form_selection'] === 'ox_forgot_password' ) ) {
+			if ( ( empty( $_GET['action'] ) ) || ( ! empty( $_GET['action'] ) && $_GET['action'] !== 'techtrpf' ) ) {
 				$this->user_lost_password_form( 'login-time-fp' );
 			}
 			/*if(isset($_GET['action']) && !empty($_GET['action']) && $_GET['action']=='techtrpf'){
@@ -6404,8 +6404,8 @@ class Techt_Login_Register extends Techt_Base {
 			}*/
 		}
 
-		if ( ( empty( $_GET['action'] ) ) || ( ! empty( $_GET['action'] ) && $_GET['action'] != 'techtrpf' ) ) {
-			if ( ! empty( $settings['form_selection'] ) && ( $settings['form_selection'] == 'ox_register' || $settings['form_selection'] == 'ox_login_register' ) ) {
+		if ( ( empty( $_GET['action'] ) ) || ( ! empty( $_GET['action'] ) && $_GET['action'] !== 'techtrpf' ) ) {
+			if ( ! empty( $settings['form_selection'] ) && ( $settings['form_selection'] === 'ox_register' || $settings['form_selection'] === 'ox_login_register' ) ) {
 
 				if ( is_user_logged_in() && ! \Elementor\Plugin::$instance->editor->is_edit_mode() ) {
 					if ( $settings['show_logged_in_message_reg'] ) {
@@ -6425,11 +6425,11 @@ class Techt_Login_Register extends Techt_Base {
 
 				$this->form_fields_render_attributes();
 
-				if ( $settings['_skin'] == 'default' && $settings['form_selection'] == 'ox_register' ) {
+				if ( $settings['_skin'] === 'default' && $settings['form_selection'] === 'ox_register' ) {
 					?>
 					<div class="ox-user-register ox-user-register-skin-default">
 						<div class="elementor-form-fields-wrapper">
-							<?php if ( $settings['modal_header'] == 'yes' && ( ! empty( $settings['hide_form'] ) && $settings['hide_form'] == 'no' ) ) : ?>
+							<?php if ( $settings['modal_header'] === 'yes' && ( ! empty( $settings['hide_form'] ) && $settings['hide_form'] === 'no' ) ) : ?>
 								<div class="ox-modal-header">
 									<h2 class="ox-modal-title"><span ox-icon="user"></span> <?php echo esc_html( $settings['modal_header_description_reg'] ); ?></h2>
 								</div>
@@ -6439,7 +6439,7 @@ class Techt_Login_Register extends Techt_Base {
 					</div>
 					<?php
 
-				} elseif ( $settings['_skin'] == 'ox-dropdown' && $settings['form_selection'] == 'ox_register' ) {
+				} elseif ( $settings['_skin'] === 'ox-dropdown' && $settings['form_selection'] === 'ox_register' ) {
 					?>
 					<div id="<?php echo esc_attr( $id ); ?>" class="ox-user-register ox-user-register-skin-dropdown">
 						<a <?php echo $this->get_render_attribute_string( 'dropdown-button-settings' ); ?>>
@@ -6449,7 +6449,7 @@ class Techt_Login_Register extends Techt_Base {
 						<div <?php echo $this->get_render_attribute_string( 'dropdown-settings' ); ?>>
 							<div class="elementor-form-fields-wrapper">
 								<div class="lr-extra-div <?php echo esc_attr( $settings['layout_start_from'] ); ?>">
-									<?php if ( $settings['modal_header'] == 'yes' ) : ?>
+									<?php if ( $settings['modal_header'] === 'yes' ) : ?>
 										<div class="ox-modal-header">
 											<h2 class="ox-modal-title"><span ox-icon="user"></span> <?php echo esc_html( $settings['modal_header_description_reg'] ); ?></h2>
 										</div>
@@ -6463,7 +6463,7 @@ class Techt_Login_Register extends Techt_Base {
 					<?php
 				}
 
-				if ( $settings['_skin'] == 'ox-modal' && $settings['form_selection'] == 'ox_register' ) {
+				if ( $settings['_skin'] === 'ox-modal' && $settings['form_selection'] === 'ox_register' ) {
 					?>
 
 					<div id="<?php echo esc_attr( $id ); ?>" class="ox-user-register ox-user-register-skin-modal">
@@ -6472,12 +6472,12 @@ class Techt_Login_Register extends Techt_Base {
 						</a>
 						<div id="<?php echo esc_attr( $id ); ?>" class="ox-user-register-modal">
 							<div class="ox-modal-dialog <?php echo esc_attr( $settings['layout_start_from'] ); ?>">
-								<?php if ( $settings['modal_close_button'] == 'yes' ) : ?>
+								<?php if ( $settings['modal_close_button'] === 'yes' ) : ?>
 									<span class="lr-close-custom_img"><?php Icons_Manager::render_icon( $settings['modal_close_button_icon'], array( 'aria-hidden' => 'true' ) ); ?></span>
 								<?php endif; ?>
 
 								<div class="elementor-form-fields-wrapper ox-modal-body">
-									<?php if ( $settings['modal_header'] == 'yes' ) : ?>
+									<?php if ( $settings['modal_header'] === 'yes' ) : ?>
 										<div class="ox-modal-header">
 											<h2 class="ox-modal-title"><span ox-icon="user"></span> <?php echo esc_html( $settings['modal_header_description_reg'] ); ?></h2>
 										</div>
@@ -6489,7 +6489,7 @@ class Techt_Login_Register extends Techt_Base {
 					</div>
 					<?php
 
-				} elseif ( $settings['_skin'] == 'ox-popup' && $settings['form_selection'] == 'ox_register' ) {
+				} elseif ( $settings['_skin'] === 'ox-popup' && $settings['form_selection'] === 'ox_register' ) {
 					?>
 
 					<div id="<?php echo esc_attr( $id ); ?>" class="ox-user-register ox-user-register-skin-popup">
@@ -6503,7 +6503,7 @@ class Techt_Login_Register extends Techt_Base {
 								<a class="ox-ursp-btn-close ox-ursp-trigger" href="javascript:;"><span class="lr-close-custom_img"><?php Icons_Manager::render_icon( $settings['modal_close_button_icon'], array( 'aria-hidden' => 'true' ) ); ?></span></a>
 								<div class="ox-ursp-content">
 									<div class="elementor-form-fields-wrapper ox-popup-body">
-										<?php if ( $settings['modal_header'] == 'yes' ) : ?>
+										<?php if ( $settings['modal_header'] === 'yes' ) : ?>
 											<div class="ox-popup-header">
 												<h2 class="ox-popup-title"><span ox-icon="user"></span> <?php echo esc_html( $settings['modal_header_description_reg'] ); ?></h2>
 											</div>
@@ -6518,7 +6518,7 @@ class Techt_Login_Register extends Techt_Base {
 					<?php
 				}
 
-				$lr_popup_btn_close = $settings['_skin'] != 'ox-dropdown' ? '<a class="ox-ursp-btn-close ox-ursp-trigger" href="javascript:;"><span class="lr-close-custom_img">' . Icons_Manager::render_icon( $settings['modal_close_button_icon'], array( 'aria-hidden' => 'true' ) ) . '</span></a>' : '';
+				$lr_popup_btn_close = $settings['_skin'] !== 'ox-dropdown' ? '<a class="ox-ursp-btn-close ox-ursp-trigger" href="javascript:;"><span class="lr-close-custom_img">' . Icons_Manager::render_icon( $settings['modal_close_button_icon'], array( 'aria-hidden' => 'true' ) ) . '</span></a>' : '';
 				$lr_popup_start     = '<div id="' . esc_attr( $id ) . '" class="ox-lr-comm-wrap ox-lr-combo ox-lr-comnbo-skin-popup">
 									<div class="ox-ursp-page-wrapper">
 										<a class="ox-ursp-btn ox-ursp-trigger" href="javascript:;">' . $list_img . ' ' . $settings['dropdown_button_text'] . '</a>
@@ -6547,25 +6547,25 @@ class Techt_Login_Register extends Techt_Base {
 								</a>';
 				$lr_click_close = '</div>';
 
-				if ( ! empty( $settings['form_selection'] ) && $settings['form_selection'] == 'ox_login_register' ) {
-					if ( ! empty( $settings['_skin'] ) && $settings['_skin'] == 'ox-popup' ) {
+				if ( ! empty( $settings['form_selection'] ) && $settings['form_selection'] === 'ox_login_register' ) {
+					if ( ! empty( $settings['_skin'] ) && $settings['_skin'] === 'ox-popup' ) {
 						echo $lr_popup_start;
 					}
-					if ( ! empty( $settings['_skin'] ) && $settings['_skin'] == 'ox-dropdown' ) {
+					if ( ! empty( $settings['_skin'] ) && $settings['_skin'] === 'ox-dropdown' ) {
 						echo $lr_hover_start;
 					}
-					if ( ! empty( $settings['_skin'] ) && $settings['_skin'] == 'ox-modal' ) {
+					if ( ! empty( $settings['_skin'] ) && $settings['_skin'] === 'ox-modal' ) {
 						echo $lr_click_start;
 					}
 
-					if ( ! empty( $settings['_skin'] ) && $settings['_skin'] == 'default' ) {
+					if ( ! empty( $settings['_skin'] ) && $settings['_skin'] === 'default' ) {
 						echo '<div class="ox-lr-comm-wrap">';
 					}
 					?>
 					<div id="<?php echo esc_attr( $id ); ?>" class="ox-lr-cl-100per <?php echo esc_attr( $settings['layout_start_from'] ); ?>">
 						<?php
-						if ( ! empty( $settings['_skin'] ) && $settings['_skin'] == 'ox-modal' ) {
-							if ( $settings['modal_close_button'] == 'yes' ) :
+						if ( ! empty( $settings['_skin'] ) && $settings['_skin'] === 'ox-modal' ) {
+							if ( $settings['modal_close_button'] === 'yes' ) :
 								?>
 								<span class="lr-close-custom_img"><?php Icons_Manager::render_icon( $settings['modal_close_button_icon'], array( 'aria-hidden' => 'true' ) ); ?></span>
 								<?php
@@ -6591,7 +6591,7 @@ class Techt_Login_Register extends Techt_Base {
 
 									<div class="ox-l-r-tab-content">
 										<div class="ox-tab-content-inner tab-login active">
-											<?php if ( $settings['modal_header'] == 'yes' ) : ?>
+											<?php if ( $settings['modal_header'] === 'yes' ) : ?>
 												<div class="ox-popup-header">
 													<h2 class="ox-popup-title"><span ox-icon="user"></span> <?php echo esc_html( $settings['modal_header_description_log'] ); ?></h2>
 												</div>
@@ -6599,7 +6599,7 @@ class Techt_Login_Register extends Techt_Base {
 											<?php $this->user_login_form(); ?>
 										</div>
 										<div class="ox-tab-content-inner tab-signup">
-											<?php if ( $settings['modal_header'] == 'yes' ) : ?>
+											<?php if ( $settings['modal_header'] === 'yes' ) : ?>
 												<div class="ox-popup-header">
 													<h2 class="ox-popup-title"><span ox-icon="user"></span> <?php echo esc_html( $settings['modal_header_description_reg'] ); ?></h2>
 												</div>
@@ -6612,26 +6612,26 @@ class Techt_Login_Register extends Techt_Base {
 							</div>
 					<?php
 
-					if ( ! empty( $settings['_skin'] ) && $settings['_skin'] == 'default' ) {
+					if ( ! empty( $settings['_skin'] ) && $settings['_skin'] === 'default' ) {
 						echo '</div>';
 					}
-					if ( ! empty( $settings['_skin'] ) && $settings['_skin'] == 'ox-popup' ) {
+					if ( ! empty( $settings['_skin'] ) && $settings['_skin'] === 'ox-popup' ) {
 						echo $lr_popup_close;
 					}
-					if ( ! empty( $settings['_skin'] ) && $settings['_skin'] == 'ox-dropdown' ) {
+					if ( ! empty( $settings['_skin'] ) && $settings['_skin'] === 'ox-dropdown' ) {
 						echo $lr_hover_close;
 					}
-					if ( ! empty( $settings['_skin'] ) && $settings['_skin'] == 'ox-modal' ) {
+					if ( ! empty( $settings['_skin'] ) && $settings['_skin'] === 'ox-modal' ) {
 						echo $lr_click_close;
 					}
 				}
 			}
 		}
-		if ( ! empty( $settings['form_selection'] ) && $settings['form_selection'] == 'ox_login' ) {
+		if ( ! empty( $settings['form_selection'] ) && $settings['form_selection'] === 'ox_login' ) {
 			$this->user_login_ajax_script();
-		} elseif ( ! empty( $settings['form_selection'] ) && $settings['form_selection'] == 'ox_register' ) {
+		} elseif ( ! empty( $settings['form_selection'] ) && $settings['form_selection'] === 'ox_register' ) {
 			$this->user_register_ajax_script();
-		} elseif ( ! empty( $settings['form_selection'] ) && $settings['form_selection'] == 'ox_login_register' ) {
+		} elseif ( ! empty( $settings['form_selection'] ) && $settings['form_selection'] === 'ox_login_register' ) {
 			$this->user_login_ajax_script();
 			$this->user_register_ajax_script();
 		}
@@ -6646,13 +6646,13 @@ class Techt_Login_Register extends Techt_Base {
 		$settings    = $this->get_settings();
 		$current_url = remove_query_arg( 'fake_arg' );
 		$id          = 'lr' . $this->get_id();
-		if ( $settings['form_selection'] == 'ox_forgot_password' ) {
+		if ( $settings['form_selection'] === 'ox_forgot_password' ) {
 			echo '<div class="ox-forg-pass-form">';
 		}
 
-		if ( ! empty( $_GET['expired'] ) && $_GET['expired'] == 'expired' ) {
+		if ( ! empty( $_GET['expired'] ) && $_GET['expired'] === 'expired' ) {
 			$key_msg = 'The entered key has expired. Please start reset process again.';
-		} elseif ( ! empty( $_GET['invalid'] ) && $_GET['invalid'] == 'invalid' ) {
+		} elseif ( ! empty( $_GET['invalid'] ) && $_GET['invalid'] === 'invalid' ) {
 			$key_msg = 'The entered key is invalid. Please start reset process again.';
 		} else {
 			$key_msg = '';
@@ -6662,7 +6662,7 @@ class Techt_Login_Register extends Techt_Base {
 		}
 
 		$tceol = array();
-		if ( ! empty( $settings['ox_cst_email_lost_opt'] ) && $settings['ox_cst_email_lost_opt'] == 'yes' ) {
+		if ( ! empty( $settings['ox_cst_email_lost_opt'] ) && $settings['ox_cst_email_lost_opt'] === 'yes' ) {
 			$oxces = ! empty( $settings['ox_cst_email_lost_subject'] ) ? $settings['ox_cst_email_lost_subject'] : '';
 			$oxcem = ! empty( $settings['ox_cst_email_lost_message'] ) ? $settings['ox_cst_email_lost_message'] : '';
 
@@ -6691,12 +6691,12 @@ class Techt_Login_Register extends Techt_Base {
 						}
 						?>
 						<?php
-						if ( ! empty( $value ) && $value == 'login-time-fp' ) {
+						if ( ! empty( $value ) && $value === 'login-time-fp' ) {
 							echo '<span class="ox-forgot-password-label">';
 							echo esc_html( $settings['lost_password_heading_desc'] );
 							echo '</span>';
 						}
-						if ( ( ! empty( $settings['lost_pass_label_switch'] ) && $settings['lost_pass_label_switch'] == 'yes' ) && ! empty( $settings['lost_pass_label'] ) ) {
+						if ( ( ! empty( $settings['lost_pass_label_switch'] ) && $settings['lost_pass_label_switch'] === 'yes' ) && ! empty( $settings['lost_pass_label'] ) ) {
 							?>
 							<label for="user_login<?php echo esc_attr( $id ); ?>" class="ox-form-label"><?php echo esc_html( $settings['lost_pass_label'] ); ?></label>
 						<?php } ?>
@@ -6717,7 +6717,7 @@ class Techt_Login_Register extends Techt_Base {
 					</form>
 
 				<?php
-				if ( $settings['form_selection'] == 'ox_forgot_password' ) {
+				if ( $settings['form_selection'] === 'ox_forgot_password' ) {
 					echo '</div>';
 				}
 
@@ -6740,8 +6740,8 @@ class Techt_Login_Register extends Techt_Base {
 		}
 		if ( ! empty( $attributes ) ) {
 			$pattern_pass_reset       = '';
-			$ox_dp_reset_field_strong = ( $settings['ox_dp_reset_field_strong'] == 'yes' ) ? 'yes' : 'no';
-			if ( ! empty( $ox_dp_reset_field_strong ) && $ox_dp_reset_field_strong == 'yes' ) {
+			$ox_dp_reset_field_strong = ( $settings['ox_dp_reset_field_strong'] === 'yes' ) ? 'yes' : 'no';
+			if ( ! empty( $ox_dp_reset_field_strong ) && $ox_dp_reset_field_strong === 'yes' ) {
 				$pattern_pass_reset = 'pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}"';
 			}
 			?>
@@ -6751,7 +6751,7 @@ class Techt_Login_Register extends Techt_Base {
 							<input type="hidden" id="ox-reset-forgot-url<?php echo esc_attr( $id ); ?>" name="ox_forgot_url" value="<?php echo esc_attr( $attributes['forgoturl'] ); ?>" autocomplete="off" />
 							<input type="hidden" id="ox-reset-user-key<?php echo esc_attr( $id ); ?>" name="ox_key" value="<?php echo esc_attr( $attributes['key'] ); ?>" />
 					<?php
-					if ( ( ! empty( $settings['res_pass_label_switch'] ) && $settings['res_pass_label_switch'] == 'yes' ) && ! empty( $settings['res_pass_label'] ) ) {
+					if ( ( ! empty( $settings['res_pass_label_switch'] ) && $settings['res_pass_label_switch'] === 'yes' ) && ! empty( $settings['res_pass_label'] ) ) {
 						?>
 								<label for="user_login<?php echo esc_attr( $id ); ?>" class="ox-form-label"><?php echo esc_html( $settings['res_pass_label'] ); ?></label>
 							<?php } ?>
@@ -6849,13 +6849,13 @@ class Techt_Login_Register extends Techt_Base {
 		}
 		$hide_form = 'no';
 		//($settings['hide_form'] == 'yes') ? 'yes' : 'no';
-		if ( ! empty( $hide_form ) && $hide_form != 'yes' ) {
+		if ( ! empty( $hide_form ) && $hide_form !== 'yes' ) {
 			?>
 					<form id="ox-user-login<?php echo esc_attr( $id ); ?>" class="ox-form-stacked " method="post" action="login">
 						<div class="ox-user-login-status"></div>
 						<div class="ox-field-group ox-l-lr-user-name">
 							<?php
-							if ( $settings['show_labels'] == 'yes' && ( $settings['form_selection'] == 'ox_login' || $settings['form_selection'] == 'ox_login_register' ) ) {
+							if ( $settings['show_labels'] === 'yes' && ( $settings['form_selection'] === 'ox_login' || $settings['form_selection'] === 'ox_login_register' ) ) {
 									echo '<label for="user' . esc_attr( $id ) . '" class="ox-form-label">' . $settings['user_label'] . '</label>';
 							}
 							?>
@@ -6865,7 +6865,7 @@ class Techt_Login_Register extends Techt_Base {
 						</div>
 						<div class="ox-field-group ox-l-lr-password">
 							<?php
-							if ( $settings['show_labels'] == 'yes' && ( $settings['form_selection'] == 'ox_login' || $settings['form_selection'] == 'ox_login_register' ) ) :
+							if ( $settings['show_labels'] === 'yes' && ( $settings['form_selection'] === 'ox_login' || $settings['form_selection'] === 'ox_login_register' ) ) :
 									echo '<label for="password' . esc_attr( $id ) . '" class="ox-form-label">' . $settings['password_label'] . '</label>';
 								endif;
 									echo '<div class="ox-form-controls">';
@@ -6873,7 +6873,7 @@ class Techt_Login_Register extends Techt_Base {
 									echo '</div>';
 							?>
 						</div>
-						<?php if ( $settings['show_remember_me'] == 'yes' ) : ?>
+						<?php if ( $settings['show_remember_me'] === 'yes' ) : ?>
 							<div class="ox-field-group ox-remember-me">
 								<label for="remember-me-<?php echo esc_attr( $id ); ?>" class="ox-form-label">
 									<input type="checkbox" id="remember-me-<?php echo esc_attr( $id ); ?>" class="ox-checkbox" name="rememberme" value="forever">
@@ -6895,15 +6895,15 @@ class Techt_Login_Register extends Techt_Base {
 						if ( $show_lost_password || $show_register ) :
 							?>
 							<div class="ox-field-group  ox-user-login-password">
-								<?php if ( $show_lost_password == 'yes' ) : ?>
+								<?php if ( $show_lost_password === 'yes' ) : ?>
 									<a href="#" class="ox-lost-password"><?php echo esc_html( $settings['bottom_lost_pass_text'] ); ?></a>
 								<?php endif; ?>
-								<?php if ( $show_register == 'yes' ) : ?>
+								<?php if ( $show_register === 'yes' ) : ?>
 									<a class="ox-register" href="
 									<?php
-									if ( $settings['show_register_opt'] == 'default' ) {
+									if ( $settings['show_register_opt'] === 'default' ) {
 										echo wp_registration_url();
-									} elseif ( $settings['show_register_opt'] == 'custom' ) {
+									} elseif ( $settings['show_register_opt'] === 'custom' ) {
 										if ( ! empty( $settings['show_register_opt_link']['url'] ) ) {
 											echo esc_url( $settings['show_register_opt_link']['url'] );
 										}
@@ -6923,11 +6923,11 @@ class Techt_Login_Register extends Techt_Base {
 		}
 		// $this->user_social_log_reg('login');
 
-		if ( ! empty( $settings['show_lost_password'] ) && $settings['show_lost_password'] == 'yes' ) {
-			if ( ( empty( $_GET['action'] ) ) || ( ! empty( $_GET['action'] ) && $_GET['action'] != 'techtrpf' ) ) {
+		if ( ! empty( $settings['show_lost_password'] ) && $settings['show_lost_password'] === 'yes' ) {
+			if ( ( empty( $_GET['action'] ) ) || ( ! empty( $_GET['action'] ) && $_GET['action'] !== 'techtrpf' ) ) {
 				$this->user_lost_password_form( 'login-time-fp' );
 			}
-			if ( isset( $_GET['action'] ) && ! empty( $_GET['action'] ) && $_GET['action'] == 'techtrpf' ) {
+			if ( isset( $_GET['action'] ) && ! empty( $_GET['action'] ) && $_GET['action'] === 'techtrpf' ) {
 				$this->user_reset_password_form();
 			}
 		}
@@ -6944,18 +6944,18 @@ class Techt_Login_Register extends Techt_Base {
 		} else {
 			$redirect_url_reg = $current_url;
 		}
-		$dis_cap           = ( $settings['display_captcha_swtch'] == 'yes' ) ? 'yes' : 'no';
+		$dis_cap           = ( $settings['display_captcha_swtch'] === 'yes' ) ? 'yes' : 'no';
 		$hide_form         = 'no';//($settings['hide_form'] == 'yes') ? 'yes' : 'no';
-		$dis_password      = ( $settings['ox_dis_pass_field'] == 'yes' ) ? 'yes' : 'no';
-		$dis_password_conf = ( $settings['ox_dis_conf_pass_field'] == 'yes' ) ? 'yes' : 'no';
+		$dis_password      = ( $settings['ox_dis_pass_field'] === 'yes' ) ? 'yes' : 'no';
+		$dis_password_conf = ( $settings['ox_dis_conf_pass_field'] === 'yes' ) ? 'yes' : 'no';
 		$widget_id         = $this->get_id();
 		$page_id           = '';
 		if ( null !== \Elementor\Plugin::$instance->documents->get_current() ) {
 			$page_id = \Elementor\Plugin::$instance->documents->get_current()->get_main_id();
 		}
-		$dis_cap = ( $settings['display_captcha_swtch'] == 'yes' ) ? 'yes' : 'no';
+		$dis_cap = ( $settings['display_captcha_swtch'] === 'yes' ) ? 'yes' : 'no';
 		$tceo    = array();
-		if ( ! empty( $settings['ox_cst_email_opt'] ) && $settings['ox_cst_email_opt'] == 'yes' ) {
+		if ( ! empty( $settings['ox_cst_email_opt'] ) && $settings['ox_cst_email_opt'] === 'yes' ) {
 			$oxces                        = ! empty( $settings['ox_cst_email_subject'] ) ? $settings['ox_cst_email_subject'] : '';
 			$oxcem                        = ! empty( $settings['ox_cst_email_message'] ) ? $settings['ox_cst_email_message'] : '';
 			$tceo['ox_cst_email_opt']     = $settings['ox_cst_email_opt'];
@@ -6968,13 +6968,13 @@ class Techt_Login_Register extends Techt_Base {
 				<form id="ox-user-register<?php echo esc_attr( $id ); ?>" name="ox-user-registration" class="ox-form-stacked " method="post" action="" data-dis_cap="<?php echo esc_attr( $dis_cap ); ?>" ' data-tceo="<?php echo esc_attr( htmlspecialchars( $data_tceo, ENT_QUOTES, 'UTF-8' ) ); ?>" data-dis_password="<?php echo esc_attr( $dis_password ); ?>" data-dis_password_conf="<?php echo esc_attr( $dis_password_conf ); ?>" data-after_reg_redirect="<?php echo esc_attr( $redirect_url_reg ); ?>" data-widget_id="<?php echo esc_attr( $widget_id ); ?>" data-page_id="<?php echo esc_attr( $page_id ); ?>">
 			
 				<?php
-				if ( ! empty( $hide_form ) && $hide_form != 'yes' ) {
-					if ( ! empty( $settings['ox_dis_name_field'] ) && $settings['ox_dis_name_field'] == 'yes' ) {
-						if ( ! empty( $settings['ox_dis_fname_field'] ) && $settings['ox_dis_fname_field'] == 'yes' ) {
+				if ( ! empty( $hide_form ) && $hide_form !== 'yes' ) {
+					if ( ! empty( $settings['ox_dis_name_field'] ) && $settings['ox_dis_name_field'] === 'yes' ) {
+						if ( ! empty( $settings['ox_dis_fname_field'] ) && $settings['ox_dis_fname_field'] === 'yes' ) {
 							?>
 							<div class="ox-field-group ox-lr-f-first-name">
 								<?php
-								if ( $settings['show_labels_reg'] == 'yes' && ( $settings['form_selection'] == 'ox_register' || $settings['form_selection'] == 'ox_login_register' ) ) {
+								if ( $settings['show_labels_reg'] === 'yes' && ( $settings['form_selection'] === 'ox_register' || $settings['form_selection'] === 'ox_login_register' ) ) {
 										echo '<label for="first_name' . esc_attr( $id ) . '" class="ox-form-label">' . $settings['first_name_label'] . '</label>';
 								}
 									echo '<div class="ox-form-controls">';
@@ -6984,11 +6984,11 @@ class Techt_Login_Register extends Techt_Base {
 							</div>
 							<?php
 						}
-						if ( ! empty( $settings['ox_dis_lname_field'] ) && $settings['ox_dis_lname_field'] == 'yes' ) {
+						if ( ! empty( $settings['ox_dis_lname_field'] ) && $settings['ox_dis_lname_field'] === 'yes' ) {
 							?>
 							<div class="ox-field-group ox-lr-f-last-name">
 								<?php
-								if ( $settings['show_labels_reg'] == 'yes' && ( $settings['form_selection'] == 'ox_register' || $settings['form_selection'] == 'ox_login_register' ) ) {
+								if ( $settings['show_labels_reg'] === 'yes' && ( $settings['form_selection'] === 'ox_register' || $settings['form_selection'] === 'ox_login_register' ) ) {
 									echo '<label for="last_name' . esc_attr( $id ) . '" class="ox-form-label">' . $settings['last_name_label'] . '</label>';
 								}
 									echo '<div class="ox-form-controls">';
@@ -7001,9 +7001,9 @@ class Techt_Login_Register extends Techt_Base {
 					}
 
 					/*username field start*/
-					if ( ! empty( $settings['ox_dis_username_field'] ) && $settings['ox_dis_username_field'] == 'yes' ) {
+					if ( ! empty( $settings['ox_dis_username_field'] ) && $settings['ox_dis_username_field'] === 'yes' ) {
 						echo '<div class="ox-field-group ox-lr-f-user-name">';
-						if ( $settings['show_labels_reg'] == 'yes' && ( $settings['form_selection'] == 'ox_register' || $settings['form_selection'] == 'ox_login_register' ) ) {
+						if ( $settings['show_labels_reg'] === 'yes' && ( $settings['form_selection'] === 'ox_register' || $settings['form_selection'] === 'ox_login_register' ) ) {
 							echo '<label for="user_login' . esc_attr( $id ) . '" class="ox-form-label">' . $settings['user_name_label'] . '</label>';
 						}
 						echo '<div class="ox-form-controls">';
@@ -7016,7 +7016,7 @@ class Techt_Login_Register extends Techt_Base {
 			
 			<div class="ox-field-group ox-lr-f-email">
 					<?php
-					if ( $settings['show_labels_reg'] == 'yes' && ( $settings['form_selection'] == 'ox_register' || $settings['form_selection'] == 'ox_login_register' ) ) {
+					if ( $settings['show_labels_reg'] === 'yes' && ( $settings['form_selection'] === 'ox_register' || $settings['form_selection'] === 'ox_login_register' ) ) {
 						echo '<label for="user_email' . esc_attr( $id ) . '" class="ox-form-label">' . $settings['email_label'] . '</label>';
 					}
 						echo '<div class="ox-form-controls">';
@@ -7028,22 +7028,22 @@ class Techt_Login_Register extends Techt_Base {
 					<?php
 						/*password field start*/
 
-					if ( ! empty( $settings['ox_dis_pass_field'] ) && $settings['ox_dis_pass_field'] == 'yes' ) {
+					if ( ! empty( $settings['ox_dis_pass_field'] ) && $settings['ox_dis_pass_field'] === 'yes' ) {
 
 						$pattern_pass_reg         = '';
-						$ox_dis_pass_field_strong = ( $settings['ox_dis_pass_field_strong'] == 'yes' ) ? 'yes' : 'no';
-						if ( ! empty( $ox_dis_pass_field_strong ) && $ox_dis_pass_field_strong == 'yes' ) {
+						$ox_dis_pass_field_strong = ( $settings['ox_dis_pass_field_strong'] === 'yes' ) ? 'yes' : 'no';
+						if ( ! empty( $ox_dis_pass_field_strong ) && $ox_dis_pass_field_strong === 'yes' ) {
 							if ( ! empty( $settings['ox_dis_pass_pattern'] ) ) {
-								if ( $settings['ox_dis_pass_pattern'] == 'pattern-1' ) {
+								if ( $settings['ox_dis_pass_pattern'] === 'pattern-1' ) {
 									$pattern_pass_reg = 'pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}"';
-								} elseif ( $settings['ox_dis_pass_pattern'] == 'pattern-2' ) {
+								} elseif ( $settings['ox_dis_pass_pattern'] === 'pattern-2' ) {
 									$pattern_pass_reg = 'pattern="^(?=.*\d).{4,8}$"';
-								} elseif ( $settings['ox_dis_pass_pattern'] == 'pattern-3' ) {
+								} elseif ( $settings['ox_dis_pass_pattern'] === 'pattern-3' ) {
 									$pattern_pass_reg = 'pattern="^(?=.*[0-9]+.*)(?=.*[a-zA-Z]+.*)[0-9a-zA-Z]{6,}$"';
-								} elseif ( $settings['ox_dis_pass_pattern'] == 'pattern-4' ) {
+								} elseif ( $settings['ox_dis_pass_pattern'] === 'pattern-4' ) {
 									//$pattern_pass_reg='pattern="(?-i)(?=^.{8,}$)((?!.*\s)(?=.*[A-Z])(?=.*[a-z]))(?=(1)(?=.*\d)|.*[^A-Za-z0-9])^.*$"';
 									$pattern_pass_reg = 'pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z])(?=.*[a-zA-Z0-9]+.*).{8,}"';
-								} elseif ( $settings['ox_dis_pass_pattern'] == 'pattern-5' ) {
+								} elseif ( $settings['ox_dis_pass_pattern'] === 'pattern-5' ) {
 									//$pattern_pass_reg='pattern="(?-i)(?=^.{8,}$)((?!.*\s)(?=.*[A-Z])(?=.*[a-z]))((?=(.*\d){1,})|(?=(.*\W){1,}))^.*$"';
 									$pattern_pass_reg = 'pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}"';
 								}
@@ -7051,9 +7051,9 @@ class Techt_Login_Register extends Techt_Base {
 						}
 
 						$dpm_div = '';
-						if ( ! empty( $settings['ox_dis_pass_meter'] ) && $settings['ox_dis_pass_meter'] == 'yes' ) {
+						if ( ! empty( $settings['ox_dis_pass_meter'] ) && $settings['ox_dis_pass_meter'] === 'yes' ) {
 							$dpm_div = '<div class="password-strength-wrapper ' . $settings['psm_style'] . ' ' . $settings['psm_style2_in'] . '">';
-							if ( ( ! empty( $settings['psm_text_switch'] ) && $settings['psm_text_switch'] == 'yes' ) && ! empty( $settings['psm_text'] ) ) {
+							if ( ( ! empty( $settings['psm_text_switch'] ) && $settings['psm_text_switch'] === 'yes' ) && ! empty( $settings['psm_text'] ) ) {
 								$dpm_div .= esc_html( $settings['psm_text'] );
 							}
 							$dpm_div .= '<span id="password-strength"></span></div>';
@@ -7062,21 +7062,21 @@ class Techt_Login_Register extends Techt_Base {
 												
 			<div class="ox-field-group ox-lr-f-user-pass">
 						<?php
-						if ( $settings['show_labels_reg'] == 'yes' && ( $settings['form_selection'] == 'ox_register' || $settings['form_selection'] == 'ox_login_register' ) ) {
+						if ( $settings['show_labels_reg'] === 'yes' && ( $settings['form_selection'] === 'ox_register' || $settings['form_selection'] === 'ox_login_register' ) ) {
 							echo '<label for="user_password' . esc_attr( $id ) . '" class="ox-form-label">' . $settings['r_password_label'] . '</label>';
-							if ( ( ! empty( $settings['psm_style'] ) && $settings['psm_style'] == 'style-2' ) && ( ! empty( $settings['psm_style2_in'] ) && $settings['psm_style2_in'] == 'after-label' ) ) {
+							if ( ( ! empty( $settings['psm_style'] ) && $settings['psm_style'] === 'style-2' ) && ( ! empty( $settings['psm_style2_in'] ) && $settings['psm_style2_in'] === 'after-label' ) ) {
 								echo $dpm_div;
 							}
 						}
 						$rfpm_class = '';
-						if ( ( ! empty( $settings['psm_style'] ) && $settings['psm_style'] == 'style-2' ) && ( ! empty( $settings['psm_style2_in'] ) && ( $settings['psm_style2_in'] == 'inline-filed' ) ) ) {
+						if ( ( ! empty( $settings['psm_style'] ) && $settings['psm_style'] === 'style-2' ) && ( ! empty( $settings['psm_style2_in'] ) && ( $settings['psm_style2_in'] === 'inline-filed' ) ) ) {
 							$rfpm_class = 'ox-form-rf-meter';
 						}
 						echo '<div class="ox-form-controls ' . $rfpm_class . '">';
 						echo '<input type="password" name="user_password" id="user_password' . esc_attr( $id ) . '" placeholder="' . $settings['r_password_placeholder'] . '" class="ox-input ox-reg-f-load ox-reg-pass-hint" required ' . $pattern_pass_reg . '>';
 
 						$passshowicon = $passhideicon = '';
-						if ( ! empty( $settings['ox_dis_show_pass_icon'] ) && $settings['ox_dis_show_pass_icon'] == 'yes' ) {
+						if ( ! empty( $settings['ox_dis_show_pass_icon'] ) && $settings['ox_dis_show_pass_icon'] === 'yes' ) {
 							if ( ! empty( $settings['showicon'] ) ) {
 								ob_start();
 								\Elementor\Icons_Manager::render_icon( $settings['showicon'], array( 'aria-hidden' => 'true' ) );
@@ -7093,7 +7093,7 @@ class Techt_Login_Register extends Techt_Base {
 						}
 						//hint
 						$passshowiconh = '';
-						if ( ( ! empty( $settings['ox_dis_pass_pattern'] ) ) && ( ! empty( $settings['ox_dis_pass_hint'] ) && $settings['ox_dis_pass_hint'] == 'yes' ) && ! empty( $settings['dis_pass_hint_on'] ) && $settings['dis_pass_hint_on'] == 'pshc' ) {
+						if ( ( ! empty( $settings['ox_dis_pass_pattern'] ) ) && ( ! empty( $settings['ox_dis_pass_hint'] ) && $settings['ox_dis_pass_hint'] === 'yes' ) && ! empty( $settings['dis_pass_hint_on'] ) && $settings['dis_pass_hint_on'] === 'pshc' ) {
 							if ( ! empty( $settings['showiconh'] ) ) {
 								ob_start();
 								\Elementor\Icons_Manager::render_icon( $settings['showiconh'], array( 'aria-hidden' => 'true' ) );
@@ -7103,56 +7103,56 @@ class Techt_Login_Register extends Techt_Base {
 							echo '<span toggle="#user_password' . esc_attr( $id ) . '" class="ox-password-field-showh oxsi">' . $passshowiconh . '</span>';
 						}
 
-						if ( ( ! empty( $settings['psm_style'] ) && $settings['psm_style'] == 'style-2' ) && ( ! empty( $settings['psm_style2_in'] ) && ( $settings['psm_style2_in'] == 'inline-filed' || $settings['psm_style2_in'] == 'after-field' ) ) ) {
+						if ( ( ! empty( $settings['psm_style'] ) && $settings['psm_style'] === 'style-2' ) && ( ! empty( $settings['psm_style2_in'] ) && ( $settings['psm_style2_in'] === 'inline-filed' || $settings['psm_style2_in'] === 'after-field' ) ) ) {
 							echo $dpm_div;
 						}
 						echo '</div>';
 						?>
 			</div>
 						<?php
-						if ( ( ! empty( $settings['ox_dis_pass_pattern'] ) ) && ( ! empty( $settings['ox_dis_pass_hint'] ) && $settings['ox_dis_pass_hint'] == 'yes' ) && ! empty( $settings['dis_pass_hint_on'] ) ) {
+						if ( ( ! empty( $settings['ox_dis_pass_pattern'] ) ) && ( ! empty( $settings['ox_dis_pass_hint'] ) && $settings['ox_dis_pass_hint'] === 'yes' ) && ! empty( $settings['dis_pass_hint_on'] ) ) {
 							echo '<ul class="ox-pass-indicator ' . $settings['dis_pass_hint_on'] . ' ' . $settings['ox_dis_pass_pattern'] . ' ' . $settings['dis_pass_hint_layout'] . '">';
-							if ( $settings['ox_dis_pass_pattern'] == 'pattern-1' || $settings['ox_dis_pass_pattern'] == 'pattern-4' || $settings['ox_dis_pass_pattern'] == 'pattern-5' ) {
+							if ( $settings['ox_dis_pass_pattern'] === 'pattern-1' || $settings['ox_dis_pass_pattern'] === 'pattern-4' || $settings['ox_dis_pass_pattern'] === 'pattern-5' ) {
 								echo '<li><span class="ox-min-eight-character"><i class="fas fa-question-circle" aria-hidden="true"></i></span>Minimum eight characters</li>';
 							}
-							if ( $settings['ox_dis_pass_pattern'] == 'pattern-1' || $settings['ox_dis_pass_pattern'] == 'pattern-2' || $settings['ox_dis_pass_pattern'] == 'pattern-3' ) {
+							if ( $settings['ox_dis_pass_pattern'] === 'pattern-1' || $settings['ox_dis_pass_pattern'] === 'pattern-2' || $settings['ox_dis_pass_pattern'] === 'pattern-3' ) {
 								echo '<li><span class="ox-one-number"><i class="fas fa-question-circle" aria-hidden="true"></i></span>1 number (0-9)</li>';
 							}
-							if ( $settings['ox_dis_pass_pattern'] == 'pattern-1' || $settings['ox_dis_pass_pattern'] == 'pattern-3' ) {
+							if ( $settings['ox_dis_pass_pattern'] === 'pattern-1' || $settings['ox_dis_pass_pattern'] === 'pattern-3' ) {
 								echo '<li><span class="ox-low-lat-case"><i class="fas fa-question-circle" aria-hidden="true"></i></span>1 letter (Aa-Zz)</li>';
 							}
 
-							if ( $settings['ox_dis_pass_pattern'] == 'pattern-1' ) {
+							if ( $settings['ox_dis_pass_pattern'] === 'pattern-1' ) {
 								echo '<li><span class="ox-one-special-char"><i class="fas fa-question-circle" aria-hidden="true"></i></span>1 Special Character (!@#$%^&*)</li>';
 							}
 
-							if ( $settings['ox_dis_pass_pattern'] == 'pattern-2' ) {
+							if ( $settings['ox_dis_pass_pattern'] === 'pattern-2' ) {
 								echo '<li class=""><span class="ox-four-eight-character"><i class="fas fa-question-circle" aria-hidden="true"></i></span>Four to eight characters</li>';
 							}
 
-							if ( $settings['ox_dis_pass_pattern'] == 'pattern-3' ) {
+							if ( $settings['ox_dis_pass_pattern'] === 'pattern-3' ) {
 								echo '<li class=""><span class="ox-min-six-character"><i class="fas fa-question-circle" aria-hidden="true"></i></span>Minimum six characters</li>';
 							}
 
-							if ( $settings['ox_dis_pass_pattern'] == 'pattern-4' || $settings['ox_dis_pass_pattern'] == 'pattern-5' ) {
+							if ( $settings['ox_dis_pass_pattern'] === 'pattern-4' || $settings['ox_dis_pass_pattern'] === 'pattern-5' ) {
 								echo '<li><span class="ox-low-upper-case"><i class="fas fa-question-circle" aria-hidden="true"></i></span>1 lowercase(a-z) & 1 uppercase(A-Z)</li>';
 							}
-							if ( $settings['ox_dis_pass_pattern'] == 'pattern-4' ) {
+							if ( $settings['ox_dis_pass_pattern'] === 'pattern-4' ) {
 								echo '<li><span class="ox-digit-alpha"><i class="fas fa-question-circle" aria-hidden="true"></i></span>1 alphanumeric (1Aa-9Zz)</li>';
 							}
 
-							if ( $settings['ox_dis_pass_pattern'] == 'pattern-5' ) {
+							if ( $settings['ox_dis_pass_pattern'] === 'pattern-5' ) {
 								echo '<li><span class="ox-number-special"><i class="fas fa-question-circle" aria-hidden="true"></i></span>1 number(0-9) Or 1 special character  (!@#$%^&*)</li>';
 							}
 
 							echo '</ul>';
 						}
 
-						if ( ! empty( $settings['ox_dis_conf_pass_field'] ) && $settings['ox_dis_conf_pass_field'] == 'yes' ) {
+						if ( ! empty( $settings['ox_dis_conf_pass_field'] ) && $settings['ox_dis_conf_pass_field'] === 'yes' ) {
 							?>
 				<div class="ox-field-group ox-lr-f-user-conf-pass">
 							<?php
-							if ( $settings['show_labels_reg'] == 'yes' && ( $settings['form_selection'] == 'ox_register' || $settings['form_selection'] == 'ox_login_register' ) ) {
+							if ( $settings['show_labels_reg'] === 'yes' && ( $settings['form_selection'] === 'ox_register' || $settings['form_selection'] === 'ox_login_register' ) ) {
 								echo '<label for="user_conf_password' . esc_attr( $id ) . '" class="ox-form-label">' . $settings['r_conf_password_label'] . '</label>';
 							}
 							echo '<div class="ox-form-controls">';
@@ -7164,10 +7164,10 @@ class Techt_Login_Register extends Techt_Base {
 							<?php
 						}
 
-						if ( ( ! empty( $settings['psm_style'] ) && $settings['psm_style'] == 'style-1' ) ) {
+						if ( ( ! empty( $settings['psm_style'] ) && $settings['psm_style'] === 'style-1' ) ) {
 							echo $dpm_div;
 						}
-						if ( ! empty( $settings['ox_dis_pass_meter'] ) && $settings['ox_dis_pass_meter'] == 'yes' ) {
+						if ( ! empty( $settings['ox_dis_pass_meter'] ) && $settings['ox_dis_pass_meter'] === 'yes' ) {
 							wp_enqueue_script( 'password-strength-meter' );
 							?>
 				
@@ -7175,15 +7175,15 @@ class Techt_Login_Register extends Techt_Base {
 				jQuery( document ).ready( function( $ ) {
 					var rflm = ' form#ox-user-register<?php echo esc_attr( $id ); ?>'; $( 'body' ).on( 'keyup' , 'form#ox-user-register<?php echo esc_attr( $id ); ?> input[name=user_password]
 							<?php
-							if ( ! empty( $settings['ox_dis_conf_pass_field'] ) && $settings['ox_dis_conf_pass_field'] == 'yes' ) {
+							if ( ! empty( $settings['ox_dis_conf_pass_field'] ) && $settings['ox_dis_conf_pass_field'] === 'yes' ) {
 								?>
 						, form#ox-user-register<?php echo esc_attr( $id ); ?> input[name=user_conf_password] <?php } ?>' , function( event ) { wdmChkPwdStrength( $('form#ox-user-register<?php echo esc_attr( $id ); ?> input[name=user_password]'), 
 							<?php
-							if ( ! empty( $settings['ox_dis_conf_pass_field'] ) && $settings['ox_dis_conf_pass_field'] == 'yes' ) {
+							if ( ! empty( $settings['ox_dis_conf_pass_field'] ) && $settings['ox_dis_conf_pass_field'] === 'yes' ) {
 								?>
 						$('form#ox-user-register<?php echo esc_attr( $id ); ?> input[name=user_conf_password]'), <?php } ?> $('form#ox-user-register<?php echo esc_attr( $id ); ?> #password-strength'), $('input[type=submit]'), ['admin', 'happy' , 'hello' , '1234' ] ); }); 
 							<?php
-							if ( ! empty( $settings['ox_dis_conf_pass_field'] ) && $settings['ox_dis_conf_pass_field'] == 'yes' ) {
+							if ( ! empty( $settings['ox_dis_conf_pass_field'] ) && $settings['ox_dis_conf_pass_field'] === 'yes' ) {
 								?>
 	function wdmChkPwdStrength( $pwd, $confirmPwd, $strengthStatus, $submitBtn, blacklistedWords ) { 
 								<?php
@@ -7191,11 +7191,11 @@ class Techt_Login_Register extends Techt_Base {
 								?>
 		function wdmChkPwdStrength( $pwd,$strengthStatus, $submitBtn, blacklistedWords ) { <?php } ?> var pwd=$pwd.val(); 
 							<?php
-							if ( ! empty( $settings['ox_dis_conf_pass_field'] ) && $settings['ox_dis_conf_pass_field'] == 'yes' ) {
+							if ( ! empty( $settings['ox_dis_conf_pass_field'] ) && $settings['ox_dis_conf_pass_field'] === 'yes' ) {
 								?>
 	var confirmPwd=$confirmPwd.val(); <?php } ?> blacklistedWords=blacklistedWords.concat( wp.passwordStrength.userInputDisallowedList() ) $submitBtn.attr( 'disabled' , 'disabled' ); $strengthStatus.removeClass( 'short bad good strong' ); 
 							<?php
-							if ( ! empty( $settings['ox_dis_conf_pass_field'] ) && $settings['ox_dis_conf_pass_field'] == 'yes' ) {
+							if ( ! empty( $settings['ox_dis_conf_pass_field'] ) && $settings['ox_dis_conf_pass_field'] === 'yes' ) {
 								?>
 	var pwdStrength=wp.passwordStrength.meter( pwd, blacklistedWords, confirmPwd ); 
 								<?php
@@ -7203,7 +7203,7 @@ class Techt_Login_Register extends Techt_Base {
 								?>
 	var pwdStrength=wp.passwordStrength.meter( pwd, blacklistedWords ); <?php } ?> switch ( pwdStrength ) { case 2: $strengthStatus.addClass( 'bad' ).html( pwsL10n.bad ); $strengthStatus.closest('.ox-user-register').find('.password-strength-wrapper').addClass( 'show' ); break; case 3: $strengthStatus.addClass( 'good' ).html( pwsL10n.good ); $strengthStatus.closest('.ox-user-register').find('.password-strength-wrapper').addClass( 'show' ); break; case 4: $strengthStatus.addClass( 'strong' ).html( pwsL10n.strong ); $strengthStatus.closest('.ox-user-register').find('.password-strength-wrapper').addClass( 'show' ); break; case 5: $strengthStatus.addClass( 'short' ).html( pwsL10n.mismatch ); $strengthStatus.closest('.ox-user-register').find('.password-strength-wrapper').addClass( 'show' ); default: $strengthStatus.addClass( 'short' ).html( pwsL10n.short ); $strengthStatus.closest('.ox-user-register').find('.password-strength-wrapper').addClass( 'show' ); } 
 							<?php
-							if ( ! empty( $settings['ox_dis_conf_pass_field'] ) && $settings['ox_dis_conf_pass_field'] == 'yes' ) {
+							if ( ! empty( $settings['ox_dis_conf_pass_field'] ) && $settings['ox_dis_conf_pass_field'] === 'yes' ) {
 								?>
 	if ( (4===pwdStrength && '' !==confirmPwd.trim()) ) { $submitBtn.removeAttr( 'disabled' ); } 
 								<?php
@@ -7222,8 +7222,8 @@ class Techt_Login_Register extends Techt_Base {
 					endif;
 						$id = 'lr' . $this->get_id();
 
-					if ( ! empty( $settings['form_selection'] ) && ( ( $settings['form_selection'] == 'ox_register' && ( ! empty( $settings['display_captcha_swtch'] ) && $settings['display_captcha_swtch'] == 'yes' ) )
-							|| ( $settings['form_selection'] == 'ox_login_register' && ( ! empty( $settings['display_captcha_swtch'] ) && $settings['display_captcha_swtch'] == 'yes' ) ) ) ) {
+					if ( ! empty( $settings['form_selection'] ) && ( ( $settings['form_selection'] === 'ox_register' && ( ! empty( $settings['display_captcha_swtch'] ) && $settings['display_captcha_swtch'] === 'yes' ) )
+							|| ( $settings['form_selection'] === 'ox_login_register' && ( ! empty( $settings['display_captcha_swtch'] ) && $settings['display_captcha_swtch'] === 'yes' ) ) ) ) {
 
 						$options = get_option( 'petrona_options' );
 						if ( ! empty( $options['site_key_recaptcha'] ) ) {
@@ -7258,19 +7258,19 @@ class Techt_Login_Register extends Techt_Base {
 						<?php
 						/*Terms of Conditions start*/
 
-						if ( ! empty( $settings['ox_terms_condition_opt'] ) && $settings['ox_terms_condition_opt'] == 'yes' ) {
+						if ( ! empty( $settings['ox_terms_condition_opt'] ) && $settings['ox_terms_condition_opt'] === 'yes' ) {
 							?>
 						<div class="ox-field-group ox-lr-f-tac ox-lrfp-ff-<?php echo esc_attr( $settings['form_align'] ); ?>">
 							<?php
 							echo '<div class="ox-form-controls " style="display: flex;">';
 							echo '<input type="checkbox" name="user_tac" id="user_tac' . esc_attr( $id ) . '" class="ox-input" required>';
-							if ( ! empty( $settings['form_align'] ) && $settings['form_align'] == 'left' || ! empty( $settings['form_align'] ) && $settings['form_align'] == 'center' ) {
+							if ( ! empty( $settings['form_align'] ) && $settings['form_align'] === 'left' || ! empty( $settings['form_align'] ) && $settings['form_align'] === 'center' ) {
 								echo '<label class="user_tac_checkbox" for="user_tac' . esc_attr( $id ) . '"></label>';
 							}
-							if ( $settings['form_selection'] == 'ox_register' || $settings['form_selection'] == 'ox_login_register' ) {
+							if ( $settings['form_selection'] === 'ox_register' || $settings['form_selection'] === 'ox_login_register' ) {
 								echo '<label class="ox-form-label" for="user_tac' . esc_attr( $id ) . '">' . $settings['r_terms_conition_label'] . '</label>';
 							}
-							if ( ! empty( $settings['form_align'] ) && $settings['form_align'] == 'right' ) {
+							if ( ! empty( $settings['form_align'] ) && $settings['form_align'] === 'right' ) {
 								echo '<label class="user_tac_checkbox" for="user_tac' . esc_attr( $id ) . '" style="padding-left:15px;margin-left:15px;"></label>';
 							}
 							echo '</div>';
@@ -7295,16 +7295,16 @@ class Techt_Login_Register extends Techt_Base {
 
 							<div class="ox-field-group ox-user-register-password">
 								<?php
-								if ( ! empty( $show_login ) && $show_login == 'yes' ) :
+								if ( ! empty( $show_login ) && $show_login === 'yes' ) :
 									if ( ! empty( $settings['login_before_text'] ) ) {
 										echo '<div class="login-before-text">' . $settings['login_before_text'] . '</div>';
 									}
 									?>
 								<a class="ox-login" href="
 									<?php
-									if ( $settings['show_login_opt'] == 'default' ) {
+									if ( $settings['show_login_opt'] === 'default' ) {
 										echo wp_login_url();
-									} elseif ( $settings['show_login_opt'] == 'custom' ) {
+									} elseif ( $settings['show_login_opt'] === 'custom' ) {
 										if ( ! empty( $settings['show_login_opt_link']['url'] ) ) {
 											echo esc_url( $settings['show_login_opt_link']['url'] );
 										}
@@ -7446,7 +7446,7 @@ class Techt_Login_Register extends Techt_Base {
 
 		$settings = $this->get_settings();
 		$id       = 'lr' . $this->get_id();
-		if ( ! empty( $settings['auto_loggedin'] ) && $settings['auto_loggedin'] == 'yes' && $settings['ox_dis_pass_field'] == 'yes' ) {
+		if ( ! empty( $settings['auto_loggedin'] ) && $settings['auto_loggedin'] === 'yes' && $settings['ox_dis_pass_field'] === 'yes' ) {
 			$auto_loggedin = true;
 		} else {
 			$auto_loggedin = false;
@@ -7458,7 +7458,7 @@ class Techt_Login_Register extends Techt_Base {
 			$page_id = \Elementor\Plugin::$instance->documents->get_current()->get_main_id();
 		}
 
-		if ( ! empty( $settings['redirect_after_register'] ) && $settings['redirect_after_register'] == 'yes' && ! empty( $settings['redirect_url_reg']['url'] ) ) {
+		if ( ! empty( $settings['redirect_after_register'] ) && $settings['redirect_after_register'] === 'yes' && ! empty( $settings['redirect_url_reg']['url'] ) ) {
 			$reg_redirect_page = $settings['redirect_url_reg']['url'];
 		} else {
 			$reg_redirect_page = '';
@@ -7477,9 +7477,9 @@ class Techt_Login_Register extends Techt_Base {
 							var reg_redirect_page = "<?php echo esc_attr( $reg_redirect_page ); ?>";
 
 				<?php
-				if ( ( ! empty( $settings['cst_validation_switch'] ) && $settings['cst_validation_switch'] == 'yes' ) ) {
-					if ( ! empty( $settings['ox_dis_name_field'] ) && $settings['ox_dis_name_field'] == 'yes' ) {
-						if ( ! empty( $settings['ox_dis_fname_field'] ) && $settings['ox_dis_fname_field'] == 'yes' ) {
+				if ( ( ! empty( $settings['cst_validation_switch'] ) && $settings['cst_validation_switch'] === 'yes' ) ) {
+					if ( ! empty( $settings['ox_dis_name_field'] ) && $settings['ox_dis_name_field'] === 'yes' ) {
+						if ( ! empty( $settings['ox_dis_fname_field'] ) && $settings['ox_dis_fname_field'] === 'yes' ) {
 							?>
 										$(register_form + ' #first_name<?php echo esc_attr( $id ); ?>').keyup(function() {
 											var first_name = $(this).val();
@@ -7493,7 +7493,7 @@ class Techt_Login_Register extends Techt_Base {
 										});
 									<?php
 						}
-						if ( ! empty( $settings['ox_dis_lname_field'] ) && $settings['ox_dis_lname_field'] == 'yes' ) {
+						if ( ! empty( $settings['ox_dis_lname_field'] ) && $settings['ox_dis_lname_field'] === 'yes' ) {
 							?>
 										$(register_form + ' #last_name<?php echo esc_attr( $id ); ?>').keyup(function() {
 											var last_name = $(this).val();
@@ -7509,7 +7509,7 @@ class Techt_Login_Register extends Techt_Base {
 						}
 					}
 
-					if ( ! empty( $settings['ox_dis_username_field'] ) && $settings['ox_dis_username_field'] == 'yes' ) {
+					if ( ! empty( $settings['ox_dis_username_field'] ) && $settings['ox_dis_username_field'] === 'yes' ) {
 						?>
 									$(register_form + ' #user_login<?php echo esc_attr( $id ); ?>').keyup(function() {
 										var user_login = $(this).val();
@@ -7524,7 +7524,7 @@ class Techt_Login_Register extends Techt_Base {
 								<?php
 					}
 
-					if ( ! empty( $settings['ox_dis_pass_field'] ) && $settings['ox_dis_pass_field'] == 'yes' ) {
+					if ( ! empty( $settings['ox_dis_pass_field'] ) && $settings['ox_dis_pass_field'] === 'yes' ) {
 						?>
 									$(register_form + ' #user_password<?php echo esc_attr( $id ); ?>').keyup(function() {
 										var user_password = $(this).val();
@@ -7536,7 +7536,7 @@ class Techt_Login_Register extends Techt_Base {
 											$(this).after('<span class="ox-reg-form-pass-error ox-reg-form-error-field"><?php echo esc_html( $settings['v_epass'] ); ?></span>');
 										}
 									});
-									<?php if ( ! empty( $settings['ox_dis_pass_field'] ) && $settings['ox_dis_pass_field'] == 'yes' ) { ?>
+									<?php if ( ! empty( $settings['ox_dis_pass_field'] ) && $settings['ox_dis_pass_field'] === 'yes' ) { ?>
 										$(register_form + ' #user_conf_password<?php echo esc_attr( $id ); ?>').keyup(function() {
 											var user_conf_password = $(this).val();
 											$(".ox-reg-form-repass-error").remove();
@@ -7573,7 +7573,7 @@ class Techt_Login_Register extends Techt_Base {
 								var validate = true;
 
 								<?php
-								if ( ( ! empty( $settings['cst_validation_switch'] ) && $settings['cst_validation_switch'] == 'yes' ) ) {
+								if ( ( ! empty( $settings['cst_validation_switch'] ) && $settings['cst_validation_switch'] === 'yes' ) ) {
 
 									?>
 
@@ -7585,8 +7585,8 @@ class Techt_Login_Register extends Techt_Base {
 									var user_conf_password = $(register_form + ' #user_conf_password<?php echo esc_attr( $id ); ?>').val();
 
 									<?php
-									if ( ! empty( $settings['ox_dis_name_field'] ) && $settings['ox_dis_name_field'] == 'yes' ) {
-										if ( ! empty( $settings['ox_dis_fname_field'] ) && $settings['ox_dis_fname_field'] == 'yes' ) {
+									if ( ! empty( $settings['ox_dis_name_field'] ) && $settings['ox_dis_name_field'] === 'yes' ) {
+										if ( ! empty( $settings['ox_dis_fname_field'] ) && $settings['ox_dis_fname_field'] === 'yes' ) {
 											?>
 											$(".ox-reg-form-fn-error").remove();
 											if ($(this).hasClass('ox-reg-f-load')) {
@@ -7598,7 +7598,7 @@ class Techt_Login_Register extends Techt_Base {
 											}
 											<?php
 										}
-										if ( ! empty( $settings['ox_dis_lname_field'] ) && $settings['ox_dis_lname_field'] == 'yes' ) {
+										if ( ! empty( $settings['ox_dis_lname_field'] ) && $settings['ox_dis_lname_field'] === 'yes' ) {
 											?>
 											$(".ox-reg-form-ln-error").remove();
 											if ($(this).hasClass('ox-reg-f-load')) {
@@ -7612,7 +7612,7 @@ class Techt_Login_Register extends Techt_Base {
 										}
 									}
 
-									if ( ! empty( $settings['ox_dis_username_field'] ) && $settings['ox_dis_username_field'] == 'yes' ) {
+									if ( ! empty( $settings['ox_dis_username_field'] ) && $settings['ox_dis_username_field'] === 'yes' ) {
 										?>
 										$(".ox-reg-form-un-error").remove();
 										if ($(this).hasClass('ox-reg-f-load')) {
@@ -7636,7 +7636,7 @@ class Techt_Login_Register extends Techt_Base {
 										$(this).after('<span class="ox-reg-form-email-error ox-reg-form-error-field"><?php echo esc_html( $settings['v_eemail'] ); ?></span>');
 									}
 
-									<?php if ( ! empty( $settings['ox_dis_pass_field'] ) && $settings['ox_dis_pass_field'] == 'yes' ) { ?>
+									<?php if ( ! empty( $settings['ox_dis_pass_field'] ) && $settings['ox_dis_pass_field'] === 'yes' ) { ?>
 										$(".ox-reg-form-pass-error").remove();
 										if ($(this).hasClass('ox-reg-f-load')) {
 											$(this).removeClass("ox-reg-f-load");
@@ -7770,10 +7770,10 @@ class Techt_Login_Register extends Techt_Base {
 		/*condition*/
 		$id  = 'lr' . $this->get_id();
 		$gid = '';
-		if ( $type == 'login' ) {
+		if ( $type === 'login' ) {
 			$action = 'techt_ajax_facebook_login';
 			$gid    = 'login' . $this->get_id();
-		} elseif ( $type == 'register' ) {
+		} elseif ( $type === 'register' ) {
 			$action = 'techt_ajax_facebook_login';
 			$gid    = 'register' . $this->get_id();
 		}
@@ -7784,12 +7784,12 @@ class Techt_Login_Register extends Techt_Base {
 			$page_id = \Elementor\Plugin::$instance->documents->get_current()->get_main_id();
 		}
 
-		if ( ( ( ! empty( $settings['ox_sl_facebook'] ) && $settings['ox_sl_facebook'] == 'yes' ) || ( ! empty( $settings['ox_sl_google'] ) && $settings['ox_sl_google'] == 'yes' ) ) ) {
+		if ( ( ( ! empty( $settings['ox_sl_facebook'] ) && $settings['ox_sl_facebook'] === 'yes' ) || ( ! empty( $settings['ox_sl_google'] ) && $settings['ox_sl_google'] === 'yes' ) ) ) {
 
-			if ( ! empty( $settings['ox_sl_layout_opt'] ) && $settings['ox_sl_layout_opt'] == 'ox_sl_layout_opt_1' ) {
+			if ( ! empty( $settings['ox_sl_layout_opt'] ) && $settings['ox_sl_layout_opt'] === 'ox_sl_layout_opt_1' ) {
 				echo '<style>div#g-signin2-' . $gid . ' .abcRioButton,div#g-signin2-' . $gid . ' .abcRioButton{height:24px!important;width:70px!important}div#g-signin2-' . $gid . ' .abcRioButton .abcRioButtonIcon,div#g-signin2-' . $gid . ' .abcRioButton .abcRioButtonIcon{padding:5px!important}div#g-signin2-' . $gid . ' .abcRioButton .abcRioButtonIcon .abcRioButtonSvgImageWithFallback,div#g-signin2-' . $gid . ' .abcRioButton .abcRioButtonIcon .abcRioButtonSvgImageWithFallback{width:16px!important;height:16px!important}div#g-signin2-' . $gid . ' .abcRioButtonContentWrapper .abcRioButtonContents,div#g-signin2-' . $gid . ' .abcRioButtonContentWrapper .abcRioButtonContents{font-size:11px!important;line-height:1!important;margin:0}div#g-signin2-' . $gid . ' .abcRioButtonContentWrapper,div#g-signin2-' . $gid . ' .abcRioButtonContentWrapper{display:flex;align-items:center}div#g-signin2-' . $gid . ',div#g-signin2-' . $gid . '{margin-left:15px;border-radius:3px!important;overflow:hidden}</style>';
 			}
-			if ( ! empty( $settings['ox_sl_layout_opt'] ) && $settings['ox_sl_layout_opt'] == 'ox_sl_layout_opt_2' ) {
+			if ( ! empty( $settings['ox_sl_layout_opt'] ) && $settings['ox_sl_layout_opt'] === 'ox_sl_layout_opt_2' ) {
 				echo '<style>.ox-social-login-wrapper > div{margin-right: 10px;}.ox-wp-lrcf .ox-social-login-wrapper{margin-top:10px;}</style>';
 			}
 
@@ -7800,7 +7800,7 @@ class Techt_Login_Register extends Techt_Base {
 			}
 
 			echo '<div class="ox-social-login-wrapper">';
-			if ( ( ! empty( $settings['ox_sl_facebook'] ) && $settings['ox_sl_facebook'] == 'yes' ) ) {
+			if ( ( ! empty( $settings['ox_sl_facebook'] ) && $settings['ox_sl_facebook'] === 'yes' ) ) {
 				$check_fb_appid = get_option( 'techt_api_connection_data' );
 				$facebook_appid = ( ! empty( $check_fb_appid['techt_facebook_app_id'] ) ) ? $check_fb_appid['techt_facebook_app_id'] : '';
 				$nonce          = wp_create_nonce( 'ajax-login-nonce' );
@@ -7890,7 +7890,7 @@ class Techt_Login_Register extends Techt_Base {
 								}
 							</script>
 							<?php
-							if ( ! empty( $settings['ox_sl_layout_opt'] ) && $settings['ox_sl_layout_opt'] == 'ox_sl_layout_opt_2' ) {
+							if ( ! empty( $settings['ox_sl_layout_opt'] ) && $settings['ox_sl_layout_opt'] === 'ox_sl_layout_opt_2' ) {
 								?>
 								<div class="fb-login-button" data-size="large" data-button-type="continue_with" data-layout="default" data-auto-logout-link="false" data-use-continue-as="false" data-width="" data-height="200px" onlogin="checkloginstatus('<?php echo $type; ?>');"></div>
 							<?php } else { ?>
@@ -7902,15 +7902,15 @@ class Techt_Login_Register extends Techt_Base {
 			/*facebook login end*/
 
 			/*google login start*/
-			if ( ( ! empty( $settings['ox_sl_google'] ) && $settings['ox_sl_google'] == 'yes' ) && ! is_user_logged_in() ) {
+			if ( ( ! empty( $settings['ox_sl_google'] ) && $settings['ox_sl_google'] === 'yes' ) && ! is_user_logged_in() ) {
 				$check_g_appid   = get_option( 'techt_api_connection_data' );
 				$google_clint_id = ( ! empty( $check_g_appid['techt_google_client_id'] ) ) ? $check_g_appid['techt_google_client_id'] : '';
 				$nonce           = wp_create_nonce( 'ajax-login-nonce' );
 
-				if ( $type == 'login' ) {
+				if ( $type === 'login' ) {
 					$action  = 'techt_google_ajax_register';
 					$form_id = 'ox-user-login' . esc_attr( $id );
-				} elseif ( $type == 'register' ) {
+				} elseif ( $type === 'register' ) {
 					$action  = 'techt_google_ajax_register';
 					$form_id = 'ox-user-register' . esc_attr( $id );
 				}

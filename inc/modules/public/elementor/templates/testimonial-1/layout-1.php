@@ -36,7 +36,7 @@ $allowed_tags = wp_kses_allowed_html( 'post' );
 										</div>
 										<div class="description">
 											<p class="subtitle-3"><?php echo esc_html( $option_list_7['testimonial_description_7'] ); ?></p>
-											<?php if ( $option_list_7['rating_display7'] == 'yes' ) { ?>
+											<?php if ( $option_list_7['rating_display7'] === 'yes' ) { ?>
 												<ul class="item-rating rating mt--20 d-flex list-unstyled g-10">
 													<?php foreach ( range( 1, $rating7 ) as $key ) : ?>
 														<li class="has-rating"><i class="fa fa-star"></i></li>
@@ -77,7 +77,7 @@ $allowed_tags = wp_kses_allowed_html( 'post' );
 										</div>
 										<div class="description">
 											<p class="subtitle-3"><?php echo esc_html( $option_list_8['testimonial_description_8'] ); ?></p> 
-												<?php if ( $option_list_8['rating_display8'] == 'yes' ) { ?>
+												<?php if ( $option_list_8['rating_display8'] === 'yes' ) { ?>
 												<ul class="item-rating rating mt--20 d-flex list-unstyled g-10">
 													<?php foreach ( range( 1, $rating8 ) as $key ) : ?>
 														<li class="has-rating"><i class="fa fa-star"></i></li>

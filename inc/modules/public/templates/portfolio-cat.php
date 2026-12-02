@@ -51,7 +51,7 @@ if ( techt_header_transparent() !== '' ) {
 				( isset( $_GET['blog_sidebar'] ) ) ? $blog_sidebar = $_GET['blog_sidebar'] : $blog_sidebar = '';
 				( $blog_sidebar ) ? $sidebar_position              = $blog_sidebar : $sidebar_position = Techt_Utility::theme_options( 'blog_sidebar_display' );
 
-			if ( Techt_Utility::theme_options( 'blog_sidebar_status' ) == 'sticky' ) {
+			if ( Techt_Utility::theme_options( 'blog_sidebar_status' ) === 'sticky' ) {
 				$sidebar_sticky = 'sticky-content';
 			} else {
 				$sidebar_sticky = '';
@@ -63,10 +63,10 @@ if ( techt_header_transparent() !== '' ) {
 			} else {
 				$right = 'order-lg-first';
 				$left  = 'order-lg-last';
-				if ( $sidebar_position == 'full' || Techt_Utility::theme_options( 'blog_layout_display' ) == 'grid_features' ) {
+				if ( $sidebar_position === 'full' || Techt_Utility::theme_options( 'blog_layout_display' ) === 'grid_features' ) {
 					$post_columns_class    = 'col-lg-12';
 					$sidebar_columns_class = '';
-				} elseif ( $sidebar_position == 'left' ) {
+				} elseif ( $sidebar_position === 'left' ) {
 					$post_columns_class    = sprintf( 'col-lg-9 %s layout-content', $right );
 					$sidebar_columns_class = sprintf( 'col-lg-3 %1$s layout-sidebar %2$s', $left, $sidebar_sticky );
 				} else {
@@ -108,7 +108,7 @@ if ( techt_header_transparent() !== '' ) {
 				<div class="row">
 					<div class="col-md-12 text-center">
 						<?php
-						if ( Techt_Utility::theme_options( 'pagination_types' ) == 'load_more' ) {
+						if ( Techt_Utility::theme_options( 'pagination_types' ) === 'load_more' ) {
 							if ( function_exists( 'techt_theme_load_more_post' ) ) {
 								echo techt_theme_load_more_post();
 							}

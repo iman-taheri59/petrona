@@ -6,18 +6,18 @@
  * @since 1.0
  */
 $header_class = array( 'site-header' );
-if ( techt_header_transparent() == 'yes' ) {
+if ( techt_header_transparent() === 'yes' ) {
 	$header_class[] = 'header-transparent';
 }
 
-if ( techt_header_sticky() == 'yes' ) {
+if ( techt_header_sticky() === 'yes' ) {
 	$header_class[] = 'sticky-header';
 } ?>
 
 <!-- Predefine Header
 ================================================== --> 
 <header class="<?php echo esc_attr( join( ' ', $header_class ) ); ?>"<?php techt_schema_markup( 'header' ); ?>>
-	<div class="<?php echo esc_attr( ( techt_header_width() == 'yes' ) ? 'container-fluid' : 'container' ); ?>">
+	<div class="<?php echo esc_attr( ( techt_header_width() === 'yes' ) ? 'container-fluid' : 'container' ); ?>">
 		<div class="row">
 			<div class="col-6 col-md-3">
 				<div class="header-left-block">

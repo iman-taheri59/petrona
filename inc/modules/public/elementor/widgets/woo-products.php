@@ -5155,7 +5155,7 @@ class Woo_Products extends Techt_Base {
 					'pp-woocommerce',
 					'pp-woo-products-' . $settings['products_layout_type'],
 					'pp-woo-skin-' . $skin,
-					'pp-woo--align-' . $skin == 'default' ? 'center' : $settings['alignment'],
+					'pp-woo--align-' . $skin === 'default' ? 'center' : $settings['alignment'],
 					'pp-woo-query-' . $settings['source'],
 				),
 				'data-page'       => $page_id,
@@ -5329,7 +5329,7 @@ class Woo_Products extends Techt_Base {
 
 		$template = $settings['products_template_type'];
 
-		if ( $template == 'default' ) {
+		if ( $template === 'default' ) {
 			wc_get_template_part( 'content', 'product' );
 		} else {
 			include $this->get_widget_template( 'content-product-' . $template );

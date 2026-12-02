@@ -18,12 +18,12 @@ techt_preloader();
  * @package Petrona
  * @since 1.0
  */
-if ( Techt_Utility::meta_options( 'header_show_header' ) == 'no' ) {
+if ( Techt_Utility::meta_options( 'header_show_header' ) === 'no' ) {
 	return;
 } ?>
 <!-- Custom Header
 ================================================== --> 
-<?php if ( Techt_Utility::theme_options( 'header_type' ) == 'custom_header' && Techt_Utility::theme_options( 'header_templates' ) !== 'default' || Techt_Utility::meta_options( 'header_type' ) ) :
+<?php if ( Techt_Utility::theme_options( 'header_type' ) === 'custom_header' && Techt_Utility::theme_options( 'header_templates' ) !== 'default' || Techt_Utility::meta_options( 'header_type' ) ) :
 	get_template_part( 'template-parts/header/custom-header' );
 else :
 	get_template_part( 'template-parts/header/content-header' );

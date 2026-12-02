@@ -70,7 +70,7 @@ add_filter( 'comment_form_defaults', 'techt_comment_form' );
 function techt_comment_list( $comment, $args, $depth ) {
 	$comment_id = $comment->comment_ID;
 	extract( $args, EXTR_SKIP );
-	if ( 'div' == $args['style'] ) {
+	if ( 'div' === $args['style'] ) {
 		$tag       = 'div';
 		$add_below = 'comment';
 	} else {
@@ -80,7 +80,7 @@ function techt_comment_list( $comment, $args, $depth ) {
 	?>
 
 <<?php echo wp_kses_post( $tag ); ?> <?php comment_class( empty( $args['has_children'] ) ? '' : 'parent' ); ?> id="comment-<?php $comment_id; ?>">
-	<?php if ( 'div' != $args['style'] ) : ?>
+	<?php if ( 'div' !== $args['style'] ) : ?>
 <div id="div-comment-<?php $comment_id; ?>" class="comment-body">
 <?php endif; ?>
 	<div class="comments-main-wrap">    
@@ -130,7 +130,7 @@ function techt_comment_list( $comment, $args, $depth ) {
 			</div><!--  /.comment-footer -->
 		</div><!-- /.comment-details-->
 	</div><!--  /.comments-main-wrap -->
-	<?php if ( 'div' != $args['style'] ) : ?>
+	<?php if ( 'div' !== $args['style'] ) : ?>
 	</div><!-- /.comment-body -->
 	<?php endif; ?>
 	<?php
