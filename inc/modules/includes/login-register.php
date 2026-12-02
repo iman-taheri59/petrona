@@ -564,6 +564,32 @@ add_action( 'wp_ajax_nopriv_techt_ajax_reset_password', 'techt_ajax_reset_passwo
 add_action( 'wp_ajax_techt_ajax_reset_password', 'techt_ajax_reset_password_ajax' );
 function techt_ajax_reset_password_ajax() {
 	if ( 'POST' == $_SERVER['REQUEST_METHOD'] ) {
+
+		/*
+		 * SECURITY: the nonce is checked before the reset key is looked at, so a
+		 * cross-site POST can neither probe whether a key is valid nor change a
+		 * password. The check is a hard requirement: making it optional would let
+		 * an attacker simply omit the field and bypass it entirely.
+		 *
+		 * Sites that post to this endpoint from a form of their own (instead of
+		 * the theme's forgot-password widget) can opt out of the requirement, but
+		 * they then own the CSRF risk:
+		 *
+		 *     add_filter( 'petrona_reset_password_require_nonce', '__return_false' );
+		 */
+		$reset_nonce = isset( $_POST['nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['nonce'] ) ) : '';
+
+		if ( apply_filters( 'petrona_reset_password_require_nonce', true ) ) {
+			if ( '' === $reset_nonce || ! wp_verify_nonce( $reset_nonce, 'ox_reset_pass' ) ) {
+				wp_send_json(
+					array(
+						'reset_pass' => 'invalid_nonce',
+						'message'    => esc_html__( 'Security check failed. Please reload the page and try again.', 'petrona' ),
+					)
+				);
+			}
+		}
+
 		$user_login = ($_REQUEST['user_login'] ?? '');
 		$user_key   = ($_REQUEST['user_key'] ?? '');
 

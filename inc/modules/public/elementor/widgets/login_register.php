@@ -6789,7 +6789,7 @@ class Techt_Login_Register extends Techt_Base {
 										'user_pass': $(reset_pass_form + ' #user_reset_pass<?php echo esc_attr( $id ); ?>').val(),
 										'user_pass_conf': $(reset_pass_form + ' #user_reset_pass_conf<?php echo esc_attr( $id ); ?>').val(),
 										//'redirecturl': '<?php echo get_the_permalink(); ?>',
-										'nonce': $(reset_pass_form + ' #ox_reset_pass').val()
+										'nonce': $(reset_pass_form + ' #ox_reset_pass').val() || ''
 									},
 									beforeSend: function() {
 										$("#ox-user-reset-password<?php echo esc_attr( $id ); ?> .techt-notification").addClass("active");
@@ -8030,7 +8030,7 @@ class Techt_Login_Register extends Techt_Base {
 										'resetpageurl': '<?php echo esc_html( $reset_page_url ); ?>',
 										'forgotpageurl': '<?php echo esc_html( $forgot_page_url ); ?>',
 										'tceol': $(forgot_pass_form).data('tceol'),
-										'nonce': $(forgot_pass_form + ' #ox_user_lost_password_nonce').val()
+										'nonce': $(forgot_pass_form + ' #ox_user_lost_password_nonce').val() || ''
 									},
 									beforeSend: function() {
 										$("#ox-user-lost-password<?php echo esc_attr( $id ); ?> .techt-notification").addClass("active");
