@@ -503,12 +503,12 @@ class Techt_Animated_Header_Widget extends Techt_Base {
 					});
 				<?php elseif ( 'typed' == $settings['heading_layout'] ) : ?>
 					var typed = new Typed('#techtah-<?php echo esc_attr( $id ); ?> .techt-animated-heading', {
-						strings: <?php echo json_encode( $type_heading ); ?>,
+						strings: <?php echo esc_html( json_encode( $type_heading ) ); ?>,
 						typeSpeed: <?php echo esc_attr( $settings['type_speed'] ); ?>,
 						startDelay: <?php echo esc_attr( $settings['start_delay'] ); ?>,
 						backSpeed: <?php echo esc_attr( $settings['back_speed'] ); ?>,
 						backDelay: <?php echo esc_attr( $settings['back_delay'] ); ?>,
-						loop: <?php echo ( 'yes' == $settings['loop'] ) ? 'true' : 'false'; ?>,
+						loop: <?php echo esc_html( ( 'yes' == $settings['loop'] ) ? 'true' : 'false' ); ?>,
 						loopCount: <?php echo ( $settings['loop_count'] ) ? esc_attr( $settings['loop_count'] ) : 0; ?>,
 					});
 				<?php endif; ?>

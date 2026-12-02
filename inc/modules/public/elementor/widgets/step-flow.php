@@ -816,7 +816,7 @@ class Techt_Step_Flow extends Widget_Base {
 			$this->add_inline_editing_attributes( 'title', 'basic' );
 		}
 		?>
-		<div class="techt-step-flow-wrapper <?php echo $layout; ?>" data-animate="hg-fadeInUp">
+		<div class="techt-step-flow-wrapper <?php echo esc_attr( $layout ); ?>" data-animate="hg-fadeInUp">
 		<?php
 		if ( $layout == 'techt-step-layout-1' ) {
 			?>
@@ -835,18 +835,18 @@ class Techt_Step_Flow extends Widget_Base {
 				<div class="techt-step-content">
 					<h2 <?php $this->print_render_attribute_string( 'title' ); ?>>
 						<?php if ( ! empty( $settings['link']['url'] ) ) : ?>
-							<a <?php $this->print_render_attribute_string( 'link' ); ?>><?php echo wp_kses_post( $settings['title'] ); ?></a>
+							<a <?php $this->print_render_attribute_string( 'link' ); ?>><?php echo esc_html( wp_kses_post( $settings['title'] ) ); ?></a>
 						<?php else : ?>
-							<?php echo wp_kses_post( $settings['title'] ); ?>
+							<?php echo esc_html( wp_kses_post( $settings['title'] ) ); ?>
 						<?php endif; ?>
 					</h2>
 
 					<?php if ( $settings['description'] ) : ?>
-						<p <?php $this->print_render_attribute_string( 'description' ); ?>><?php echo wp_kses_post( $settings['description'] ); ?></p>
+						<p <?php $this->print_render_attribute_string( 'description' ); ?>><?php echo esc_html( wp_kses_post( $settings['description'] ) ); ?></p>
 					<?php endif; ?>
 				</div>
 				<?php if ( $settings['show_indicator'] === 'yes' ) : ?>
-					<div class="techt-step-arrow <?php echo $hide_arrow_on_mobile; ?>"></div>
+					<div class="techt-step-arrow <?php echo esc_attr( $hide_arrow_on_mobile ); ?>"></div>
 				<?php endif; ?>
 			</div>
 				
@@ -855,7 +855,7 @@ class Techt_Step_Flow extends Widget_Base {
 			?>
 				<div class="techt-steps-icon">
 					<?php if ( $settings['show_indicator'] === 'yes' ) : ?>
-						<div class="techt-step-arrow <?php echo $hide_arrow_on_mobile; ?>"></div>
+						<div class="techt-step-arrow <?php echo esc_attr( $hide_arrow_on_mobile ); ?>"></div>
 					<?php endif; ?>
 
 					<?php
@@ -871,14 +871,14 @@ class Techt_Step_Flow extends Widget_Base {
 
 				<h2 <?php $this->print_render_attribute_string( 'title' ); ?>>
 					<?php if ( ! empty( $settings['link']['url'] ) ) : ?>
-						<a <?php $this->print_render_attribute_string( 'link' ); ?>><?php echo wp_kses_post( $settings['title'] ); ?></a>
+						<a <?php $this->print_render_attribute_string( 'link' ); ?>><?php echo esc_html( wp_kses_post( $settings['title'] ) ); ?></a>
 					<?php else : ?>
-						<?php echo wp_kses_post( $settings['title'] ); ?>
+						<?php echo esc_html( wp_kses_post( $settings['title'] ) ); ?>
 					<?php endif; ?>
 				</h2>
 
 				<?php if ( $settings['description'] ) : ?>
-					<p <?php $this->print_render_attribute_string( 'description' ); ?>><?php echo wp_kses_post( $settings['description'] ); ?></p>
+					<p <?php $this->print_render_attribute_string( 'description' ); ?>><?php echo esc_html( wp_kses_post( $settings['description'] ) ); ?></p>
 				<?php endif; ?>
 			<?php
 		}

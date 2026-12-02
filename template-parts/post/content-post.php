@@ -143,10 +143,10 @@ if ( is_sticky() && ! is_paged() && $page_type === 'archive' ) { ?>
 				if ( has_post_thumbnail() && 'featured_image' == $element ) {
 					?>
 					<div class="<?php echo esc_attr( join( ' ', $thumb_classes ) ); ?>" <?php techt_schema_markup( 'image' ); ?>>          
-						<a class="<?php echo $post_link_class; ?>" href="<?php the_permalink(); ?>">
+						<a class="<?php echo esc_attr( $post_link_class ); ?>" href="<?php the_permalink(); ?>">
 							<?php
 								Techt_Utility::featured_image( $featured_image_width, $featured_image_height, true, false );
-							echo $post_link_icon;
+							echo esc_html( $post_link_icon );
 							?>
 													</a>
 					</div><!-- /.post-thumb -->

@@ -15,10 +15,10 @@ if ( $fold_enabled ) {
 	$classes .= ( $this->_processed_index === ( $fold_visible_number - 1 ) ) ? ' fold_visible_last' : '';
 }
 ?>
-<div class="pricing-feature <?php echo $classes; ?>">
-	<div class="pricing-feature__inner"<?php echo $tooltip_attr; ?>>
+<div class="pricing-feature <?php echo esc_attr( $classes ); ?>">
+	<div class="pricing-feature__inner"<?php echo esc_html( $tooltip_attr ); ?>>
 	<?php
-		echo $this->_pricing_feature_icon();
+		echo esc_html( $this->_pricing_feature_icon() );
 		printf( '<span class="pricing-feature__text">%s</span>', $this->_render_loop_item( array( 'item_text' ) ) );
 	?>
 	</div>

@@ -92,33 +92,33 @@ $val_bg_gradient_angle     = ! empty( $settings['val_bg_gradient_angle'] ) ? int
 $val_stroke_gradient_angle = ! empty( $settings['val_stroke_gradient_angle'] ) ? intval( $settings['val_stroke_gradient_angle'] ) : 0;
 
 ?>
-<svg class="techt-circle-progress" width="<?php echo $size; ?>" height="<?php echo $size; ?>" viewBox="<?php echo $viewbox; ?>" data-radius="<?php echo $radius; ?>" data-circumference="<?php echo $circumference; ?>" data-responsive-sizes="<?php echo esc_attr( json_encode( $responsive_sizes ) ); ?>">
-	<linearGradient id="techt-circle-progress-meter-gradient-<?php echo $this->get_id(); ?>" gradientUnits="objectBoundingBox" gradientTransform="rotate(<?php echo $val_bg_gradient_angle; ?> 0.5 0.5)" x1="-0.25" y1="0.5" x2="1.25" y2="0.5">
-		<stop offset="0%" stop-color="<?php echo $settings['val_bg_gradient_color_a']; ?>"/>
-		<stop offset="100%" stop-color="<?php echo $settings['val_bg_gradient_color_b']; ?>"/>
+<svg class="techt-circle-progress" width="<?php echo esc_attr( $size ); ?>" height="<?php echo esc_attr( $size ); ?>" viewBox="<?php echo esc_attr( $viewbox ); ?>" data-radius="<?php echo esc_attr( $radius ); ?>" data-circumference="<?php echo esc_attr( $circumference ); ?>" data-responsive-sizes="<?php echo esc_attr( esc_attr( json_encode( $responsive_sizes ) ) ); ?>">
+	<linearGradient id="techt-circle-progress-meter-gradient-<?php echo esc_attr( $this->get_id() ); ?>" gradientUnits="objectBoundingBox" gradientTransform="rotate(<?php echo esc_attr( $val_bg_gradient_angle ); ?> 0.5 0.5)" x1="-0.25" y1="0.5" x2="1.25" y2="0.5">
+		<stop offset="0%" stop-color="<?php echo esc_attr( $settings['val_bg_gradient_color_a'] ); ?>"/>
+		<stop offset="100%" stop-color="<?php echo esc_attr( $settings['val_bg_gradient_color_b'] ); ?>"/>
 	</linearGradient>
-	<linearGradient id="techt-circle-progress-value-gradient-<?php echo $this->get_id(); ?>" gradientUnits="objectBoundingBox" gradientTransform="rotate(<?php echo $val_stroke_gradient_angle; ?> 0.5 0.5)" x1="-0.25" y1="0.5" x2="1.25" y2="0.5">
-		<stop offset="0%" stop-color="<?php echo $settings['val_stroke_gradient_color_a']; ?>"/>
-		<stop offset="100%" stop-color="<?php echo $settings['val_stroke_gradient_color_b']; ?>"/>
+	<linearGradient id="techt-circle-progress-value-gradient-<?php echo esc_attr( $this->get_id() ); ?>" gradientUnits="objectBoundingBox" gradientTransform="rotate(<?php echo esc_attr( $val_stroke_gradient_angle ); ?> 0.5 0.5)" x1="-0.25" y1="0.5" x2="1.25" y2="0.5">
+		<stop offset="0%" stop-color="<?php echo esc_attr( $settings['val_stroke_gradient_color_a'] ); ?>"/>
+		<stop offset="100%" stop-color="<?php echo esc_attr( $settings['val_stroke_gradient_color_b'] ); ?>"/>
 	</linearGradient>
 	<circle
 		class="techt-circle-progress__meter"
-		cx="<?php echo $center; ?>"
-		cy="<?php echo $center; ?>"
-		r="<?php echo $radius; ?>"
-		stroke="<?php echo $meter_stroke; ?>"
-		stroke-width="<?php echo $bg_stroke; ?>"
+		cx="<?php echo esc_attr( $center ); ?>"
+		cy="<?php echo esc_attr( $center ); ?>"
+		r="<?php echo esc_attr( $radius ); ?>"
+		stroke="<?php echo esc_attr( $meter_stroke ); ?>"
+		stroke-width="<?php echo esc_attr( $bg_stroke ); ?>"
 		fill="none"
 	/>
 	<circle
 		class="techt-circle-progress__value"
-		cx="<?php echo $center; ?>"
-		cy="<?php echo $center; ?>"
-		r="<?php echo $radius; ?>"
-		stroke="<?php echo $value_stroke; ?>"
-		stroke-width="<?php echo $val_stroke; ?>"
-		data-value="<?php echo $value; ?>"
-		style="stroke-dasharray: <?php echo $circumference; ?>; stroke-dashoffset: <?php echo $circumference; ?>;"
+		cx="<?php echo esc_attr( $center ); ?>"
+		cy="<?php echo esc_attr( $center ); ?>"
+		r="<?php echo esc_attr( $radius ); ?>"
+		stroke="<?php echo esc_attr( $value_stroke ); ?>"
+		stroke-width="<?php echo esc_attr( $val_stroke ); ?>"
+		data-value="<?php echo esc_attr( $value ); ?>"
+		style="stroke-dasharray: <?php echo esc_attr( $circumference ); ?>; stroke-dashoffset: <?php echo esc_html( $circumference ); ?>;"
 		fill="none"
 	/>
 </svg>

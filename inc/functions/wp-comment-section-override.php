@@ -88,7 +88,7 @@ function techt_comment_list( $comment, $args, $depth ) {
 			<div class="comment-author vcard">
 				<?php if ( get_avatar( $comment, $size = '80' ) ) { ?>
 				<div class="author-img">
-					<?php echo get_avatar( $comment, $size = '80' ); ?>	
+					<?php echo esc_html( get_avatar( $comment, $size = '80' ) ); ?>	
 				</div>
 				<?php } ?>
 			</div><!--/.comment-author-->
@@ -114,7 +114,7 @@ function techt_comment_list( $comment, $args, $depth ) {
 				</div>
 				<div class="reply-button">
 					<?php
-					echo techt_get_simple_likes_button( $comment_id, true );
+					echo esc_html( techt_get_simple_likes_button( $comment_id, true ) );
 					comment_reply_link(
 						array_merge(
 							$args,

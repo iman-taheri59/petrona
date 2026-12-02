@@ -132,7 +132,7 @@ if ( Techt_Utility::theme_options( 'blog_single_sidebar_display' ) == 'full' || 
 													<a class="post-link" href="<?php echo esc_url( get_permalink( get_previous_post()->ID ) ); ?>">
 													<?php
 													$prevThumbnail = get_the_post_thumbnail( get_previous_post()->ID, 'thumbnail' );
-													echo wp_kses_post( $prevThumbnail );
+													echo esc_html( wp_kses_post( $prevThumbnail ) );
 													?>
 													</a>
 												</div><!--  /.post-thumb -->
@@ -156,7 +156,7 @@ if ( Techt_Utility::theme_options( 'blog_single_sidebar_display' ) == 'full' || 
 													<a class="post-link" href="<?php echo esc_url( get_permalink( get_next_post()->ID ) ); ?>">
 													<?php
 													$prevThumbnail = get_the_post_thumbnail( get_next_post()->ID, 'thumbnail' );
-													echo wp_kses_post( $prevThumbnail );
+													echo esc_html( wp_kses_post( $prevThumbnail ) );
 													?>
 													</a>
 												</div><!--  /.post-thumb -->

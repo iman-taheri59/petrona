@@ -35,7 +35,7 @@ class Techt_Customize_Control_Radio_Image extends WP_Customize_Control {
 		<?php endif; ?>
 
 		<?php if ( ! empty( $this->description ) ) : ?>
-			<span class="description customize-control-description"><?php echo wp_kses_post( $this->description ); ?></span>
+			<span class="description customize-control-description"><?php echo esc_html( wp_kses_post( $this->description ) ); ?></span>
 		<?php endif; ?>
 
 		<div id="<?php echo esc_attr( "input_{$this->id}" ); ?>" class="radio-image-area" style="display: flex;">

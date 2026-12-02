@@ -207,8 +207,8 @@ class Techt_Map_Agencies extends Widget_Base {
 
 		<script>
 		document.addEventListener('DOMContentLoaded', function() {
-			var mapData = <?php echo wp_json_encode( $data_for_map ); ?>;
-			var agenciesData = <?php echo wp_json_encode( $agencies_data ); ?>;
+			var mapData = <?php echo esc_html( wp_json_encode( $data_for_map ) ); ?>;
+			var agenciesData = <?php echo esc_html( wp_json_encode( $agencies_data ) ); ?>;
 			var activeProvince = '<?php echo esc_js( $active_province ); ?>';
 			var agenciesContent = document.getElementById('<?php echo esc_js( $agencies_content_id ); ?>');
 			

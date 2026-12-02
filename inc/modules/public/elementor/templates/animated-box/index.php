@@ -10,8 +10,8 @@ $sub_title_tag = $this->_get_html( 'sub_title_html_tag', '%s' );
 
 $animation_class = $settings['animation_effect'];
 
-?><div id="techt-animated-box-<?php echo $widget_id; ?>" class="techt-animated-box <?php echo $animation_class; ?>" <?php echo $this->generate_setting_json(); ?>>
-	<div id="techt-animated-box__front-<?php echo $widget_id; ?>" class="techt-animated-box__front">
+?><div id="techt-animated-box-<?php echo esc_attr( $widget_id ); ?>" class="techt-animated-box <?php echo esc_attr( $animation_class ); ?>" <?php echo esc_html( $this->generate_setting_json() ); ?>>
+	<div id="techt-animated-box__front-<?php echo esc_attr( $widget_id ); ?>" class="techt-animated-box__front">
 		<div class="techt-animated-box__inner">
 		<?php
 			$this->_icon( 'front_side_icon', '<div class="techt-animated-box__icon techt-animated-box__icon--front"><div class="techt-animated-box-icon-inner"><span class="techt-icon">%s</span></div></div>' );
@@ -37,7 +37,7 @@ $animation_class = $settings['animation_effect'];
 		}
 		?>
 	</div>
-	<div id="techt-animated-box__back-<?php echo $widget_id; ?>" class="techt-animated-box__back">
+	<div id="techt-animated-box__back-<?php echo esc_attr( $widget_id ); ?>" class="techt-animated-box__back">
 		<div class="techt-animated-box__inner">
 		<?php
 			$this->_icon( 'back_side_icon', '<div class="techt-animated-box__icon techt-animated-box__icon--back"><div class="techt-animated-box-icon-inner"><span class="techt-icon">%s</span></div></div>' );

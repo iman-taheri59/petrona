@@ -204,7 +204,7 @@ class Techt_Coming_Soon_Counter_Widget extends Widget_Base {
 		$settings = $this->get_settings_for_display();
 		$lang     = is_rtl() ? 'per' : 'eng';
 		?>
-		<div class="commingsoon-count pd-t-10 pd-b-60" data-lang="<?php echo $lang; ?>" data-year="<?php echo esc_attr( $settings['years'] ); ?>" data-month="<?php echo esc_attr( $settings['months'] ); ?>" data-day="<?php echo esc_attr( $settings['days'] ); ?>" data-hour="<?php echo esc_attr( $settings['hours'] ); ?>" data-minutes="<?php echo esc_attr( $settings['minutes'] ); ?>"></div><!-- /.defaultCountdown -->
+		<div class="commingsoon-count pd-t-10 pd-b-60" data-lang="<?php echo esc_attr( $lang ); ?>" data-year="<?php echo esc_attr( esc_attr( $settings['years'] ) ); ?>" data-month="<?php echo esc_attr( esc_attr( $settings['months'] ) ); ?>" data-day="<?php echo esc_attr( esc_attr( $settings['days'] ) ); ?>" data-hour="<?php echo esc_attr( esc_attr( $settings['hours'] ) ); ?>" data-minutes="<?php echo esc_attr( esc_attr( $settings['minutes'] ) ); ?>"></div><!-- /.defaultCountdown -->
 
 		<?php
 	}

@@ -252,7 +252,7 @@ if ( ! class_exists( 'Techt_Download_Handler' ) ) {
 
 			while ( ! feof( $handle ) ) {
 				$buffer = fread( $handle, $chunksize );
-				echo $buffer;
+				echo esc_html( $buffer );
 				ob_flush();
 				flush();
 				if ( $retbytes ) {

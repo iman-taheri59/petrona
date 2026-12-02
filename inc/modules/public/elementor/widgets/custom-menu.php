@@ -755,7 +755,7 @@ class Techt_Mega_Menu_Section_Widget extends Widget_Base {
 								)
 							);
 							?>
-								<span class="title" ><?php echo $item['label']; ?></span>
+								<span class="title" ><?php echo esc_html( $item['label'] ); ?></span>
 							<?php if ( ! empty( $item['badge'] ) ) { ?>
 									<span class="rbt-badge-card"> <?php echo esc_html( $item['badge'] ); ?> </span>
 									<?php

@@ -52,7 +52,7 @@ if ( 'left' === $sale_badge_position ) {
 	if ( $product->is_on_sale() ) :
 
 		$sale_badge = sprintf( '<div class="pp-left-badge-wrap"><span class="pp-left-badge pp-sale-badge">%s</span></div>', wp_kses_post( $badge_text ) );
-		echo wp_kses_post( apply_filters( 'pp_woo_products_sale_flash', $sale_badge, $post, $product ) );
+		echo esc_html( wp_kses_post( apply_filters( 'pp_woo_products_sale_flash', $sale_badge, $post, $product ) ) );
 
 	endif;
 }

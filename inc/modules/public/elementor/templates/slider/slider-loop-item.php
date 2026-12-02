@@ -35,17 +35,17 @@ $item_horizental_position_class = '';
 $item_vertical_position_class   = '';
 $item_image_url                 = $item_settings['item_image']['url'];
 $item_thumb_url                 = wp_get_attachment_image_src( $item_settings['item_image']['id'], 'thumbnail' )[0];
-?><div <?php echo $slide_id; ?> class="elementor-repeater-item-<?php echo $item_settings['_id'] . $item_horizental_position_class . $item_vertical_position_class; ?> techt-slider__item" <?php echo $item_techt_effect; ?> data-thumb="<?php echo $item_thumb_url; ?>" data-src="<?php echo $item_image_url; ?>">
+?><div <?php echo esc_attr( $slide_id ); ?> class="elementor-repeater-item-<?php echo esc_attr( $item_settings['_id'] . $item_horizental_position_class . $item_vertical_position_class ); ?> techt-slider__item" <?php echo esc_attr( $item_techt_effect ); ?> data-thumb="<?php echo esc_attr( $item_thumb_url ); ?>" data-src="<?php echo esc_attr( $item_image_url ); ?>">
 <?php
 	// echo $this->_loop_item_bg_tag();
 
 ?>
-	<div class="techt-slider__content slider-layer tecSlider_caption elementor-repeater-item-<?php echo $item_settings['_id']; ?>">
+	<div class="techt-slider__content slider-layer tecSlider_caption elementor-repeater-item-<?php echo esc_attr( $item_settings['_id'] ); ?>">
 		<div class="tecSlider-slide-inner d-flex">
 			<div class="tecSlider-slide-contents">
 			<?php
-				echo $this->_render_loop_item( array( 'item_title' ), $title_format );
-				echo $this->_render_loop_item( array( 'item_subtitle' ), $subtitle_format );
+				echo esc_html( $this->_render_loop_item( array( 'item_title' ), $title_format ) );
+				echo esc_html( $this->_render_loop_item( array( 'item_subtitle' ), $subtitle_format ) );
 				echo $this->_render_loop_item( array( 'item_desc' ), '<div class="techt-slider__desc"' . $desc_animation . '>%s</div>' );
 			?>
 				<div class="techt-slider__button-wrapper" <?php echo $button_animation; ?>>

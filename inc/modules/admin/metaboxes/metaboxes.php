@@ -500,8 +500,8 @@ class Techt_Metaboxes {
 
 		<div class="techt_metabox_field">
 			<div class="techt_desc">
-				<label for="<?php echo 'techt_' . $id; ?>"><?php echo $label; ?></label>
-				<p><?php echo $desc; ?></p>
+				<label for="<?php echo esc_attr( 'techt_' . $id ); ?>"><?php echo esc_html( $label ); ?></label>
+				<p><?php echo esc_html( $desc ); ?></p>
 			</div>
 			<div class="techt_field">
 				<?php wp_editor( htmlspecialchars_decode( $value ), 'techt_' . $id, $args ); ?>

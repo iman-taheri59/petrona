@@ -5269,7 +5269,7 @@ class Woo_Products extends Techt_Base {
 		// 	// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		//  echo $loop_start;
 		// } else {
-			echo $loop_start;
+			echo esc_html( $loop_start );
 		// }
 	}
 
@@ -5783,7 +5783,7 @@ class Woo_Products extends Techt_Base {
 
 		?>
 		<div class="pp-wooproducts-empty">
-			<p><?php echo wp_kses_post( $settings['no_products_message'] ); ?></p>
+			<p><?php echo esc_html( wp_kses_post( $settings['no_products_message'] ) ); ?></p>
 		</div>
 		<?php
 	}

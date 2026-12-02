@@ -23,27 +23,27 @@ if ( filter_var( $show_on_hover, FILTER_VALIDATE_BOOLEAN ) ) {
 $classes = implode( ' ', $classes_list );
 
 ?>
-<div class="<?php echo $classes; ?>">
+<div class="<?php echo esc_attr( $classes ); ?>">
 	<div class="techt-team-member__inner">
 		<div class="techt-team-member__image">
 			<div class="techt-team-member__cover">
 			<?php
-				echo $this->_generate_name( true );
-				echo $this->_generate_position( true );
-				echo $this->_generate_description( true );
-				echo $this->_generate_social_icon_list( true );
-				echo $this->_generate_action_button( true );
+				echo esc_html( $this->_generate_name( true ) );
+				echo esc_html( $this->_generate_position( true ) );
+				echo esc_html( $this->_generate_description( true ) );
+				echo esc_html( $this->_generate_social_icon_list( true ) );
+				echo esc_html( $this->_generate_action_button( true ) );
 			?>
 				</div>
-			<?php echo $this->_get_member_image(); ?>
+			<?php echo esc_html( $this->_get_member_image() ); ?>
 		</div>
 		<div class="techt-team-member__content">
 		<?php
-			echo $this->_generate_name();
-			echo $this->_generate_position();
-			echo $this->_generate_description();
-			echo $this->_generate_social_icon_list();
-			echo $this->_generate_action_button();
+			echo esc_html( $this->_generate_name() );
+			echo esc_html( $this->_generate_position() );
+			echo esc_html( $this->_generate_description() );
+			echo esc_html( $this->_generate_social_icon_list() );
+			echo esc_html( $this->_generate_action_button() );
 		?>
 			</div>
 	</div>

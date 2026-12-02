@@ -197,8 +197,8 @@ class Techt_Map_Agencies_1 extends Widget_Base {
 			var mapContainer = document.getElementById('<?php echo esc_js( $map_container_id ); ?>');
 			var agencyListContent = document.getElementById('agency-list-content-<?php echo esc_js( $this->get_id() ); ?>');
 
-			var provincesGeoJson = <?php echo $geojson; ?>;
-			var agenciesData = <?php echo wp_json_encode( $agenciesData ); ?>;
+			var provincesGeoJson = <?php echo esc_html( $geojson ); ?>;
+			var agenciesData = <?php echo esc_html( wp_json_encode( $agenciesData ) ); ?>;
 			var activeProvince = '<?php echo esc_js( $activeProvince ); ?>';
 
 			var map = L.map(mapContainer).setView([32.0, 53.0], 5);

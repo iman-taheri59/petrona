@@ -27,7 +27,7 @@ $allowed_tags = wp_kses_allowed_html( 'post' );
 									<div class="inner">
 										<div class="clint-info-wrapper">
 											<div class="thumb">
-											<?php echo Group_Control_Image_Size::get_attachment_image_html( $option_list_7, 'thumbnail', 'client_image_7' ); ?>
+											<?php echo esc_html( Group_Control_Image_Size::get_attachment_image_html( $option_list_7, 'thumbnail', 'client_image_7' ) ); ?>
 											</div>
 											<div class="client-info">
 												<h5 class="title"><?php echo esc_html( $option_list_7['testimonial_title_7'] ); ?></h5>
@@ -68,7 +68,7 @@ $allowed_tags = wp_kses_allowed_html( 'post' );
 									<div class="inner">
 										<div class="clint-info-wrapper">
 											<div class="thumb">
-											<?php echo Group_Control_Image_Size::get_attachment_image_html( $option_list_8, 'thumbnail', 'client_image_8' ); ?>
+											<?php echo esc_html( Group_Control_Image_Size::get_attachment_image_html( $option_list_8, 'thumbnail', 'client_image_8' ) ); ?>
 											</div>
 											<div class="client-info">
 												<h5 class="title"><?php echo esc_html( $option_list_8['testimonial_title_8'] ); ?></h5>

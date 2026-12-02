@@ -21,7 +21,7 @@
 		<?php } ?>
 
 			<?php if ( $settings['pagination_types'] == 'custom_button' ) { ?>
-			<a href="<?php echo esc_url( $settings['more_works_btn_link']['url'] ); ?>" class="btn btn-defult btn-more-works" <?php echo( $settings['more_works_btn_link']['url'] ) ? ( $target . ' ' . $nofollow ) : ''; ?>><?php echo esc_html( $settings['more_work_btn_text'] ); ?></a>
+			<a href="<?php echo esc_url( $settings['more_works_btn_link']['url'] ); ?>" class="btn btn-defult btn-more-works" <?php echo esc_html( ( $settings['more_works_btn_link']['url'] ) ? ( $target . ' ' . $nofollow ) : '' ); ?>><?php echo esc_html( esc_html( $settings['more_work_btn_text'] ) ); ?></a>
 		<?php } ?>
 		
 			<?php

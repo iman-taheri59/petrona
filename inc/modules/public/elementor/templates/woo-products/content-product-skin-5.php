@@ -81,7 +81,7 @@ if ( 'slider' === $settings['products_layout_type'] ) {
 			}
 		}
 
-		echo woocommerce_get_product_thumbnail( $image_size );
+		echo esc_html( woocommerce_get_product_thumbnail( $image_size ) );
 
 		if ( 'swap' === $settings['products_hover_style'] ) {
 			$this->woo_shop_product_flip_image( $image_size );

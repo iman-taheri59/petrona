@@ -3,7 +3,7 @@
 	$position = isset( $settings['download_icon_position'] ) ? $settings['download_icon_position'] : 'right';
 	$rel      = $this->_get_html( 'download_link_rel', ' rel="%s"' );
 
-?><a class="elementor-button elementor-size-md techt-download techt-download-icon-position-<?php echo $position; ?>" href="<?php echo techt_download_handler()->get_download_link( $settings['download_file'] ); ?>" <?php echo $rel; ?>>
+?><a class="elementor-button elementor-size-md techt-download techt-download-icon-position-<?php echo esc_attr( $position ); ?>" href="<?php echo esc_url( techt_download_handler()->get_download_link( $settings['download_file'] ) ); ?>" <?php echo esc_html( $rel ); ?>>
 <?php
 
 	$icon_format = '<span class="techt-download__icon techt-download-icon-' . $position . ' techt-element-icon">%s</span>';

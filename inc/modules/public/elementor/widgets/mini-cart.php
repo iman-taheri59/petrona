@@ -2325,7 +2325,7 @@ class Techt_Woo_Mini_Cart extends Widget_Base {
 			?>
 			<span class="techt-cart-contents-icon-image techt-icon">
 				<?php
-					echo Group_Control_Image_Size::get_attachment_image_html( $settings, 'icon_image', 'icon_image' );
+					echo esc_html( Group_Control_Image_Size::get_attachment_image_html( $settings, 'icon_image', 'icon_image' ) );
 				?>
 			</span>
 			<?php
@@ -2342,7 +2342,7 @@ class Techt_Woo_Mini_Cart extends Widget_Base {
 	protected function render_text() {
 		$settings = $this->get_settings();
 		?>
-		<span class="techt-cart-contents-text"><?php echo $settings['cart_text']; ?></span>
+		<span class="techt-cart-contents-text"><?php echo esc_html( $settings['cart_text'] ); ?></span>
 		<?php
 	}
 
@@ -2360,7 +2360,7 @@ class Techt_Woo_Mini_Cart extends Widget_Base {
 
 		if ( 'yes' === $settings['show_subtotal'] ) {
 			?>
-			<span class="techt-cart-subtotal"><?php echo $sub_total; ?></span>
+			<span class="techt-cart-subtotal"><?php echo esc_html( $sub_total ); ?></span>
 			<?php
 		}
 	}
@@ -2462,7 +2462,7 @@ class Techt_Woo_Mini_Cart extends Widget_Base {
 					<div class="techt-woo-mini-cart techt-woo-menu-cart">
 						<?php if ( $settings['cart_title'] ) { ?>
 							<h3 class="techt-woo-mini-cart-title">
-								<?php echo $settings['cart_title']; ?>
+								<?php echo esc_html( $settings['cart_title'] ); ?>
 							</h3>
 						<?php } ?>
 
@@ -2472,7 +2472,7 @@ class Techt_Woo_Mini_Cart extends Widget_Base {
 
 						<?php if ( $settings['cart_message'] ) { ?>
 							<div class="techt-woo-mini-cart-message">
-								<?php echo $settings['cart_message']; ?>
+								<?php echo esc_html( $settings['cart_message'] ); ?>
 							</div>
 						<?php } ?>
 					</div>

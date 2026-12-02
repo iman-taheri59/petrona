@@ -1489,7 +1489,7 @@ class Techt_Contact_Form7_Widget extends Techt_Base {
 		$data = explode( '::', $shortcode );
 
 		if ( ! empty( $data ) && 2 === count( $data ) ) {
-			echo do_shortcode( sprintf( '[contact-form-7 id="%1$d" title="%2$s"]', $data[0], $data[1] ) );
+			echo esc_html( do_shortcode( sprintf( '[contact-form-7 id="%1$d" title="%2$s"]', $data[0], $data[1] ) ) );
 		}
 
 		$this->_close_wrap();

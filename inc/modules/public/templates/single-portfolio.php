@@ -109,7 +109,7 @@ if ( Techt_Utility::meta_options( 'show_hero_image' ) !== 'no' ) { ?>
 																			<?php echo esc_html__( 'Activation Year', 'petrona' ); ?>
 																		</span>
 																		<span class="portfolio-details-value">
-																			<?php echo $value; ?>
+																			<?php echo esc_html( $value ); ?>
 																		</span>
 																	</li>
 																	<?php
@@ -122,7 +122,7 @@ if ( Techt_Utility::meta_options( 'show_hero_image' ) !== 'no' ) { ?>
 																			<?php echo esc_html__( 'Location', 'petrona' ); ?>
 																		</span>
 																		<span class="portfolio-details-value">
-																			<?php echo $value; ?>
+																			<?php echo esc_html( $value ); ?>
 																		</span>
 																	</li>
 																	<?php
@@ -135,7 +135,7 @@ if ( Techt_Utility::meta_options( 'show_hero_image' ) !== 'no' ) { ?>
 																			<?php echo esc_html__( 'Client', 'petrona' ); ?>
 																		</span>
 																		<span class="portfolio-details-value">
-																			<?php echo $value; ?>
+																			<?php echo esc_html( $value ); ?>
 																		</span>
 																	</li>
 																	<?php

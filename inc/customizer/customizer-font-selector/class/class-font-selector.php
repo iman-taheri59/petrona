@@ -43,7 +43,7 @@ class Techt_Font_Selector extends WP_Customize_Control {
 				<span class="customize-control-title"><?php echo esc_html( $this->label ); ?></span>
 			<?php endif; ?>
 			<?php if ( ! empty( $this->description ) ) : ?>
-				<span class="description customize-control-description"><?php echo wp_kses_post( $this->description ); ?></span>
+				<span class="description customize-control-description"><?php echo esc_html( wp_kses_post( $this->description ) ); ?></span>
 			<?php endif; ?>
 
 			<select class="techt-typography-select" <?php $this->link(); ?>>
@@ -64,7 +64,7 @@ class Techt_Font_Selector extends WP_Customize_Control {
 						// Loop through font options and add to select
 						foreach ( $persian_fonts as $font ) {
 							?>
-							<option value="<?php echo esc_html( $font ); ?>" <?php selected( $font, $this_val ); ?>><?php echo esc_html( $font ); ?></option>
+							<option value="<?php echo esc_attr( $font ); ?>" <?php selected( $font, $this_val ); ?>><?php echo esc_html( $font ); ?></option>
 						<?php } ?>
 					</optgroup>
 					<?php
@@ -78,7 +78,7 @@ class Techt_Font_Selector extends WP_Customize_Control {
 						// Loop through font options and add to select
 						foreach ( $std_fonts as $font ) {
 							?>
-							<option value="<?php echo esc_html( $font ); ?>" <?php selected( $font, $this_val ); ?>><?php echo esc_html( $font ); ?></option>
+							<option value="<?php echo esc_attr( $font ); ?>" <?php selected( $font, $this_val ); ?>><?php echo esc_html( $font ); ?></option>
 						<?php } ?>
 					</optgroup>
 					<?php
@@ -92,7 +92,7 @@ class Techt_Font_Selector extends WP_Customize_Control {
 						// Loop through font options and add to select
 						foreach ( $google_fonts as $font ) {
 							?>
-							<option value="<?php echo esc_html( $font ); ?>" <?php selected( $font, $this_val ); ?>><?php echo esc_html( $font ); ?></option>
+							<option value="<?php echo esc_attr( $font ); ?>" <?php selected( $font, $this_val ); ?>><?php echo esc_html( $font ); ?></option>
 						<?php } ?>
 					</optgroup>
 					<?php

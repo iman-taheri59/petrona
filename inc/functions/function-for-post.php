@@ -225,7 +225,7 @@ if ( ! function_exists( 'techt_get_schema_markup' ) ) {
 if ( ! function_exists( 'techt_schema_markup' ) ) {
 
 	function techt_schema_markup( $location ) {
-		echo techt_get_schema_markup( $location );
+		echo esc_html( techt_get_schema_markup( $location ) );
 	}
 
 }
@@ -494,7 +494,7 @@ if ( ! function_exists( 'techt_preloader' ) ) :
 							$favicon_url = get_site_icon_url();
 						if ( ! empty( $favicon_url ) ) {
 							?>
-								<img src="<?php echo $favicon_url; ?>">
+								<img src="<?php echo esc_url( $favicon_url ); ?>">
 								<?php
 						}
 							// echo $image;

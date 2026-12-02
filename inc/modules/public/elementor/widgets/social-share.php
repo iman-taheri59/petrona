@@ -312,7 +312,7 @@ class Techt_Social_Share extends Widget_Base {
 
 		?>
 		<div class="social-share">
-			<span class="techt-share-title"><?php echo $settings['share_title']; ?></span>
+			<span class="techt-share-title"><?php echo esc_html( $settings['share_title'] ); ?></span>
 			<?php techt_social_share_link(); ?>
 		</div>
 		<?php

@@ -12,7 +12,7 @@ $classes_list[] = 'techt-slider-wrapper';
 $classes        = implode( ' ', $classes_list );
 ?>
 
-<div class="<?php echo $classes; ?>" <?php echo $data_settings; ?>>
+<div class="<?php echo esc_attr( $classes ); ?>" <?php echo esc_html( $data_settings ); ?>>
 	<?php $this->get_looped_template( 'slider', 'item_list' ); ?>
 	<?php
 		// if($settings['skin_mode'] == 'slide_show'){

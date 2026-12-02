@@ -39,4 +39,4 @@ $classes = implode( ' ', $class_array );
 
 ?>
 
-<div <?php echo $this->get_render_attribute_string( 'slider-container' ); ?> id="tecSlider_wrap_<?php echo $this->get_id(); ?>">
+<div <?php echo esc_attr( $this->get_render_attribute_string( 'slider-container' ) ); ?> id="tecSlider_wrap_<?php echo esc_attr( $this->get_id() ); ?>">

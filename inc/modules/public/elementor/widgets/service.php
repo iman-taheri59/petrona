@@ -1111,8 +1111,8 @@ class Techt_Service_Widget extends Techt_Base {
 						<?php endif; ?>
 						<?php if ( $has_link ) { ?>
 							<div class="service-read-more">
-								<a href="<?php echo $settings['service_link']['url']; ?>" class="link-arrow-effect" data-rel="">
-									<span><?php echo $settings['service_morelink_text']; ?></span>
+								<a href="<?php echo esc_url( $settings['service_link']['url'] ); ?>" class="link-arrow-effect" data-rel="">
+									<span><?php echo esc_html( $settings['service_morelink_text'] ); ?></span>
 								</a>
 							</div>
 					<?php } ?>
@@ -1123,7 +1123,7 @@ class Techt_Service_Widget extends Techt_Base {
 		} elseif ( $settings['service_layout'] == 'layout-2' ) {
 			?>
 			<div class="techt-service layout-2" data-animate="hg-zoomIn">
-				<a href="<?php echo $settings['service_link']['url']; ?>" data-rel="">
+				<a href="<?php echo esc_url( $settings['service_link']['url'] ); ?>" data-rel="">
 					<div class="service-image">
 						<?php
 						if ( ! empty( $settings['service_image']['url'] ) ) {

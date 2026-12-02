@@ -73,14 +73,14 @@ class Techt_Columns_Customize_Range_Control extends WP_Customize_Control {
 				<span class="description customize-control-description"><?php echo esc_html( $this->description ); ?></span>
 			<?php endif; ?>
 		</label>
-		<select id="js-widgets-num-<?php echo sanitize_html_class( $this->id ); ?>" style="margin-bottom: 1em;">
+		<select id="js-widgets-num-<?php echo esc_attr( sanitize_html_class( $this->id ) ); ?>" style="margin-bottom: 1em;">
 		<?php
 		for ( $i = 0; $i <= (int) $attrs['maxCols']; $i++ ) {
 			printf( '<option value="%1$d"%2$s>%1$d</option>', wp_kses_post( $i ), selected( $i, $widgets_num ) );
 		}
 		?>
 		</select>
-		<div id="js-layout-<?php echo sanitize_html_class( $this->id ); ?>"></div>
+		<div id="js-layout-<?php echo esc_attr( sanitize_html_class( $this->id ) ); ?>"></div>
 		<script>
 			jQuery( function( $ ) {
 				'use strict';
@@ -96,11 +96,11 @@ class Techt_Columns_Customize_Range_Control extends WP_Customize_Control {
 
 				// jquery ui slider
 				var setSlider = function ( values ) {
-					$( '#js-layout-<?php echo sanitize_html_class( $this->id ); ?>' ).slider( {
+					$( '#js-layout-<?php echo esc_html( sanitize_html_class( $this->id ) ); ?>' ).slider( {
 						values: values,
-						min:    <?php echo intval( $attrs['min'] ); ?>,
-						max:    <?php echo intval( $attrs['max'] ); ?>,
-						step:   <?php echo intval( $attrs['step'] ); ?>,
+						min:    <?php echo esc_html( intval( $attrs['min'] ) ); ?>,
+						max:    <?php echo esc_html( intval( $attrs['max'] ) ); ?>,
+						step:   <?php echo esc_html( intval( $attrs['step'] ) ); ?>,
 						change: function ( ev, ui ) {
 							saveJSON( ui.values );
 						}
@@ -121,7 +121,7 @@ class Techt_Columns_Customize_Range_Control extends WP_Customize_Control {
 
 				// listen to <select> change and rebuild the layout accordingly
 				$( '#js-widgets-num-<?php echo sanitize_html_class( $this->id ); ?>' ).on( 'change', function ( ev ) {
-					var $el = $( '#js-layout-<?php echo sanitize_html_class( $this->id ); ?>' );
+					var $el = $( '#js-layout-<?php echo esc_html( sanitize_html_class( $this->id ) ); ?>' );
 
 					if ( undefined !== $el.slider( 'instance' ) ) {
 						$el.slider( 'destroy' );
@@ -138,28 +138,28 @@ class Techt_Columns_Customize_Range_Control extends WP_Customize_Control {
 					var distributedArray = distributeDividers(
 						parseInt( selected ),
 						<?php echo intval( $attrs['min'] ); ?>,
-						<?php echo intval( $attrs['max'] ); ?>
+						<?php echo esc_html( intval( $attrs['max'] ) ); ?>
 					);
 
-					setSlider( distributedArray, <?php echo intval( $attrs['min'] ); ?>, <?php echo intval( $attrs['max'] ); ?> );
+					setSlider( distributedArray, <?php echo esc_html( intval( $attrs['min'] ) ); ?>, <?php echo esc_html( intval( $attrs['max'] ) ); ?> );
 					saveJSON( distributedArray );
 				} );
 			} );
 		</script>
 		<style>
-			.customize-control-<?php echo sanitize_html_class( $this->type ); ?> .ui-widget-content {
+			.customize-control-<?php echo esc_html( sanitize_html_class( $this->type ) ); ?> .ui-widget-content {
 				background: #e4eff4;
 				border-radius: 0;
 				border-color: #bcccd2;
 			}
-			.customize-control-<?php echo sanitize_html_class( $this->type ); ?> .ui-slider-horizontal {
+			.customize-control-<?php echo esc_html( sanitize_html_class( $this->type ) ); ?> .ui-slider-horizontal {
 				height: 20px;
 			}
-			.customize-control-<?php echo sanitize_html_class( $this->type ); ?> .ui-widget-content .ui-state-default {
+			.customize-control-<?php echo esc_html( sanitize_html_class( $this->type ) ); ?> .ui-widget-content .ui-state-default {
 				height: 20px;
 				width: 16px;
 			}
-			.customize-control-<?php echo sanitize_html_class( $this->type ); ?> .ui-slider-handle {
+			.customize-control-<?php echo esc_html( sanitize_html_class( $this->type ) ); ?> .ui-slider-handle {
 				top: -1px;
 				margin-left: -8px;
 				border-radius: 0;
@@ -168,7 +168,7 @@ class Techt_Columns_Customize_Range_Control extends WP_Customize_Control {
 				cursor: col-resize;
 				transition: border-color 0.25s ease-in-out, background 0.25s ease-in-out;
 			}
-			.customize-control-<?php echo sanitize_html_class( $this->type ); ?> .ui-state-hover {
+			.customize-control-<?php echo esc_html( sanitize_html_class( $this->type ) ); ?> .ui-state-hover {
 				background: #bfe4f3;
 				border-top-color: #bfe4f3;
 				border-bottom-color: #bfe4f3;

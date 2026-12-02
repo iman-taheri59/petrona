@@ -58,7 +58,7 @@ if ( class_exists( 'WooCommerce' ) ) {
 		ob_start();
 		$items_count = WC()->cart->get_cart_contents_count();
 		?>
-		<span class="techt-cart-counter"><?php echo $items_count; ?></span>
+		<span class="techt-cart-counter"><?php echo esc_html( $items_count ); ?></span>
 		<?php
 		$fragments['.techt-cart-counter'] = ob_get_clean();
 		return $fragments;

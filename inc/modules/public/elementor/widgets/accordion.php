@@ -679,7 +679,7 @@ class Techt_Accordion extends Techt_Base {
 						<?php echo esc_html( $item['tab_title'] ); ?>
 					</<?php echo esc_html( $settings['title_html_tag'] ); ?>>
 					
-				<div <?php echo $this->get_render_attribute_string( $tab_content_setting_key ); ?>><?php echo $this->parse_text_editor( $item['tab_content'] ); ?></div>
+				<div <?php echo esc_html( $this->get_render_attribute_string( $tab_content_setting_key ) ); ?>><?php echo esc_html( $this->parse_text_editor( $item['tab_content'] ) ); ?></div>
 			</div>
 			<?php endforeach; ?>
 		</div>

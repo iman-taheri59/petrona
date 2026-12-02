@@ -57,9 +57,9 @@ function techt_add_custom_nav_fields( $item_id, $item ) {
 			$checked = $value == '1' ? 'checked' : '';
 			?>
 			<p class="description description-wide">
-				<label for="<?php echo $field_id; ?>">
-					<?php echo $label; ?><br />
-					<input type="checkbox" id="<?php echo $field_id; ?>" class="<?php echo $field_class; ?>" name="<?php echo $field_name; ?>" value="1" <?php echo $checked; ?> />
+				<label for="<?php echo esc_attr( $field_id ); ?>">
+					<?php echo esc_html( $label ); ?><br />
+					<input type="checkbox" id="<?php echo esc_attr( $field_id ); ?>" class="<?php echo esc_attr( $field_class ); ?>" name="<?php echo esc_attr( $field_name ); ?>" value="1" <?php echo esc_html( $checked ); ?> />
 				</label>
 			</p>
 			<?php
@@ -124,9 +124,9 @@ function techt_input_menu_field( $type, $field_id, $field_name, $field_class, $l
 	$hide_class = $is_hidden ? ' hidden-field' : '';
 	?>
 	
-		<label for="<?php echo $field_id; ?>">
-			<?php echo $label; ?><br />
-			<input type="<?php echo $type; ?>" id="<?php echo $field_id; ?>" class="<?php echo $field_class; ?>" name="<?php echo $field_name; ?>" value="<?php echo esc_attr( $value ); ?>" />
+		<label for="<?php echo esc_attr( $field_id ); ?>">
+			<?php echo esc_html( $label ); ?><br />
+			<input type="<?php echo esc_attr( $type ); ?>" id="<?php echo esc_attr( $field_id ); ?>" class="<?php echo esc_attr( $field_class ); ?>" name="<?php echo esc_attr( $field_name ); ?>" value="<?php echo esc_attr( esc_attr( $value ) ); ?>" />
 		</label>
 	
 	<?php
@@ -136,10 +136,10 @@ function techt_select_menu_field( $field_id, $field_name, $field_class, $label, 
 
 	$hide_class = $is_hidden ? ' hidden-field' : '';
 	?>
-		<label for="<?php echo $field_id; ?>">
-			<?php echo $label; ?>
+		<label for="<?php echo esc_attr( $field_id ); ?>">
+			<?php echo esc_html( $label ); ?>
 		</label>
-		<select id="<?php echo $field_id; ?>" class="<?php echo $field_class; ?>" name="<?php echo $field_name; ?>">
+		<select id="<?php echo esc_attr( $field_id ); ?>" class="<?php echo esc_attr( $field_class ); ?>" name="<?php echo esc_attr( $field_name ); ?>">
 			<?php
 			foreach ( $options as $id => $title ) {
 				$selected = '';
@@ -150,7 +150,7 @@ function techt_select_menu_field( $field_id, $field_name, $field_class, $label, 
 					$selected = 'selected';
 				}
 				?>
-				<option value="<?php echo $id; ?>" <?php echo $selected; ?>><?php echo $title; ?></option>
+				<option value="<?php echo esc_attr( $id ); ?>" <?php echo esc_html( $selected ); ?>><?php echo esc_html( $title ); ?></option>
 				
 			<?php } ?>
 		</select>

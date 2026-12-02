@@ -29,7 +29,7 @@ if ( ! function_exists( 'techt_social_share_link' ) ) :
 		?>
 	<div class="techt-entry-share">
 			<?php if ( $before_text != '' ) : ?> 
-		<span class="techt-share-title"><?php echo $before_text; ?></span>
+		<span class="techt-share-title"><?php echo esc_html( $before_text ); ?></span>
 		<?php endif; ?>
 		<a class="techt-social-share-link" rel="nofollow" title="<?php esc_html_e( 'Share on Facebook', 'petrona' ); ?>" href="https://www.facebook.com/sharer/sharer.php?u=<?php the_permalink(); ?>"><i class=" techt-icon-facebook-1"></i></a>
 		<a class="techt-social-share-link" rel="nofollow" title="<?php esc_html_e( 'Share on Twitter', 'petrona' ); ?>" href="https://twitter.com/home?status=<?php the_permalink(); ?>" ><i class="techt-icon-x-twitter"></i></a>

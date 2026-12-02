@@ -445,7 +445,7 @@ class Techt_Map_Agencies_2 extends Widget_Base {
 
 		?>
 		<div class="elementor-iran-map-widget" id="iran-map-<?php echo esc_attr( $this->get_id() ); ?>" 
-			data-settings='<?php echo json_encode( $widget_settings ); ?>'>
+			data-settings='<?php echo esc_attr( json_encode( $widget_settings ) ); ?>'>
 			<div class="iran-map-container" style="width: 100%;">
 				<div class="iran-map"></div>
 				<div class="iran-map-delegations"></div>

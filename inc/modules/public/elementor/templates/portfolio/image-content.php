@@ -84,7 +84,7 @@
 								$popup_class = 'single-url';
 							}
 							?>
-							<a class="<?php echo esc_attr( $popup_class ); ?>" href="<?php echo ( $item_url ); ?>" <?php echo ( $target . $nofollow ); ?>>
+							<a class="<?php echo esc_attr( $popup_class ); ?>" href="<?php echo esc_url( ( $item_url ) ); ?>" <?php echo esc_html( ( $target . $nofollow ) ); ?>>
 								<div class="portfolio-box techt-shutter-effect petrona-line-effect">
 									<?php
 									if ( ! empty( $settings['custom_img_dimension']['width'] ) || ! empty( $settings['custom_img_dimension']['height'] ) ) {

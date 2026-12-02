@@ -100,7 +100,7 @@ if ( ! class_exists( 'Techt_Utility' ) ) {
 					)
 				);
 			} else { ?>
-				<img src="<?php echo esc_url( $featured_image ); ?>" alt="<?php echo esc_attr( $image_alt ); ?>" <?php echo wp_kses_post( $imgtitle ); ?> />
+				<img src="<?php echo esc_url( $featured_image ); ?>" alt="<?php echo esc_attr( $image_alt ); ?>" <?php echo esc_html( wp_kses_post( $imgtitle ) ); ?> />
 				<?php
 			}
 		}

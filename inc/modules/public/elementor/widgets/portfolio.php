@@ -2153,7 +2153,7 @@ class Techt_Portfolio_Widget extends Techt_Base {
 						?>
 						<span class="cate-name">
 						<?php
-							echo implode( ', ', $portfilio_cat_names );
+							echo esc_html( implode( ', ', $portfilio_cat_names ) );
 						?>
 						</span>
 					<?php } ?>

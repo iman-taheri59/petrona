@@ -81,7 +81,7 @@ $this->slider_settings();
 											}
 											if ( $settings['show_content'] == 'yes' ) {
 												?>
-												<div class="entry-content"><?php echo Techt_Utility::postexcerpt( $settings['content_words'] ); ?></div><!--  /.entry-content -->
+												<div class="entry-content"><?php echo esc_html( Techt_Utility::postexcerpt( $settings['content_words'] ) ); ?></div><!--  /.entry-content -->
 												<?php
 											}
 											if ( $meta_location == 'after_excerpt' ) {
@@ -90,7 +90,7 @@ $this->slider_settings();
 											if ( $settings['show_read_more'] == 'yes' ) {
 												?>
 												<div class="read-more-wrap">
-													<a class="btn-read-more" href="<?php the_permalink(); ?>"><?php echo $settings['read_more_text']; ?></a>
+													<a class="btn-read-more" href="<?php the_permalink(); ?>"><?php echo esc_html( $settings['read_more_text'] ); ?></a>
 												</div>
 											<?php } ?>
 										</div><!-- /post-content -->
@@ -135,7 +135,7 @@ $this->slider_settings();
 												?>
 
 												<?php if ( $settings['show_content'] == 'yes' ) { ?>
-													<div class="entry-content"><?php echo Techt_Utility::postexcerpt( $settings['content_words'] ); ?></div><!--  /.entry-content -->
+													<div class="entry-content"><?php echo esc_html( Techt_Utility::postexcerpt( $settings['content_words'] ) ); ?></div><!--  /.entry-content -->
 												<?php } ?>
 
 												<?php

@@ -415,7 +415,7 @@ function techt_google_ajax_register() {
 		techt_login_social_app( $v_name, $v_email, $page_id, $widget_id, 'google' );
 
 	} else {
-		echo wp_json_encode( $response );
+		echo esc_html( wp_json_encode( $response ) );
 		die;
 	}
 }
@@ -902,12 +902,12 @@ function techt_ajax_register() {
 			if ( ! empty( $dis_cap ) && $dis_cap == 'yes' ) {
 				if ( ! $captcha ) {
 					$message = sprintf( __( 'Please check the captcha form.', 'petrona' ), get_bloginfo( 'name' ) );
-					echo wp_json_encode(
+					echo esc_html( wp_json_encode(
 						array(
 							'registered' => false,
 							'message'    => $message,
 						)
-					);
+					) );
 					exit;
 				}
 			}
@@ -949,13 +949,13 @@ function techt_ajax_register() {
 
 				if ( empty( $responseKeys['success'] ) ) {
 					$message = sprintf( __( 'Please check the reCaptcha form.', 'petrona' ), get_bloginfo( 'name' ) );
-					echo wp_json_encode(
+					echo esc_html( wp_json_encode(
 						array(
 							'registered' => false,
 							'message'    => $message,
 							'recaptcha'  => false,
 						)
-					);
+					) );
 					exit;
 				}
 			}
@@ -971,12 +971,12 @@ function techt_ajax_register() {
 			} elseif ( is_wp_error( $result ) ) {
 				// Parse errors into a string and append as parameter to redirect
 				$errors = $result->get_error_message();
-				echo wp_json_encode(
+				echo esc_html( wp_json_encode(
 					array(
 						'registered' => false,
 						'message'    => $errors,
 					)
-				);
+				) );
 			} else {
 				// Success
 
@@ -1018,7 +1018,7 @@ function techt_ajax_register() {
 						);
 					}
 				}
-				echo wp_json_encode( $response );
+				echo esc_html( wp_json_encode( $response ) );
 			}
 		}
 

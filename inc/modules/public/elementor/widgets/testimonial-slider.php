@@ -1633,7 +1633,7 @@ class Techt_Testimonials_Slider_Widget extends Techt_Base {
 									?>
 									<div <?php echo $this->get_render_attribute_string( 'testimonial_content' ); ?>>
 										<span class="quote-indicator before">&ldquo;</span>
-										<span class="quote-contents"><?php echo $value['testimonial_content']; ?></span>
+										<span class="quote-contents"><?php echo esc_html( $value['testimonial_content'] ); ?></span>
 										<span class="quote-indicator after">&rdquo;</span>
 									</div>
 								<?php endif; ?>
@@ -1727,7 +1727,7 @@ class Techt_Testimonials_Slider_Widget extends Techt_Base {
 											$this->add_inline_editing_attributes( 'testimonial_content' );
 											?>
 											<!-- <div class="quote-indicator before"><i class="fas fa-quote-left"></i></div> -->
-											<div <?php echo $this->get_render_attribute_string( 'testimonial_content' ); ?>><?php echo $value['testimonial_content']; ?></div>
+											<div <?php echo esc_html( $this->get_render_attribute_string( 'testimonial_content' ) ); ?>><?php echo esc_html( $value['testimonial_content'] ); ?></div>
 										<?php endif; ?>
 										<?php if ( $has_name || $has_job ) : ?>
 										<div <?php echo $this->get_render_attribute_string( 'meta' ); ?>>

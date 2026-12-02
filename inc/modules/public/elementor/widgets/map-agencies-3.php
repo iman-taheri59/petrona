@@ -1011,7 +1011,7 @@ class Techt_Map_Agencies_3 extends Widget_Base {
 		}
 		?>
 		
-		<div class="techt-map-container" id="<?php echo esc_attr( $widget_id ); ?>" data-config="<?php echo $map_config_json; ?>">
+		<div class="techt-map-container" id="<?php echo esc_attr( $widget_id ); ?>" data-config="<?php echo esc_attr( $map_config_json ); ?>">
 			<div class="techt-map-wrapper">
 				<div class="map-container" style="width: 70%; float: left;"></div>
 				<div class="agencies-container" style="width: 30%; float: left; padding: 15px;">
