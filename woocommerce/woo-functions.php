@@ -77,6 +77,97 @@ if ( class_exists( 'WooCommerce' ) ) {
 	}
 
 	/**
+	 * Reorder the checkout address fields into the rows the design calls for.
+	 *
+	 * WooCommerce prints the billing fields in priority order and hard-codes
+	 * form-row-first / form-row-last so that exactly two fields share a row.
+	 * The requested layout needs three groups:
+	 *
+	 *   name | last name | email
+	 *   country | city
+	 *   address line 1          (full width)
+	 *   address line 2          (full width)
+	 *   company | postcode | phone
+	 *
+	 * Country and city only become adjacent once email is moved up and the two
+	 * address lines are moved down, so the priorities are rewritten here and
+	 * the visual widths are driven by a grid in cart-checkout.css.
+	 */
+	add_filter( 'woocommerce_checkout_fields', 'techt_checkout_field_order' );
+	function techt_checkout_field_order( $fields ) {
+		$map = array(
+			'billing_first_name'  => 10,
+			'billing_last_name'   => 20,
+			'billing_email'       => 30,
+			'billing_country'     => 40,
+			'billing_city'        => 50,
+			'billing_address_1'   => 60,
+			'billing_address_2'   => 70,
+			'billing_company'     => 80,
+			'billing_postcode'    => 90,
+			'billing_phone'       => 100,
+			'billing_state'       => 110,
+			'shipping_first_name' => 10,
+			'shipping_last_name'  => 20,
+			'shipping_country'    => 30,
+			'shipping_city'       => 40,
+			'shipping_address_1'  => 50,
+			'shipping_address_2'  => 60,
+			'shipping_company'    => 70,
+			'shipping_postcode'   => 80,
+			'shipping_state'      => 90,
+		);
+
+		foreach ( $map as $key => $priority ) {
+			if ( isset( $fields['billing'][ $key ] ) ) {
+				$fields['billing'][ $key ]['priority'] = $priority;
+			}
+			if ( isset( $fields['shipping'][ $key ] ) ) {
+				$fields['shipping'][ $key ]['priority'] = $priority;
+			}
+		}
+
+		return $fields;
+	}
+
+	/**
+	 * Quantity stepper (+ / -) for cart and checkout quantity inputs.
+	 *
+	 * WooCommerce prints a bare <input type="number">, and browsers hide the
+	 * native spinners on touch devices, so changing a quantity means selecting
+	 * the text and retyping it. The script injects two real <button> elements
+	 * and dispatches `change` so WooCommerce's own cart-update handler fires.
+	 */
+	add_action( 'wp_enqueue_scripts', 'techt_quantity_stepper_script' );
+	function techt_quantity_stepper_script() {
+		$is_cart     = function_exists( 'is_cart' ) && is_cart();
+		$is_checkout = function_exists( 'is_checkout' ) && is_checkout();
+
+		if ( ! $is_cart && ! $is_checkout && function_exists( 'has_block' ) && is_singular() ) {
+			$post = get_post();
+			if ( $post instanceof WP_Post ) {
+				$is_cart     = has_block( 'woocommerce/cart', $post );
+				$is_checkout = has_block( 'woocommerce/checkout', $post );
+			}
+		}
+
+		if ( ! $is_cart && ! $is_checkout ) {
+			return;
+		}
+
+		$relative = '/assets/js/quantity-stepper.js';
+		$absolute = get_theme_file_path( $relative );
+
+		wp_enqueue_script(
+			'petrona-quantity-stepper',
+			get_theme_file_uri( $relative ),
+			array(),
+			file_exists( $absolute ) ? (string) filemtime( $absolute ) : null,
+			true
+		);
+	}
+
+	/**
 	 * Cart & checkout styles.
 	 *
 	 * Covers both engines: the classic shortcode templates and the block

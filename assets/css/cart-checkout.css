@@ -268,10 +268,12 @@
   grid-template-areas:
     "notices notices"
     "customer review"
-    "customer review"
     "coupon   coupon";
-  gap: var(--co-gap) var(--co-gap);
+  gap: var(--co-gap);
   align-items: start;
+  /* the review heading gets a fixed, known height so #order_review can be
+     offset by exactly that much — see the note below */
+  --co-review-heading-h: 62px;
 }
 
 .woocommerce-checkout form.checkout > .woocommerce-NoticeGroup,
@@ -283,46 +285,48 @@
 
 .woocommerce-checkout form.checkout #customer_details {
   grid-area: customer;
-  grid-row: 2 / span 2;
+  align-self: start;
   min-width: 0;
 }
 
-.woocommerce-checkout form.checkout #order_review {
-  grid-column: 2;
-  grid-row: 3;
-  min-width: 0;
-}
-
-/* #order_review_heading is printed by WooCommerce as a sibling of #order_review
-   *before* the payment form, and it sits outside #customer_details. Placing both
-   in the same grid area would stack them on top of each other, so the heading
-   gets column 2 / row 2 and #order_review is pushed to row 3. */
+/* #order_review_heading and #order_review are two sibling elements that must
+   look like one card stacked on top of each other. Grid cannot stack siblings
+   in a column without a wrapper, and spanning #customer_details across the
+   rows they occupy made the row heights split, which pushed the whole review
+   card ~290px down the page.
+   Instead both share cell (row 2, column 2): the heading is pinned to a fixed
+   height and the review is offset by exactly that height. */
 .woocommerce-checkout form.checkout #order_review_heading {
-  grid-column: 2;
-  grid-row: 2;
-  align-self: end;
-  margin: 0 0 calc(-1 * var(--co-gap)) 0;
-  padding: 20px 24px;
+  grid-area: review;
+  align-self: start;
+  height: var(--co-review-heading-h);
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 0 24px;
   background: var(--co-surface);
   border: var(--co-border);
   border-block-end: 0;
   border-start-start-radius: var(--co-radius);
   border-start-end-radius: var(--co-radius);
+  font-family: var(--co-font);
   font-size: 1.125rem;
+  font-weight: 700;
   color: var(--co-heading);
 }
 
 .woocommerce-checkout form.checkout #order_review {
+  grid-area: review;
+  align-self: start;
+  margin-block-start: var(--co-review-heading-h);
+  min-width: 0;
   background: var(--co-surface);
   border: var(--co-border);
   border-radius: var(--co-radius);
-  padding: 24px;
-  box-shadow: var(--co-shadow);
-}
-
-.woocommerce-checkout form.checkout #order_review_heading + #order_review {
   border-start-start-radius: 0;
   border-start-end-radius: 0;
+  padding: 24px;
+  box-shadow: var(--co-shadow);
 }
 
 .woocommerce-checkout form.checkout .woocommerce-billing-fields,
@@ -350,6 +354,101 @@
   margin-block: 0 18px;
   font-size: 1.125rem;
   color: var(--co-heading);
+}
+
+/*--------------------------------------------------------------
+# Checkout field rows
+#
+# Requested grouping:
+#   name | last name | email
+#   country | city
+#   address line 1            (full width)
+#   address line 2            (full width)
+#   company | postcode | phone
+#
+# WooCommerce marks every field form-row-first / form-row-last so that exactly
+# two share a row; that is not enough for a three-up row, so the wrapper is a
+# grid and each field is placed by id. Field order itself is rewritten in
+# woocommerce_checkout_fields (see techt_checkout_field_order).
+--------------------------------------------------------------*/
+.woocommerce-checkout .woocommerce-billing-fields__field-wrapper,
+.woocommerce-checkout .woocommerce-shipping-fields__field-wrapper {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0 18px;
+  align-items: start;
+}
+
+/* every field spans the full row unless a rule below says otherwise */
+.woocommerce-checkout .woocommerce-billing-fields__field-wrapper > .form-row,
+.woocommerce-checkout .woocommerce-shipping-fields__field-wrapper > .form-row {
+  grid-column: 1 / -1;
+  width: 100%;
+  max-width: 100%;
+  float: none;
+  margin: 0 0 18px;
+  padding: 0;
+  clear: none;
+}
+
+/* row 1 — name, last name, email : three equal columns */
+.woocommerce-checkout #billing_first_name_field,
+.woocommerce-checkout #shipping_first_name_field {
+  grid-column: 1 / span 2;
+}
+
+.woocommerce-checkout #billing_last_name_field,
+.woocommerce-checkout #shipping_last_name_field {
+  grid-column: 3 / span 2;
+}
+
+.woocommerce-checkout #billing_email_field {
+  grid-column: 5 / span 2;
+}
+
+/* row 2 — country, city : two halves */
+.woocommerce-checkout #billing_country_field,
+.woocommerce-checkout #shipping_country_field {
+  grid-column: 1 / span 3;
+}
+
+.woocommerce-checkout #billing_city_field,
+.woocommerce-checkout #shipping_city_field {
+  grid-column: 4 / span 3;
+}
+
+/* rows 3 and 4 — both address lines stay full width */
+.woocommerce-checkout #billing_address_1_field,
+.woocommerce-checkout #billing_address_2_field,
+.woocommerce-checkout #shipping_address_1_field,
+.woocommerce-checkout #shipping_address_2_field {
+  grid-column: 1 / -1;
+}
+
+/* row 5 — company, postcode, phone : three equal columns */
+.woocommerce-checkout #billing_company_field,
+.woocommerce-checkout #shipping_company_field {
+  grid-column: 1 / span 2;
+}
+
+.woocommerce-checkout #billing_postcode_field,
+.woocommerce-checkout #shipping_postcode_field {
+  grid-column: 3 / span 2;
+}
+
+.woocommerce-checkout #billing_phone_field {
+  grid-column: 5 / span 2;
+}
+
+/* State / province: full width, right under the two address lines */
+.woocommerce-checkout #billing_state_field,
+.woocommerce-checkout #shipping_state_field {
+  grid-column: 1 / -1;
+}
+
+/* The order-notes field lives in its own wrapper and keeps the full width. */
+.woocommerce-checkout .woocommerce-additional-fields__field-wrapper {
+  display: block;
 }
 
 /* Ship-to-different-address checkbox row */
@@ -658,30 +757,94 @@
   text-decoration: underline;
 }
 
-/* Quantity stepper */
-.woocommerce-cart .quantity {
+/* Quantity stepper.
+   The +/- buttons are injected by assets/js/quantity-stepper.js; the markup
+   WooCommerce prints is just `<div class="quantity"><input type="number"></div>`. */
+.woocommerce-cart .quantity,
+.woocommerce-checkout .quantity,
+.woocommerce .quantity {
   display: inline-flex;
-  align-items: center;
+  align-items: stretch;
   border: var(--co-border-strong);
   border-radius: var(--co-radius-sm);
   overflow: hidden;
   background: var(--co-surface);
+  vertical-align: middle;
 }
 
-.woocommerce-cart .quantity input[type="number"] {
-  width: 64px;
+.woocommerce .quantity .qty-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
   min-height: 40px;
-  padding: 8px;
+  padding: 0;
+  border: 0;
+  background: var(--co-surface-alt);
+  color: var(--co-heading);
+  font-family: var(--co-font);
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  transition: background var(--co-transition), color var(--co-transition);
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.woocommerce .quantity .qty-btn:hover {
+  background: var(--co-heading);
+  color: #fff;
+}
+
+.woocommerce .quantity .qty-btn:focus-visible {
+  outline: 2px solid var(--co-accent);
+  outline-offset: -2px;
+}
+
+.woocommerce .quantity .qty-btn:disabled,
+.woocommerce .quantity .qty-btn[aria-disabled="true"] {
+  opacity: 0.4;
+  cursor: not-allowed;
+  background: var(--co-surface-alt);
+  color: var(--co-heading);
+}
+
+.woocommerce .quantity .qty-btn.is-plus {
+  border-inline-start: var(--co-border);
+}
+
+.woocommerce .quantity .qty-btn.is-minus {
+  border-inline-end: var(--co-border);
+}
+
+.woocommerce-cart .quantity input[type="number"],
+.woocommerce-checkout .quantity input[type="number"],
+.woocommerce .quantity input[type="number"] {
+  width: 56px;
+  min-height: 40px;
+  padding: 8px 4px;
   border: 0;
   border-radius: 0;
   text-align: center;
   font-family: var(--co-font);
+  font-size: 0.9375rem;
+  font-weight: 600;
   background: transparent;
+  color: var(--co-heading);
+  box-shadow: none;
   -moz-appearance: textfield;
 }
 
-.woocommerce-cart .quantity input[type="number"]::-webkit-outer-spin-button,
-.woocommerce-cart .quantity input[type="number"]::-webkit-inner-spin-button {
+.woocommerce .quantity input[type="number"]:focus {
+  outline: 0;
+  box-shadow: inset 0 0 0 2px var(--co-accent);
+}
+
+/* the browser's own spinners are redundant next to the new buttons */
+.woocommerce .quantity input[type="number"]::-webkit-outer-spin-button,
+.woocommerce .quantity input[type="number"]::-webkit-inner-spin-button {
   -webkit-appearance: none;
   margin: 0;
 }
@@ -723,9 +886,44 @@
   margin-block-end: 10px;
 }
 
+/* The coupon input sits inside .actions, not inside .form-row, so the shared
+   control skin never reached it: it kept the theme's 12px radius / #efefef
+   look while every other field was white with a 6px radius. Style it with the
+   exact same declarations as the shared skin. */
+.woocommerce-cart form.woocommerce-cart-form .actions .coupon .input-text,
+.woocommerce-checkout form.checkout_coupon .input-text {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-height: var(--co-field-h);
+  margin: 0;
+  padding: 11px 14px;
+  border: var(--co-border-strong);
+  border-radius: var(--co-radius-sm);
+  background: var(--co-surface);
+  color: var(--co-heading);
+  font-family: var(--co-font);
+  font-size: 0.9375rem;
+  font-weight: 400;
+  line-height: 1.5;
+  text-align: start;
+  outline: 0;
+  box-shadow: none;
+  -webkit-appearance: none;
+  appearance: none;
+  transition: border-color var(--co-transition), box-shadow var(--co-transition);
+}
+
+.woocommerce-cart form.woocommerce-cart-form .actions .coupon .input-text:focus,
+.woocommerce-checkout form.checkout_coupon .input-text:focus {
+  outline: 0;
+  border-color: var(--co-accent);
+  box-shadow: 0 0 0 3px rgba(254, 101, 31, 0.15);
+}
+
 .woocommerce-cart form.woocommerce-cart-form .actions .coupon .input-text {
-  width: 200px;
-  min-height: 42px;
+  width: 220px;
+  flex: 0 1 220px;
 }
 
 /* Empty cart */
@@ -955,6 +1153,16 @@
   color: var(--co-heading);
 }
 
+.wc-block-components-panel__button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 6px 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
 .wc-block-components-title,
 .wc-block-components-checkout-step__title,
 .wc-block-components-panel__button {
@@ -1016,6 +1224,451 @@
 }
 
 /*--------------------------------------------------------------
+# Block cart — .wc-block-cart
+#
+# The block cart is a different component tree from the block checkout: rows
+# are a CSS grid header + item rows, quantity is a
+# .wc-block-components-quantity-selector (not a bare input), and the totals
+# live in .wc-block-cart__sidebar.
+--------------------------------------------------------------*/
+.wc-block-cart .wc-block-cart-items {
+  border: var(--co-border);
+  border-radius: var(--co-radius);
+  background: var(--co-surface);
+  box-shadow: var(--co-shadow);
+  overflow: hidden;
+}
+
+.wc-block-cart .wc-block-cart-items__header {
+  background: var(--co-surface-alt);
+  border-block-end: var(--co-border);
+}
+
+.wc-block-cart .wc-block-cart-items__header-item {
+  padding: 14px 16px;
+  font-family: var(--co-font);
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--co-heading);
+  text-align: start;
+}
+
+/* The row and the header share one column template. WooCommerce defines this
+   grid in wc-block-style; the theme used to dequeue that file, and a partial
+   restyle without the template lets every cell stack on top of each other. */
+.wc-block-cart .wc-block-cart-items__header,
+.wc-block-cart .wc-block-cart-items__row {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr) minmax(120px, auto);
+  grid-template-areas: "image product total";
+  gap: 0 16px;
+  align-items: center;
+}
+
+.wc-block-cart .wc-block-cart-items__header-image {
+  grid-area: image;
+}
+
+.wc-block-cart .wc-block-cart-items__header-product {
+  grid-area: product;
+}
+
+.wc-block-cart .wc-block-cart-items__header-total {
+  grid-area: total;
+  text-align: start;
+}
+
+.wc-block-cart .wc-block-cart-items__row {
+  border-block-end: 1px solid rgba(0, 0, 0, 0.06);
+  padding: 16px;
+}
+
+.wc-block-cart .wc-block-cart-item__image {
+  grid-area: image;
+}
+
+.wc-block-cart .wc-block-cart-item__product {
+  grid-area: product;
+  min-width: 0;
+}
+
+.wc-block-cart .wc-block-cart-item__total {
+  grid-area: total;
+  text-align: start;
+}
+
+.wc-block-cart .wc-block-cart-item__quantity {
+  margin-block-start: 10px;
+}
+
+.wc-block-cart .wc-block-cart-item__remove-link,
+.wc-block-cart .wc-block-cart-item__product .wc-block-cart-item__remove-link {
+  display: inline-block;
+  margin-block-start: 8px;
+}
+
+/* Stack the rows on narrow screens. */
+@media only screen and (max-width: 767px) {
+  .wc-block-cart .wc-block-cart-items__header {
+    display: none;
+  }
+
+  .wc-block-cart .wc-block-cart-items__row {
+    grid-template-columns: 88px minmax(0, 1fr);
+    grid-template-areas:
+      "image total"
+      "image product";
+    align-items: start;
+    row-gap: 6px;
+    padding: 16px;
+  }
+
+  .wc-block-cart .wc-block-cart-item__total {
+    align-self: start;
+    text-align: start;
+  }
+
+  .wc-block-cart .wc-block-cart-item__product {
+    grid-area: product;
+  }
+
+  .wc-block-cart .wc-block-cart-item__image img {
+    width: 88px;
+    height: 88px;
+  }
+}
+
+.wc-block-cart .wc-block-cart-items__row:last-child {
+  border-block-end: 0;
+}
+
+.wc-block-cart .wc-block-cart-item__image img {
+  width: 72px;
+  height: 72px;
+  object-fit: cover;
+  border-radius: var(--co-radius-sm);
+  border: var(--co-border);
+}
+
+.wc-block-cart .wc-block-cart-item__product .wc-block-components-product-name {
+  display: block;
+  margin-block-end: 4px;
+  font-family: var(--co-font);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--co-heading);
+  text-decoration: none;
+}
+
+.wc-block-cart .wc-block-cart-item__product .wc-block-components-product-name:hover {
+  text-decoration: underline;
+}
+
+.wc-block-cart .wc-block-cart-item__prices,
+.wc-block-cart .wc-block-cart-item__total {
+  font-family: var(--co-font);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--co-heading);
+}
+
+.wc-block-cart .wc-block-cart-item__prices del {
+  color: var(--co-muted);
+  font-weight: 400;
+}
+
+/* Quantity selector used by the block cart and mini-cart */
+.wc-block-components-quantity-selector {
+  display: inline-flex;
+  align-items: stretch;
+  border: var(--co-border-strong);
+  border-radius: var(--co-radius-sm);
+  background: var(--co-surface);
+  overflow: hidden;
+  min-width: 0;
+}
+
+.wc-block-components-quantity-selector__input {
+  width: 48px;
+  min-height: 40px;
+  padding: 8px 4px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--co-heading);
+  font-family: var(--co-font);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-align: center;
+  box-shadow: none;
+  -moz-appearance: textfield;
+}
+
+.wc-block-components-quantity-selector__input::-webkit-outer-spin-button,
+.wc-block-components-quantity-selector__input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.wc-block-components-quantity-selector__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  min-height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: var(--co-surface-alt);
+  color: var(--co-heading);
+  font-family: var(--co-font);
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: none;
+  transition: background var(--co-transition), color var(--co-transition);
+}
+
+.wc-block-components-quantity-selector__button:hover:not(:disabled) {
+  background: var(--co-heading);
+  color: #fff;
+}
+
+.wc-block-components-quantity-selector__button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.wc-block-components-quantity-selector__button--minus {
+  border-inline-end: var(--co-border);
+}
+
+.wc-block-components-quantity-selector__button--plus {
+  border-inline-start: var(--co-border);
+}
+
+/* Remove-item link in the block cart */
+.wc-block-cart .wc-block-cart-item__remove-link,
+.wc-block-cart .wc-block-components-button.wc-block-cart-item__remove-link {
+  color: #b42318;
+  font-family: var(--co-font);
+  font-size: 0.8125rem;
+  text-decoration: none;
+  background: transparent;
+  padding: 4px 0;
+  min-height: 32px;
+}
+
+.wc-block-cart .wc-block-cart-item__remove-link:hover {
+  text-decoration: underline;
+  color: #8f1b13;
+}
+
+/* Totals sidebar */
+.wc-block-cart__sidebar .wc-block-components-sidebar,
+.wc-block-cart__sidebar .wc-block-components-totals-wrapper {
+  background: var(--co-surface);
+  border: var(--co-border);
+  border-radius: var(--co-radius);
+  box-shadow: var(--co-shadow);
+  padding: 20px;
+}
+
+.wc-block-cart__sidebar .wc-block-components-totals-item {
+  padding-block: 10px;
+  border-block-end: 1px solid rgba(0, 0, 0, 0.06);
+  font-family: var(--co-font);
+  font-size: 0.9375rem;
+}
+
+.wc-block-cart__sidebar .wc-block-components-totals-item:last-child {
+  border-block-end: 0;
+}
+
+.wc-block-cart__sidebar .wc-block-components-totals-footer-item .wc-block-components-totals-item__label,
+.wc-block-cart__sidebar .wc-block-components-totals-footer-item .wc-block-components-totals-item__value {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--co-heading);
+}
+
+.wc-block-cart__submit {
+  margin-block-start: 16px;
+}
+
+.wc-block-cart__submit-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: var(--co-field-h);
+  padding: 14px 24px;
+  border: 0;
+  border-radius: var(--co-radius-sm);
+  background: var(--co-accent);
+  color: var(--co-accent-contrast);
+  font-family: var(--co-font);
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: none;
+}
+
+.wc-block-cart__submit-button:hover {
+  filter: brightness(0.92);
+  color: var(--co-accent-contrast);
+}
+
+/* Empty cart */
+.wc-block-cart__empty-cart {
+  font-family: var(--co-font);
+  color: var(--co-text);
+}
+
+.wc-block-cart__empty-cart .wc-block-components-title {
+  font-size: 1.25rem;
+  color: var(--co-heading);
+}
+
+/* Coupon panel inside block totals */
+.wc-block-components-totals-coupon {
+  font-family: var(--co-font);
+}
+
+.wc-block-components-totals-coupon__form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.wc-block-components-totals-coupon__input {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: var(--co-field-h);
+  padding: 11px 14px;
+  border: var(--co-border-strong);
+  border-radius: var(--co-radius-sm);
+  background: var(--co-surface);
+  color: var(--co-heading);
+  font-family: var(--co-font);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  box-shadow: none;
+}
+
+.wc-block-components-totals-coupon__input:focus {
+  outline: 0;
+  border-color: var(--co-accent);
+  box-shadow: 0 0 0 3px rgba(254, 101, 31, 0.15);
+}
+
+.wc-block-components-totals-coupon__button {
+  flex: 0 0 auto;
+  min-height: var(--co-field-h);
+  padding: 11px 20px;
+  border: var(--co-border-strong);
+  border-radius: var(--co-radius-sm);
+  background: var(--co-surface-alt);
+  color: var(--co-heading);
+  font-family: var(--co-font);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.wc-block-components-totals-coupon__button:hover {
+  background: var(--co-heading);
+  color: #fff;
+}
+
+/* Shipping / taxes rows */
+.wc-block-components-totals-shipping,
+.wc-block-components-totals-taxes,
+.wc-block-components-totals-discount {
+  font-family: var(--co-font);
+  font-size: 0.9375rem;
+  color: var(--co-text);
+}
+
+/* Checkout: terms + checkbox rows */
+.wc-block-checkout__terms {
+  font-family: var(--co-font);
+  font-size: 0.875rem;
+  line-height: 1.7;
+  color: var(--co-text);
+}
+
+.wc-block-components-checkbox {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.wc-block-components-checkbox__input {
+  flex: 0 0 auto;
+  margin-block-start: 3px;
+}
+
+.wc-block-components-checkbox__label {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-family: var(--co-font);
+  font-size: 0.875rem;
+  line-height: 1.7;
+  color: var(--co-text);
+}
+
+/* The block checkout's own step wrapper */
+.wc-block-components-checkout-step {
+  background: var(--co-surface);
+  border: var(--co-border);
+  border-radius: var(--co-radius);
+  padding: 20px 24px;
+  margin-block-end: 20px;
+  box-shadow: var(--co-shadow);
+}
+
+.wc-block-components-checkout-step__title {
+  margin-block: 0 16px;
+  font-size: 1.125rem;
+  line-height: 1.4;
+}
+
+.wc-block-components-checkout-step__description {
+  font-family: var(--co-font);
+  font-size: 0.875rem;
+  color: var(--co-muted);
+  margin-block-end: 14px;
+}
+
+/* Link-style buttons (edit / change address) */
+.wc-block-components-button.wc-block-components-button--link,
+.wc-block-components-button.is-link {
+  display: inline;
+  min-height: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--co-accent);
+  font-family: var(--co-font);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: underline;
+  box-shadow: none;
+  cursor: pointer;
+}
+
+.wc-block-components-button.wc-block-components-button--link:hover {
+  background: transparent;
+  color: var(--co-heading);
+  filter: none;
+}
+
+/*--------------------------------------------------------------
 # Responsive
 --------------------------------------------------------------*/
 @media only screen and (max-width: 991px) {
@@ -1061,8 +1714,8 @@
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas:
       "notices"
-      "review"
       "customer"
+      "review"
       "coupon";
     gap: 20px;
   }
@@ -1079,9 +1732,8 @@
   /* Order review first keeps the total visible before the address form on
      narrow screens, matching WooCommerce's own mobile intent. */
   .woocommerce-checkout form.checkout #order_review_heading {
-    margin-block-end: 0;
-    border-block-end: var(--co-border);
-    border-radius: var(--co-radius) var(--co-radius) 0 0;
+    border-start-start-radius: var(--co-radius);
+    border-start-end-radius: var(--co-radius);
   }
 
   .woocommerce-checkout form.checkout #order_review {
@@ -1209,17 +1861,23 @@
     unicode-bidi: plaintext;
   }
 
+  /* Label on its own line, then the field and its button share one row.
+     `flex: 1 1 0` (not `auto`) is what makes them fit: with `auto` the input's
+     intrinsic width is its full text size and it pushes the button onto the
+     next line, which is exactly what happened at 320 and 390px. */
   .woocommerce-cart form.woocommerce-cart-form .actions .coupon .input-text {
     order: 2;
+    flex: 1 1 0;
+    width: auto;
+    min-width: 0;
   }
 
   .woocommerce-cart form.woocommerce-cart-form .actions .coupon .button {
     order: 3;
-  }
-
-  .woocommerce-cart form.woocommerce-cart-form .actions .coupon .input-text {
-    width: 100%;
-    flex: 1 1 auto;
+    flex: 0 0 auto;
+    width: auto;
+    padding-inline: 16px;
+    white-space: nowrap;
   }
 
   .woocommerce-checkout form.checkout_coupon p {
@@ -1247,6 +1905,12 @@
     width: 100%;
     float: none;
     margin-inline-end: 0;
+  }
+
+  /* one field per row below 576px */
+  .woocommerce-checkout .woocommerce-billing-fields__field-wrapper > .form-row,
+  .woocommerce-checkout .woocommerce-shipping-fields__field-wrapper > .form-row {
+    grid-column: 1 / -1 !important;
   }
 
   .woocommerce-cart #payment #place_order,

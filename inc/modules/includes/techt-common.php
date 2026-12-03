@@ -178,11 +178,22 @@ function techt_is_elementor_version( $operator = '<', $version = '2.9.0' ) {
  */
 if ( ! function_exists( 'techt_remove_wp_block_library_css' ) ) :
 	function techt_remove_wp_block_library_css() {
-		if ( get_post_meta( get_the_ID(), '_elementor_edit_mode' ) ) {
-			wp_dequeue_style( 'wp-block-library' );
-			wp_dequeue_style( 'wp-block-library-theme' );
-			wp_dequeue_style( 'wc-block-style' );
+		if ( ! get_post_meta( get_the_ID(), '_elementor_edit_mode' ) ) {
+			return;
 		}
+
+		wp_dequeue_style( 'wp-block-library' );
+		wp_dequeue_style( 'wp-block-library-theme' );
+
+		/*
+		 * wc-block-style is deliberately NOT dequeued.
+		 *
+		 * It is the stylesheet for WooCommerce Blocks — the block cart, block
+		 * checkout, product grid and mini-cart. Removing it alongside the
+		 * generic block-library CSS leaves those blocks completely unstyled,
+		 * which is what happened on Elementor-built cart and checkout pages.
+		 * It is not part of the Gutenberg block library and must stay.
+		 */
 	}
 	add_action( 'wp_enqueue_scripts', 'techt_remove_wp_block_library_css', 100 );
 endif;
